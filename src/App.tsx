@@ -57,7 +57,7 @@ import { applyOpLocally, WriteOp } from "./lib/db";
 import { useAppState, SyncStatus } from "./lib/useAppState";
 import { changeOwnPassword, signOut, useSession } from "./lib/auth";
 import { useRoute, View } from "./lib/useRoute";
-import { followCardOnTime } from "./lib/hub";
+import { attendanceSaves, followCardOnTime } from "./lib/hub";
 import { useHub } from "./lib/useHub";
 import { useVisitLog } from "./lib/useVisitLog";
 import { StudentAvatar, AVATAR_PRESETS } from "./components/StudentAvatar";
@@ -71,6 +71,7 @@ import { TrophyAnimationModal } from "./components/TrophyAnimationModal";
 import { PastRecords } from "./components/PastRecords";
 import { MasterMenu } from "./components/MasterMenu";
 import { ResourceList } from "./components/ResourceList";
+import { FailedAttendance } from "./components/AttendanceAlerts";
 import { AttendanceView } from "./components/AttendanceView";
 /**
  * Swipe Maths carries the whole question generator (mathQuiz.ts) and the sound
@@ -540,8 +541,17 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
     setShowAddStudent(false);
   };
 
-  /** Locks this device. Unsaved changes stay on it until a teacher signs in. */
+  /** Locks this device. Unsaved points stay on it until a teacher signs in.
+   *  Attendance does not, so it has to finish first. */
   const lock = () => {
+    if (
+      attendanceSaves() > 0 &&
+      !window.confirm(
+        "Attendance is still being saved. If you lock now, it may be lost. Press Cancel and wait a few seconds. Lock anyway?"
+      )
+    ) {
+      return;
+    }
     if (
       pendingCount > 0 &&
       !window.confirm(
@@ -2005,6 +2015,8 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
       </AnimatePresence>
 
       {/* --- REUSABLE COMPONENT MODALS --- */}
+
+      <FailedAttendance students={state.students} />
 
       {/* Sign-in, student or teacher */}
       <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />

@@ -28,7 +28,7 @@ import {
 import { Arrival, parseQuickEntry, ParsedMark } from "../lib/quickEntry";
 import { useDictation } from "../lib/useDictation";
 import { useRegister } from "../lib/useRegister";
-import { NotSaved } from "./NotSaved";
+import { RegisterWaiting } from "./AttendanceAlerts";
 import { StudentAvatar } from "./StudentAvatar";
 
 /**
@@ -390,7 +390,7 @@ export const MarkSheet: React.FC<Props> = ({
         )}
       </div>
 
-      <NotSaved register={register} students={students} />
+      <RegisterWaiting register={register} />
 
       {/* The sheet */}
       {!register.read && !register.readError ? (

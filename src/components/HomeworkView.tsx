@@ -655,7 +655,10 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
   const [look, setLook] = useState(0);
   const refresh = useCallback(() => setLook((n) => n + 1), []);
 
-  useEffect(() => setRows([]), [hwDate]);
+  useEffect(() => {
+    setRows([]);
+    setReadDate("");
+  }, [hwDate]);
   useEffect(() => {
     if (!signedIn) return;
     return untilDone(async (wanted) => {

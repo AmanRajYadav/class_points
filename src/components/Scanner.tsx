@@ -91,22 +91,35 @@ const nextOrder = () => (lastOrder = Math.max(lastOrder + 1, Date.now()));
 const thumbOf = (source: Blob, settings: PageSettings): Promise<string> =>
   renderPageUrl(source, settings, 360, 0.7);
 
-/** The sharpest rear camera the phone will give. Some phones refuse the large
- *  size outright instead of offering a smaller one, so then ask for less. */
-async function openCamera(): Promise<MediaStream> {
+/** Waits before each round of asking for the camera. */
+const CAMERA_TRIES_MS = [0, 700, 1800];
+
+/**
+ * The sharpest rear camera the phone will give. Some phones refuse the large
+ * size outright instead of offering a smaller one, so then ask for less.
+ *
+ * Asks again for a few seconds. Just after another app has used the camera, or
+ * when it has stopped by itself, the first request often fails and the next one
+ * works. It used to be given up at once.
+ */
+async function openCamera(wanted: () => boolean): Promise<MediaStream> {
   if (!navigator.mediaDevices?.getUserMedia) throw new Error("no camera api");
   const tries: MediaTrackConstraints[] = [
     { facingMode: { ideal: "environment" }, width: { ideal: 2560 }, height: { ideal: 1440 } },
     { facingMode: { ideal: "environment" } },
   ];
   let failure: unknown;
-  for (const video of tries) {
-    try {
-      return await navigator.mediaDevices.getUserMedia({ audio: false, video });
-    } catch (error) {
-      failure = error;
-      // Asking again after "no" changes nothing.
-      if (error instanceof DOMException && error.name === "NotAllowedError") break;
+  for (const pause of CAMERA_TRIES_MS) {
+    if (pause) await wait(pause);
+    for (const video of tries) {
+      if (!wanted()) throw new Error("no longer needed");
+      try {
+        return await navigator.mediaDevices.getUserMedia({ audio: false, video });
+      } catch (error) {
+        failure = error;
+        // Asking again changes nothing after "no", or when there is no camera.
+        if (error instanceof DOMException && ["NotAllowedError", "NotFoundError"].includes(error.name)) throw error;
+      }
     }
   }
   throw failure;
@@ -391,7 +404,7 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
 
     void (async () => {
       try {
-        const s = await openCamera();
+        const s = await openCamera(() => !cancelled);
         if (cancelled) {
           s.getTracks().forEach((t) => t.stop());
           return;
@@ -635,19 +648,23 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
   // Back arrives here and not at the screen behind it.
   useEffect(() => {
     if (!open) return;
-    const step = { scanner: true };
-    window.history.pushState(step, "");
+    const id = Date.now();
+    window.history.pushState({ scanner: id }, "");
     let left = false;
     const onBack = () => {
+      if (window.history.state?.scanner === id) return; // our own forward()
       left = goBackNow.current();
-      if (!left) window.history.pushState(step, "");
+      // Staying: go forward to the step again. Adding a new one instead looks
+      // right, but until the screen is touched Chrome skips steps added that
+      // way, so pressing Back a second time closed the app during an upload.
+      if (!left) window.history.forward();
     };
     window.addEventListener("popstate", onBack);
     return () => {
       window.removeEventListener("popstate", onBack);
       // Closed some other way: take the extra step out again, if it is still
       // the current one.
-      if (!left && window.history.state?.scanner) window.history.back();
+      if (!left && window.history.state?.scanner === id) window.history.back();
     };
   }, [open]);
 

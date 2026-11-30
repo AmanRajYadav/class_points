@@ -95,9 +95,26 @@ export function useRoute() {
 
   const back = useCallback(() => {
     // Nothing to go back to on a cold open (a shared link, say): land on the
-    // menu rather than leaving the app.
-    if (window.history.length > 1) window.history.back();
-    else window.location.hash = "#/menu";
+    // menu rather than leaving the app. The length alone cannot tell, because
+    // it counts steps ahead too, such as the one the scanner leaves behind. So
+    // the menu also opens if going back turns out to go nowhere.
+    const toMenu = () => {
+      window.location.hash = "#/menu";
+    };
+    if (window.history.length <= 1) return toMenu();
+
+    const stop = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("popstate", stop);
+      window.removeEventListener("pagehide", stop);
+    };
+    const timer = window.setTimeout(() => {
+      stop();
+      toMenu();
+    }, 600);
+    window.addEventListener("popstate", stop);
+    window.addEventListener("pagehide", stop);
+    window.history.back();
   }, []);
 
   return { route, navigate, back };

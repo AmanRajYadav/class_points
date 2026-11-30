@@ -291,7 +291,15 @@ export async function fetchAppState(): Promise<AppState> {
 // ---------------------------------------------------------------------------
 
 export type WriteOp =
-  | { kind: "setPoint"; studentId: string; date: string; field: PointField; value: number }
+  | {
+      kind: "setPoint";
+      studentId: string;
+      date: string;
+      field: PointField;
+      value: number;
+      /** When it was tapped, to tell which of two open copies came last. Stays on the phone. */
+      at?: number;
+    }
   | { kind: "upsertStudent"; student: Student }
   | { kind: "deleteStudent"; studentId: string }
   | { kind: "insertWinners"; winners: TrophyWinner[] }

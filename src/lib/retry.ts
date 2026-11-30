@@ -37,6 +37,13 @@ export const friendlyError = (error: unknown): string => {
   return text;
 };
 
+/** The same, for something that is not kept on the phone. "Nothing is lost" is
+ *  true for points and scanned pages, but not for that. */
+export const whyNot = (error: unknown): string => {
+  const why = friendlyError(error);
+  return why === NO_INTERNET ? "The internet is weak." : why;
+};
+
 /**
  * Runs `attempt` until it works, unless it fails with a FinalError. Only for
  * calls that are safe to repeat: the first one may have arrived although its

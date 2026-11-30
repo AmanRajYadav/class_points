@@ -156,8 +156,8 @@ export function useAppState() {
   const attemptRef = useRef(0);
   /** Times the server has refused the write at the head of the queue. */
   const refusalsRef = useRef(0);
-  /** Every points value changed in this copy of the app, saved or not. */
-  const changedHereRef = useRef(new Set<string>());
+  /** When each points value was last changed in this copy of the app, saved or not. */
+  const changedAtRef = useRef(new Map<string, number>());
 
   /** The load under way, if any. There is never more than one. */
   const loadingRef = useRef<Promise<void> | null>(null);
@@ -281,11 +281,13 @@ export function useAppState() {
   const enqueue: (ops: WriteOp[]) => void = useCallback(
     (ops: WriteOp[]) => {
       if (ops.length === 0) return;
-      for (const op of ops) {
+      const at = Date.now();
+      const stamped = ops.map((op) => (op.kind === "setPoint" ? { ...op, at } : op));
+      for (const op of stamped) {
         const key = pointKey(op);
-        if (key) changedHereRef.current.add(key);
+        if (key) changedAtRef.current.set(key, at);
       }
-      queueRef.current = [...queueRef.current, ...ops];
+      queueRef.current = [...queueRef.current, ...stamped];
       persistQueue(queueRef.current);
       syncQueueCount();
       void flush();
@@ -442,13 +444,23 @@ export function useAppState() {
     }
 
     claimQueue();
-    // In front: they were made before anything tapped here. A value that has
-    // been changed here since is left out, because the change here may be saved
-    // already, and the old one would then be written over it.
+    // In front: usually they were made before anything tapped here. But two
+    // copies can be open side by side and change the same value, and the last
+    // tap must win wherever it was made. An older one is left out, because the
+    // change here may be saved already. A newer one goes to the end.
     const takeOver = () =>
       void takeAbandonedQueues((ops) => {
-        const still = ops.filter((op) => !changedHereRef.current.has(pointKey(op) ?? ""));
-        queueRef.current = [...still, ...queueRef.current];
+        const before: WriteOp[] = [];
+        const after: WriteOp[] = [];
+        for (const op of ops) {
+          const key = pointKey(op);
+          const at = op.kind === "setPoint" ? op.at ?? 0 : 0;
+          const here = key ? changedAtRef.current.get(key) : undefined;
+          if (here === undefined) before.push(op);
+          else if (at > here) after.push(op);
+          if (key && at > (here ?? 0)) changedAtRef.current.set(key, at);
+        }
+        queueRef.current = [...before, ...queueRef.current, ...after];
         persistQueue(queueRef.current);
         syncQueueCount();
         if (stateRef.current) commitWithUnsaved(stateRef.current);

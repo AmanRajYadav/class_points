@@ -140,7 +140,7 @@ export async function fetchKindCounts(): Promise<Record<string, number>> {
 // ---------------------------------------------------------------------------
 
 export async function fetchAttendance(from: string, to: string): Promise<AttendanceRecord[]> {
-  const startedAt = Date.now();
+  const startedAt = performance.now();
   const { data, error } = await asMyself(() =>
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     selectAll<any>("attendance", "*", (q) => q.gte("date", from).lte("date", to))
@@ -179,12 +179,17 @@ export async function fetchPunctuality(from: string, to: string): Promise<Punctu
   }));
 }
 
+let savesInProgress = 0;
+/** How many attendance saves are still being tried. */
+export const attendanceSaves = (): number => savesInProgress;
+
 const saveAttendance = (
   rows: { id: string; student_id: string; date: string; status: AttendanceStatus }[],
   onlyBlanks: boolean
 ): Promise<void> => {
   // Unlike points, a mark that is still being tried is kept nowhere else.
   const letGo = holdReload();
+  savesInProgress += 1;
   return withRetries(async () => {
     await requireSignIn();
     const { error } = await supabase
@@ -199,7 +204,10 @@ const saveAttendance = (
       throw new FinalError(error.message);
     }
     throw failure;
-  }).finally(letGo);
+  }).finally(() => {
+    savesInProgress -= 1;
+    letGo();
+  });
 };
 
 const attendanceRow = (studentId: string, date: string, status: AttendanceStatus) => ({
@@ -217,7 +225,8 @@ interface OwnMark {
   studentId: string;
   date: string;
   status: AttendanceStatus;
-  /** Infinity while it is being saved. */
+  /** Infinity while it is being saved. From performance.now(), which no change
+   *  of the phone's clock can move. */
   savedAt: number;
 }
 /** Marks made on this phone, with the last one for each student and day. */
@@ -258,19 +267,32 @@ const withOwnMarks = (
   return [...byKey.values()];
 };
 
-/**
- * Saves one student's mark.
- *
- * Absent is three taps on the Mark screen, and each used to be sent on its own.
- * They could arrive in the wrong order and leave "late" in the register with
- * "absent" on the screen. Now one save runs at a time for each student and day,
- * and it always finishes with the last mark that was tapped.
- */
+/** The last tap on "On time" for each student and day, on the student's card. */
+const cardOnTime = new Map<string, boolean>();
+/** The late or absent mark that such a tap replaced. */
+const replacedByCard = new Map<string, AttendanceStatus>();
+
+/** Saves one student's mark. */
 export function markAttendance(
   studentId: string,
   date: string,
   status: AttendanceStatus
 ): Promise<void> {
+  // This mark is newer than anything the card did. Without this, taking back an
+  // old On time could turn the "late" chosen here into the "absent" before it.
+  cardOnTime.delete(`${studentId}_${date}`);
+  replacedByCard.delete(`${studentId}_${date}`);
+  return saveMark(studentId, date, status);
+}
+
+/**
+
+ * Absent is three taps on the Mark screen, and each used to be sent on its own.
+ * They could arrive in the wrong order and leave "late" in the register with
+ * "absent" on the screen. Now one save runs at a time for each student and day,
+ * and it always finishes with the last mark that was tapped.
+ */
+function saveMark(studentId: string, date: string, status: AttendanceStatus): Promise<void> {
   const key = `${studentId}_${date}`;
   wantedMark.set(key, status);
   ownMarks.set(key, { studentId, date, status, savedAt: Infinity });
@@ -292,7 +314,7 @@ export function markAttendance(
         }
         registerSays.set(key, next);
         if (wantedMark.get(key) === next) {
-          ownMarks.set(key, { studentId, date, status: next, savedAt: Date.now() });
+          ownMarks.set(key, { studentId, date, status: next, savedAt: performance.now() });
           return;
         }
       }
@@ -324,11 +346,6 @@ export async function markAttendanceBulk(
   );
 }
 
-/** The last tap on "On time" for each student and day, on the student's card. */
-const cardOnTime = new Map<string, boolean>();
-/** The late or absent mark that such a tap replaced. */
-const replacedByCard = new Map<string, AttendanceStatus>();
-
 /**
  * Keeps the register in step with "On time" on a student's card.
  *
@@ -343,16 +360,16 @@ export async function followCardOnTime(studentId: string, date: string, onTime: 
   if (!onTime) {
     const before = replacedByCard.get(key);
     replacedByCard.delete(key);
-    if (before) await markAttendance(studentId, date, before);
+    if (before) await saveMark(studentId, date, before);
     return;
   }
 
   const mark = (await fetchAttendance(date, date)).find((r) => r.studentId === studentId)?.status;
-  // Taken back while the register was being read.
+  // Taken back, or marked on another screen, while the register was being read.
   if (!cardOnTime.get(key)) return;
   if (mark === "late" || mark === "absent") {
     replacedByCard.set(key, mark);
-    await markAttendance(studentId, date, "present");
+    await saveMark(studentId, date, "present");
   }
 }
 

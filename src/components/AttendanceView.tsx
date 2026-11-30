@@ -19,7 +19,7 @@ import { AttendanceStatus, Branch, Student } from "../types";
 import { useIstClock } from "../lib/clock";
 import { parseDateOnly } from "../lib/storage";
 import { useRegister } from "../lib/useRegister";
-import { NotSaved } from "./NotSaved";
+import { RegisterWaiting } from "./AttendanceAlerts";
 import { StudentAvatar } from "./StudentAvatar";
 import { AttendanceHistory } from "./AttendanceHistory";
 import { SwipeDeck } from "./SwipeDeck";
@@ -103,10 +103,9 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, signedIn
     [students, branch]
   );
 
-  useEffect(() => {
-    setUndoStack([]);
-    setReopened(new Set());
-  }, [date]);
+  // Undo saves a mark, so it must never reach a student who is not on screen.
+  useEffect(() => setUndoStack([]), [date, branch]);
+  useEffect(() => setReopened(new Set()), [date]);
 
   const { read } = register;
   const markOf = (s: Student): AttendanceStatus | undefined =>
@@ -144,7 +143,8 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, signedIn
   const markPresent = async (ids: string[]) => {
     setBusy(true);
     setUndoStack([]);
-    setReopened(new Set());
+    // Not the other centre's: theirs have not been marked again.
+    setReopened((prev) => new Set([...prev].filter((id) => !ids.includes(id))));
     await register.markMany(ids, "present", reopened);
     setBusy(false);
   };
@@ -249,7 +249,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, signedIn
 
       {mode === "history" && <AttendanceHistory roster={roster} branch={nameOf(branch)} />}
 
-      {mode === "today" && <NotSaved register={register} students={students} />}
+      {mode === "today" && <RegisterWaiting register={register} />}
 
       {mode === "today" && !read && !register.readError && (
         <div className="flex justify-center py-12">
@@ -463,7 +463,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, signedIn
           {(present > 0 || absent > 0) && (
             <button
               onClick={() => {
-                setReopened(new Set());
+                setReopened((prev) => new Set([...prev].filter((id) => !roster.some((s) => s.id === id))));
                 void register.reread();
               }}
               className="mt-3 w-full flex items-center justify-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-slate-400 hover:text-slate-700 py-2 transition-colors cursor-pointer"

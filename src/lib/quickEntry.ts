@@ -76,8 +76,19 @@ const NEGATIONS = new Set(
  *  not: "nahi kiya homework". */
 const HINDI_NEGATIONS = new Set(["nahi", "nahin", "nahee", "nhi", "nai"]);
 
+/** "quiz not done", "homework was not sent": English can say it afterwards too. */
+const NOT_AFTER = new Set(["not", "wasnt", "isnt", "never"]);
+const DONE = new Set("done sent submitted complete completed finished given attempted solved".split(" "));
+
 /** "nahi aaya" is about coming to class, not about the homework. */
 const CAME = new Set(["aaya", "aayi", "aaye", "aya", "ayi", "aye"]);
+
+/** "photo nahi bheji" is about the photo. */
+const IS_PICTURE = /^(photo|picture|screenshot)s?$/;
+
+/** "did not" refuses what follows. A "not" without one of these refuses the
+ *  name after it: "Shourya, not Utsav, did homework". */
+const AUXILIARIES = new Set("did do does has have had is was were".split(" "));
 
 const isArrival = (item: Item): boolean => item !== "homework" && item !== "quiz";
 
@@ -100,7 +111,7 @@ const FILLER = new Set(
     "today yesterday class sir mam points point marks mark add please ok okay " +
     "screenshot screenshots photo photos picture pictures " +
     "ne kiya kari kare kar liya diya diye bheja bheji laya laaya layi bhi aur ka ki ke ko hai ho gaya " +
-    "aaya aayi aaye aya ayi aye"
+    "aaya aayi aaye aya ayi aye tha thi lekin magar usne"
   ).split(" ")
 );
 
@@ -227,6 +238,8 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
     // is said next belongs to that person, so it must not land on the student
     // named before them.
     let orphaned = false;
+    // Where the last name refused by "neither" ended: "neither A nor B".
+    let neitherEnd = -2;
 
     const close = () => {
       if (group.names.length > 0) groups.push(group);
@@ -238,16 +251,26 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
       const word = words[i];
       const lower = word.toLowerCase();
 
+      const said = words[i - 1]?.toLowerCase() ?? "";
+
       if (NEGATIONS.has(lower)) {
-        negated = true;
+        const about = AUXILIARIES.has(said) ? words[i - 2]?.toLowerCase() ?? "" : said;
+        if (NOT_AFTER.has(lower) && DONE.has(words[i + 1]?.toLowerCase() ?? "") && ITEM_WORDS[about]) {
+          for (const item of together) group.items.delete(item);
+          together = [];
+        } else {
+          negated = true;
+        }
         previous = "other";
         continue;
       }
 
       if (HINDI_NEGATIONS.has(lower)) {
-        workNegated = together.length === 0;
+        workNegated = together.length === 0 && !CAME.has(said) && !IS_PICTURE.test(said);
         for (const item of together) group.items.delete(item);
         together = [];
+        // Said about the students just named, so the next name is somebody new.
+        if (group.names.length > 0) itemSinceName = true;
         previous = "other";
         continue;
       }
@@ -272,26 +295,28 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
         if (joined) ahead += 1;
         while (joined && DETERMINERS.has(words[ahead]?.toLowerCase() ?? "")) ahead += 1;
         const refusesNext = joined && ITEM_WORDS[words[ahead]?.toLowerCase() ?? ""] !== undefined;
-        if (!refusesNext) negated = false;
+        // "or" and "nor" always go on refusing: "did not do homework or take the
+        // quiz". Not the Hindi one, because dictation can write "aur" as "or".
+        const orNor = ["or", "nor"].includes(words[i + 1]?.toLowerCase() ?? "");
+        if (!refusesNext && !orNor) negated = false;
         if (!refusesNext && !isArrival(items[0])) workNegated = false;
         previous = "item";
         continue;
       }
 
       if (JOINERS.has(lower)) {
+        // "late aaya aur nahi laya homework": the "nahi" is not about "late".
+        if (previous === "other") together = [];
         previous = previous === "item" ? "joiner" : "other";
         continue;
       }
 
       previous = "other";
-      if (CAME.has(lower) && workNegated) {
-        // Said about the student just named, so the next name is somebody new.
-        workNegated = false;
-        itemSinceName = group.names.length > 0;
-      }
+      if (CAME.has(lower)) workNegated = false;
       if (FILLER.has(lower)) continue;
 
       // A name split in two by dictation ("Alan Krit") matches better joined.
+      const at = i;
       let match = matchName(word, students);
       const next = words[i + 1];
       const nextIsName =
@@ -310,10 +335,31 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
       }
 
       if (match.kind === "match") {
+        const person = { student: match.student, heardAs: match.exact ? null : word };
+
+        // The name itself is refused: "Shourya, not Utsav, did homework", or
+        // "neither Shourya nor Utsav did homework". They get nothing.
+        const before = words[at - 1]?.toLowerCase() ?? "";
+        const neither = before === "neither" || (JOINERS.has(before) && at - 2 === neitherEnd);
+        const bareNot =
+          before === "not" && !itemSinceName && !AUXILIARIES.has(words[at - 2]?.toLowerCase() ?? "");
+        if (neither || bareNot) {
+          if (neither) {
+            close();
+            neitherEnd = i;
+          }
+          if (neither || group.names.length === 0) orphaned = true;
+          groups.push({ names: [person], items: new Set() });
+          together = [];
+          negated = false;
+          workNegated = false;
+          continue;
+        }
+
         // A name after items starts the next person: "A homework, B quiz". So
-        // does one after a refusal: "A nahi kiya, B homework".
-        if (itemSinceName || ((negated || workNegated) && group.names.length > 0)) close();
-        group.names.push({ student: match.student, heardAs: match.exact ? null : word });
+        // does one after a refusal: "A did not, B homework".
+        if (itemSinceName || (negated && group.names.length > 0)) close();
+        group.names.push(person);
         together = [];
         negated = false;
         workNegated = false;

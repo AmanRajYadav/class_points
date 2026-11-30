@@ -110,18 +110,26 @@ const OPEN_WAIT_MS = 5000;
 /**
  * Opening the app.
  *
- * With a signal but hardly any data, the request neither worked nor failed, and
- * the screen stayed white although a good copy was on the phone. After a few
- * seconds that copy is shown. The download goes on behind it, and the app
- * checks for a newer version by itself (see keepUpToDate in registerSW.ts).
+ * The new page is shown only once everything it needs has arrived (`kept`).
+ * Right after a deploy on weak internet, the small page came at once, its big
+ * script did not, and the screen stayed white although a good copy was on the
+ * phone. Now that copy is shown, and also when the server is very slow or
+ * answers with an error. The download goes on behind it, and the app checks for
+ * a newer version by itself (see keepUpToDate in registerSW.ts).
  */
-async function openApp(download) {
+async function openApp(download, kept) {
   const saved = async () => (await caches.open(CACHE_NAME)).match(PAGE_URL);
+  const slow = new Promise((resolve) => setTimeout(resolve, OPEN_WAIT_MS));
+  // A phone with full storage cannot keep the new page. It must not stay on the
+  // old one for ever because of that.
+  const ready = kept.then(
+    () => true,
+    (err) => err?.name === "QuotaExceededError"
+  );
   try {
-    const slow = new Promise((resolve) => setTimeout(resolve, OPEN_WAIT_MS));
     const response = await Promise.race([download, slow]);
-    if (response && (response.ok || response.type !== "basic")) return response;
-    // Too slow, or the server answered with an error page.
+    if (response && response.type !== "basic") return response;
+    if (response?.ok && (await Promise.race([ready, slow]))) return response;
     return (await saved()) ?? (await download);
   } catch (err) {
     const copy = await saved();
@@ -162,8 +170,9 @@ self.addEventListener("fetch", (event) => {
     // "no-cache" for the same reason as in networkFirst.
     const download = fetch(request, { cache: "no-cache" });
     // First in line for the answer, so it is copied before the page uses it up.
-    event.waitUntil(download.then((response) => keepPage(response.clone())).catch(() => undefined));
-    event.respondWith(openApp(download));
+    const kept = download.then((response) => keepPage(response.clone()));
+    event.waitUntil(kept.catch(() => undefined));
+    event.respondWith(openApp(download, kept));
     return;
   }
   event.respondWith(isImmutableAsset(url) ? cacheFirst(request) : networkFirst(request));

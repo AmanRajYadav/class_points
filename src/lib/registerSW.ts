@@ -88,11 +88,16 @@ export const entryScript = (html: string): string | null =>
 /** Every script and style that page asks for. */
 const partsOf = (html: string): string[] => [...new Set(html.match(/assets\/[\w.-]+\.(?:js|css)/g) ?? [])];
 
-/** Whether this tab may reload for `build`, noting that it has. */
-const mayTry = (build: string): boolean => {
+/** Whether this tab may move to `build`, noting that it has. The one it leaves
+ *  is noted too, or a server that is behind could send it straight back. */
+const mayTry = (build: string, leaving?: string): boolean => {
   const tried = JSON.parse(sessionStorage.getItem(TRIED_KEY) ?? "{}") as Record<string, number>;
   if (Date.now() - (tried[build] ?? 0) < TRY_AGAIN_MS) return false;
-  sessionStorage.setItem(TRIED_KEY, JSON.stringify({ ...tried, [build]: Date.now() }));
+  const now = Date.now();
+  sessionStorage.setItem(
+    TRIED_KEY,
+    JSON.stringify({ ...tried, ...(leaving ? { [leaving]: now } : {}), [build]: now })
+  );
   return true;
 };
 
@@ -141,7 +146,7 @@ export function keepUpToDate() {
         return response.ok;
       });
       const complete = (await Promise.all(downloads)).every(Boolean);
-      if (reloading || !complete || !mayTry(newest)) return;
+      if (reloading || !complete || !mayTry(newest, running)) return;
       reloading = true;
       reloadWhenSafe();
     } catch {
