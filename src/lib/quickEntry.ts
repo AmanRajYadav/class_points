@@ -76,9 +76,11 @@ const NEGATIONS = new Set(
  *  not: "nahi kiya homework". */
 const HINDI_NEGATIONS = new Set(["nahi", "nahin", "nahee", "nhi", "nai"]);
 
-/** "quiz not done", "homework was not sent": English can say it afterwards too. */
+/** "quiz not done", "homework was not sent": English can say it afterwards too.
+ *  Only about homework or a quiz: "late, not done homework" is still late. */
 const NOT_AFTER = new Set(["not", "wasnt", "isnt", "never"]);
 const DONE = new Set("done sent submitted complete completed finished given attempted solved".split(" "));
+const DONE_HINDI = new Set("kiya kari kare diya diye bheja bheji laya laaya layi".split(" "));
 
 /** "nahi aaya" is about coming to class, not about the homework. */
 const CAME = new Set(["aaya", "aayi", "aaye", "aya", "ayi", "aye"]);
@@ -89,6 +91,10 @@ const IS_PICTURE = /^(photo|picture|screenshot)s?$/;
 /** "did not" refuses what follows. A "not" without one of these refuses the
  *  name after it: "Shourya, not Utsav, did homework". */
 const AUXILIARIES = new Set("did do does has have had is was were".split(" "));
+
+/** After an item, one of these makes it a statement of its own: "quiz done",
+ *  "quiz kiya", "quiz nahi kiya". */
+const OWN_STATEMENT = new Set([...DONE, ...DONE_HINDI, ...NEGATIONS, ...HINDI_NEGATIONS]);
 
 const isArrival = (item: Item): boolean => item !== "homework" && item !== "quiz";
 
@@ -247,15 +253,30 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
       itemSinceName = false;
     };
 
+    const wordAt = (n: number): string => words[n]?.toLowerCase() ?? "";
+    /** Whether the item just before `n` is a statement of its own. "quiz was
+     *  done" is, but not "quiz, was absent". */
+    const isOwnStatement = (n: number): boolean =>
+      OWN_STATEMENT.has(wordAt(AUXILIARIES.has(wordAt(n)) ? n + 1 : n));
+    /** Where the next word that is not "the", "his" and so on stands. */
+    const pastDeterminers = (n: number): number => (DETERMINERS.has(wordAt(n)) ? pastDeterminers(n + 1) : n);
+
     for (let i = 0; i < words.length; i++) {
       const word = words[i];
       const lower = word.toLowerCase();
 
-      const said = words[i - 1]?.toLowerCase() ?? "";
+      const said = wordAt(i - 1);
 
       if (NEGATIONS.has(lower)) {
-        const about = AUXILIARIES.has(said) ? words[i - 2]?.toLowerCase() ?? "" : said;
-        if (NOT_AFTER.has(lower) && DONE.has(words[i + 1]?.toLowerCase() ?? "") && ITEM_WORDS[about]) {
+        const about = ITEM_WORDS[AUXILIARIES.has(said) ? wordAt(i - 2) : said];
+        const aboutWork = about !== undefined && !isArrival(about[0]);
+        // "did the quiz, not done homework" is about the homework after it, but
+        // "quiz not done, homework done" is about the quiz before it.
+        const after = pastDeterminers(i + 2);
+        const nextItem = ITEM_WORDS[wordAt(after)];
+        const aboutNext =
+          nextItem !== undefined && !isArrival(nextItem[0]) && !isOwnStatement(after + 1);
+        if (aboutWork && !aboutNext && NOT_AFTER.has(lower) && DONE.has(wordAt(i + 1))) {
           for (const item of together) group.items.delete(item);
           together = [];
         } else {
@@ -288,16 +309,17 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
           }
         }
         if (group.names.length > 0) itemSinceName = true;
-        // "did not do homework and quiz" refuses both, but "did not do homework
-        // and came late" only the homework.
-        let ahead = i + 1;
-        const joined = JOINERS.has(words[ahead]?.toLowerCase() ?? "");
-        if (joined) ahead += 1;
-        while (joined && DETERMINERS.has(words[ahead]?.toLowerCase() ?? "")) ahead += 1;
-        const refusesNext = joined && ITEM_WORDS[words[ahead]?.toLowerCase() ?? ""] !== undefined;
+        // "did not do homework and quiz" refuses both. "... and came late",
+        // "... and late" and "... and quiz done" are statements of their own.
+        const after = pastDeterminers(i + 2);
+        const nextItem = JOINERS.has(wordAt(i + 1)) ? ITEM_WORDS[wordAt(after)] : undefined;
+        const refusesNext =
+          nextItem !== undefined &&
+          isArrival(nextItem[0]) === isArrival(items[0]) &&
+          !isOwnStatement(after + 1);
         // "or" and "nor" always go on refusing: "did not do homework or take the
         // quiz". Not the Hindi one, because dictation can write "aur" as "or".
-        const orNor = ["or", "nor"].includes(words[i + 1]?.toLowerCase() ?? "");
+        const orNor = ["or", "nor"].includes(wordAt(i + 1));
         if (!refusesNext && !orNor) negated = false;
         if (!refusesNext && !isArrival(items[0])) workNegated = false;
         previous = "item";
@@ -339,10 +361,9 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
 
         // The name itself is refused: "Shourya, not Utsav, did homework", or
         // "neither Shourya nor Utsav did homework". They get nothing.
-        const before = words[at - 1]?.toLowerCase() ?? "";
+        const before = wordAt(at - 1);
         const neither = before === "neither" || (JOINERS.has(before) && at - 2 === neitherEnd);
-        const bareNot =
-          before === "not" && !itemSinceName && !AUXILIARIES.has(words[at - 2]?.toLowerCase() ?? "");
+        const bareNot = before === "not" && !itemSinceName && !AUXILIARIES.has(wordAt(at - 2));
         if (neither || bareNot) {
           if (neither) {
             close();

@@ -156,8 +156,8 @@ export const MarkSheet: React.FC<Props> = ({
     // Written here rather than left to the database trigger, which only fills
     // in a blank: someone marked late by mistake and then corrected to on time
     // would otherwise stay late in the register.
-    const status: AttendanceStatus = arrival === "onTime" ? "present" : arrival;
-    void register.mark(student.id, status);
+    if (arrival === "onTime") register.markOnTime(student.id);
+    else void register.mark(student.id, arrival);
   };
 
   /** One tap for the common case, two for late, three for absent. */

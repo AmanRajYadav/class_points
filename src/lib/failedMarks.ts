@@ -46,10 +46,14 @@ export function startMarking(ids: string[], date: string): number {
   return requests;
 }
 
+/** Whether nobody has marked this student again since that request. */
+export const isNewestMark = (id: string, date: string, request: number): boolean =>
+  latest.get(`${id}_${date}`) === request;
+
 /** Leaves out students marked again since: the newer mark is the one that
  *  counts, and it may well be saved. */
 export function markFailed(ids: string[], date: string, request: number, error: unknown): void {
-  const lost = ids.filter((id) => latest.get(`${id}_${date}`) === request);
+  const lost = ids.filter((id) => isNewestMark(id, date, request));
   if (lost.length === 0) return;
   set({
     marks: [...without(lost, date), ...lost.map((studentId) => ({ studentId, date }))],

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AttendanceStatus } from "../types";
-import { markFailed, startMarking, useFailedMarks } from "./failedMarks";
+import { isNewestMark, markFailed, startMarking, useFailedMarks } from "./failedMarks";
 import { fetchAttendance, markAttendance, markAttendanceBulk, savedMark } from "./hub";
 import { NO_SIGN_IN_YET, untilDone, whyNot } from "./retry";
 
@@ -90,6 +90,24 @@ export function useRegister(date: string, signedIn: boolean) {
   };
 
   /**
+   * "present", for a student who has just been given the On time point.
+   *
+   * The point is kept on the phone until it is saved, and the database then
+   * fills in "present" by itself. This is only needed to correct an earlier
+   * late or absent, so it is simply tried until it works, with no warning. The
+   * warning asked for one more tap, which would have turned On time into Late
+   * and taken the 50 points away.
+   */
+  const markOnTime = (studentId: string): void => {
+    const request = startMarking([studentId], date);
+    show([studentId], "present");
+    untilDone(async () => {
+      if (isNewestMark(studentId, date, request)) await markAttendance(studentId, date, "present");
+      return true;
+    });
+  };
+
+  /**
    * Marks many at once. Only blanks are filled, so a mark made on another phone
    * stays, except for `replacing`, whose mark is known to be wrong.
    */
@@ -120,6 +138,7 @@ export function useRegister(date: string, signedIn: boolean) {
     /** Why there is no register yet, once that is known. */
     readError: read ? "" : signedIn ? readError : NO_SIGN_IN_YET,
     mark,
+    markOnTime,
     markMany,
     reread,
   };
