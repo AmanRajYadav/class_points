@@ -18,7 +18,7 @@ import {
   renderPageUrl,
   rotate,
 } from "../lib/scan";
-import { DraftPage, clearDraft, deletePage, loadDraft, savePage } from "../lib/scanDraft";
+import { DraftPage, deletePages, loadDraft, savePage } from "../lib/scanDraft";
 import { friendlyError, wait } from "../lib/retry";
 import { isImage } from "../lib/upload";
 
@@ -306,9 +306,10 @@ const PageView: React.FC<{
 // The scanner
 // ---------------------------------------------------------------------------
 export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, progress, onClose, onDone }) => {
-  const [pages, setPages] = useState<Page[]>([]);
+  const [pages, showPages] = useState<Page[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
   const [live, setLive] = useState<"starting" | "on" | "off">("starting");
+  /** Pages taken or chosen that are still being prepared. Done waits for them. */
   const [working, setWorking] = useState(0);
   const [finishing, setFinishing] = useState(false);
   const [flash, setFlash] = useState(false);
@@ -322,11 +323,22 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
   const gallery = useRef<HTMLInputElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const noteTimer = useRef<number | null>(null);
+  /** True from the first tap on Done, before the screen has had time to change. */
+  const busySending = useRef(false);
+  /** A page could not be kept on the phone, so leaving would lose it. */
+  const notKept = useRef(false);
   /** Taps in a row that found the camera not ready. */
   const misses = useRef(0);
   /** Changes each time the scanner opens or closes, so a page still being
    *  prepared when it closed cannot turn up in the next homework. */
   const visit = useRef(0);
+
+  /** The pages right now, for work that finishes later than the tap that began it. */
+  const pagesNow = useRef<Page[]>([]);
+  const setPages = useCallback((update: (list: Page[]) => Page[]) => {
+    pagesNow.current = update(pagesNow.current);
+    showPages(pagesNow.current);
+  }, []);
 
   const say = useCallback((text: string) => {
     setNote(text);
@@ -343,22 +355,24 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
   // A fresh start each time it opens, plus whatever was left unsent last time.
   useEffect(() => {
     const mine = ++visit.current;
-    setPages([]);
+    setPages(() => []);
     setOpenId(null);
     setFinishing(false);
     setWorking(0);
     setNote("");
+    busySending.current = false;
+    notKept.current = false;
     if (!open || !draftKey) return;
 
     void loadDraft(draftKey).then((saved) => {
       if (mine !== visit.current || saved.length === 0) return;
       setPages((list) => {
         const have = new Set(list.map((p) => p.id));
-        return [...saved.filter((p) => !have.has(p.id)), ...list].sort((x, y) => x.order - y.order).slice(0, max);
+        return [...saved.filter((p) => !have.has(p.id)), ...list].sort((x, y) => x.order - y.order);
       });
       say(`${saved.length} page${saved.length > 1 ? "s" : ""} you scanned earlier ${saved.length > 1 ? "are" : "is"} still here.`);
     });
-  }, [open, draftKey, max, say]);
+  }, [open, draftKey, say, setPages]);
 
   // The app must not reload itself to update while this is open.
   useEffect(() => (open ? holdReload() : undefined), [open]);
@@ -427,12 +441,12 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
     [stopCamera]
   );
 
-  /** Adds one picture as a page. The canvas is used up. */
+  /**
+   * Adds one picture as a page. The canvas is used up. The caller has already
+   * counted it in `working`, and says which visit and which place it belongs to.
+   */
   const addSource = useCallback(
-    async (canvas: HTMLCanvasElement) => {
-      const mine = visit.current;
-      const order = nextOrder();
-      setWorking((n) => n + 1);
+    async (canvas: HTMLCanvasElement, mine: number, order: number) => {
       try {
         const source = await canvasToBlob(canvas, 0.9);
         release(canvas);
@@ -442,8 +456,12 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
         if (mine !== visit.current) return;
 
         const page: Page = { id: `p${order}`, order, source, thumb, ...settings };
-        setPages((list) => (list.length >= max ? list : [...list, page].sort((x, y) => x.order - y.order)));
-        if (draftKey) void savePage(draftKey, page);
+        setPages((list) => [...list, page].sort((x, y) => x.order - y.order));
+        if (draftKey) {
+          void savePage(draftKey, page).then((kept) => {
+            if (!kept && mine === visit.current) notKept.current = true;
+          });
+        }
         window.setTimeout(() => strip.current?.scrollTo({ left: strip.current.scrollWidth, behavior: "smooth" }), 60);
       } catch (e) {
         release(canvas);
@@ -452,7 +470,7 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
         if (mine === visit.current) setWorking((n) => n - 1);
       }
     },
-    [max, draftKey, say]
+    [draftKey, say, setPages]
   );
 
   const shoot = () => {
@@ -505,7 +523,8 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
     setFlash(true);
     window.setTimeout(() => setFlash(false), 120);
     if (navigator.vibrate) navigator.vibrate(20);
-    void addSource(frame);
+    setWorking((n) => n + 1);
+    void addSource(frame, visit.current, nextOrder());
   };
 
   const addFiles = async (input: HTMLInputElement) => {
@@ -513,15 +532,30 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
     // Cleared at once, so choosing the same photo again still counts.
     input.value = "";
 
-    const room = max - pages.length - working;
+    const mine = visit.current;
     const photos = files.filter(isImage);
+    const room = Math.max(0, max - pages.length - working);
+    const batch = photos.slice(0, room).map((file) => ({ file, order: nextOrder() }));
     let unreadable = files.length - photos.length;
-    for (const file of photos.slice(0, room)) {
+
+    // All of them from the start. Opening a photo takes a second, and Done used
+    // to be ready in between: it sent the pages without the rest of them.
+    setWorking((n) => n + batch.length);
+    for (const { file, order } of batch) {
+      let canvas: HTMLCanvasElement;
       try {
-        await addSource(await blobToCanvas(file, SOURCE_SIDE));
+        canvas = await blobToCanvas(file, SOURCE_SIDE);
       } catch {
+        if (mine !== visit.current) return;
         unreadable += 1;
+        setWorking((n) => n - 1);
+        continue;
       }
+      // The scanner was closed. These belong to nobody now, least of all to the
+      // student it was opened for next.
+      if (mine !== visit.current) return release(canvas);
+      await addSource(canvas, mine, order);
+      if (mine !== visit.current) return;
     }
     if (unreadable > 0) {
       say(`${unreadable} file${unreadable > 1 ? "s" : ""} could not be opened as a photo. Scan ${unreadable > 1 ? "those pages" : "that page"} with the camera.`);
@@ -531,23 +565,23 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
   };
 
   const change = (id: string, patch: Partial<PageSettings>) => {
-    const page = pages.find((p) => p.id === id);
+    const page = pagesNow.current.find((p) => p.id === id);
     if (!page) return;
+    const mine = visit.current;
     const next = { ...page, ...patch };
-    setPages((list) => list.map((p) => (p.id === id ? { ...p, ...patch } : p)));
+    setPages((list) => list.map((p) => (p.id === id ? next : p)));
+    // At once, in case the phone closes the app before the small picture is ready.
+    if (draftKey) void savePage(draftKey, next);
     void thumbOf(next.source, next)
       // Keep the old small picture; the page itself has the change.
       .catch(() => next.thumb)
       .then((thumb) => {
-        // A quicker, later change may already be showing.
-        setPages((list) =>
-          list.map((p) =>
-            p.id === id && p.rotation === next.rotation && p.filter === next.filter && p.quad === next.quad
-              ? { ...p, thumb }
-              : p
-          )
-        );
-        if (draftKey) void savePage(draftKey, { ...next, thumb });
+        // Deleted meanwhile, or changed again: then this one is out of date, and
+        // saving it would bring the page or the old version back.
+        if (mine !== visit.current || !pagesNow.current.includes(next)) return;
+        const done = { ...next, thumb };
+        setPages((list) => list.map((p) => (p === next ? done : p)));
+        if (draftKey) void savePage(draftKey, done);
       });
   };
 
@@ -557,18 +591,74 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
     if (!window.confirm(`Do you want to delete page ${index + 1}?`)) return;
     setPages((list) => list.filter((p) => p.id !== id));
     setOpenId((cur) => (cur === id ? null : cur));
-    if (draftKey) void deletePage(draftKey, id);
+    if (draftKey) void deletePages(draftKey, [id]);
+  };
+
+  /** Removes these from the phone. Only these: saved pages that had not
+   *  appeared yet were neither sent nor thrown away. */
+  const forget = async (list: Page[]) => {
+    if (draftKey) await deletePages(draftKey, list.map((p) => p.id));
   };
 
   const close = () => {
     if (finishing) return;
-    if (pages.length && !window.confirm(`Throw away ${pages.length} scanned page${pages.length > 1 ? "s" : ""}?`)) return;
-    if (draftKey) void clearDraft(draftKey);
+    const taken = pages.length + working;
+    if (taken && !window.confirm(`Throw away ${taken} scanned page${taken > 1 ? "s" : ""}?`)) return;
+    void forget(pagesNow.current);
+    // Now, so that a change still being prepared cannot bring its page back.
+    setPages(() => []);
     onClose();
   };
 
+  /**
+   * The phone's Back button, or a swipe from the edge of the screen. It used to
+   * close the scanner and lose every page. Answers whether to leave.
+   */
+  const goBack = (): boolean => {
+    if (finishing) return false;
+    if (openId !== null) {
+      setOpenId(null);
+      return false;
+    }
+    // Pages kept on the phone are there the next time, so there is nothing to ask.
+    const kept = Boolean(draftKey) && !notKept.current && working === 0;
+    if (pages.length + working > 0 && !kept && !window.confirm("Leave the scanner? The scanned pages will be lost.")) {
+      return false;
+    }
+    onClose();
+    return true;
+  };
+  const goBackNow = useRef(goBack);
+  goBackNow.current = goBack;
+
+  // While open, the scanner is a step of its own in the phone's history, so
+  // Back arrives here and not at the screen behind it.
+  useEffect(() => {
+    if (!open) return;
+    const step = { scanner: true };
+    window.history.pushState(step, "");
+    let left = false;
+    const onBack = () => {
+      left = goBackNow.current();
+      if (!left) window.history.pushState(step, "");
+    };
+    window.addEventListener("popstate", onBack);
+    return () => {
+      window.removeEventListener("popstate", onBack);
+      // Closed some other way: take the extra step out again, if it is still
+      // the current one.
+      if (!left && window.history.state?.scanner) window.history.back();
+    };
+  }, [open]);
+
   const finish = async () => {
-    if (!pages.length || working || finishing) return;
+    if (!pages.length || working || finishing || busySending.current) return;
+    if (pages.length > max) {
+      const extra = pages.length - max;
+      say(`Only ${max} pages can be sent. Delete ${extra} page${extra > 1 ? "s" : ""} first.`);
+      return;
+    }
+    busySending.current = true;
     setFinishing(true);
     const mine = visit.current;
     try {
@@ -584,12 +674,15 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, prog
       }
       if (!(await onDone(files))) return;
       // Before closing, or opening it again at once would bring the sent pages back.
-      if (draftKey) await clearDraft(draftKey);
+      await forget(pages);
       onClose();
     } catch (e) {
       window.alert(`The pages are not sent yet. ${friendlyError(e)}`);
     } finally {
-      if (mine === visit.current) setFinishing(false);
+      if (mine === visit.current) {
+        busySending.current = false;
+        setFinishing(false);
+      }
     }
   };
 

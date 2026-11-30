@@ -28,17 +28,23 @@ Deno.serve(async (req) => {
     if (!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(u)) return json({ error: "not_found" }, 404);
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const { data: profile } = await admin
+    // Each read is checked (30 Nov 2026, v5, not deployed yet): a failed read
+    // used to look like "no such name" to a student who had typed it right.
+    const { data: profile, error: profileError } = await admin
       .from("profiles").select("id, role, student_id").eq("username", u).maybeSingle();
+    if (profileError) return json({ error: "failed" }, 503);
     if (!profile || profile.role !== "student" || !profile.student_id) return json({ error: "not_found" }, 404);
 
-    const { data: student } = await admin.from("students").select("left_on, branch").eq("id", profile.student_id).maybeSingle();
+    const { data: student, error: studentError } = await admin
+      .from("students").select("left_on, branch").eq("id", profile.student_id).maybeSingle();
+    if (studentError) return json({ error: "failed" }, 503);
     if (!student || student.left_on) return json({ error: "not_found" }, 404);
     // One-to-one students (branch Personal, e.g. Shivansh) sign in with their password, never by name alone
     // (Aman, 26 Nov 2026).
     if (student.branch === "Personal") return json({ error: "not_found" }, 404);
 
-    const { data: user } = await admin.auth.admin.getUserById(profile.id);
+    const { data: user, error: userError } = await admin.auth.admin.getUserById(profile.id);
+    if (userError) return json({ error: "failed" }, 503);
     const email = user?.user?.email;
     if (!email || !email.endsWith("@students.fluence.local")) return json({ error: "not_found" }, 404);
 

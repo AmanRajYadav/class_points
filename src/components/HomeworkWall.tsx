@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { HOMEWORK_CLOSES_AT, istDate, istHour } from "../lib/clock";
+import { HOMEWORK_STREAK } from "../lib/storage";
 import { supabase } from "../lib/supabase";
 import { DailyPoint, Student } from "../types";
 
@@ -21,11 +23,8 @@ export type DayMark = "ontime" | "late" | "miss" | "open" | "none";
 
 interface WallRow { student_id: string; hw_date: string; status: "accepted" | "late" }
 
-const ist = (offset = 0): string =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date(Date.now() + offset * 86400000));
-
-/** The counting starts the day the wall was announced. */
-const WALL_START = "2026-11-20";
+/** The same day the database starts counting, or the wall is one behind it. */
+const WALL_START = HOMEWORK_STREAK.since;
 
 export function useHomeworkWall(): Map<string, "accepted" | "late"> {
   const [rows, setRows] = useState<WallRow[]>([]);
@@ -76,12 +75,13 @@ export function marksFor(
   homeworkDays: Set<string> | null,
   days = 7
 ): { date: string; mark: DayMark }[] {
-  const today = ist();
+  const today = istDate();
+  const yesterday = istDate(-1);
   // Yesterday's homework can still come in on time until 4 pm today.
-  const beforeFour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hourCycle: "h23" }).format(new Date())) < 16;
+  const beforeFour = istHour() < HOMEWORK_CLOSES_AT;
   const out: { date: string; mark: DayMark }[] = [];
   for (let i = days - 1; i >= 0; i--) {
-    const date = ist(-i);
+    const date = istDate(-i);
     if (date < WALL_START) continue;
     const key = `${studentId}_${date}`;
     const upload = wall.get(key);
@@ -91,7 +91,7 @@ export function marksFor(
         ? "ontime"
         : upload === "late"
           ? "late"
-          : date === today || (date === ist(-1) && beforeFour)
+          : date === today || (date === yesterday && beforeFour)
             ? "open"
             : homeworkDays && !homeworkDays.has(date)
               ? "none"

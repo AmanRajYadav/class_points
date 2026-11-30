@@ -4,8 +4,9 @@ import {
   AlertTriangle, ArrowLeft, Camera, Check, ChevronDown, ClipboardCopy, FileText, Loader2, Minus, Plus,
   RefreshCw, ScanLine, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
+import { holdReload, holdWhileChoosing } from "../lib/busy";
 import { supabase } from "../lib/supabase";
-import { friendlyError } from "../lib/retry";
+import { asMyself, friendlyError, untilDone } from "../lib/retry";
 import { uploadFiles } from "../lib/upload";
 import { Student } from "../types";
 import { Scanner } from "./Scanner";
@@ -112,7 +113,7 @@ const PagesBox: React.FC<{
       </div>
       <div className="flex gap-2 mt-3">
         <button onClick={() => setScanning(true)} className={ghost}><ScanLine className="w-4 h-4" /> Scan</button>
-        <button onClick={() => input.current?.click()} className={ghost}><Upload className="w-4 h-4" /> PDF / photos</button>
+        <button onClick={() => holdWhileChoosing(input.current)} className={ghost}><Upload className="w-4 h-4" /> PDF / photos</button>
       </div>
     </div>
   );
@@ -129,6 +130,9 @@ const NewExam: React.FC<{ onCancel: () => void; onCreated: (exam: Exam) => void 
   const [key, setKey] = useState<File[]>([]);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
+
+  // Everything here is only on this screen until the exam has been created.
+  useEffect(() => holdReload(), []);
 
   const create = async () => {
     if (!title.trim() || paper.length === 0 || busy) return;
@@ -202,6 +206,8 @@ const SheetReview: React.FC<{
   const [open, setOpen] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
   const dirty = useRef(false);
+  // The same: changed marks are only here until they are saved.
+  useEffect(() => holdReload(), []);
 
   const total = questions.reduce((a, q) => a + (marks[q.n] ?? 0), 0);
   const max = questions.reduce((a, q) => a + q.marks, 0);
@@ -358,11 +364,20 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
     [students, exam.branch]
   );
 
-  const load = useCallback(async () => {
-    const { data } = await supabase.from("exam_sheets").select("*").eq("exam_id", exam.id);
+  const load = useCallback(async (): Promise<boolean> => {
+    const { data, error } = await asMyself(() => supabase.from("exam_sheets").select("*").eq("exam_id", exam.id));
+    // Keep what is there: "no answer sheet yet" for everybody would ask for
+    // sheets to be scanned again, over the ones already marked.
+    if (error) return false;
     setSheets((data as Sheet[]) ?? []);
+    return true;
   }, [exam.id]);
-  useEffect(() => void load(), [load]);
+  useEffect(() => untilDone(load), [load]);
+  /** Never fails: if the sheets cannot be read now, the ones shown stay. */
+  const refresh = useCallback(() => load().catch(() => false), [load]);
+
+  const inProgress = reading || Object.values(busy).some(Boolean);
+  useEffect(() => (inProgress ? holdReload() : undefined), [inProgress]);
 
   const readPaper = useCallback(async () => {
     setReading(true);
@@ -386,7 +401,7 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
     const { error } = await supabase.functions.invoke("check-exam", { body: { action: "check_sheet", sheet_id: sheetId } });
     setRow(student.id, "");
     if (error) window.alert(`${student.name}: the AI check did not finish. Press "Check again" in a minute.`);
-    await load();
+    await refresh();
   };
 
   const addSheet = async (student: Student, files: File[]): Promise<boolean> => {
@@ -401,7 +416,7 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
       if (error) throw new Error(error.message);
       // Not awaited: the sheet is safe, and the AI takes about a minute. The
       // scanner can close and the next student's sheet can be scanned.
-      void load().then(() => check(student, (data as Sheet).id));
+      void refresh().then(() => check(student, (data as Sheet).id));
       return true;
     } catch (e) {
       setRow(student.id, "");
@@ -535,7 +550,7 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
                 {!working && (
                   <div className="flex flex-wrap gap-2 mt-2">
                     <button disabled={!questions.length} onClick={() => setScanFor(student)} className={ghost}><Camera className="w-4 h-4" /> {sheet ? "Scan again" : "Scan"}</button>
-                    <button disabled={!questions.length} onClick={() => { setFileFor(student); fileInput.current?.click(); }} className={ghost}><Upload className="w-4 h-4" /> PDF / photos</button>
+                    <button disabled={!questions.length} onClick={() => { setFileFor(student); holdWhileChoosing(fileInput.current); }} className={ghost}><Upload className="w-4 h-4" /> PDF / photos</button>
                     {sheet && (sheet.status === "uploaded" || sheet.ai?.error) && (
                       <button onClick={() => void check(student, sheet.id)} className={ghost}><Sparkles className="w-4 h-4" /> Check again</button>
                     )}
@@ -554,7 +569,7 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
           sheet={reviewSheet}
           student={reviewStudent}
           onClose={() => setReview(null)}
-          onSaved={() => void load()}
+          onSaved={() => void refresh()}
           onRecheck={() => { setReview(null); void check(reviewStudent, reviewSheet.id); }}
         />
       )}
@@ -565,25 +580,35 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
 // ---------------------------------------------------------------------------
 // The section
 // ---------------------------------------------------------------------------
-export const ExamChecker: React.FC<{ students: Student[]; canTeach: boolean; onUnlockRequest: () => void }> = ({ students, canTeach, onUnlockRequest }) => {
+export const ExamChecker: React.FC<{
+  students: Student[];
+  canTeach: boolean;
+  /** The sign-in works right now, and is not only remembered. */
+  signedIn: boolean;
+  onUnlockRequest: () => void;
+}> = ({ students, canTeach, signedIn, onUnlockRequest }) => {
   const [exams, setExams] = useState<Exam[]>([]);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
 
-  const load = useCallback(async () => {
-    const [{ data: e }, { data: s }] = await Promise.all([
-      supabase.from("exams").select("*").order("exam_date", { ascending: false }).order("created_at", { ascending: false }),
-      supabase.from("exam_sheets").select("exam_id"),
-    ]);
+  const load = useCallback(async (): Promise<boolean> => {
+    const [{ data: e, error }, { data: s }] = await asMyself(() =>
+      Promise.all([
+        supabase.from("exams").select("*").order("exam_date", { ascending: false }).order("created_at", { ascending: false }),
+        supabase.from("exam_sheets").select("exam_id"),
+      ])
+    );
+    if (error) return false;
     setExams((e as Exam[]) ?? []);
     const c: Record<string, number> = {};
     for (const row of (s as { exam_id: string }[]) ?? []) c[row.exam_id] = (c[row.exam_id] ?? 0) + 1;
     setCounts(c);
     setLoading(false);
+    return true;
   }, []);
-  useEffect(() => { if (canTeach) void load(); }, [canTeach, load]);
+  useEffect(() => (canTeach && signedIn ? untilDone(load) : undefined), [canTeach, signedIn, load]);
 
   if (!canTeach) {
     return (
@@ -596,7 +621,7 @@ export const ExamChecker: React.FC<{ students: Student[]; canTeach: boolean; onU
   }
 
   const openExam = exams.find((e) => e.id === openId);
-  if (openExam) return <ExamDetail exam={openExam} students={students} onBack={() => setOpenId(null)} onChanged={() => void load()} />;
+  if (openExam) return <ExamDetail exam={openExam} students={students} onBack={() => setOpenId(null)} onChanged={() => void load().catch(() => false)} />;
   if (creating) return <NewExam onCancel={() => setCreating(false)} onCreated={(exam) => { setCreating(false); setExams((list) => [exam, ...list]); setOpenId(exam.id); }} />;
 
   return (

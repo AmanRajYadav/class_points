@@ -98,6 +98,10 @@ async function takeAbandonedQueues(take: (ops: WriteOp[]) => void): Promise<void
   }
 }
 
+/** Names the one value a points change writes. */
+const pointKey = (op: WriteOp): string | null =>
+  op.kind === "setPoint" ? `${op.studentId}|${op.date}|${op.field}` : null;
+
 const FIELD_LABEL = { onTime: "On time", homework: "Homework", quiz: "Quiz", bonus: "Bonus" } as const;
 
 /** A lost change in words, so the person who made it knows what to redo. */
@@ -152,6 +156,8 @@ export function useAppState() {
   const attemptRef = useRef(0);
   /** Times the server has refused the write at the head of the queue. */
   const refusalsRef = useRef(0);
+  /** Every points value changed in this copy of the app, saved or not. */
+  const changedHereRef = useRef(new Set<string>());
 
   /** The load under way, if any. There is never more than one. */
   const loadingRef = useRef<Promise<void> | null>(null);
@@ -275,6 +281,10 @@ export function useAppState() {
   const enqueue: (ops: WriteOp[]) => void = useCallback(
     (ops: WriteOp[]) => {
       if (ops.length === 0) return;
+      for (const op of ops) {
+        const key = pointKey(op);
+        if (key) changedHereRef.current.add(key);
+      }
       queueRef.current = [...queueRef.current, ...ops];
       persistQueue(queueRef.current);
       syncQueueCount();
@@ -432,10 +442,13 @@ export function useAppState() {
     }
 
     claimQueue();
-    // In front: they were made before anything tapped here.
+    // In front: they were made before anything tapped here. A value that has
+    // been changed here since is left out, because the change here may be saved
+    // already, and the old one would then be written over it.
     const takeOver = () =>
       void takeAbandonedQueues((ops) => {
-        queueRef.current = [...ops, ...queueRef.current];
+        const still = ops.filter((op) => !changedHereRef.current.has(pointKey(op) ?? ""));
+        queueRef.current = [...still, ...queueRef.current];
         persistQueue(queueRef.current);
         syncQueueCount();
         if (stateRef.current) commitWithUnsaved(stateRef.current);

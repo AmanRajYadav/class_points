@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   CalendarCheck,
   Check,
@@ -17,9 +17,9 @@ import {
 
 import { AttendanceStatus, Branch, Student } from "../types";
 import { useIstClock } from "../lib/clock";
-import { fetchAttendance, markAttendance, markAttendanceBulk } from "../lib/hub";
-import { friendlyError } from "../lib/retry";
 import { parseDateOnly } from "../lib/storage";
+import { useRegister } from "../lib/useRegister";
+import { NotSaved } from "./NotSaved";
 import { StudentAvatar } from "./StudentAvatar";
 import { AttendanceHistory } from "./AttendanceHistory";
 import { SwipeDeck } from "./SwipeDeck";
@@ -60,21 +60,29 @@ const writeSwipePref = (enabled: boolean) => {
 interface Props {
   students: Student[];
   editorMode: boolean;
+  /** The sign-in works right now, and is not only remembered. */
+  signedIn: boolean;
   onUnlockRequest: () => void;
 }
 
-export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlockRequest }) => {
+export const AttendanceView: React.FC<Props> = ({ students, editorMode, signedIn, onUnlockRequest }) => {
   const [branch, setBranch] = useState<Branch>("Mangla");
   const [mode, setMode] = useState<"today" | "history">("today");
   const { today } = useIstClock();
   /** Null follows the calendar, so a register left open overnight moves on too. */
   const [pickedDate, setPickedDate] = useState<string | null>(null);
   const date = pickedDate ?? today;
-  const [marks, setMarks] = useState<Record<string, AttendanceStatus> | null>(null);
+  const register = useRegister(date, editorMode && signedIn);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  /** Student ids in the order they were marked, for undo. */
-  const [undoStack, setUndoStack] = useState<string[]>([]);
+  /** What was marked, in order, with the mark each one replaced, for undo. */
+  const [undoStack, setUndoStack] = useState<{ id: string; before?: AttendanceStatus }[]>([]);
+  /**
+   * Undone, and had no mark before. They count as not marked, but the register
+   * keeps the mistaken one until a new one is chosen: only the head may delete
+   * from it. "Mark all present" must replace these, although it fills only
+   * blanks for everybody else.
+   */
+  const [reopened, setReopened] = useState<ReadonlySet<string>>(new Set());
   const [swipeEnabled, setSwipeEnabled] = useState<boolean>(readSwipePref);
 
   const toggleSwipe = () => {
@@ -95,98 +103,50 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
     [students, branch]
   );
 
-  /** Counts reads, so a slow answer about another date is ignored. */
-  const readCount = useRef(0);
-  const load = useCallback(
-    async (quiet = false) => {
-      const mine = ++readCount.current;
-      if (!quiet) {
-        setMarks(null);
-        setError(null);
-      }
-      try {
-        const rows = await fetchAttendance(date, date);
-        if (mine !== readCount.current) return;
-        const next: Record<string, AttendanceStatus> = {};
-        for (const r of rows) next[r.studentId] = r.status;
-        setMarks(next);
-        setUndoStack([]);
-      } catch (e) {
-        if (mine !== readCount.current) return;
-        // Nothing is shown in its place. An empty register looked as if nobody
-        // had been marked, and "Mark all present" then replaced real marks.
-        setError(`The register could not be read. ${friendlyError(e)}`);
-      }
-    },
-    [date]
-  );
-  const loadNow = useRef(load);
-  loadNow.current = load;
-
-  // Only once signed in: without a teacher's sign-in the server answers with an
-  // empty register and no error.
   useEffect(() => {
-    if (editorMode) void load();
-  }, [load, editorMode]);
+    setUndoStack([]);
+    setReopened(new Set());
+  }, [date]);
 
-  const pending = useMemo(
-    () => (marks ? roster.filter((s) => !marks[s.id]) : []),
-    [roster, marks]
-  );
+  const { read } = register;
+  const markOf = (s: Student): AttendanceStatus | undefined =>
+    reopened.has(s.id) ? undefined : register.marks[s.id];
+  const pending = read ? roster.filter((s) => !markOf(s)) : [];
 
   // Anyone given the on-time point is already marked present before this screen
   // opens: a trigger on daily_points writes it the moment the point is awarded,
   // so they never reach `pending` and the deck only holds the real questions.
   // See supabase/13_attendance_from_points.sql.
 
-  const present = roster.filter((s) => marks?.[s.id] === "present").length;
-  const absent = roster.filter((s) => marks?.[s.id] === "absent").length;
-  const late = roster.filter((s) => marks?.[s.id] === "late").length;
+  const present = roster.filter((s) => markOf(s) === "present").length;
+  const absent = roster.filter((s) => markOf(s) === "absent").length;
+  const late = roster.filter((s) => markOf(s) === "late").length;
 
-  const apply = async (student: Student, status: AttendanceStatus) => {
-    // Optimistic: the card must leave immediately or the deck feels broken.
-    setMarks((prev) => ({ ...(prev ?? {}), [student.id]: status }));
-    setUndoStack((prev) => [...prev, student.id]);
-    try {
-      await markAttendance(student.id, date, status);
-    } catch (e) {
-      setError(`${student.name} was not saved. ${friendlyError(e)}`);
-      // Show what the register really says, rather than guess.
-      void loadNow.current(true);
-    }
+  const apply = (student: Student, status: AttendanceStatus) => {
+    setUndoStack((prev) => [...prev, { id: student.id, before: markOf(student) }]);
+    setReopened((prev) => new Set([...prev].filter((id) => id !== student.id)));
+    void register.mark(student.id, status);
   };
 
   const undo = () => {
     const last = undoStack[undoStack.length - 1];
     if (!last) return;
     setUndoStack((prev) => prev.slice(0, -1));
-    setMarks((prev) => {
-      const next = { ...(prev ?? {}) };
-      delete next[last];
-      return next;
-    });
-    // The row stays in the database until it is marked again — leaving it is
-    // safer than deleting, since an undo is usually followed by a re-mark.
+
+    if (last.before) {
+      // Put back in the register too. It used to change only the screen.
+      void register.mark(last.id, last.before);
+    } else {
+      setReopened((prev) => new Set([...prev, last.id]));
+    }
   };
 
   const markPresent = async (ids: string[]) => {
-    if (ids.length === 0) return;
     setBusy(true);
-    setError(null);
-    setMarks((prev) => {
-      const next = { ...(prev ?? {}) };
-      for (const id of ids) next[id] = "present";
-      return next;
-    });
-    try {
-      await markAttendanceBulk(ids, date, "present");
-    } catch (e) {
-      setError(`Not saved. ${friendlyError(e)}`);
-    } finally {
-      // Read back rather than assumed: a mark made on another phone stays.
-      await loadNow.current(true);
-      setBusy(false);
-    }
+    setUndoStack([]);
+    setReopened(new Set());
+    await register.markMany(ids, "present", reopened);
+    setBusy(false);
   };
 
   if (!editorMode) {
@@ -289,23 +249,16 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
 
       {mode === "history" && <AttendanceHistory roster={roster} branch={nameOf(branch)} />}
 
-      {mode === "today" && error && (
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs font-bold text-red-700 flex items-center justify-between gap-3">
-          <span>{error}</span>
-          <button onClick={() => void load()} className="shrink-0 underline underline-offset-2 cursor-pointer">
-            Try again
-          </button>
-        </div>
-      )}
+      {mode === "today" && <NotSaved register={register} students={students} />}
 
-      {mode === "today" && !marks && !error && (
+      {mode === "today" && !read && !register.readError && (
         <div className="flex justify-center py-12">
           <Loader2 className="w-6 h-6 text-indigo-400 animate-spin" />
         </div>
       )}
 
       {/* The deck */}
-      {mode === "today" && marks && current && (
+      {mode === "today" && read && current && (
         <>
           <button
             onClick={() => void markPresent(pending.map((s) => s.id))}
@@ -350,7 +303,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
             disabled={!swipeEnabled}
             allowUp
             onCommit={(student, dir) =>
-              void apply(student, dir === "right" ? "present" : dir === "up" ? "late" : "absent")
+              apply(student, dir === "right" ? "present" : dir === "up" ? "late" : "absent")
             }
             tint={{ right: "bg-emerald-100", left: "bg-rose-100", up: "bg-amber-100" }}
             overlay={(dir) => (
@@ -397,7 +350,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
               is easier than swiping when you are holding a phone one-handed. */}
           <div className="flex items-center justify-center gap-3">
             <button
-              onClick={() => void apply(current, "absent")}
+              onClick={() => apply(current, "absent")}
               aria-label="Mark absent"
               className="w-16 h-16 rounded-full bg-white border-2 border-rose-200 text-rose-500 hover:bg-rose-50 shadow-sm flex items-center justify-center transition-all active:scale-90 cursor-pointer"
             >
@@ -405,7 +358,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
             </button>
 
             <button
-              onClick={() => void apply(current, "late")}
+              onClick={() => apply(current, "late")}
               aria-label="Mark late"
               className="w-14 h-14 rounded-full bg-white border-2 border-amber-200 text-amber-500 hover:bg-amber-50 shadow-sm flex items-center justify-center transition-all active:scale-90 cursor-pointer"
             >
@@ -413,7 +366,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
             </button>
 
             <button
-              onClick={() => void apply(current, "present")}
+              onClick={() => apply(current, "present")}
               aria-label="Mark present"
               className="w-16 h-16 rounded-full bg-white border-2 border-emerald-200 text-emerald-500 hover:bg-emerald-50 shadow-sm flex items-center justify-center transition-all active:scale-90 cursor-pointer"
             >
@@ -428,11 +381,22 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
           >
             <Undo2 className="w-3.5 h-3.5" /> Undo last
           </button>
+
+          {roster.some((s) => reopened.has(s.id)) && (
+            <p className="text-center text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2">
+              Choose the right mark for{" "}
+              {roster
+                .filter((s) => reopened.has(s.id))
+                .map((s) => s.name)
+                .join(", ")}
+              . Until you do, the register keeps the old one.
+            </p>
+          )}
         </>
       )}
 
       {/* Done */}
-      {mode === "today" && marks && !current && roster.length > 0 && (
+      {mode === "today" && read && !current && roster.length > 0 && (
         <div className="bg-emerald-50 border border-emerald-200 rounded-3xl p-5 text-center">
           <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mx-auto">
             <Check className="w-6 h-6" strokeWidth={3} />
@@ -446,28 +410,28 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
         </div>
       )}
 
-      {mode === "today" && marks && roster.length === 0 && (
+      {mode === "today" && read && roster.length === 0 && (
         <div className="bg-white rounded-3xl border-2 border-dashed border-slate-200 p-10 text-center">
           <p className="text-sm font-extrabold text-slate-600">No students in {branch}.</p>
         </div>
       )}
 
       {/* Everyone's state, always visible and always correctable. */}
-      {mode === "today" && marks && roster.length > 0 && (
+      {mode === "today" && read && roster.length > 0 && (
         <div className="bg-white rounded-3xl border border-slate-200/60 p-4 sm:p-5">
           <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">
             Tap anyone to change
           </h4>
           <div className="space-y-1.5">
             {roster.map((student) => {
-              const status = marks[student.id];
+              const status = markOf(student);
               return (
                 <button
                   key={student.id}
                   onClick={() =>
                     // Cycles present -> late -> absent -> present, so every
                     // state is reachable by tapping.
-                    void apply(
+                    apply(
                       student,
                       status === "present" ? "late" : status === "late" ? "absent" : "present"
                     )
@@ -498,7 +462,10 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
 
           {(present > 0 || absent > 0) && (
             <button
-              onClick={() => void load()}
+              onClick={() => {
+                setReopened(new Set());
+                void register.reread();
+              }}
               className="mt-3 w-full flex items-center justify-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-slate-400 hover:text-slate-700 py-2 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" /> Reload from server

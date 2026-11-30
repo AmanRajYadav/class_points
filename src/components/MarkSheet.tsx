@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   Award,
@@ -15,9 +15,8 @@ import {
 } from "lucide-react";
 
 import { AttendanceStatus, Branch, DailyPoint, PointField, Student } from "../types";
+import { holdReload } from "../lib/busy";
 import { useIstClock } from "../lib/clock";
-import { fetchAttendance, markAttendance, markAttendanceBulk } from "../lib/hub";
-import { friendlyError } from "../lib/retry";
 import {
   dayTotal,
   HOMEWORK_STREAK,
@@ -28,6 +27,8 @@ import {
 } from "../lib/storage";
 import { Arrival, parseQuickEntry, ParsedMark } from "../lib/quickEntry";
 import { useDictation } from "../lib/useDictation";
+import { useRegister } from "../lib/useRegister";
+import { NotSaved } from "./NotSaved";
 import { StudentAvatar } from "./StudentAvatar";
 
 /**
@@ -45,6 +46,8 @@ interface Props {
   students: Student[];
   points: Record<string, DailyPoint>;
   editorMode: boolean;
+  /** The sign-in works right now, and is not only remembered. */
+  signedIn: boolean;
   onUnlockRequest: () => void;
   onUpdatePoints: (studentId: string, date: string, category: PointField, value: number) => void;
   /** Bonus points and the rest of the detail live on the student card. */
@@ -79,6 +82,7 @@ export const MarkSheet: React.FC<Props> = ({
   students,
   points,
   editorMode,
+  signedIn,
   onUnlockRequest,
   onUpdatePoints,
   onOpenStudent,
@@ -88,11 +92,8 @@ export const MarkSheet: React.FC<Props> = ({
   const [pickedDate, setPickedDate] = useState<string | null>(null);
   const date = pickedDate ?? today;
   const [filter, setFilter] = useState<BranchFilter>("All");
-  const [marks, setMarks] = useState<Record<string, AttendanceStatus> | null>(null);
-  /** Whether `marks` really is the register, and not just empty because it
-   *  could not be read. */
-  const [registerRead, setRegisterRead] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const register = useRegister(date, editorMode && signedIn);
+  const { marks } = register;
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
   const [applied, setApplied] = useState<string | null>(null);
@@ -101,6 +102,10 @@ export const MarkSheet: React.FC<Props> = ({
     setApplied(null);
     setText((prev) => (prev.trim() ? `${prev.trim()} ${heard}` : heard));
   });
+
+  // Speaking touches nothing, so to the app it looks as if nobody is there.
+  const dictating = dictation.listening || text.trim() !== "";
+  useEffect(() => (dictating ? holdReload() : undefined), [dictating]);
 
   const roster = useMemo(
     () => (filter === "All" ? students : students.filter((s) => s.branch === filter)),
@@ -118,40 +123,6 @@ export const MarkSheet: React.FC<Props> = ({
       ? [{ id: "Personal" as const, label: personal.map((s) => s.name).join(", ") }]
       : []),
   ];
-
-  /** Counts reads, so a slow answer about another date is ignored. */
-  const readCount = useRef(0);
-  const load = useCallback(
-    async (quiet = false) => {
-      const mine = ++readCount.current;
-      if (!quiet) {
-        setMarks(null);
-        setRegisterRead(false);
-        setError(null);
-      }
-      try {
-        const rows = await fetchAttendance(date, date);
-        if (mine !== readCount.current) return;
-        const next: Record<string, AttendanceStatus> = {};
-        for (const r of rows) next[r.studentId] = r.status;
-        setMarks(next);
-        setRegisterRead(true);
-      } catch (e) {
-        if (mine !== readCount.current) return;
-        // Points still work without the register, so the sheet stays usable.
-        // Only marking "the rest" needs it.
-        setError(`The register could not be read. ${friendlyError(e)}`);
-        setMarks((prev) => prev ?? {});
-      }
-    },
-    [date]
-  );
-  const loadNow = useRef(load);
-  loadNow.current = load;
-
-  useEffect(() => {
-    if (editorMode) void load();
-  }, [load, editorMode]);
 
   const dayPoints = (student: Student) => points[`${student.id}_${date}`];
 
@@ -171,10 +142,10 @@ export const MarkSheet: React.FC<Props> = ({
     // The point outranks the register: on time is on time, whatever else the
     // register was told earlier.
     if ((dayPoints(student)?.onTime ?? 0) > 0) return "onTime";
-    return marks?.[student.id] ?? null;
+    return marks[student.id] ?? null;
   };
 
-  const setArrival = async (student: Student, arrival: Arrival) => {
+  const setArrival = (student: Student, arrival: Arrival) => {
     const onTimeNow = (dayPoints(student)?.onTime ?? 0) > 0;
     if (arrival === "onTime" && !onTimeNow) {
       onUpdatePoints(student.id, date, "onTime", POINT_VALUES.onTime);
@@ -186,21 +157,13 @@ export const MarkSheet: React.FC<Props> = ({
     // in a blank: someone marked late by mistake and then corrected to on time
     // would otherwise stay late in the register.
     const status: AttendanceStatus = arrival === "onTime" ? "present" : arrival;
-    setMarks((prev) => ({ ...(prev ?? {}), [student.id]: status }));
-    try {
-      await markAttendance(student.id, date, status);
-    } catch (e) {
-      setError(`${student.name}'s attendance was not saved. ${friendlyError(e)}`);
-      // Show what the register really says. Putting the old mark back by hand
-      // could undo a later tap that did save.
-      void loadNow.current(true);
-    }
+    void register.mark(student.id, status);
   };
 
   /** One tap for the common case, two for late, three for absent. */
   const cycleArrival = (student: Student) => {
     const current = arrivalOf(student);
-    void setArrival(student, current === "onTime" ? "late" : current === "late" ? "absent" : "onTime");
+    setArrival(student, current === "onTime" ? "late" : current === "late" ? "absent" : "onTime");
   };
 
   const toggle = (student: Student, category: Exclude<PointCategory, "onTime">) => {
@@ -210,9 +173,8 @@ export const MarkSheet: React.FC<Props> = ({
 
   // A one-to-one student has their own class time. "The rest are absent" is
   // about the centre, and must not include them unless theirs is the open list.
-  const unmarked = roster.filter(
-    (s) => arrivalOf(s) === null && (s.branch !== "Personal" || filter === "Personal")
-  );
+  const theRest = roster.filter((s) => s.branch !== "Personal" || filter === "Personal");
+  const unmarked = theRest.filter((s) => arrivalOf(s) === null);
 
   const markRestAbsent = async () => {
     const ids = unmarked.map((s) => s.id);
@@ -221,16 +183,8 @@ export const MarkSheet: React.FC<Props> = ({
       return;
     }
     setBusy(true);
-    setError(null);
-    try {
-      await markAttendanceBulk(ids, date, "absent");
-    } catch (e) {
-      setError(`Not saved. ${friendlyError(e)}`);
-    } finally {
-      // Read back rather than assumed: a mark made on another phone stays.
-      await loadNow.current(true);
-      setBusy(false);
-    }
+    await register.markMany(ids, "absent");
+    setBusy(false);
   };
 
   // --- Speak or type ---
@@ -238,7 +192,7 @@ export const MarkSheet: React.FC<Props> = ({
 
   const applyParsed = () => {
     for (const mark of parsed.marks) {
-      if (mark.arrival) void setArrival(mark.student, mark.arrival);
+      if (mark.arrival) setArrival(mark.student, mark.arrival);
       // Only ever switches on. Saying the same thing twice must not undo it.
       for (const category of ["homework", "quiz"] as const) {
         if (mark[category] && !((dayPoints(mark.student)?.[category] ?? 0) > 0)) {
@@ -436,17 +390,10 @@ export const MarkSheet: React.FC<Props> = ({
         )}
       </div>
 
-      {error && (
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs font-bold text-red-700 flex items-center justify-between gap-3">
-          <span>{error}</span>
-          <button onClick={() => void load()} className="shrink-0 underline underline-offset-2 cursor-pointer">
-            Reload
-          </button>
-        </div>
-      )}
+      <NotSaved register={register} students={students} />
 
       {/* The sheet */}
-      {!marks ? (
+      {!register.read && !register.readError ? (
         <div className="flex justify-center py-12">
           <Loader2 className="w-6 h-6 text-indigo-400 animate-spin" />
         </div>
@@ -539,7 +486,7 @@ export const MarkSheet: React.FC<Props> = ({
 
           {/* Only once the register has been started, so an untouched day is
               never one stray tap from eighteen absences. */}
-          {registerRead && unmarked.length > 0 && unmarked.length < roster.length && (
+          {register.read && unmarked.length > 0 && unmarked.length < theRest.length && (
             <button
               onClick={() => void markRestAbsent()}
               disabled={busy}

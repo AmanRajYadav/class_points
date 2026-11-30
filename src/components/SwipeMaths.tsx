@@ -28,6 +28,7 @@ import {
   TopicId,
   topicsForLevel,
 } from "../lib/mathQuiz";
+import { holdReload } from "../lib/busy";
 import { isMuted, setMuted, sfx } from "../lib/sfx";
 import { SwipeDeck } from "./SwipeDeck";
 import { recordGameSession } from "../lib/hub";
@@ -106,6 +107,9 @@ export const SwipeMaths: React.FC<{ onExit: () => void; studentId: string | null
   const startedAt = useRef<number>(0);
   /** Stops the countdown and a tap both resolving the same question. */
   const resolving = useRef(false);
+
+  // A round is only on this screen, and thinking about a question touches nothing.
+  useEffect(() => (phase === "playing" ? holdReload() : undefined), [phase]);
 
   const score = answers.filter((a) => a.correct).length;
   const current = round[index];

@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Camera, Check, Clock, FileText, Loader2, ScanLine, Sparkles, Upload, X } from "lucide-react";
-import { holdReload } from "../lib/busy";
+import { holdReload, holdWhileChoosing } from "../lib/busy";
 import { istDate, useIstClock } from "../lib/clock";
 import { subscribeToTables } from "../lib/db";
-import { callRpc, friendlyError } from "../lib/retry";
+import { asMyself, callRpc, friendlyError, NO_SIGN_IN_YET, untilDone } from "../lib/retry";
 import { countPages } from "../lib/scanDraft";
 import { HOMEWORK_STREAK, POINT_VALUES } from "../lib/storage";
 import { supabase } from "../lib/supabase";
@@ -61,6 +61,10 @@ interface Props {
   points: Record<string, DailyPoint>;
   studentId: string | null;
   canTeach: boolean;
+  /** Signed in, but not known yet as whom. */
+  checking: boolean;
+  /** The sign-in works right now, and is not only remembered. */
+  signedIn: boolean;
   onUnlockRequest: () => void;
   /** Points may have changed: refresh the board. */
   onChanged: () => void;
@@ -101,17 +105,6 @@ const uploadPages = (
     quality: 0.7,
     onStep,
   });
-
-/** The phone must not reload the app while its file chooser is open. Lets go
- *  after ten minutes in case the chooser closed without saying so. */
-function holdWhileChoosing(input: HTMLInputElement | null) {
-  if (!input) return;
-  const letGo = holdReload();
-  window.setTimeout(letGo, 10 * 60 * 1000);
-  input.addEventListener("change", () => window.setTimeout(letGo, 1000), { once: true });
-  input.addEventListener("cancel", letGo, { once: true });
-  input.click();
-}
 
 const STATUS_STYLE: Record<Status, string> = {
   accepted: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -206,7 +199,11 @@ interface Task {
   science?: string[];
 }
 
-const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ studentId, onChanged }) => {
+const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: () => void }> = ({
+  studentId,
+  signedIn,
+  onChanged,
+}) => {
   const { today, yesterday, stillOpen } = useIstClock();
   /** The day the student tapped. Forgotten once it is neither today nor yesterday. */
   const [picked, setPicked] = useState<string | null>(null);
@@ -223,27 +220,41 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
   const choosingFor = useRef("");
   const sending = useRef(false);
 
-  const load = useCallback(async () => {
-    const { data, error } = await supabase
-      .from("homework_submissions")
-      .select("*")
-      .eq("student_id", studentId)
-      .gte("hw_date", istDate(-10))
-      .order("hw_date", { ascending: false });
-    // A failed read must not look like "nothing sent yet".
-    if (!error) setMine((data as Submission[]) ?? []);
-  }, [studentId]);
+  /** Goes up when the screen should be read again. */
+  const [look, setLook] = useState(0);
+  const lookAgain = useCallback(() => setLook((n) => n + 1), []);
 
-  // Again whenever the day changes or the app comes back: Sir may have accepted
-  // or sent back a homework since, or put one in for this student.
+  // Whenever the app comes back: Sir may have accepted or sent back a homework
+  // since, put one in for this student, or added today's questions.
   useEffect(() => {
-    void load();
     const onVisible = () => {
-      if (document.visibilityState === "visible") void load();
+      if (document.visibilityState === "visible") lookAgain();
     };
     document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [load, today]);
+    window.addEventListener("online", lookAgain);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("online", lookAgain);
+    };
+  }, [lookAgain]);
+
+  // Both readings below are repeated until they work, and only with a working
+  // sign-in: without one the server says "nothing", and that is not an answer.
+  useEffect(() => {
+    if (!signedIn) return;
+    return untilDone(async (wanted) => {
+      const { data, error } = await asMyself(() =>
+        supabase
+          .from("homework_submissions")
+          .select("*")
+          .eq("student_id", studentId)
+          .gte("hw_date", istDate(-10))
+          .order("hw_date", { ascending: false })
+      );
+      if (!error && wanted()) setMine((data as Submission[]) ?? []);
+      return !error;
+    });
+  }, [studentId, signedIn, today, look]);
 
   // Sir sent these back and asked for them again. The server takes a homework
   // for a week, but only today and yesterday could be chosen here, so there was
@@ -254,16 +265,16 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
   const dates = [today, yesterday, ...sentBack].join();
 
   useEffect(() => {
-    let alive = true;
-    for (const date of dates.split(",")) {
-      void supabase.rpc("my_homework", { p_hw_date: date }).then(({ data, error }) => {
-        if (alive && !error) setTasks((old) => ({ ...old, [date]: (data as Task | null) ?? null }));
-      });
-    }
-    return () => {
-      alive = false;
-    };
-  }, [dates, studentId]);
+    if (!signedIn) return;
+    const stops = dates.split(",").map((date) =>
+      untilDone(async (wanted) => {
+        const { data, error } = await asMyself(() => supabase.rpc("my_homework", { p_hw_date: date }));
+        if (!error && wanted()) setTasks((old) => ({ ...old, [date]: (data as Task | null) ?? null }));
+        return !error;
+      })
+    );
+    return () => stops.forEach((stop) => stop());
+  }, [dates, studentId, signedIn, look]);
 
   /** Sent, and not sent back by Sir. */
   const isDone = (date: string) => (mine ?? []).some((s) => s.hw_date === date && s.status !== "rejected");
@@ -292,11 +303,24 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
 
   /** Sending a second time replaces the first, which is easy to do by mistake
    *  on the wrong day. */
-  const mayReplace = () =>
-    !isDone(hwDate) ||
-    window.confirm(
-      `You have already sent the homework of ${niceDate(hwDate)}.\n\nSend it again and replace those pages? If these pages are for another day, press Cancel and choose that day first.`
+  const mayReplace = (date: string): boolean => {
+    if (mine === null) {
+      return window.confirm(
+        `Is this the homework of ${niceDate(date)}?\n\nWe could not check yet what you have already sent. If that day's homework has gone already, these pages will replace it. For another day, press Cancel and choose that day first.`
+      );
+    }
+    return (
+      !isDone(date) ||
+      window.confirm(
+        `You have already sent the homework of ${niceDate(date)}.\n\nSend it again and replace those pages? If these pages are for another day, press Cancel and choose that day first.`
+      )
     );
+  };
+
+  const choose = (date: string) => {
+    setPicked(date);
+    lookAgain();
+  };
 
   const send = async (files: File[], date: string): Promise<boolean> => {
     if (files.length === 0 || sending.current) return false;
@@ -322,7 +346,14 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
             }
       );
       setPicked(null);
-      void load();
+      // At once. Until the list had been read again, the button still offered
+      // the day just sent, and the next pages replaced it.
+      setMine(
+        (old) =>
+          old &&
+          [row, ...old.filter((s) => s.hw_date !== row.hw_date)].sort((a, b) => b.hw_date.localeCompare(a.hw_date))
+      );
+      lookAgain();
       onChanged();
       return true;
     } catch (e) {
@@ -362,7 +393,7 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
           {[today, yesterday].map((d) => (
             <button
               key={d}
-              onClick={() => setPicked(d)}
+              onClick={() => choose(d)}
               disabled={Boolean(busy)}
               className={`rounded-2xl border px-3 py-2.5 text-left cursor-pointer transition-colors ${
                 hwDate === d ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-white"
@@ -380,7 +411,7 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
           {sentBack.map((d) => (
             <button
               key={d}
-              onClick={() => setPicked(d)}
+              onClick={() => choose(d)}
               disabled={Boolean(busy)}
               className={`col-span-2 rounded-2xl border px-3 py-2.5 text-left cursor-pointer transition-colors ${
                 hwDate === d ? "border-rose-400 bg-rose-50" : "border-rose-200 bg-white"
@@ -433,6 +464,12 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
           </div>
         )}
 
+        {!signedIn && (
+          <p className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2.5">
+            {NO_SIGN_IN_YET} You can scan your pages meanwhile.
+          </p>
+        )}
+
         {unsent > 0 && (
           <p className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2.5">
             {unsent} scanned page{unsent > 1 ? "s" : ""} of this day {unsent > 1 ? "are" : "is"} waiting and not sent yet. Tap the button below to finish.
@@ -440,7 +477,7 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
         )}
 
         <button
-          onClick={() => mayReplace() && setScanDate(hwDate)}
+          onClick={() => mayReplace(hwDate) && setScanDate(hwDate)}
           disabled={Boolean(busy)}
           className="w-full rounded-2xl bg-slate-900 text-white py-5 flex flex-col items-center gap-1 cursor-pointer active:scale-[0.99] transition-transform disabled:opacity-60"
         >
@@ -459,16 +496,18 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
             const files = Array.from(e.target.files ?? []);
             // Cleared at once, so choosing the same file again still counts.
             e.target.value = "";
+            const date = choosingFor.current || hwDate;
             if (files.length > MAX_PAGES) {
               setMessage({ ok: false, text: `At most ${MAX_PAGES} pages can be sent. You chose ${files.length}. Choose again, or put them in one PDF.` });
-            } else {
-              void send(files, choosingFor.current || hwDate);
+            } else if (files.length > 0 && mayReplace(date)) {
+              // Asked here, not before choosing: after a few seconds on a
+              // question, Chrome no longer opens the chooser at all.
+              void send(files, date);
             }
           }}
         />
         <button
           onClick={() => {
-            if (!mayReplace()) return;
             choosingFor.current = hwDate;
             holdWhileChoosing(input.current);
           }}
@@ -515,19 +554,26 @@ const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ s
 /** The day's homework as set, every class (Sarkanda, Mangla, Aarna, Shivansh), with answers. Staff only. */
 type SetRow = { branch: string; data: { title?: string; common?: [string, string][]; science?: [string, string][]; swap?: Record<string, unknown> } };
 const NICE_BRANCH: Record<string, string> = { Personal: "Shivansh" };
-const HomeworkSets: React.FC<{ hwDate: string }> = ({ hwDate }) => {
+const HomeworkSets: React.FC<{ hwDate: string; signedIn: boolean }> = ({ hwDate, signedIn }) => {
   const [rows, setRows] = useState<SetRow[] | null>(null);
   const [open, setOpen] = useState<string>("");
   const [answers, setAnswers] = useState(false);
   useEffect(() => {
     setRows(null);
-    void supabase.from("homework_days").select("branch,data").eq("hw_date", hwDate).then(({ data }) => {
+    if (!signedIn) return;
+    return untilDone(async (wanted) => {
+      const { data, error } = await asMyself(() =>
+        supabase.from("homework_days").select("branch,data").eq("hw_date", hwDate)
+      );
+      if (error) return false;
+      if (!wanted()) return true;
       const order = ["Sarkanda", "Mangla", "Aarna", "Personal", "Shivansh"];
       const list = ((data ?? []) as SetRow[]).sort((a, b) => order.indexOf(a.branch) - order.indexOf(b.branch));
       setRows(list);
       setOpen((cur) => (list.some((r) => r.branch === cur) ? cur : list[0]?.branch ?? ""));
+      return true;
     });
-  }, [hwDate]);
+  }, [hwDate, signedIn]);
   const row = rows?.find((r) => r.branch === open);
   const section = (label: string, list: [string, string][] | undefined, tone: string) =>
     list && list.length > 0 ? (
@@ -583,14 +629,20 @@ const HomeworkSets: React.FC<{ hwDate: string }> = ({ hwDate }) => {
   );
 };
 
-const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ students, onChanged }) => {
+const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: () => void }> = ({
+  students,
+  signedIn,
+  onChanged,
+}) => {
   const { today } = useIstClock();
   /** Null follows the calendar, so a screen left open overnight moves on too. */
   const [pickedDate, setPickedDate] = useState<string | null>(null);
   const hwDate = pickedDate ?? today;
   const [rows, setRows] = useState<Submission[]>([]);
+  /** The day `rows` is about. Any other day has not been read yet. */
+  const [readDate, setReadDate] = useState("");
+  const loading = readDate !== hwDate;
   const [logins, setLogins] = useState<Set<string> | null>(null);
-  const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
   // With the date, which must not change between opening the scanner and sending.
   const [scanFor, setScanFor] = useState<{ student: Student; date: string } | null>(null);
@@ -599,26 +651,32 @@ const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ s
   const [reading, setReading] = useState<{ student: Student; row: Submission } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  /** The date now on screen, so a slow answer about another one is dropped. */
-  const shownDate = useRef(hwDate);
-  shownDate.current = hwDate;
-  const load = useCallback(async () => {
-    setLoading(true);
-    const { data, error } = await supabase.from("homework_submissions").select("*").eq("hw_date", hwDate);
-    if (shownDate.current !== hwDate) return;
-    // Keep what is there if it could not be read: an empty list would say that
-    // nobody has sent anything.
-    if (!error) setRows((data as Submission[]) ?? []);
-    setLoading(false);
-  }, [hwDate]);
+  /** Goes up when the list should be read again. */
+  const [look, setLook] = useState(0);
+  const refresh = useCallback(() => setLook((n) => n + 1), []);
+
+  useEffect(() => setRows([]), [hwDate]);
   useEffect(() => {
-    setRows([]);
-    void load();
-  }, [load]);
+    if (!signedIn) return;
+    return untilDone(async (wanted) => {
+      const { data, error } = await asMyself(() =>
+        supabase.from("homework_submissions").select("*").eq("hw_date", hwDate)
+      );
+      // Keep what is there if it could not be read: an empty list would say
+      // that nobody has sent anything.
+      if (error) return false;
+      if (wanted()) {
+        setRows((data as Submission[]) ?? []);
+        setReadDate(hwDate);
+      }
+      return true;
+    });
+  }, [hwDate, signedIn, look]);
 
   // Who can sign in at all. A student without a login can never appear as
   // "sent" on their own, and that must not read as "did not do the homework".
   useEffect(() => {
+    if (!signedIn) return;
     void supabase
       .from("profiles")
       .select("student_id")
@@ -627,12 +685,10 @@ const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ s
         // A subject teacher may read only their own profile; then we simply do not know.
         if (data && data.length > 1) setLogins(new Set(data.map((p: { student_id: string }) => p.student_id)));
       });
-  }, []);
+  }, [signedIn]);
 
   // One connection for as long as the screen is open, whatever date is chosen.
-  const loadNow = useRef(load);
-  loadNow.current = load;
-  useEffect(() => subscribeToTables("homework-live", ["homework_submissions"], () => void loadNow.current()), []);
+  useEffect(() => subscribeToTables("homework-live", ["homework_submissions"], refresh), [refresh]);
 
   const byStudent = useMemo(() => new Map(rows.map((r) => [r.student_id, r])), [rows]);
   const sentCount = rows.filter((r) => r.status !== "rejected").length;
@@ -651,9 +707,9 @@ const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ s
       });
       void supabase.functions
         .invoke("check-homework", { body: { submission_id: row.id } })
-        .then(() => load())
+        .then(refresh)
         .catch(() => undefined);
-      void load();
+      refresh();
       onChanged();
       return true;
     } catch (e) {
@@ -674,7 +730,7 @@ const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ s
     setBusyId(row.id);
     try {
       await callRpc("review_homework", { p_id: row.id, p_status: status, p_note: note });
-      void load();
+      refresh();
       onChanged();
     } catch (e) {
       window.alert(friendlyError(e));
@@ -689,7 +745,7 @@ const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ s
     const { error } = await supabase.functions.invoke("check-homework", { body: { submission_id: row.id } });
     setBusyId("");
     if (error) window.alert("The AI check could not run just now. Try again in a minute.");
-    await load();
+    refresh();
   };
 
   // "Personal" is reserved for a one-to-one class; the database allows it.
@@ -736,7 +792,7 @@ const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ s
         />
       </div>
 
-      <HomeworkSets hwDate={hwDate} />
+      <HomeworkSets hwDate={hwDate} signedIn={signedIn} />
 
       {branches.map((branch) => {
         const list = students.filter((s) => (s.branch as string) === branch).sort((a, b) => a.name.localeCompare(b.name));
@@ -868,12 +924,23 @@ const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ s
   );
 };
 
-export const HomeworkView: React.FC<Props> = ({ students, points, studentId, canTeach, onUnlockRequest, onChanged }) => (
+export const HomeworkView: React.FC<Props> = ({ students, points, studentId, canTeach, checking, signedIn, onUnlockRequest, onChanged }) => (
   <div className="space-y-4">
     {canTeach ? (
-      <StaffSide students={students} onChanged={onChanged} />
+      <StaffSide students={students} signedIn={signedIn} onChanged={onChanged} />
     ) : studentId ? (
-      <StudentSide key={studentId} studentId={studentId} onChanged={onChanged} />
+      <StudentSide key={studentId} studentId={studentId} signedIn={signedIn} onChanged={onChanged} />
+    ) : checking ? (
+      // It used to say "Sign in" here to students who already were, and on weak
+      // internet they tried again and again.
+      <div className="bg-white rounded-3xl border border-slate-200/80 p-6 text-center space-y-3">
+        <Loader2 className="w-7 h-7 animate-spin text-indigo-400 mx-auto" />
+        <h2 className="text-lg font-black text-slate-900">Checking your sign-in…</h2>
+        <p className="text-xs text-slate-400 font-semibold">If this takes long, the internet is weak. It goes on by itself.</p>
+        <button onClick={onUnlockRequest} className="text-xs font-bold text-slate-400 underline underline-offset-2 cursor-pointer">
+          Sign in again instead
+        </button>
+      </div>
     ) : (
       <div className="bg-white rounded-3xl border border-slate-200/80 p-6 text-center space-y-3">
         <h2 className="text-lg font-black text-slate-900">Sign in to send homework</h2>

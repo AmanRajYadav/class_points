@@ -57,7 +57,7 @@ import { applyOpLocally, WriteOp } from "./lib/db";
 import { useAppState, SyncStatus } from "./lib/useAppState";
 import { changeOwnPassword, signOut, useSession } from "./lib/auth";
 import { useRoute, View } from "./lib/useRoute";
-import { markAttendance } from "./lib/hub";
+import { followCardOnTime } from "./lib/hub";
 import { useHub } from "./lib/useHub";
 import { useVisitLog } from "./lib/useVisitLog";
 import { StudentAvatar, AVATAR_PRESETS } from "./components/StudentAvatar";
@@ -333,7 +333,10 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
   //   editorMode  admin + editor. Roster, game links, activity.
   //   teachMode   the above + a subject teacher. Points and the register —
   //               what running a lesson needs.
-  const { isAdmin, canManage, canTeach, studentId, profile } = useSession();
+  // `signedIn`: the sign-in works right now. The flags come from the last known
+  // profile, and may be there before it does.
+  const { session, isAdmin, canManage, canTeach, studentId, profile, checking } = useSession();
+  const signedIn = session !== null;
   const editorMode = canManage;
   const teachMode = canTeach;
 
@@ -459,17 +462,18 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
   };
 
   /**
-   * Points given on a student's card. The on-time point there also puts the
-   * student down as present, as it does on the Mark screen. It used to leave a
-   * student who had been marked absent with both: the 50 and "absent".
+   * Points given on a student's card. "On time" there also corrects a late or
+   * absent mark in the register, as it does on the Mark screen. It used to
+   * leave a student who had been marked absent with both: the 50 and "absent".
    */
   const handleCardPoints = (studentId: string, date: string, category: PointField, value: number) => {
     handleUpdatePoints(studentId, date, category, value);
-    if (category === "onTime" && value > 0) {
-      markAttendance(studentId, date, "present").catch((e) =>
-        console.warn("The register was not updated:", e)
-      );
-    }
+    if (category !== "onTime") return;
+    followCardOnTime(studentId, date, value > 0).catch((e) => {
+      console.warn("The register was not updated:", e);
+      const name = state.students.find((s) => s.id === studentId)?.name ?? "this student";
+      window.alert(`The points of ${name} are fine, but the attendance could not be checked. Please look at it on the Attendance screen.`);
+    });
   };
 
   const updateStudent = (studentId: string, patch: Partial<Student>) => {
@@ -534,6 +538,19 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
     setNewStudentName("");
     setNewStudentAvatar((prev) => (prev + 1) % AVATAR_PRESETS.length);
     setShowAddStudent(false);
+  };
+
+  /** Locks this device. Unsaved changes stay on it until a teacher signs in. */
+  const lock = () => {
+    if (
+      pendingCount > 0 &&
+      !window.confirm(
+        `${pendingCount} change${pendingCount === 1 ? " is" : "s are"} not saved yet. They stay on this device and are saved the next time a teacher signs in here. Lock anyway?`
+      )
+    ) {
+      return;
+    }
+    void signOut();
   };
 
   // Close the running period early and jump to the next one. Normally the
@@ -815,7 +832,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
                 <Unlock className="w-4 h-4" />
                 <span>{editorMode ? "EDITOR ON" : "TEACHER ON"}</span>
                 <button
-                  onClick={() => void signOut()}
+                  onClick={lock}
                   className="ml-2 bg-slate-950 text-white hover:bg-slate-800 px-2 py-1 rounded-lg text-[10px] uppercase font-black tracking-wider transition-all cursor-pointer"
                 >
                   LOCK
@@ -962,6 +979,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               students={state.students}
               points={state.points}
               editorMode={teachMode}
+              signedIn={signedIn}
               onUnlockRequest={() => setIsLoginOpen(true)}
               onUpdatePoints={handleUpdatePoints}
               onOpenStudent={(student, date) => setSelectedStudent(student, date)}
@@ -974,6 +992,8 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               points={state.points}
               studentId={studentId}
               canTeach={teachMode}
+              checking={checking}
+              signedIn={signedIn}
               onUnlockRequest={() => setIsLoginOpen(true)}
               onChanged={() => void app.refresh()}
             />
@@ -984,13 +1004,19 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
           )}
 
           {route.view === "exams" && (
-            <ExamChecker students={state.students} canTeach={teachMode} onUnlockRequest={() => setIsLoginOpen(true)} />
+            <ExamChecker
+              students={state.students}
+              canTeach={teachMode}
+              signedIn={signedIn}
+              onUnlockRequest={() => setIsLoginOpen(true)}
+            />
           )}
 
           {route.view === "attendance" && (
             <AttendanceView
               students={state.students}
               editorMode={teachMode}
+              signedIn={signedIn}
               onUnlockRequest={() => setIsLoginOpen(true)}
             />
           )}
@@ -1708,9 +1734,14 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
 
                         <button
                           onClick={() => {
+                            // The winners come from this screen, so it has to be complete.
+                            if (status !== "synced" || pendingCount > 0) {
+                              window.alert("The board is not up to date yet. Wait until the badge at the top says Saved, then try again.");
+                              return;
+                            }
                             if (
                               window.confirm(
-                                "Crown the current leaders and move to the next period now?"
+                                `Crown the current leaders now? The trophy for ${formatPeriod(settingsPeriod(state.settings))} cannot be changed afterwards. Any days left in it will not count for anybody: points given on them stay off the board and out of the next trophy. Normally leave this alone; the trophy is given by itself.`
                               )
                             ) {
                               handleAwardTrophyManual();
@@ -2036,7 +2067,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
           icon={teachMode ? Unlock : Lock}
           label={teachMode ? "Lock" : "Unlock"}
           active={false}
-          onClick={() => (teachMode ? void signOut() : setIsLoginOpen(true))}
+          onClick={() => (teachMode ? lock() : setIsLoginOpen(true))}
         />
       </div>
     </div>

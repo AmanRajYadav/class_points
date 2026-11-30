@@ -93,6 +93,10 @@ export interface Profile {
  * lost every page, because the homework screen was taken away underneath them.
  */
 async function loadProfile(userId: string): Promise<Profile | null | "unknown"> {
+  // Nobody to ask as, while the sign-in cannot be renewed.
+  const { data: before } = await supabase.auth.getSession();
+  if (before.session?.user.id !== userId) return "unknown";
+
   const { data, error } = await supabase
     .from("profiles")
     .select("id,username,student_id,role,created_at")
@@ -100,7 +104,11 @@ async function loadProfile(userId: string): Promise<Profile | null | "unknown"> 
     .maybeSingle();
 
   if (error) return "unknown";
-  if (!data) return null;
+  if (!data) {
+    // Sent as a visitor (see requireSignIn), this finds nothing for anybody.
+    const { data: auth } = await supabase.auth.getSession();
+    return auth.session?.user.id === userId ? null : "unknown";
+  }
   return {
     id: data.id,
     username: data.username,
@@ -155,6 +163,11 @@ export function useSession() {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [ready, setReady] = useState(false);
+  /** Signed in on this device, but not known yet as whom. */
+  const [checking, setChecking] = useState(() => {
+    const userId = storedUserId();
+    return userId !== null && rememberedProfile(userId) === null;
+  });
 
   useEffect(() => {
     let active = true;
@@ -177,6 +190,7 @@ export function useSession() {
       }
       setProfile(found);
       rememberProfile(found);
+      setChecking(false);
       setReady(true);
     };
 
@@ -192,6 +206,7 @@ export function useSession() {
         shownFor = null;
         setProfile(null);
         rememberProfile(null);
+        setChecking(false);
         setReady(true);
         return;
       }
@@ -200,6 +215,7 @@ export function useSession() {
         shownFor = userId;
         const known = rememberedProfile(userId);
         setProfile(known);
+        setChecking(known === null);
         if (known) setReady(true);
       }
       // Without a working session the profile cannot be read: every account
@@ -227,6 +243,7 @@ export function useSession() {
     session,
     profile,
     ready,
+    checking,
     /**
      * These decide which controls are drawn; the database decides what
      * actually saves, and it checks the same three predicates by the same

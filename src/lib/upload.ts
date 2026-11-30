@@ -1,4 +1,4 @@
-import { FinalError, textOf, withRetries } from "./retry";
+import { FinalError, requireSignIn, textOf, withRetries } from "./retry";
 import { blobToCanvas, canvasToBlob, release } from "./scan";
 import { supabase } from "./supabase";
 
@@ -81,6 +81,8 @@ export async function uploadFiles(files: File[], o: UploadOptions): Promise<stri
 
     await withRetries(async (n) => {
       if (n > 0) o.onStep(`${step} Weak internet, trying again`);
+      // Also renews a sign-in that has just run out.
+      await requireSignIn();
       const { error } = await supabase.storage.from(o.bucket).upload(path, blob, { contentType: blob.type });
       if (!error) return;
 
@@ -91,8 +93,6 @@ export async function uploadFiles(files: File[], o: UploadOptions): Promise<stri
       if (/mime type|maximum allowed size|payload too large|too large/i.test(text)) {
         throw new FinalError("This file is too big or not a photo or PDF. Scan the pages here instead.");
       }
-      // A token that has just run out renews itself here, before the next try.
-      if (/row-level security|unauthorized|jwt/i.test(text)) await supabase.auth.getSession();
       throw error;
     });
     paths.push(path);

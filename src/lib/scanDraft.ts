@@ -83,20 +83,16 @@ async function transact<T>(
 const keyOf = (draft: string, id: string) => `${draft}|${id}`;
 const rangeOf = (draft: string) => IDBKeyRange.bound(`${draft}|`, `${draft}|￿`);
 
-export const savePage = (draft: string, page: DraftPage): Promise<void> =>
-  run<void>("readwrite", undefined, (store) => {
+/** Answers whether the page really is safe on the phone. */
+export const savePage = (draft: string, page: DraftPage): Promise<boolean> =>
+  run<boolean>("readwrite", false, (store, done) => {
     const stored: StoredPage = { ...page, key: keyOf(draft, page.id), savedAt: Date.now() };
-    store.put(stored);
+    store.put(stored).onsuccess = () => done(true);
   });
 
-export const deletePage = (draft: string, id: string): Promise<void> =>
+export const deletePages = (draft: string, ids: string[]): Promise<void> =>
   run<void>("readwrite", undefined, (store) => {
-    store.delete(keyOf(draft, id));
-  });
-
-export const clearDraft = (draft: string): Promise<void> =>
-  run<void>("readwrite", undefined, (store) => {
-    store.delete(rangeOf(draft));
+    for (const id of ids) store.delete(keyOf(draft, id));
   });
 
 /** How many pages of one homework are waiting. Does not read the pages. */
@@ -106,9 +102,14 @@ export const countPages = (draft: string): Promise<number> =>
     request.onsuccess = () => done(request.result);
   });
 
-/** The saved pages of one homework, in order. Also clears out old ones. */
-export const loadDraft = (draft: string): Promise<DraftPage[]> =>
-  run<DraftPage[]>("readwrite", [], (store, done) => {
+/**
+ * The saved pages of one homework, in order. Also clears out old ones.
+ *
+ * Takes as long as it needs: nothing waits for it, and giving up early would
+ * hide pages that are there.
+ */
+export const loadDraft = async (draft: string): Promise<DraftPage[]> => {
+  const saved = await transact<DraftPage[]>("readwrite", [], (store, done) => {
     const pages: DraftPage[] = [];
     const tooOld = Date.now() - KEEP_MS;
     const request = store.openCursor();
@@ -124,3 +125,16 @@ export const loadDraft = (draft: string): Promise<DraftPage[]> =>
       cursor.continue();
     };
   });
+  return Promise.all(saved.map(inMemory));
+};
+
+/** On an iPhone, a photo read from storage is still the stored file, and saving
+ *  its page again (after a rotate, say) takes that file away. So it is copied. */
+const inMemory = async (page: DraftPage): Promise<DraftPage> => {
+  try {
+    const bytes = await page.source.arrayBuffer();
+    return { ...page, source: new Blob([bytes], { type: page.source.type || "image/jpeg" }) };
+  } catch {
+    return page;
+  }
+};

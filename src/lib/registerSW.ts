@@ -1,4 +1,4 @@
-import { reloadWhenSafe } from "./busy";
+import { newestPage, reloadWhenSafe } from "./busy";
 
 /**
  * Service-worker lifecycle.
@@ -72,12 +72,29 @@ export function registerServiceWorker() {
 
 const CHECK_EVERY_MS = 10 * 60 * 1000;
 
-/** The build this tab last reloaded for. One reload each, never a loop. */
-const RELOADED_FOR_KEY = "fluence-reloaded-for";
+/** Builds this tab has run or reloaded for, and when. */
+const TRIED_KEY = "fluence-builds-tried";
+/**
+ * How long such a build is left alone. Right after a deploy, some servers still
+ * hand out the old page, and the app must not be sent back and forth between
+ * two builds. After this it is tried again, so nobody stays on the old one.
+ */
+const TRY_AGAIN_MS = 15 * 60 * 1000;
 
 /** The entry bundle a copy of index.html asks for. Its name changes with every build. */
 export const entryScript = (html: string): string | null =>
   html.match(/assets\/index-[\w-]+\.js/)?.[0] ?? null;
+
+/** Every script and style that page asks for. */
+const partsOf = (html: string): string[] => [...new Set(html.match(/assets\/[\w.-]+\.(?:js|css)/g) ?? [])];
+
+/** Whether this tab may reload for `build`, noting that it has. */
+const mayTry = (build: string): boolean => {
+  const tried = JSON.parse(sessionStorage.getItem(TRIED_KEY) ?? "{}") as Record<string, number>;
+  if (Date.now() - (tried[build] ?? 0) < TRY_AGAIN_MS) return false;
+  sessionStorage.setItem(TRIED_KEY, JSON.stringify({ ...tried, [build]: Date.now() }));
+  return true;
+};
 
 /**
  * Moves a running app to the newest build.
@@ -86,8 +103,9 @@ export const entryScript = (html: string): string | null =>
  * do not. An app left open, or an installed one that the phone only freezes and
  * thaws, never reloads, so it could go on running old code for days after a fix
  * went out. This asks the server which build is current, whenever the app comes
- * back to the screen and every ten minutes while it stays there, and reloads
- * once it is safe to.
+ * back to the screen and every ten minutes while it stays there. It downloads
+ * the new build first, so that weak internet cannot leave the switch half done,
+ * and reloads once it is safe to.
  */
 export function keepUpToDate() {
   if (!import.meta.env.PROD) return;
@@ -96,28 +114,38 @@ export function keepUpToDate() {
     Array.from(document.scripts, (script) => script.src).join(" ")
   );
   if (!running) return;
+  try {
+    mayTry(running);
+  } catch {
+    // Storage is blocked. Without it a loop could not be stopped.
+    return;
+  }
 
   let lastCheck = Date.now();
-  let found = false;
+  let reloading = false;
 
   const check = async () => {
-    if (found || document.visibilityState !== "visible" || !navigator.onLine) return;
+    if (reloading || document.visibilityState !== "visible" || !navigator.onLine) return;
     if (Date.now() - lastCheck < 60 * 1000) return;
     lastCheck = Date.now();
     try {
-      const page = new URL(import.meta.env.BASE_URL, window.location.href);
-      const response = await fetch(page, { cache: "no-store" });
-      if (!response.ok) return;
-      const current = entryScript(await response.text());
-      if (!current || current === running) return;
-      found = true;
-      // If a reload for this build still ended up on the old one, something in
-      // between is holding on to it, and reloading again would not help.
-      if (sessionStorage.getItem(RELOADED_FOR_KEY) === current) return;
-      sessionStorage.setItem(RELOADED_FOR_KEY, current);
+      const html = await newestPage();
+      const newest = html && entryScript(html);
+      if (!newest || newest === running) return;
+
+      const base = new URL(import.meta.env.BASE_URL, window.location.href);
+      const downloads = partsOf(html).map(async (part) => {
+        const response = await fetch(new URL(part, base));
+        // To the end, and not only until it starts to arrive.
+        await response.arrayBuffer();
+        return response.ok;
+      });
+      const complete = (await Promise.all(downloads)).every(Boolean);
+      if (reloading || !complete || !mayTry(newest)) return;
+      reloading = true;
       reloadWhenSafe();
     } catch {
-      /* no internet, or storage is blocked; the next check will do */
+      /* no internet, or it dropped halfway; the next check will do */
     }
   };
 

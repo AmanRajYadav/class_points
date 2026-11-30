@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, Gamepad2, Loader2, Lock, TriangleAlert } from "lucide-react";
 import { Student } from "../types";
 import { ActivityDay, fetchActivity, fetchGameSessions, GameSessionRow } from "../lib/hub";
+import { friendlyError, untilDone } from "../lib/retry";
 import { addDays, formatDateString, startOfToday } from "../lib/storage";
 import { StudentAvatar } from "./StudentAvatar";
 
@@ -53,25 +54,22 @@ export const ActivityView = ({ students, editorMode, onUnlockRequest }: Props) =
 
   useEffect(() => {
     if (!editorMode) return;
-    let active = true;
     setActivity(null);
     setError(null);
 
-    Promise.all([fetchActivity(from, to), fetchGameSessions(from)])
-      .then(([a, s]) => {
-        if (!active) return;
+    return untilDone(async (wanted) => {
+      try {
+        const [a, s] = await Promise.all([fetchActivity(from, to), fetchGameSessions(from)]);
+        if (!wanted()) return true;
+        setError(null);
         setActivity(a);
         setSessions(s);
-      })
-      .catch((e) => {
-        if (!active) return;
-        setError(e instanceof Error ? e.message : String(e));
-        setActivity([]);
-      });
-
-    return () => {
-      active = false;
-    };
+        return true;
+      } catch (e) {
+        if (wanted()) setError(friendlyError(e));
+        return false;
+      }
+    });
   }, [from, to, editorMode]);
 
   const stripDates = useMemo(

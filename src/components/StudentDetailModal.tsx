@@ -227,7 +227,15 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
     const desiredTotal = Number.parseInt(tempCyclePoints, 10);
     const difference = desiredTotal - editedFrom;
     if (!Number.isFinite(desiredTotal) || difference === 0) return;
-    onUpdatePoints(student.id, selectedDate, "bonus", (currentDayPoints.bonus || 0) + difference);
+
+    // This is the total of the current period, so the change has to fall inside
+    // it. With an older day open (the last day of the period before, say), it
+    // went onto that day, and the score on the screen did not move.
+    const inPeriod = (date: string) => date >= cycleStartDate && date <= cycleEndDate;
+    const today = istDate();
+    const day = [selectedDate, today].find(inPeriod) ?? (today < cycleStartDate ? cycleStartDate : cycleEndDate);
+    const bonusThen = points[`${student.id}_${day}`]?.bonus ?? 0;
+    onUpdatePoints(student.id, day, "bonus", bonusThen + difference);
   };
 
   /** Saved once, when finished. Saving on every key sent "1", "15" and "150" as
@@ -483,7 +491,10 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
           {/* Core Daily Point Buttons - THUMB REACH LOWER HALF */}
           <div className="p-6">
             <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 text-center sm:text-left">
-              Today's Daily Points Award (TAP BELOW)
+              {selectedDate === istDate()
+                ? "Today's Daily Points Award"
+                : `Points for ${selectedDate ? parseDateOnly(selectedDate).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) : ""}`}{" "}
+              (TAP BELOW)
             </h3>
 
             <div className="grid grid-cols-2 gap-4">

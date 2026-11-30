@@ -29,19 +29,51 @@ export function holdReload(): () => void {
   };
 }
 
+/** Opens a file chooser, and holds reloads until it closes. Lets go after ten
+ *  minutes in case it closed without saying so. */
+export function holdWhileChoosing(input: HTMLInputElement | null): void {
+  if (!input) return;
+  const letGo = holdReload();
+  window.setTimeout(letGo, 10 * 60 * 1000);
+  input.addEventListener("change", () => window.setTimeout(letGo, 1000), { once: true });
+  input.addEventListener("cancel", letGo, { once: true });
+  input.click();
+}
+
+/**
+ * The page as it is on the server now, or null if it cannot be reached.
+ * Because of `no-store`, our own worker stays out of the way (see sw.js).
+ */
+export async function newestPage(): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 10_000);
+  try {
+    const response = await fetch(new URL(import.meta.env.BASE_URL, window.location.href), {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    return response.ok ? await response.text() : null;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 const isSafe = (): boolean =>
   holds === 0 &&
   Date.now() - lastTouch > QUIET_MS &&
   !document.activeElement?.matches("input, textarea, select");
 
 /**
- * Reloads the page once nothing would be lost by it. The first look comes after
- * a short wait: photos just picked from the gallery reach the page a moment
- * after the page itself comes back on screen.
+ * Reloads the page once nothing would be lost by it, and only with internet:
+ * without it, a working app could be swapped for a blank page. The first look
+ * comes after a short wait: photos just picked from the gallery reach the page
+ * a moment after the page itself comes back on screen.
  */
 export function reloadWhenSafe(): void {
-  const attempt = () => {
-    if (isSafe()) window.location.reload();
+  const attempt = async () => {
+    if (isSafe() && (await newestPage()) !== null && isSafe()) window.location.reload();
     else window.setTimeout(attempt, RETRY_MS);
   };
   window.setTimeout(attempt, 2_000);

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Loader2, TrendingDown } from "lucide-react";
 import { AttendanceRecord, AttendanceStatus, Student } from "../types";
 import { fetchAttendance, fetchPunctuality, PunctualityRow } from "../lib/hub";
+import { friendlyError, untilDone } from "../lib/retry";
 import { addDays, formatDateString, startOfToday } from "../lib/storage";
 import { StudentAvatar } from "./StudentAvatar";
 
@@ -58,25 +59,22 @@ export const AttendanceHistory = ({ roster, branch }: Props) => {
   const to = formatDateString(today);
 
   useEffect(() => {
-    let active = true;
     setRecords(null);
     setError(null);
 
-    Promise.all([fetchAttendance(from, to), fetchPunctuality(from, to)])
-      .then(([attendance, points]) => {
-        if (!active) return;
+    return untilDone(async (wanted) => {
+      try {
+        const [attendance, points] = await Promise.all([fetchAttendance(from, to), fetchPunctuality(from, to)]);
+        if (!wanted()) return true;
+        setError(null);
         setRecords(attendance);
         setPunctuality(points);
-      })
-      .catch((e) => {
-        if (!active) return;
-        setError(e instanceof Error ? e.message : String(e));
-        setRecords([]);
-      });
-
-    return () => {
-      active = false;
-    };
+        return true;
+      } catch (e) {
+        if (wanted()) setError(friendlyError(e));
+        return false;
+      }
+    });
   }, [from, to]);
 
   /** The last STRIP_DAYS calendar days, oldest first. */

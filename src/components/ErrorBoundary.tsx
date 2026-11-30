@@ -1,13 +1,13 @@
 import React from "react";
-import { forceRefresh } from "../lib/appUpdate";
+import { buildHash } from "../lib/useRoute";
 
 /** One automatic reload per tab, so a fault that stays cannot loop. */
 const RELOADED_KEY = "fluence-reloaded-after-error";
 
 /**
- * A part of the app that is fetched when it is first opened (Swipe Maths) is
- * gone from the server after the next deploy. An app that was already open
- * still asks for the old file.
+ * A part of the app is fetched when it is first opened (Swipe Maths). Either
+ * there is no internet, or a deploy has replaced the file since this app was
+ * opened.
  */
 const isMissingPart = (error: Error): boolean =>
   /dynamically imported module|importing a module script failed|error loading dynamically|failed to fetch dynamically/i.test(
@@ -31,29 +31,42 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
 
   componentDidCatch(error: Error) {
     console.error("[app]", error);
-    if (!isMissingPart(error)) return;
+    // Never clears the app's saved copy: without internet that copy is all
+    // there is. The page itself always comes from the server first, so a plain
+    // reload is enough to find the new file.
+    if (!isMissingPart(error) || !navigator.onLine) return;
     try {
       if (sessionStorage.getItem(RELOADED_KEY)) return;
       sessionStorage.setItem(RELOADED_KEY, "1");
     } catch {
       return;
     }
-    void forceRefresh();
+    window.location.reload();
   }
 
+  /** Starts at the menu, or a screen with a fault would open straight onto it. */
+  private openAgain = () => {
+    window.location.hash = buildHash({ view: "menu" });
+    window.location.reload();
+  };
+
   render() {
-    if (!this.state.error) return this.props.children;
+    const { error } = this.state;
+    if (!error) return this.props.children;
 
     return (
       <div className="min-h-screen bg-slate-100 flex items-center justify-center p-6 font-sans">
         <div className="bg-white rounded-3xl border border-slate-200 p-8 max-w-md w-full text-center">
-          <h1 className="text-lg font-black text-slate-900">Something went wrong here</h1>
+          <h1 className="text-lg font-black text-slate-900">
+            {isMissingPart(error) ? "This part could not be downloaded" : "Something went wrong here"}
+          </h1>
           <p className="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
+            {isMissingPart(error) && "It needs the internet the first time it is opened. "}
             Nothing is lost. Points that were not saved yet and scanned pages are kept on this phone. Open the
             app again and carry on.
           </p>
           <button
-            onClick={() => void forceRefresh()}
+            onClick={this.openAgain}
             className="mt-5 px-6 py-3 bg-indigo-600 text-white font-black text-sm rounded-2xl cursor-pointer"
           >
             Open the app again

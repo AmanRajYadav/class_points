@@ -18,11 +18,19 @@ const PRECACHE_URLS = [
   "./fluence_logo.png",
 ].map((path) => new URL(path, self.location).href);
 
+/** The app itself. All its screens are this one page (the rest is after the #). */
+const PAGE_URL = new URL("./", self.location).href;
+const isAppPage = (url) => url.pathname === BASE || url.pathname === `${BASE}index.html`;
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then((cache) => cache.addAll(PRECACHE_URLS))
+      // A whole copy of the app. "activate" throws the old one away, and a
+      // phone without internet would be left with nothing.
+      .then(() => fetch(PAGE_URL, { cache: "no-cache" }))
+      .then(keepPage)
       .then(() => self.skipWaiting())
   );
 });
@@ -71,11 +79,53 @@ async function networkFirst(request) {
   } catch (err) {
     const cached = await cache.match(request);
     if (cached) return cached;
-    // A navigation with nothing cached: fall back to the shell if we have one.
-    if (request.mode === "navigate") {
-      const shell = await cache.match(new URL("./index.html", self.location).href);
-      if (shell) return shell;
-    }
+    throw err;
+  }
+}
+
+/**
+ * Saves the page for opening without internet, but only once every script and
+ * style it asks for is saved too. The page alone opens as a white screen, and
+ * it would replace a copy that works.
+ */
+async function keepPage(response) {
+  if (!response.ok || response.type !== "basic") throw new Error("not the app page");
+  const html = await response.text();
+  const cache = await caches.open(CACHE_NAME);
+
+  const parts = new Set(html.match(/assets\/[\w.-]+\.(?:js|css)/g));
+  if (parts.size === 0) throw new Error("not the app page");
+  await Promise.all(
+    [...parts].map(async (part) => {
+      const url = new URL(part, PAGE_URL).href;
+      if (!(await cache.match(url))) await cache.add(url);
+    })
+  );
+  await cache.put(PAGE_URL, new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+}
+
+/** How long opening the app waits for a very slow connection. */
+const OPEN_WAIT_MS = 5000;
+
+/**
+ * Opening the app.
+ *
+ * With a signal but hardly any data, the request neither worked nor failed, and
+ * the screen stayed white although a good copy was on the phone. After a few
+ * seconds that copy is shown. The download goes on behind it, and the app
+ * checks for a newer version by itself (see keepUpToDate in registerSW.ts).
+ */
+async function openApp(download) {
+  const saved = async () => (await caches.open(CACHE_NAME)).match(PAGE_URL);
+  try {
+    const slow = new Promise((resolve) => setTimeout(resolve, OPEN_WAIT_MS));
+    const response = await Promise.race([download, slow]);
+    if (response && (response.ok || response.type !== "basic")) return response;
+    // Too slow, or the server answered with an error page.
+    return (await saved()) ?? (await download);
+  } catch (err) {
+    const copy = await saved();
+    if (copy) return copy;
     throw err;
   }
 }
@@ -103,6 +153,18 @@ self.addEventListener("fetch", (event) => {
   if (!url.protocol.startsWith("http")) return;
   // Another project on the same github.io domain is none of our business.
   if (!url.pathname.startsWith(BASE)) return;
+  // The app asking which version is newest (see newestPage in busy.ts). It wants
+  // the server's answer or none, and saving that page here would replace the
+  // one that works without internet.
+  if (request.cache === "no-store") return;
 
+  if (request.mode === "navigate" && isAppPage(url)) {
+    // "no-cache" for the same reason as in networkFirst.
+    const download = fetch(request, { cache: "no-cache" });
+    // First in line for the answer, so it is copied before the page uses it up.
+    event.waitUntil(download.then((response) => keepPage(response.clone())).catch(() => undefined));
+    event.respondWith(openApp(download));
+    return;
+  }
   event.respondWith(isImmutableAsset(url) ? cacheFirst(request) : networkFirst(request));
 });

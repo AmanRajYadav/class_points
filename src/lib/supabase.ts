@@ -29,12 +29,26 @@ export const isSupabaseConfigured = Boolean(url && anonKey);
  * that never fails and never answers. The save queue sends one change at a
  * time, so a single one of those used to stop every later save until the app
  * was closed. Uploads and the AI check get longer, because they are slow when
- * they are working.
+ * they are working. A big PDF gets time for its size, at 20 KB a second.
  */
-const timeLimit = (url: string): number => {
-  if (url.includes("/storage/v1/object/") || url.includes("/storage/v1/upload/")) return 120_000;
+const timeLimit = (url: string, body: RequestInit["body"]): number => {
+  if (url.includes("/storage/v1/object/") || url.includes("/storage/v1/upload/")) {
+    return Math.max(120_000, sizeOf(body) / 20);
+  }
   if (url.includes("/functions/v1/check-")) return 170_000;
   return 20_000;
+};
+
+/** The bytes of the files in an upload. */
+const sizeOf = (body: RequestInit["body"]): number => {
+  if (body instanceof Blob) return body.size;
+  let bytes = 0;
+  if (body instanceof FormData) {
+    body.forEach((value) => {
+      if (value instanceof Blob) bytes += value.size;
+    });
+  }
+  return bytes;
 };
 
 const fetchWithTimeLimit: typeof fetch = (input, init) => {
@@ -46,7 +60,7 @@ const fetchWithTimeLimit: typeof fetch = (input, init) => {
 
   // Not cleared when the headers arrive: the body can stall too. Once the
   // answer has been read in full, aborting does nothing.
-  setTimeout(() => controller.abort(), timeLimit(url));
+  setTimeout(() => controller.abort(), timeLimit(url, init?.body));
   return fetch(input, { ...init, signal: controller.signal });
 };
 

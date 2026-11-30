@@ -12,20 +12,22 @@ import { useEffect, useState } from "react";
 /** Homework counts as on time until this hour of the next day, in India. */
 export const HOMEWORK_CLOSES_AT = 16;
 
+// Made once. Each takes about as long to make as it does to format a hundred
+// dates, and the Homework Wall formats thousands.
+const IST_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" });
+// `hourCycle`, not `hour12`: with `hour12` some phones call midnight 24.
+const IST_HOUR = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
 /** A date in India ("2026-11-30"), whatever zone the phone's own clock is in. */
 export const istDate = (offsetDays = 0): string =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(
-    new Date(Date.now() + offsetDays * 86_400_000)
-  );
+  IST_DAY.format(new Date(Date.now() + offsetDays * 86_400_000));
 
-/** The hour in India, 0 to 23. `hourCycle`, not `hour12`: with `hour12` some
- *  phones call midnight 24. */
-export const istHour = (): number =>
-  Number(
-    new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hourCycle: "h23" }).format(
-      new Date()
-    )
-  );
+/** The hour in India, 0 to 23. */
+export const istHour = (): number => Number(IST_HOUR.format(new Date()));
 
 export interface IstClock {
   today: string;

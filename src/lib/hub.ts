@@ -1,6 +1,7 @@
+import { holdReload } from "./busy";
 import { classifyError, ServerRejectedError } from "./db";
 import { selectAll } from "./paging";
-import { FinalError, withRetries } from "./retry";
+import { asMyself, FinalError, requireSignIn, withRetries } from "./retry";
 import { supabase } from "./supabase";
 import {
   AttendanceRecord,
@@ -139,12 +140,13 @@ export async function fetchKindCounts(): Promise<Record<string, number>> {
 // ---------------------------------------------------------------------------
 
 export async function fetchAttendance(from: string, to: string): Promise<AttendanceRecord[]> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data, error } = await selectAll<any>("attendance", "*", (q) =>
-    q.gte("date", from).lte("date", to)
+  const startedAt = Date.now();
+  const { data, error } = await asMyself(() =>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    selectAll<any>("attendance", "*", (q) => q.gte("date", from).lte("date", to))
   );
   guard(error);
-  return (data ?? []).map(toAttendance);
+  return withOwnMarks((data ?? []).map(toAttendance), from, to, startedAt);
 }
 
 /** One day's punctuality signal for one student, read from the points table. */
@@ -180,8 +182,11 @@ export async function fetchPunctuality(from: string, to: string): Promise<Punctu
 const saveAttendance = (
   rows: { id: string; student_id: string; date: string; status: AttendanceStatus }[],
   onlyBlanks: boolean
-): Promise<void> =>
-  withRetries(async () => {
+): Promise<void> => {
+  // Unlike points, a mark that is still being tried is kept nowhere else.
+  const letGo = holdReload();
+  return withRetries(async () => {
+    await requireSignIn();
     const { error } = await supabase
       .from("attendance")
       .upsert(rows, { onConflict: "student_id,date", ignoreDuplicates: onlyBlanks });
@@ -194,7 +199,8 @@ const saveAttendance = (
       throw new FinalError(error.message);
     }
     throw failure;
-  });
+  }).finally(letGo);
+};
 
 const attendanceRow = (studentId: string, date: string, status: AttendanceStatus) => ({
   id: `${studentId}_${date}`,
@@ -206,6 +212,51 @@ const attendanceRow = (studentId: string, date: string, status: AttendanceStatus
 /** The mark each student should end up with, while it is being saved. */
 const wantedMark = new Map<string, AttendanceStatus>();
 const savingMark = new Map<string, Promise<void>>();
+
+interface OwnMark {
+  studentId: string;
+  date: string;
+  status: AttendanceStatus;
+  /** Infinity while it is being saved. */
+  savedAt: number;
+}
+/** Marks made on this phone, with the last one for each student and day. */
+const ownMarks = new Map<string, OwnMark>();
+
+/** What the register itself last said. */
+const registerSays = new Map<string, AttendanceStatus>();
+
+/** The mark to go back to when a new one could not be saved. */
+export const savedMark = (studentId: string, date: string): AttendanceStatus | undefined =>
+  registerSays.get(`${studentId}_${date}`);
+
+/**
+ * What was read, with the marks on top that a read begun at `startedAt` may
+ * have missed. Reading the register again must never make a mark jump back
+ * while it is still on its way.
+ */
+const withOwnMarks = (
+  records: AttendanceRecord[],
+  from: string,
+  to: string,
+  startedAt: number
+): AttendanceRecord[] => {
+  const inRange = (date: string) => date >= from && date <= to;
+  for (const key of [...registerSays.keys()]) if (inRange(key.slice(-10))) registerSays.delete(key);
+
+  const byKey = new Map<string, AttendanceRecord>();
+  for (const record of records) {
+    const key = `${record.studentId}_${record.date}`;
+    byKey.set(key, record);
+    registerSays.set(key, record.status);
+  }
+  for (const [key, { studentId, date, status, savedAt }] of ownMarks) {
+    if (!inRange(date) || savedAt < startedAt) continue;
+    byKey.set(key, { note: null, ...byKey.get(key), id: key, studentId, date, status });
+    if (savedAt !== Infinity) registerSays.set(key, status);
+  }
+  return [...byKey.values()];
+};
 
 /**
  * Saves one student's mark.
@@ -222,6 +273,7 @@ export function markAttendance(
 ): Promise<void> {
   const key = `${studentId}_${date}`;
   wantedMark.set(key, status);
+  ownMarks.set(key, { studentId, date, status, savedAt: Infinity });
 
   const running = savingMark.get(key);
   if (running) return running;
@@ -230,8 +282,19 @@ export function markAttendance(
     try {
       for (;;) {
         const next = wantedMark.get(key) ?? status;
-        await saveAttendance([attendanceRow(studentId, date, next)], false);
-        if (wantedMark.get(key) === next) return;
+        try {
+          await saveAttendance([attendanceRow(studentId, date, next)], false);
+        } catch (error) {
+          // A newer mark was tapped meanwhile, so that is the one that counts.
+          if (wantedMark.get(key) !== next) continue;
+          ownMarks.delete(key);
+          throw error;
+        }
+        registerSays.set(key, next);
+        if (wantedMark.get(key) === next) {
+          ownMarks.set(key, { studentId, date, status: next, savedAt: Date.now() });
+          return;
+        }
       }
     } finally {
       wantedMark.delete(key);
@@ -259,6 +322,38 @@ export async function markAttendanceBulk(
     studentIds.map((studentId) => attendanceRow(studentId, date, status)),
     true
   );
+}
+
+/** The last tap on "On time" for each student and day, on the student's card. */
+const cardOnTime = new Map<string, boolean>();
+/** The late or absent mark that such a tap replaced. */
+const replacedByCard = new Map<string, AttendanceStatus>();
+
+/**
+ * Keeps the register in step with "On time" on a student's card.
+ *
+ * On time corrects a late or absent mark. Taking the point back, perhaps
+ * because it was the wrong button, puts that mark back. A blank is left to the
+ * database, which fills it in by itself.
+ */
+export async function followCardOnTime(studentId: string, date: string, onTime: boolean): Promise<void> {
+  const key = `${studentId}_${date}`;
+  cardOnTime.set(key, onTime);
+
+  if (!onTime) {
+    const before = replacedByCard.get(key);
+    replacedByCard.delete(key);
+    if (before) await markAttendance(studentId, date, before);
+    return;
+  }
+
+  const mark = (await fetchAttendance(date, date)).find((r) => r.studentId === studentId)?.status;
+  // Taken back while the register was being read.
+  if (!cardOnTime.get(key)) return;
+  if (mark === "late" || mark === "absent") {
+    replacedByCard.set(key, mark);
+    await markAttendance(studentId, date, "present");
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -328,10 +423,10 @@ export interface GameSessionRow {
 }
 
 export async function fetchActivity(from: string, to: string): Promise<ActivityDay[]> {
-  const { data, error } = await selectAll<any>(
-    "student_activity",
-    "id,student_id,date,visits,last_seen",
-    (q) => q.gte("date", from).lte("date", to)
+  const { data, error } = await asMyself(() =>
+    selectAll<any>("student_activity", "id,student_id,date,visits,last_seen", (q) =>
+      q.gte("date", from).lte("date", to)
+    )
   );
   guard(error);
   return (data ?? []).map((r) => ({

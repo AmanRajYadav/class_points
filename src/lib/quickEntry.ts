@@ -67,14 +67,25 @@ const ITEM_WORDS: Record<string, Item[]> = {
 };
 
 /** What follows one of these was *not* done: "did not do homework". */
-const NEGATIONS = new Set(["not", "no", "didnt", "didn", "hasnt", "without", "except"]);
+const NEGATIONS = new Set(
+  "not no didnt didn dont doesnt hasnt havent wasnt isnt never neither without except".split(" ")
+);
 
 /** Hindi says it afterwards: "homework nahi kiya". What came just before one of
- *  these was not done. */
+ *  these was not done. With nothing before it, the next homework or quiz was
+ *  not: "nahi kiya homework". */
 const HINDI_NEGATIONS = new Set(["nahi", "nahin", "nahee", "nhi", "nai"]);
+
+/** "nahi aaya" is about coming to class, not about the homework. */
+const CAME = new Set(["aaya", "aayi", "aaye", "aya", "ayi", "aye"]);
+
+const isArrival = (item: Item): boolean => item !== "homework" && item !== "quiz";
 
 /** Ties two items into one: "homework and quiz", "homework aur quiz". */
 const JOINERS = new Set(["and", "or", "nor", "aur", "ya"]);
+
+/** May stand between the two: "homework and the quiz". */
+const DETERMINERS = new Set(["the", "a", "any", "his", "her", "their"]);
 
 /** Words a sentence needs and a mark does not. English, plus the Hindi that
  *  turns up when the two are mixed. */
@@ -88,7 +99,8 @@ const FILLER = new Set(
     "took take taken attempted attempt solved solve wrote " +
     "today yesterday class sir mam points point marks mark add please ok okay " +
     "screenshot screenshots photo photos picture pictures " +
-    "ne kiya kar liya diya bheja bhi aur ka ki ke ko hai ho gaya aaya aayi"
+    "ne kiya kari kare kar liya diya diye bheja bheji laya laaya layi bhi aur ka ki ke ko hai ho gaya " +
+    "aaya aayi aaye aya ayi aye"
   ).split(" ")
 );
 
@@ -202,6 +214,8 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
 
     let group: Group = { names: [], items: new Set() };
     let negated = false;
+    // The same for "nahi" said first, which refuses only homework and quiz.
+    let workNegated = false;
     // The items said together, up to now ("homework aur quiz"), and what kind
     // of word the last one was. A "nahi" refuses all of them.
     let together: Item[] = [];
@@ -231,8 +245,7 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
       }
 
       if (HINDI_NEGATIONS.has(lower)) {
-        // With nothing said before it ("Utsav nahi aaya") there is nothing to
-        // take back. What comes next is a new thought and still counts.
+        workNegated = together.length === 0;
         for (const item of together) group.items.delete(item);
         together = [];
         previous = "other";
@@ -241,8 +254,10 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
 
       const items = ITEM_WORDS[lower];
       if (items) {
-        if (previous === "other") together = [];
-        if (!negated && !orphaned) {
+        // "on time, homework nahi" takes back the homework only.
+        if (previous === "other" || together.some((item) => isArrival(item) !== isArrival(items[0]))) together = [];
+        const refused = negated || (workNegated && !isArrival(items[0]));
+        if (!refused && !orphaned) {
           for (const item of items) {
             // Only what this phrase added may be taken back by a later "nahi".
             if (!group.items.has(item)) together.push(item);
@@ -250,8 +265,15 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
           }
         }
         if (group.names.length > 0) itemSinceName = true;
-        // "did not do homework and quiz" refuses both.
-        if (!JOINERS.has(words[i + 1]?.toLowerCase() ?? "")) negated = false;
+        // "did not do homework and quiz" refuses both, but "did not do homework
+        // and came late" only the homework.
+        let ahead = i + 1;
+        const joined = JOINERS.has(words[ahead]?.toLowerCase() ?? "");
+        if (joined) ahead += 1;
+        while (joined && DETERMINERS.has(words[ahead]?.toLowerCase() ?? "")) ahead += 1;
+        const refusesNext = joined && ITEM_WORDS[words[ahead]?.toLowerCase() ?? ""] !== undefined;
+        if (!refusesNext) negated = false;
+        if (!refusesNext && !isArrival(items[0])) workNegated = false;
         previous = "item";
         continue;
       }
@@ -262,6 +284,11 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
       }
 
       previous = "other";
+      if (CAME.has(lower) && workNegated) {
+        // Said about the student just named, so the next name is somebody new.
+        workNegated = false;
+        itemSinceName = group.names.length > 0;
+      }
       if (FILLER.has(lower)) continue;
 
       // A name split in two by dictation ("Alan Krit") matches better joined.
@@ -283,11 +310,13 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
       }
 
       if (match.kind === "match") {
-        // A name after items starts the next person: "A homework, B quiz".
-        if (itemSinceName) close();
+        // A name after items starts the next person: "A homework, B quiz". So
+        // does one after a refusal: "A nahi kiya, B homework".
+        if (itemSinceName || ((negated || workNegated) && group.names.length > 0)) close();
         group.names.push({ student: match.student, heardAs: match.exact ? null : word });
         together = [];
         negated = false;
+        workNegated = false;
         orphaned = false;
       } else if (match.kind === "ambiguous" || word.length >= 3) {
         if (match.kind === "ambiguous") result.ambiguous.push({ word, candidates: match.candidates });
