@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   Award,
@@ -15,10 +15,11 @@ import {
 } from "lucide-react";
 
 import { AttendanceStatus, Branch, DailyPoint, PointField, Student } from "../types";
+import { useIstClock } from "../lib/clock";
 import { fetchAttendance, markAttendance, markAttendanceBulk } from "../lib/hub";
+import { friendlyError } from "../lib/retry";
 import {
   dayTotal,
-  formatDateString,
   HOMEWORK_STREAK,
   homeworkRuns,
   parseDateOnly,
@@ -47,11 +48,10 @@ interface Props {
   onUnlockRequest: () => void;
   onUpdatePoints: (studentId: string, date: string, category: PointField, value: number) => void;
   /** Bonus points and the rest of the detail live on the student card. */
-  onOpenStudent: (student: Student) => void;
+  onOpenStudent: (student: Student, date: string) => void;
 }
 
 type BranchFilter = "All" | Branch;
-const FILTERS: BranchFilter[] = ["All", "Mangla", "Sarkanda"];
 
 /** What the arrival chip shows. `present` is a register mark with no on-time
  *  point behind it, made on the Attendance screen. */
@@ -83,9 +83,15 @@ export const MarkSheet: React.FC<Props> = ({
   onUpdatePoints,
   onOpenStudent,
 }) => {
-  const [date, setDate] = useState<string>(() => formatDateString(new Date()));
+  const { today } = useIstClock();
+  /** Null follows the calendar, so a sheet left open overnight moves on too. */
+  const [pickedDate, setPickedDate] = useState<string | null>(null);
+  const date = pickedDate ?? today;
   const [filter, setFilter] = useState<BranchFilter>("All");
   const [marks, setMarks] = useState<Record<string, AttendanceStatus> | null>(null);
+  /** Whether `marks` really is the register, and not just empty because it
+   *  could not be read. */
+  const [registerRead, setRegisterRead] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
@@ -101,20 +107,47 @@ export const MarkSheet: React.FC<Props> = ({
     [students, filter]
   );
 
-  const load = useCallback(async () => {
-    setMarks(null);
-    setError(null);
-    try {
-      const rows = await fetchAttendance(date, date);
-      const next: Record<string, AttendanceStatus> = {};
-      for (const r of rows) next[r.studentId] = r.status;
-      setMarks(next);
-    } catch (e) {
-      // Points still work without the register, so the sheet stays usable.
-      setError(e instanceof Error ? e.message : String(e));
-      setMarks({});
-    }
-  }, [date]);
+  // One-to-one students are in the list with everybody, and have a button of
+  // their own named after them.
+  const personal = students.filter((s) => s.branch === "Personal");
+  const filters: { id: BranchFilter; label: string }[] = [
+    { id: "All", label: "Both" },
+    { id: "Mangla", label: "Mangla" },
+    { id: "Sarkanda", label: "Sarkanda" },
+    ...(personal.length > 0
+      ? [{ id: "Personal" as const, label: personal.map((s) => s.name).join(", ") }]
+      : []),
+  ];
+
+  /** Counts reads, so a slow answer about another date is ignored. */
+  const readCount = useRef(0);
+  const load = useCallback(
+    async (quiet = false) => {
+      const mine = ++readCount.current;
+      if (!quiet) {
+        setMarks(null);
+        setRegisterRead(false);
+        setError(null);
+      }
+      try {
+        const rows = await fetchAttendance(date, date);
+        if (mine !== readCount.current) return;
+        const next: Record<string, AttendanceStatus> = {};
+        for (const r of rows) next[r.studentId] = r.status;
+        setMarks(next);
+        setRegisterRead(true);
+      } catch (e) {
+        if (mine !== readCount.current) return;
+        // Points still work without the register, so the sheet stays usable.
+        // Only marking "the rest" needs it.
+        setError(`The register could not be read. ${friendlyError(e)}`);
+        setMarks((prev) => prev ?? {});
+      }
+    },
+    [date]
+  );
+  const loadNow = useRef(load);
+  loadNow.current = load;
 
   useEffect(() => {
     if (editorMode) void load();
@@ -153,18 +186,14 @@ export const MarkSheet: React.FC<Props> = ({
     // in a blank: someone marked late by mistake and then corrected to on time
     // would otherwise stay late in the register.
     const status: AttendanceStatus = arrival === "onTime" ? "present" : arrival;
-    const previous = marks?.[student.id];
     setMarks((prev) => ({ ...(prev ?? {}), [student.id]: status }));
     try {
       await markAttendance(student.id, date, status);
     } catch (e) {
-      setMarks((prev) => {
-        const next = { ...(prev ?? {}) };
-        if (previous) next[student.id] = previous;
-        else delete next[student.id];
-        return next;
-      });
-      setError(e instanceof Error ? e.message : String(e));
+      setError(`${student.name}'s attendance was not saved. ${friendlyError(e)}`);
+      // Show what the register really says. Putting the old mark back by hand
+      // could undo a later tap that did save.
+      void loadNow.current(true);
     }
   };
 
@@ -179,7 +208,11 @@ export const MarkSheet: React.FC<Props> = ({
     onUpdatePoints(student.id, date, category, on ? 0 : POINT_VALUES[category]);
   };
 
-  const unmarked = roster.filter((s) => arrivalOf(s) === null);
+  // A one-to-one student has their own class time. "The rest are absent" is
+  // about the centre, and must not include them unless theirs is the open list.
+  const unmarked = roster.filter(
+    (s) => arrivalOf(s) === null && (s.branch !== "Personal" || filter === "Personal")
+  );
 
   const markRestAbsent = async () => {
     const ids = unmarked.map((s) => s.id);
@@ -191,14 +224,11 @@ export const MarkSheet: React.FC<Props> = ({
     setError(null);
     try {
       await markAttendanceBulk(ids, date, "absent");
-      setMarks((prev) => {
-        const next = { ...(prev ?? {}) };
-        for (const id of ids) next[id] = "absent";
-        return next;
-      });
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(`Not saved. ${friendlyError(e)}`);
     } finally {
+      // Read back rather than assumed: a mark made on another phone stays.
+      await loadNow.current(true);
       setBusy(false);
     }
   };
@@ -267,21 +297,21 @@ export const MarkSheet: React.FC<Props> = ({
           <input
             type="date"
             value={date}
-            onChange={(e) => e.target.value && setDate(e.target.value)}
+            onChange={(e) => e.target.value && setPickedDate(e.target.value === today ? null : e.target.value)}
             className="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
           />
         </div>
 
         <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200/60 select-none">
-          {FILTERS.map((f) => (
+          {filters.map((f) => (
             <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`flex-1 px-3 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer ${
-                filter === f ? "bg-indigo-600 text-white shadow-sm" : "text-slate-500"
+              key={f.id}
+              onClick={() => setFilter(f.id)}
+              className={`flex-auto min-w-0 truncate px-1 sm:px-3 py-2 rounded-xl text-[10px] sm:text-[11px] font-black uppercase sm:tracking-wider transition-all cursor-pointer ${
+                filter === f.id ? "bg-indigo-600 text-white shadow-sm" : "text-slate-500"
               }`}
             >
-              {f === "All" ? "Both" : f}
+              {f.label}
             </button>
           ))}
         </div>
@@ -407,8 +437,11 @@ export const MarkSheet: React.FC<Props> = ({
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs font-bold text-red-700">
-          {error}
+        <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs font-bold text-red-700 flex items-center justify-between gap-3">
+          <span>{error}</span>
+          <button onClick={() => void load()} className="shrink-0 underline underline-offset-2 cursor-pointer">
+            Reload
+          </button>
         </div>
       )}
 
@@ -433,7 +466,7 @@ export const MarkSheet: React.FC<Props> = ({
               return (
                 <div key={student.id} className="flex items-center gap-2 py-2 px-1.5">
                   <button
-                    onClick={() => onOpenStudent(student)}
+                    onClick={() => onOpenStudent(student, date)}
                     className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
                   >
                     <StudentAvatar presetId={student.avatarId} size="xs" className="shrink-0" />
@@ -506,7 +539,7 @@ export const MarkSheet: React.FC<Props> = ({
 
           {/* Only once the register has been started, so an untouched day is
               never one stray tap from eighteen absences. */}
-          {unmarked.length > 0 && unmarked.length < roster.length && (
+          {registerRead && unmarked.length > 0 && unmarked.length < roster.length && (
             <button
               onClick={() => void markRestAbsent()}
               disabled={busy}

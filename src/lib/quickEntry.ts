@@ -66,8 +66,15 @@ const ITEM_WORDS: Record<string, Item[]> = {
   absent: ["absent"],
 };
 
-/** The item that follows one of these was *not* done. */
-const NEGATIONS = new Set(["not", "no", "didnt", "didn", "hasnt", "without", "except", "nahi", "nahin"]);
+/** What follows one of these was *not* done: "did not do homework". */
+const NEGATIONS = new Set(["not", "no", "didnt", "didn", "hasnt", "without", "except"]);
+
+/** Hindi says it afterwards: "homework nahi kiya". What came just before one of
+ *  these was not done. */
+const HINDI_NEGATIONS = new Set(["nahi", "nahin", "nahee", "nhi", "nai"]);
+
+/** Ties two items into one: "homework and quiz", "homework aur quiz". */
+const JOINERS = new Set(["and", "or", "nor", "aur", "ya"]);
 
 /** Words a sentence needs and a mark does not. English, plus the Hindi that
  *  turns up when the two are mixed. */
@@ -195,6 +202,10 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
 
     let group: Group = { names: [], items: new Set() };
     let negated = false;
+    // The items said together, up to now ("homework aur quiz"), and what kind
+    // of word the last one was. A "nahi" refuses all of them.
+    let together: Item[] = [];
+    let previous: "item" | "joiner" | "other" = "other";
     // Items can come first ("homework: Shourya, Utsav") or last; only an item
     // said *after* a name means the next name is somebody new.
     let itemSinceName = false;
@@ -215,17 +226,42 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
 
       if (NEGATIONS.has(lower)) {
         negated = true;
+        previous = "other";
+        continue;
+      }
+
+      if (HINDI_NEGATIONS.has(lower)) {
+        // With nothing said before it ("Utsav nahi aaya") there is nothing to
+        // take back. What comes next is a new thought and still counts.
+        for (const item of together) group.items.delete(item);
+        together = [];
+        previous = "other";
         continue;
       }
 
       const items = ITEM_WORDS[lower];
       if (items) {
-        if (!negated && !orphaned) for (const item of items) group.items.add(item);
+        if (previous === "other") together = [];
+        if (!negated && !orphaned) {
+          for (const item of items) {
+            // Only what this phrase added may be taken back by a later "nahi".
+            if (!group.items.has(item)) together.push(item);
+            group.items.add(item);
+          }
+        }
         if (group.names.length > 0) itemSinceName = true;
-        negated = false;
+        // "did not do homework and quiz" refuses both.
+        if (!JOINERS.has(words[i + 1]?.toLowerCase() ?? "")) negated = false;
+        previous = "item";
         continue;
       }
 
+      if (JOINERS.has(lower)) {
+        previous = previous === "item" ? "joiner" : "other";
+        continue;
+      }
+
+      previous = "other";
       if (FILLER.has(lower)) continue;
 
       // A name split in two by dictation ("Alan Krit") matches better joined.
@@ -235,7 +271,9 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
         next !== undefined &&
         !ITEM_WORDS[next.toLowerCase()] &&
         !FILLER.has(next.toLowerCase()) &&
-        !NEGATIONS.has(next.toLowerCase());
+        !JOINERS.has(next.toLowerCase()) &&
+        !NEGATIONS.has(next.toLowerCase()) &&
+        !HINDI_NEGATIONS.has(next.toLowerCase());
       if (!(match.kind === "match" && match.score === 1) && nextIsName) {
         const joined = matchName(word + next, students);
         if (joined.kind === "match" && joined.score > match.score) {
@@ -248,6 +286,7 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
         // A name after items starts the next person: "A homework, B quiz".
         if (itemSinceName) close();
         group.names.push({ student: match.student, heardAs: match.exact ? null : word });
+        together = [];
         negated = false;
         orphaned = false;
       } else if (match.kind === "ambiguous" || word.length >= 3) {

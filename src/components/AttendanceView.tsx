@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CalendarCheck,
   Check,
@@ -16,13 +16,15 @@ import {
 } from "lucide-react";
 
 import { AttendanceStatus, Branch, Student } from "../types";
+import { useIstClock } from "../lib/clock";
 import { fetchAttendance, markAttendance, markAttendanceBulk } from "../lib/hub";
-import { formatDateString, parseDateOnly } from "../lib/storage";
+import { friendlyError } from "../lib/retry";
+import { parseDateOnly } from "../lib/storage";
 import { StudentAvatar } from "./StudentAvatar";
 import { AttendanceHistory } from "./AttendanceHistory";
 import { SwipeDeck } from "./SwipeDeck";
 
-const BRANCHES: Branch[] = ["Mangla", "Sarkanda"];
+const CENTRES: Branch[] = ["Mangla", "Sarkanda"];
 
 /**
  * Whether dragging the card marks anybody.
@@ -64,7 +66,10 @@ interface Props {
 export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlockRequest }) => {
   const [branch, setBranch] = useState<Branch>("Mangla");
   const [mode, setMode] = useState<"today" | "history">("today");
-  const [date, setDate] = useState<string>(() => formatDateString(new Date()));
+  const { today } = useIstClock();
+  /** Null follows the calendar, so a register left open overnight moves on too. */
+  const [pickedDate, setPickedDate] = useState<string | null>(null);
+  const date = pickedDate ?? today;
   const [marks, setMarks] = useState<Record<string, AttendanceStatus> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,29 +84,50 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
     });
   };
 
+  // One-to-one students get a tab of their own, named after them. Their marks
+  // could be made on the Mark screen and then never seen or corrected here.
+  const branches = [...CENTRES, ...(students.some((s) => s.branch === "Personal") ? (["Personal"] as Branch[]) : [])];
+  const nameOf = (b: Branch) =>
+    b === "Personal" ? students.filter((s) => s.branch === b).map((s) => s.name).join(", ") : b;
+
   const roster = useMemo(
     () => students.filter((s) => s.branch === branch),
     [students, branch]
   );
 
-  const load = useCallback(async () => {
-    setMarks(null);
-    setError(null);
-    try {
-      const rows = await fetchAttendance(date, date);
-      const next: Record<string, AttendanceStatus> = {};
-      for (const r of rows) next[r.studentId] = r.status;
-      setMarks(next);
-      setUndoStack([]);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      setMarks({});
-    }
-  }, [date]);
+  /** Counts reads, so a slow answer about another date is ignored. */
+  const readCount = useRef(0);
+  const load = useCallback(
+    async (quiet = false) => {
+      const mine = ++readCount.current;
+      if (!quiet) {
+        setMarks(null);
+        setError(null);
+      }
+      try {
+        const rows = await fetchAttendance(date, date);
+        if (mine !== readCount.current) return;
+        const next: Record<string, AttendanceStatus> = {};
+        for (const r of rows) next[r.studentId] = r.status;
+        setMarks(next);
+        setUndoStack([]);
+      } catch (e) {
+        if (mine !== readCount.current) return;
+        // Nothing is shown in its place. An empty register looked as if nobody
+        // had been marked, and "Mark all present" then replaced real marks.
+        setError(`The register could not be read. ${friendlyError(e)}`);
+      }
+    },
+    [date]
+  );
+  const loadNow = useRef(load);
+  loadNow.current = load;
 
+  // Only once signed in: without a teacher's sign-in the server answers with an
+  // empty register and no error.
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (editorMode) void load();
+  }, [load, editorMode]);
 
   const pending = useMemo(
     () => (marks ? roster.filter((s) => !marks[s.id]) : []),
@@ -124,13 +150,9 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
     try {
       await markAttendance(student.id, date, status);
     } catch (e) {
-      setMarks((prev) => {
-        const next = { ...(prev ?? {}) };
-        delete next[student.id];
-        return next;
-      });
-      setUndoStack((prev) => prev.filter((id) => id !== student.id));
-      setError(e instanceof Error ? e.message : String(e));
+      setError(`${student.name} was not saved. ${friendlyError(e)}`);
+      // Show what the register really says, rather than guess.
+      void loadNow.current(true);
     }
   };
 
@@ -158,11 +180,11 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
     });
     try {
       await markAttendanceBulk(ids, date, "present");
-      setUndoStack([]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      void load();
+      setError(`Not saved. ${friendlyError(e)}`);
     } finally {
+      // Read back rather than assumed: a mark made on another phone stays.
+      await loadNow.current(true);
       setBusy(false);
     }
   };
@@ -213,7 +235,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
             <input
               type="date"
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={(e) => e.target.value && setPickedDate(e.target.value === today ? null : e.target.value)}
               className="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             />
           )}
@@ -234,7 +256,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
         </div>
 
         <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200/60 select-none">
-          {BRANCHES.map((b) => (
+          {branches.map((b) => (
             <button
               key={b}
               onClick={() => setBranch(b)}
@@ -242,7 +264,8 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
                 branch === b ? "bg-indigo-600 text-white shadow-sm" : "text-slate-500"
               }`}
             >
-              {b} ({students.filter((s) => s.branch === b).length})
+              {nameOf(b)}
+              {b !== "Personal" && ` (${students.filter((s) => s.branch === b).length})`}
             </button>
           ))}
         </div>
@@ -264,15 +287,18 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
         </div>
       </div>
 
-      {mode === "history" && <AttendanceHistory roster={roster} branch={branch} />}
+      {mode === "history" && <AttendanceHistory roster={roster} branch={nameOf(branch)} />}
 
       {mode === "today" && error && (
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs font-bold text-red-700">
-          {error}
+        <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs font-bold text-red-700 flex items-center justify-between gap-3">
+          <span>{error}</span>
+          <button onClick={() => void load()} className="shrink-0 underline underline-offset-2 cursor-pointer">
+            Try again
+          </button>
         </div>
       )}
 
-      {mode === "today" && !marks && (
+      {mode === "today" && !marks && !error && (
         <div className="flex justify-center py-12">
           <Loader2 className="w-6 h-6 text-indigo-400 animate-spin" />
         </div>
@@ -412,7 +438,7 @@ export const AttendanceView: React.FC<Props> = ({ students, editorMode, onUnlock
             <Check className="w-6 h-6" strokeWidth={3} />
           </div>
           <h3 className="font-black text-emerald-900 mt-2.5">
-            {branch} register done
+            {nameOf(branch)} register done
           </h3>
           <p className="text-xs font-bold text-emerald-700 mt-0.5">
             {present} present · {late} late · {absent} absent

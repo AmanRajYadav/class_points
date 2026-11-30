@@ -22,6 +22,37 @@ const anonKey = configured(import.meta.env.VITE_SUPABASE_ANON_KEY);
  */
 export const isSupabaseConfigured = Boolean(url && anonKey);
 
+/**
+ * Every request ends, one way or the other.
+ *
+ * A phone that slept, or moved from wifi to mobile data, can leave a request
+ * that never fails and never answers. The save queue sends one change at a
+ * time, so a single one of those used to stop every later save until the app
+ * was closed. Uploads and the AI check get longer, because they are slow when
+ * they are working.
+ */
+const timeLimit = (url: string): number => {
+  if (url.includes("/storage/v1/object/") || url.includes("/storage/v1/upload/")) return 120_000;
+  if (url.includes("/functions/v1/check-")) return 170_000;
+  return 20_000;
+};
+
+const fetchWithTimeLimit: typeof fetch = (input, init) => {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  const controller = new AbortController();
+  const outer = init?.signal;
+  if (outer?.aborted) controller.abort(outer.reason);
+  else outer?.addEventListener("abort", () => controller.abort(outer.reason), { once: true });
+
+  // Not cleared when the headers arrive: the body can stall too. Once the
+  // answer has been read in full, aborting does nothing.
+  setTimeout(() => controller.abort(), timeLimit(url));
+  return fetch(input, { ...init, signal: controller.signal });
+};
+
+/** Where Supabase keeps this device's sign-in. */
+export const AUTH_STORAGE_KEY = "classpoints-auth";
+
 export const supabase: SupabaseClient = createClient(
   url ?? "https://placeholder.supabase.co",
   anonKey ?? "placeholder",
@@ -30,8 +61,9 @@ export const supabase: SupabaseClient = createClient(
       // The teacher signs in once per device and stays signed in.
       persistSession: true,
       autoRefreshToken: true,
-      storageKey: "classpoints-auth",
+      storageKey: AUTH_STORAGE_KEY,
     },
+    global: { fetch: fetchWithTimeLimit },
     realtime: { params: { eventsPerSecond: 5 } },
   }
 );

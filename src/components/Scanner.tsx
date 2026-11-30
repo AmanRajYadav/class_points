@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Crop, Images, Loader2, RotateCw, Trash2, X } from "lucide-react";
+import { holdReload } from "../lib/busy";
 import {
   FULL,
   Filter,
@@ -12,9 +13,14 @@ import {
   canvasToBlob,
   detectPage,
   isFull,
+  release,
   renderPage,
+  renderPageUrl,
   rotate,
 } from "../lib/scan";
+import { DraftPage, clearDraft, deletePage, loadDraft, savePage } from "../lib/scanDraft";
+import { friendlyError, wait } from "../lib/retry";
+import { isImage } from "../lib/upload";
 
 /**
  * The homework scanner: a camera that stays open, one tap per page.
@@ -33,22 +39,28 @@ import {
  * If the browser will not give a live camera (permission refused, an old
  * phone), the same screen works with the phone's own camera, one photo at a
  * time, and with photos from the gallery. Pages still collect in the strip.
+ *
+ *  - A call, a locked screen or another app takes the camera away. It starts
+ *    again by itself; it used to stay black, and every photo after that was too.
+ *  - Nothing fails silently. Every problem is said on the screen.
+ *  - With `draftKey`, pages are kept on the phone until they have been sent.
  */
 
-interface Page extends PageSettings {
-  id: string;
-  /** The camera frame, kept as a JPEG so twenty pages stay small in memory. */
-  source: Blob;
-  thumb: string;
-}
+/** `source` is the camera frame, kept as a JPEG so twenty pages stay small in memory. */
+type Page = DraftPage;
 
 interface Props {
   open: boolean;
   title: string;
   /** Up to this many pages. */
   max?: number;
+  /** Keeps unsent pages on this phone under this name, and brings them back. */
+  draftKey?: string;
+  /** What is happening while the pages are being sent. */
+  progress?: string;
   onClose: () => void;
-  onDone: (files: File[]) => void | Promise<void>;
+  /** Answers true once the pages are safe. The scanner then closes itself. */
+  onDone: (files: File[]) => boolean | Promise<boolean>;
 }
 
 const SOURCE_SIDE = 2000;
@@ -68,12 +80,36 @@ const FILTERS: { id: Filter; label: string }[] = [
 const SAFE_TOP: React.CSSProperties = { paddingTop: "env(safe-area-inset-top, 0px)" };
 const SAFE_BOTTOM: React.CSSProperties = { paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)" };
 
-let counter = 0;
-const newId = () => `p${Date.now()}_${counter++}`;
+/** How long to wait for a live camera before offering the phone's own. */
+const CAMERA_WAIT_MS = 8000;
 
-async function thumbOf(source: Blob, settings: PageSettings): Promise<string> {
-  const c = await renderPage(source, settings, 360);
-  return c.toDataURL("image/jpeg", 0.7);
+let lastOrder = 0;
+/** Grows with every page, so pages stay in the order they were taken even if
+ *  a later one is ready sooner. Fits after pages saved on an earlier visit. */
+const nextOrder = () => (lastOrder = Math.max(lastOrder + 1, Date.now()));
+
+const thumbOf = (source: Blob, settings: PageSettings): Promise<string> =>
+  renderPageUrl(source, settings, 360, 0.7);
+
+/** The sharpest rear camera the phone will give. Some phones refuse the large
+ *  size outright instead of offering a smaller one, so then ask for less. */
+async function openCamera(): Promise<MediaStream> {
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error("no camera api");
+  const tries: MediaTrackConstraints[] = [
+    { facingMode: { ideal: "environment" }, width: { ideal: 2560 }, height: { ideal: 1440 } },
+    { facingMode: { ideal: "environment" } },
+  ];
+  let failure: unknown;
+  for (const video of tries) {
+    try {
+      return await navigator.mediaDevices.getUserMedia({ audio: false, video });
+    } catch (error) {
+      failure = error;
+      // Asking again after "no" changes nothing.
+      if (error instanceof DOMException && error.name === "NotAllowedError") break;
+    }
+  }
+  throw failure;
 }
 
 // ---------------------------------------------------------------------------
@@ -87,16 +123,24 @@ const CropView: React.FC<{
   const [url, setUrl] = useState("");
   const [quad, setQuad] = useState<Quad>(page.quad);
   const [auto, setAuto] = useState<Quad | null>(null);
+  const [failed, setFailed] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
 
   useEffect(() => {
     let alive = true;
     void (async () => {
-      const turned = rotate(await blobToCanvas(page.source, 1200), page.rotation);
-      if (!alive) return;
-      setUrl(turned.toDataURL("image/jpeg", 0.8));
-      setAuto(detectPage(turned));
+      try {
+        const base = await blobToCanvas(page.source, 1200);
+        const turned = rotate(base, page.rotation);
+        if (alive) {
+          setUrl(turned.toDataURL("image/jpeg", 0.8));
+          setAuto(detectPage(turned));
+        }
+        release(base, turned);
+      } catch (e) {
+        if (alive) setFailed(friendlyError(e));
+      }
     })();
     return () => {
       alive = false;
@@ -147,6 +191,8 @@ const CropView: React.FC<{
               />
             ))}
           </div>
+        ) : failed ? (
+          <p className="text-sm font-bold text-white/80 text-center">{failed}</p>
         ) : (
           <Loader2 className="w-7 h-7 text-white animate-spin" />
         )}
@@ -183,11 +229,15 @@ const PageView: React.FC<{
   useEffect(() => {
     let alive = true;
     setBusy(true);
-    void renderPage(page.source, page, 1100).then((c) => {
-      if (!alive) return;
-      setUrl(c.toDataURL("image/jpeg", 0.85));
-      setBusy(false);
-    });
+    renderPageUrl(page.source, page, 1100, 0.85)
+      // The small picture is already showing, so a failure here only means
+      // a less sharp preview.
+      .catch(() => null)
+      .then((next) => {
+        if (!alive) return;
+        if (next) setUrl(next);
+        setBusy(false);
+      });
     return () => {
       alive = false;
     };
@@ -255,85 +305,182 @@ const PageView: React.FC<{
 // ---------------------------------------------------------------------------
 // The scanner
 // ---------------------------------------------------------------------------
-export const Scanner: React.FC<Props> = ({ open, title, max = 20, onClose, onDone }) => {
+export const Scanner: React.FC<Props> = ({ open, title, max = 20, draftKey, progress, onClose, onDone }) => {
   const [pages, setPages] = useState<Page[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
   const [live, setLive] = useState<"starting" | "on" | "off">("starting");
   const [working, setWorking] = useState(0);
   const [finishing, setFinishing] = useState(false);
   const [flash, setFlash] = useState(false);
+  const [note, setNote] = useState("");
+  /** Adding one starts the camera again. */
+  const [cameraRun, setCameraRun] = useState(0);
 
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const nativeCamera = useRef<HTMLInputElement>(null);
   const gallery = useRef<HTMLInputElement>(null);
   const strip = useRef<HTMLDivElement>(null);
+  const noteTimer = useRef<number | null>(null);
+  /** Taps in a row that found the camera not ready. */
+  const misses = useRef(0);
+  /** Changes each time the scanner opens or closes, so a page still being
+   *  prepared when it closed cannot turn up in the next homework. */
+  const visit = useRef(0);
+
+  const say = useCallback((text: string) => {
+    setNote(text);
+    if (noteTimer.current) window.clearTimeout(noteTimer.current);
+    noteTimer.current = window.setTimeout(() => setNote(""), 5000);
+  }, []);
 
   const stopCamera = useCallback(() => {
     stream.current?.getTracks().forEach((t) => t.stop());
     stream.current = null;
   }, []);
+  const restartCamera = useCallback(() => setCameraRun((n) => n + 1), []);
+
+  // A fresh start each time it opens, plus whatever was left unsent last time.
+  useEffect(() => {
+    const mine = ++visit.current;
+    setPages([]);
+    setOpenId(null);
+    setFinishing(false);
+    setWorking(0);
+    setNote("");
+    if (!open || !draftKey) return;
+
+    void loadDraft(draftKey).then((saved) => {
+      if (mine !== visit.current || saved.length === 0) return;
+      setPages((list) => {
+        const have = new Set(list.map((p) => p.id));
+        return [...saved.filter((p) => !have.has(p.id)), ...list].sort((x, y) => x.order - y.order).slice(0, max);
+      });
+      say(`${saved.length} page${saved.length > 1 ? "s" : ""} you scanned earlier ${saved.length > 1 ? "are" : "is"} still here.`);
+    });
+  }, [open, draftKey, max, say]);
+
+  // The app must not reload itself to update while this is open.
+  useEffect(() => (open ? holdReload() : undefined), [open]);
 
   // The camera runs only while the scanner is open and no page is being edited.
   useEffect(() => {
-    if (!open) {
-      stopCamera();
-      setPages([]);
-      setOpenId(null);
-      setFinishing(false);
-      setWorking(0);
-      return;
-    }
-    if (openId) return;
+    if (!open || openId) return;
     let cancelled = false;
     setLive("starting");
+
+    // A few phones never answer at all. Offer the phone's own camera meanwhile;
+    // if the live one does arrive, it takes over.
+    const slow = window.setTimeout(() => {
+      if (!cancelled) setLive((now) => (now === "starting" ? "off" : now));
+    }, CAMERA_WAIT_MS);
+
     void (async () => {
       try {
-        if (!navigator.mediaDevices?.getUserMedia) throw new Error("no camera api");
-        const s = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: { facingMode: { ideal: "environment" }, width: { ideal: 2560 }, height: { ideal: 1440 } },
-        });
+        const s = await openCamera();
         if (cancelled) {
           s.getTracks().forEach((t) => t.stop());
           return;
         }
         stream.current = s;
+        // Another app took the camera, or the phone closed it.
+        s.getVideoTracks()[0]?.addEventListener("ended", () => {
+          if (!cancelled && document.visibilityState === "visible") restartCamera();
+        });
         if (video.current) {
           video.current.srcObject = s;
-          await video.current.play().catch(() => undefined);
+          // On some iPhones this promise never settles although the picture is
+          // running, which left the scanner loading for ever.
+          await Promise.race([video.current.play().catch(() => undefined), wait(2500)]);
         }
-        setLive("on");
+        if (!cancelled) setLive("on");
       } catch {
         if (!cancelled) setLive("off");
+      } finally {
+        window.clearTimeout(slow);
       }
     })();
     return () => {
       cancelled = true;
+      window.clearTimeout(slow);
       stopCamera();
     };
-  }, [open, openId, stopCamera]);
+  }, [open, openId, cameraRun, stopCamera, restartCamera]);
 
-  // Stop the camera if the app goes to the background; a phone keeps the lamp on otherwise.
-  useEffect(() => stopCamera, [stopCamera]);
+  // Let the camera go in the background (the phone takes it anyway, and leaves
+  // a black picture behind) and start it again on return.
+  useEffect(() => {
+    if (!open) return;
+    const onChange = () => {
+      if (document.visibilityState === "hidden") stopCamera();
+      else restartCamera();
+    };
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, [open, stopCamera, restartCamera]);
 
-  const addSource = useCallback(async (canvas: HTMLCanvasElement) => {
-    setWorking((n) => n + 1);
-    try {
-      const source = await canvasToBlob(canvas, 0.9);
-      // Kept exactly as taken. Crop, rotate and brighten are there if he opens the page.
-      const settings: PageSettings = { rotation: 0, quad: FULL, filter: "original" };
-      const thumb = await thumbOf(source, settings);
-      setPages((list) => (list.length >= max ? list : [...list, { id: newId(), source, thumb, ...settings }]));
-      window.setTimeout(() => strip.current?.scrollTo({ left: strip.current.scrollWidth, behavior: "smooth" }), 60);
-    } finally {
-      setWorking((n) => n - 1);
-    }
-  }, [max]);
+  useEffect(
+    () => () => {
+      stopCamera();
+      if (noteTimer.current) window.clearTimeout(noteTimer.current);
+    },
+    [stopCamera]
+  );
+
+  /** Adds one picture as a page. The canvas is used up. */
+  const addSource = useCallback(
+    async (canvas: HTMLCanvasElement) => {
+      const mine = visit.current;
+      const order = nextOrder();
+      setWorking((n) => n + 1);
+      try {
+        const source = await canvasToBlob(canvas, 0.9);
+        release(canvas);
+        // Kept exactly as taken. Crop, rotate and brighten are there if he opens the page.
+        const settings: PageSettings = { rotation: 0, quad: FULL, filter: "original" };
+        const thumb = await thumbOf(source, settings);
+        if (mine !== visit.current) return;
+
+        const page: Page = { id: `p${order}`, order, source, thumb, ...settings };
+        setPages((list) => (list.length >= max ? list : [...list, page].sort((x, y) => x.order - y.order)));
+        if (draftKey) void savePage(draftKey, page);
+        window.setTimeout(() => strip.current?.scrollTo({ left: strip.current.scrollWidth, behavior: "smooth" }), 60);
+      } catch (e) {
+        release(canvas);
+        if (mine === visit.current) say(`That page was not saved. ${friendlyError(e)}`);
+      } finally {
+        if (mine === visit.current) setWorking((n) => n - 1);
+      }
+    },
+    [max, draftKey, say]
+  );
 
   const shoot = () => {
     const v = video.current;
-    if (!v || !v.videoWidth || pages.length + working >= max) return;
+    if (!v || pages.length + working >= max) return;
+
+    // A camera that has been taken away still shows its last picture, or black.
+    // `muted` also means that, but a few phones report it for a working camera,
+    // so it is believed once and no more.
+    const track = stream.current?.getVideoTracks()[0];
+    const gone = !track || track.readyState !== "live" || (track.muted && misses.current === 0);
+    if (gone || v.paused || !v.videoWidth) {
+      misses.current += 1;
+      if (misses.current >= 3) {
+        misses.current = 0;
+        stopCamera();
+        setLive("off");
+      } else if (gone) {
+        say("The camera had stopped. It is starting again, then tap once more.");
+        restartCamera();
+      } else {
+        void v.play().catch(() => undefined);
+        say("The camera is still starting. Tap again in a second.");
+      }
+      return;
+    }
+    if (!track.muted) misses.current = 0;
+
     // The preview fills its box and hides what does not fit, so keep only the
     // part that was on screen: what the student saw is what is scanned.
     const vw = v.videoWidth;
@@ -348,7 +495,11 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, onClose, onDon
     frame.width = Math.max(1, Math.round(sw * fit));
     frame.height = Math.max(1, Math.round(sh * fit));
     const g = frame.getContext("2d");
-    if (!g) return;
+    if (!g) {
+      release(frame);
+      say("This phone is low on memory. Close other apps and try again.");
+      return;
+    }
     g.imageSmoothingQuality = "high";
     g.drawImage(v, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, frame.width, frame.height);
     setFlash(true);
@@ -357,27 +508,47 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, onClose, onDon
     void addSource(frame);
   };
 
-  const addFiles = async (files: File[]) => {
-    for (const file of files) {
-      if (!file.type.startsWith("image/")) continue;
+  const addFiles = async (input: HTMLInputElement) => {
+    const files = Array.from(input.files ?? []);
+    // Cleared at once, so choosing the same photo again still counts.
+    input.value = "";
+
+    const room = max - pages.length - working;
+    const photos = files.filter(isImage);
+    let unreadable = files.length - photos.length;
+    for (const file of photos.slice(0, room)) {
       try {
         await addSource(await blobToCanvas(file, SOURCE_SIDE));
       } catch {
-        /* a file the browser cannot read is skipped */
+        unreadable += 1;
       }
     }
-    if (nativeCamera.current) nativeCamera.current.value = "";
-    if (gallery.current) gallery.current.value = "";
+    if (unreadable > 0) {
+      say(`${unreadable} file${unreadable > 1 ? "s" : ""} could not be opened as a photo. Scan ${unreadable > 1 ? "those pages" : "that page"} with the camera.`);
+    } else if (photos.length > room) {
+      say(`Only ${max} pages fit. The last ${photos.length - room} were left out.`);
+    }
   };
 
   const change = (id: string, patch: Partial<PageSettings>) => {
-    setPages((list) => list.map((p) => (p.id === id ? { ...p, ...patch } : p)));
     const page = pages.find((p) => p.id === id);
     if (!page) return;
     const next = { ...page, ...patch };
-    void thumbOf(next.source, next).then((thumb) =>
-      setPages((list) => list.map((p) => (p.id === id ? { ...p, thumb } : p)))
-    );
+    setPages((list) => list.map((p) => (p.id === id ? { ...p, ...patch } : p)));
+    void thumbOf(next.source, next)
+      // Keep the old small picture; the page itself has the change.
+      .catch(() => next.thumb)
+      .then((thumb) => {
+        // A quicker, later change may already be showing.
+        setPages((list) =>
+          list.map((p) =>
+            p.id === id && p.rotation === next.rotation && p.filter === next.filter && p.quad === next.quad
+              ? { ...p, thumb }
+              : p
+          )
+        );
+        if (draftKey) void savePage(draftKey, { ...next, thumb });
+      });
   };
 
   const remove = (id: string) => {
@@ -386,27 +557,39 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, onClose, onDon
     if (!window.confirm(`Do you want to delete page ${index + 1}?`)) return;
     setPages((list) => list.filter((p) => p.id !== id));
     setOpenId((cur) => (cur === id ? null : cur));
+    if (draftKey) void deletePage(draftKey, id);
   };
 
   const close = () => {
     if (finishing) return;
     if (pages.length && !window.confirm(`Throw away ${pages.length} scanned page${pages.length > 1 ? "s" : ""}?`)) return;
+    if (draftKey) void clearDraft(draftKey);
     onClose();
   };
 
   const finish = async () => {
     if (!pages.length || working || finishing) return;
     setFinishing(true);
+    const mine = visit.current;
     try {
       const files: File[] = [];
       for (let i = 0; i < pages.length; i++) {
         const c = await renderPage(pages[i].source, pages[i], SEND_SIDE);
-        const blob = await canvasToBlob(c, 0.72);
-        files.push(new File([blob], `scan_${String(i + 1).padStart(2, "0")}.jpg`, { type: "image/jpeg" }));
+        try {
+          const blob = await canvasToBlob(c, 0.72);
+          files.push(new File([blob], `scan_${String(i + 1).padStart(2, "0")}.jpg`, { type: "image/jpeg" }));
+        } finally {
+          release(c);
+        }
       }
-      await onDone(files);
+      if (!(await onDone(files))) return;
+      // Before closing, or opening it again at once would bring the sent pages back.
+      if (draftKey) await clearDraft(draftKey);
+      onClose();
+    } catch (e) {
+      window.alert(`The pages are not sent yet. ${friendlyError(e)}`);
     } finally {
-      setFinishing(false);
+      if (mine === visit.current) setFinishing(false);
     }
   };
 
@@ -422,8 +605,8 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, onClose, onDon
   // somewhere down the page, out of sight.
   return createPortal(
     <div className="fixed inset-0 z-[70] bg-black text-white flex flex-col" style={SAFE_TOP} role="dialog" aria-label="Scan homework">
-      <input ref={nativeCamera} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => void addFiles(Array.from(e.target.files ?? []))} />
-      <input ref={gallery} type="file" accept="image/*" multiple className="hidden" onChange={(e) => void addFiles(Array.from(e.target.files ?? []))} />
+      <input ref={nativeCamera} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => void addFiles(e.target)} />
+      <input ref={gallery} type="file" accept="image/*" multiple className="hidden" onChange={(e) => void addFiles(e.target)} />
 
       {/* Top bar: only close and the name. Done is at the bottom, under the thumb. */}
       <div className="flex items-center gap-2 px-3 py-2">
@@ -449,7 +632,15 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, onClose, onDon
             <button onClick={() => nativeCamera.current?.click()} disabled={full} className="text-sm font-black px-5 py-3 rounded-2xl bg-white text-slate-900 cursor-pointer">
               Take a photo
             </button>
+            <button onClick={restartCamera} className="text-xs font-bold px-4 py-2 rounded-xl text-white/70 underline underline-offset-2 cursor-pointer">
+              Try the camera again
+            </button>
           </div>
+        )}
+        {note && (
+          <p role="status" className="absolute bottom-3 inset-x-3 mx-auto max-w-sm text-center text-[13px] font-bold bg-amber-400 text-slate-900 px-4 py-2.5 rounded-2xl shadow-lg">
+            {note}
+          </p>
         )}
         {flash && <div className="absolute inset-0 bg-white/80 pointer-events-none" />}
         {live === "on" && (
@@ -523,6 +714,16 @@ export const Scanner: React.FC<Props> = ({ open, title, max = 20, onClose, onDon
           onChange={(patch) => change(openPage.id, patch)}
           onDelete={() => remove(openPage.id)}
         />
+      )}
+
+      {/* Over everything: on slow internet this takes a while, and with only a
+          small spinner it looked as if the app had stopped. */}
+      {finishing && (
+        <div className="absolute inset-0 z-10 bg-black/85 flex flex-col items-center justify-center text-center gap-4 px-8" role="status">
+          <Loader2 className="w-10 h-10 animate-spin" />
+          <p className="text-lg font-black">{progress || "Getting the pages ready…"}</p>
+          <p className="text-xs font-semibold text-white/60">Keep this screen open until it is done.</p>
+        </div>
       )}
     </div>,
     document.body

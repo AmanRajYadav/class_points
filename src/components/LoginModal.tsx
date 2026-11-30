@@ -61,12 +61,12 @@ export const LoginModal: React.FC<Props> = ({ isOpen, onClose }) => {
       setError("Shivansh, type your password too.");
       return;
     }
-    const message = byName ? await signInByName(identifier) : await signIn(identifier, password);
+    const failure = byName ? await signInByName(identifier) : await signIn(identifier, password);
     setBusy(false);
 
-    if (message) {
-      setError(message);
-      setWaitFor(noteFailedLogin());
+    if (failure) {
+      setError(failure.message);
+      if (failure.wrong) setWaitFor(noteFailedLogin());
       if (navigator.vibrate) navigator.vibrate(100);
       return;
     }

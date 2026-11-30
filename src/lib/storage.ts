@@ -137,11 +137,12 @@ export const POINT_VALUES = { onTime: 50, homework: 100, quiz: 50 } as const;
 export type PointCategory = keyof typeof POINT_VALUES;
 
 /**
- * Every fifth homework in a row earns a bonus. The database awards it (see
- * supabase/15_homework_streak.sql, which holds the same three numbers); the
- * app only counts the run so it can show how close someone is.
+ * Every third homework in a row earns a bonus. The database awards it (see
+ * supabase/17_homework_same_day_and_streak.sql, which holds the same three
+ * numbers, and not 15, which was never used); the app only counts the run so
+ * it can show how close someone is.
  */
-export const HOMEWORK_STREAK = { days: 5, bonus: 100, since: "2026-10-04" } as const;
+export const HOMEWORK_STREAK = { days: 3, bonus: 200, since: "2026-11-19" } as const;
 
 /** Everything a day is worth, streak bonus included. */
 export const dayTotal = (p: DailyPoint): number =>

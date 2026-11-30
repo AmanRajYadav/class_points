@@ -2,7 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Camera, Check, Clock, FileText, Loader2, ScanLine, Sparkles, Upload, X } from "lucide-react";
+import { holdReload } from "../lib/busy";
+import { istDate, useIstClock } from "../lib/clock";
+import { subscribeToTables } from "../lib/db";
+import { callRpc, friendlyError } from "../lib/retry";
+import { countPages } from "../lib/scanDraft";
+import { HOMEWORK_STREAK, POINT_VALUES } from "../lib/storage";
 import { supabase } from "../lib/supabase";
+import { uploadFiles } from "../lib/upload";
 import { DailyPoint, Student } from "../types";
 import { HomeworkWall } from "./HomeworkWall";
 import { Scanner } from "./Scanner";
@@ -55,17 +62,12 @@ interface Props {
   studentId: string | null;
   canTeach: boolean;
   onUnlockRequest: () => void;
+  /** Points may have changed: refresh the board. */
+  onChanged: () => void;
 }
 
 const BUCKET = "homework";
-const MAX_SIDE = 1500;
-const MAX_PDF_BYTES = 8 * 1024 * 1024;
-
-/** Today's date in India, whatever the phone's own clock zone says. */
-const istDate = (offsetDays = 0): string =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date(Date.now() + offsetDays * 86400000));
-const istHour = (): number =>
-  Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false }).format(new Date()));
+const MAX_PAGES = 20;
 
 /** The homework files write a fraction as {a|b}. */
 const plain = (q: string): string => q.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "($1)/($2)");
@@ -84,47 +86,31 @@ const aiLine = (ai: Submission["ai"]): string => {
   return ai.needs_review ? "Needs a look" : "Pages look fine";
 };
 
-/**
- * Makes a file ready to store. Pages from the scanner are already sized and
- * cleaned, so they pass through. A gallery photo is shrunk; a PDF is kept.
- */
-async function prepare(file: File): Promise<{ blob: Blob; ext: string; type: string }> {
-  if (file.type === "application/pdf") {
-    if (file.size > MAX_PDF_BYTES) throw new Error("This PDF is bigger than 8 MB. Scan the pages instead.");
-    return { blob: file, ext: "pdf", type: "application/pdf" };
-  }
-  if (!file.type.startsWith("image/")) throw new Error("Use photos or a PDF.");
-  if (file.name.startsWith("scan_")) return { blob: file, ext: "jpg", type: "image/jpeg" };
-  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.7));
-  if (!blob) throw new Error("Could not read one of the photos.");
-  return { blob, ext: "jpg", type: "image/jpeg" };
-}
-
 /** Puts the files in the student's folder for that date and returns their paths. */
-async function uploadPages(
+const uploadPages = (
   studentId: string,
   hwDate: string,
   files: File[],
   onStep: (text: string) => void
-): Promise<string[]> {
-  const paths: string[] = [];
-  const stamp = Date.now();
-  for (let i = 0; i < files.length; i++) {
-    onStep(`Sending page ${i + 1} of ${files.length}…`);
-    const { blob, ext, type } = await prepare(files[i]);
-    const path = `${studentId}/${hwDate}/${stamp}_${String(i + 1).padStart(2, "0")}.${ext}`;
-    const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: type });
-    if (error) throw new Error(error.message);
-    paths.push(path);
-  }
-  return paths;
+): Promise<string[]> =>
+  uploadFiles(files, {
+    bucket: BUCKET,
+    folder: `${studentId}/${hwDate}`,
+    maxPdfMb: 8,
+    maxSide: 1500,
+    quality: 0.7,
+    onStep,
+  });
+
+/** The phone must not reload the app while its file chooser is open. Lets go
+ *  after ten minutes in case the chooser closed without saying so. */
+function holdWhileChoosing(input: HTMLInputElement | null) {
+  if (!input) return;
+  const letGo = holdReload();
+  window.setTimeout(letGo, 10 * 60 * 1000);
+  input.addEventListener("change", () => window.setTimeout(letGo, 1000), { once: true });
+  input.addEventListener("cancel", letGo, { once: true });
+  input.click();
 }
 
 const STATUS_STYLE: Record<Status, string> = {
@@ -214,80 +200,161 @@ function openFiles(paths: string[]) {
 // ---------------------------------------------------------------------------
 // Student
 // ---------------------------------------------------------------------------
-const StudentSide: React.FC<{ studentId: string }> = ({ studentId }) => {
-  const today = istDate();
-  const yesterday = istDate(-1);
-  // Before 4 pm, yesterday's homework is still on time and is what most are sending.
-  const stillOpen = istHour() < 16;
-  const [hwDate, setHwDate] = useState(stillOpen ? yesterday : today);
-  const [task, setTask] = useState<{ title: string; questions: string[]; science?: string[] } | null>(null);
-  const [scanning, setScanning] = useState(false);
+interface Task {
+  title: string;
+  questions: string[];
+  science?: string[];
+}
+
+const StudentSide: React.FC<{ studentId: string; onChanged: () => void }> = ({ studentId, onChanged }) => {
+  const { today, yesterday, stillOpen } = useIstClock();
+  /** The day the student tapped. Forgotten once it is neither today nor yesterday. */
+  const [picked, setPicked] = useState<string | null>(null);
+  /** Questions by date. `null` means none were set; missing means not read yet. */
+  const [tasks, setTasks] = useState<Record<string, Task | null>>({});
+  /** The day being scanned. Fixed while the scanner is open, whatever the clock does. */
+  const [scanDate, setScanDate] = useState<string | null>(null);
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
-  const [mine, setMine] = useState<Submission[]>([]);
+  /** Null until read for the first time. */
+  const [mine, setMine] = useState<Submission[] | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  /** The day the file chooser was opened for. */
+  const choosingFor = useRef("");
+  const sending = useRef(false);
 
   const load = useCallback(async () => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("homework_submissions")
       .select("*")
       .eq("student_id", studentId)
       .gte("hw_date", istDate(-10))
       .order("hw_date", { ascending: false });
-    setMine((data as Submission[]) ?? []);
+    // A failed read must not look like "nothing sent yet".
+    if (!error) setMine((data as Submission[]) ?? []);
   }, [studentId]);
-  useEffect(() => void load(), [load]);
+
+  // Again whenever the day changes or the app comes back: Sir may have accepted
+  // or sent back a homework since, or put one in for this student.
+  useEffect(() => {
+    void load();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [load, today]);
+
+  // Sir sent these back and asked for them again. The server takes a homework
+  // for a week, but only today and yesterday could be chosen here, so there was
+  // no way to do what his message said.
+  const sentBack = (mine ?? [])
+    .filter((s) => s.status === "rejected" && s.hw_date < yesterday && s.hw_date >= istDate(-7))
+    .map((s) => s.hw_date);
+  const dates = [today, yesterday, ...sentBack].join();
 
   useEffect(() => {
-    setTask(null);
-    void supabase.rpc("my_homework", { p_hw_date: hwDate }).then(({ data }) => setTask(data ?? null));
-  }, [hwDate]);
+    let alive = true;
+    for (const date of dates.split(",")) {
+      void supabase.rpc("my_homework", { p_hw_date: date }).then(({ data, error }) => {
+        if (alive && !error) setTasks((old) => ({ ...old, [date]: (data as Task | null) ?? null }));
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [dates, studentId]);
 
-  const sent = mine.find((s) => s.hw_date === hwDate);
+  /** Sent, and not sent back by Sir. */
+  const isDone = (date: string) => (mine ?? []).some((s) => s.hw_date === date && s.status !== "rejected");
 
-  const send = async (files: File[]) => {
-    if (files.length === 0) return;
+  // Until 4 pm yesterday's homework still counts, and is what most are sending.
+  // Not if it has already gone, though: choosing it anyway made the next scan
+  // replace yesterday's pages with today's, and today's earned nothing. Nor if
+  // there was none yesterday and there is one today.
+  const noneYesterday = tasks[yesterday] === null && Boolean(tasks[today]);
+  const suggested = stillOpen && !isDone(yesterday) && !noneYesterday ? yesterday : today;
+  const hwDate = picked !== null && dates.split(",").includes(picked) ? picked : suggested;
+
+  /** Pages scanned for this day that never went. */
+  const [unsent, setUnsent] = useState(0);
+  useEffect(() => {
+    if (scanDate !== null) return;
+    let alive = true;
+    void countPages(`${studentId}/${hwDate}`).then((n) => alive && setUnsent(n));
+    return () => {
+      alive = false;
+    };
+  }, [studentId, hwDate, scanDate]);
+
+  const task = tasks[hwDate] ?? null;
+  const sent = mine?.find((s) => s.hw_date === hwDate);
+
+  /** Sending a second time replaces the first, which is easy to do by mistake
+   *  on the wrong day. */
+  const mayReplace = () =>
+    !isDone(hwDate) ||
+    window.confirm(
+      `You have already sent the homework of ${niceDate(hwDate)}.\n\nSend it again and replace those pages? If these pages are for another day, press Cancel and choose that day first.`
+    );
+
+  const send = async (files: File[], date: string): Promise<boolean> => {
+    if (files.length === 0 || sending.current) return false;
+    sending.current = true;
+    const letGo = holdReload();
     setMessage(null);
     try {
-      const paths = await uploadPages(studentId, hwDate, files, setBusy);
+      const paths = await uploadPages(studentId, date, files, setBusy);
       setBusy("Sending to Sir…");
-      const { data, error } = await supabase.rpc("submit_homework", { p_hw_date: hwDate, p_files: paths });
-      if (error) throw new Error(error.message);
-      const row = data as Submission;
+      const row = await callRpc<Submission>("submit_homework", { p_hw_date: date, p_files: paths });
       // First review by the AI. Not awaited: the point never waits for it.
       void supabase.functions.invoke("check-homework", { body: { submission_id: row.id } }).catch(() => undefined);
+      const received = `Homework of ${niceDate(date)} received (${files.length} ${files.length > 1 ? "pages" : "page"}).`;
       setMessage(
         row.status === "accepted"
-          ? { ok: true, text: `Homework received (${files.length} page${files.length > 1 ? "s" : ""}). Your point is added. 3 days in a row = +200.` }
-          : { ok: true, text: "Homework received, but it is late. A late homework gets no point unless Sir accepts it." }
+          ? {
+              ok: true,
+              text: `${received} +${POINT_VALUES.homework} points. ${HOMEWORK_STREAK.days} homeworks in a row = +${HOMEWORK_STREAK.bonus} more.`,
+            }
+          : {
+              ok: true,
+              text: `${received} It came after 4 pm of the next day, so it is late. A late homework gets points only if Sir accepts it.`,
+            }
       );
-      setScanning(false);
-      await load();
+      setPicked(null);
+      void load();
+      onChanged();
+      return true;
     } catch (e) {
-      const text = e instanceof Error ? e.message : "It did not go. Check the internet and send again.";
+      const text = friendlyError(e);
       setMessage({ ok: false, text });
       // The scanner covers the page, so say it there too; the scanned pages are kept.
-      if (scanning) window.alert(text);
+      if (scanDate) window.alert(`Not sent yet. ${text}`);
+      return false;
     } finally {
+      sending.current = false;
+      letGo();
       setBusy("");
-      if (input.current) input.current.value = "";
     }
   };
 
   return (
     <div className="space-y-4">
       <Scanner
-        open={scanning}
-        title={`Homework · ${niceDate(hwDate)}`}
-        onClose={() => setScanning(false)}
-        onDone={send}
+        open={scanDate !== null}
+        title={scanDate ? `Homework · ${niceDate(scanDate)}` : ""}
+        max={MAX_PAGES}
+        draftKey={scanDate ? `${studentId}/${scanDate}` : undefined}
+        progress={busy}
+        onClose={() => setScanDate(null)}
+        onDone={(files) => (scanDate ? send(files, scanDate) : false)}
       />
 
       <div className="bg-white rounded-3xl border border-slate-200/80 p-4 space-y-4">
         <div>
           <h2 className="text-xl font-black text-slate-900 leading-tight">Homework</h2>
           <p className="text-xs text-slate-400 font-semibold mt-0.5">
-            Scan your notebook pages and send. On time = by 4 pm the next day. 3 days in a row = +200.
+            Scan your notebook pages and send. On time = by 4 pm the next day. {HOMEWORK_STREAK.days} homeworks in a row = +{HOMEWORK_STREAK.bonus}.
           </p>
         </div>
 
@@ -295,7 +362,8 @@ const StudentSide: React.FC<{ studentId: string }> = ({ studentId }) => {
           {[today, yesterday].map((d) => (
             <button
               key={d}
-              onClick={() => setHwDate(d)}
+              onClick={() => setPicked(d)}
+              disabled={Boolean(busy)}
               className={`rounded-2xl border px-3 py-2.5 text-left cursor-pointer transition-colors ${
                 hwDate === d ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-white"
               }`}
@@ -303,6 +371,22 @@ const StudentSide: React.FC<{ studentId: string }> = ({ studentId }) => {
               <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
                 {d === today ? "Today's homework" : stillOpen ? "Yesterday's (till 4 pm)" : "Yesterday's (late)"}
               </p>
+              <p className="font-black text-slate-800 text-sm">
+                {niceDate(d)}
+                {isDone(d) && <span className="ml-1.5 text-emerald-600">✓ Sent</span>}
+              </p>
+            </button>
+          ))}
+          {sentBack.map((d) => (
+            <button
+              key={d}
+              onClick={() => setPicked(d)}
+              disabled={Boolean(busy)}
+              className={`col-span-2 rounded-2xl border px-3 py-2.5 text-left cursor-pointer transition-colors ${
+                hwDate === d ? "border-rose-400 bg-rose-50" : "border-rose-200 bg-white"
+              }`}
+            >
+              <p className="text-[10px] font-black uppercase tracking-wider text-rose-600">Sent back by Sir: send it again</p>
               <p className="font-black text-slate-800 text-sm">{niceDate(d)}</p>
             </button>
           ))}
@@ -349,13 +433,19 @@ const StudentSide: React.FC<{ studentId: string }> = ({ studentId }) => {
           </div>
         )}
 
+        {unsent > 0 && (
+          <p className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2.5">
+            {unsent} scanned page{unsent > 1 ? "s" : ""} of this day {unsent > 1 ? "are" : "is"} waiting and not sent yet. Tap the button below to finish.
+          </p>
+        )}
+
         <button
-          onClick={() => setScanning(true)}
+          onClick={() => mayReplace() && setScanDate(hwDate)}
           disabled={Boolean(busy)}
           className="w-full rounded-2xl bg-slate-900 text-white py-5 flex flex-col items-center gap-1 cursor-pointer active:scale-[0.99] transition-transform disabled:opacity-60"
         >
           {busy ? <Loader2 className="w-7 h-7 animate-spin" /> : <ScanLine className="w-7 h-7" />}
-          <span className="text-base font-black">{busy || "Scan homework"}</span>
+          <span className="text-base font-black">{busy || `Scan homework of ${niceDate(hwDate)}`}</span>
           {!busy && <span className="text-[11px] font-semibold text-slate-300">Camera opens · one tap for each page · then Done</span>}
         </button>
 
@@ -365,10 +455,23 @@ const StudentSide: React.FC<{ studentId: string }> = ({ studentId }) => {
           accept="image/*,application/pdf"
           multiple
           className="hidden"
-          onChange={(e) => void send(Array.from(e.target.files ?? []).slice(0, 20))}
+          onChange={(e) => {
+            const files = Array.from(e.target.files ?? []);
+            // Cleared at once, so choosing the same file again still counts.
+            e.target.value = "";
+            if (files.length > MAX_PAGES) {
+              setMessage({ ok: false, text: `At most ${MAX_PAGES} pages can be sent. You chose ${files.length}. Choose again, or put them in one PDF.` });
+            } else {
+              void send(files, choosingFor.current || hwDate);
+            }
+          }}
         />
         <button
-          onClick={() => input.current?.click()}
+          onClick={() => {
+            if (!mayReplace()) return;
+            choosingFor.current = hwDate;
+            holdWhileChoosing(input.current);
+          }}
           disabled={Boolean(busy)}
           className="w-full text-xs font-bold text-slate-400 underline underline-offset-2 cursor-pointer"
         >
@@ -382,7 +485,7 @@ const StudentSide: React.FC<{ studentId: string }> = ({ studentId }) => {
         )}
       </div>
 
-      {mine.length > 0 && (
+      {mine && mine.length > 0 && (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-4">
           <h3 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">Your last days</h3>
           <div className="divide-y divide-slate-100">
@@ -480,25 +583,38 @@ const HomeworkSets: React.FC<{ hwDate: string }> = ({ hwDate }) => {
   );
 };
 
-const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
-  const [hwDate, setHwDate] = useState(istDate());
+const StaffSide: React.FC<{ students: Student[]; onChanged: () => void }> = ({ students, onChanged }) => {
+  const { today } = useIstClock();
+  /** Null follows the calendar, so a screen left open overnight moves on too. */
+  const [pickedDate, setPickedDate] = useState<string | null>(null);
+  const hwDate = pickedDate ?? today;
   const [rows, setRows] = useState<Submission[]>([]);
   const [logins, setLogins] = useState<Set<string> | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
-  const [scanFor, setScanFor] = useState<Student | null>(null);
-  const [fileFor, setFileFor] = useState<Student | null>(null);
+  // With the date, which must not change between opening the scanner and sending.
+  const [scanFor, setScanFor] = useState<{ student: Student; date: string } | null>(null);
+  const [fileFor, setFileFor] = useState<{ student: Student; date: string } | null>(null);
   const [uploading, setUploading] = useState("");
   const [reading, setReading] = useState<{ student: Student; row: Submission } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
+  /** The date now on screen, so a slow answer about another one is dropped. */
+  const shownDate = useRef(hwDate);
+  shownDate.current = hwDate;
   const load = useCallback(async () => {
     setLoading(true);
-    const { data } = await supabase.from("homework_submissions").select("*").eq("hw_date", hwDate);
-    setRows((data as Submission[]) ?? []);
+    const { data, error } = await supabase.from("homework_submissions").select("*").eq("hw_date", hwDate);
+    if (shownDate.current !== hwDate) return;
+    // Keep what is there if it could not be read: an empty list would say that
+    // nobody has sent anything.
+    if (!error) setRows((data as Submission[]) ?? []);
     setLoading(false);
   }, [hwDate]);
-  useEffect(() => void load(), [load]);
+  useEffect(() => {
+    setRows([]);
+    void load();
+  }, [load]);
 
   // Who can sign in at all. A student without a login can never appear as
   // "sent" on their own, and that must not read as "did not do the homework".
@@ -513,36 +629,39 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
       });
   }, []);
 
-  useEffect(() => {
-    const channel = supabase
-      .channel("homework-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: "homework_submissions" }, () => void load())
-      .subscribe();
-    return () => void supabase.removeChannel(channel);
-  }, [load]);
+  // One connection for as long as the screen is open, whatever date is chosen.
+  const loadNow = useRef(load);
+  loadNow.current = load;
+  useEffect(() => subscribeToTables("homework-live", ["homework_submissions"], () => void loadNow.current()), []);
 
   const byStudent = useMemo(() => new Map(rows.map((r) => [r.student_id, r])), [rows]);
   const sentCount = rows.filter((r) => r.status !== "rejected").length;
 
   /** Homework that reached Sir on WhatsApp: he puts it in for the student. */
-  const uploadFor = async (student: Student, files: File[]) => {
-    if (files.length === 0) return;
+  const uploadFor = async (student: Student, date: string, files: File[]): Promise<boolean> => {
+    if (files.length === 0) return false;
+    const letGo = holdReload();
     try {
-      const paths = await uploadPages(student.id, hwDate, files, (text) => setUploading(`${student.name}: ${text}`));
-      const { data, error } = await supabase.rpc("submit_homework_for", { p_student_id: student.id, p_hw_date: hwDate, p_files: paths });
-      if (error) throw new Error(error.message);
+      const paths = await uploadPages(student.id, date, files, setUploading);
+      setUploading("Saving…");
+      const row = await callRpc<Submission>("submit_homework_for", {
+        p_student_id: student.id,
+        p_hw_date: date,
+        p_files: paths,
+      });
       void supabase.functions
-        .invoke("check-homework", { body: { submission_id: (data as Submission).id } })
+        .invoke("check-homework", { body: { submission_id: row.id } })
         .then(() => load())
         .catch(() => undefined);
-      setScanFor(null);
-      await load();
+      void load();
+      onChanged();
+      return true;
     } catch (e) {
-      window.alert(e instanceof Error ? e.message : "The upload did not go through.");
+      window.alert(`Not sent yet. ${friendlyError(e)}`);
+      return false;
     } finally {
+      letGo();
       setUploading("");
-      setFileFor(null);
-      if (fileInput.current) fileInput.current.value = "";
     }
   };
 
@@ -553,10 +672,15 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
       if (note === null) return;
     }
     setBusyId(row.id);
-    const { error } = await supabase.rpc("review_homework", { p_id: row.id, p_status: status, p_note: note });
-    setBusyId("");
-    if (error) window.alert(error.message);
-    else await load();
+    try {
+      await callRpc("review_homework", { p_id: row.id, p_status: status, p_note: note });
+      void load();
+      onChanged();
+    } catch (e) {
+      window.alert(friendlyError(e));
+    } finally {
+      setBusyId("");
+    }
   };
 
   // Run the AI reading again (Google is sometimes busy the first time).
@@ -575,9 +699,12 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
     <div className="space-y-4">
       <Scanner
         open={scanFor !== null}
-        title={scanFor ? `${scanFor.name} · ${niceDate(hwDate)}` : ""}
+        title={scanFor ? `${scanFor.student.name} · ${niceDate(scanFor.date)}` : ""}
+        max={MAX_PAGES}
+        draftKey={scanFor ? `${scanFor.student.id}/${scanFor.date}` : undefined}
+        progress={uploading}
         onClose={() => setScanFor(null)}
-        onDone={(files) => (scanFor ? uploadFor(scanFor, files) : undefined)}
+        onDone={(files) => (scanFor ? uploadFor(scanFor.student, scanFor.date, files) : false)}
       />
       <input
         ref={fileInput}
@@ -585,7 +712,12 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
         accept="image/*,application/pdf"
         multiple
         className="hidden"
-        onChange={(e) => fileFor && void uploadFor(fileFor, Array.from(e.target.files ?? []).slice(0, 20))}
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = "";
+          if (files.length > MAX_PAGES) window.alert(`At most ${MAX_PAGES} pages can be sent. You chose ${files.length}.`);
+          else if (fileFor) void uploadFor(fileFor.student, fileFor.date, files);
+        }}
       />
 
       <div className="bg-white rounded-3xl border border-slate-200/80 p-4 flex items-center justify-between gap-3 flex-wrap">
@@ -598,8 +730,8 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
         <input
           type="date"
           value={hwDate}
-          max={istDate()}
-          onChange={(e) => e.target.value && setHwDate(e.target.value)}
+          max={today}
+          onChange={(e) => e.target.value && setPickedDate(e.target.value === today ? null : e.target.value)}
           className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700"
         />
       </div>
@@ -659,7 +791,7 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
                         </>
                       )}
                       <button
-                        onClick={() => setScanFor(student)}
+                        onClick={() => setScanFor({ student, date: hwDate })}
                         disabled={Boolean(uploading)}
                         className="flex items-center gap-1.5 text-xs font-black px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 cursor-pointer"
                       >
@@ -667,8 +799,8 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
                       </button>
                       <button
                         onClick={() => {
-                          setFileFor(student);
-                          fileInput.current?.click();
+                          setFileFor({ student, date: hwDate });
+                          holdWhileChoosing(fileInput.current);
                         }}
                         disabled={Boolean(uploading)}
                         className="flex items-center gap-1.5 text-xs font-black px-3 py-2 rounded-xl border border-slate-200 text-slate-600 cursor-pointer"
@@ -736,12 +868,12 @@ const StaffSide: React.FC<{ students: Student[] }> = ({ students }) => {
   );
 };
 
-export const HomeworkView: React.FC<Props> = ({ students, points, studentId, canTeach, onUnlockRequest }) => (
+export const HomeworkView: React.FC<Props> = ({ students, points, studentId, canTeach, onUnlockRequest, onChanged }) => (
   <div className="space-y-4">
     {canTeach ? (
-      <StaffSide students={students} />
+      <StaffSide students={students} onChanged={onChanged} />
     ) : studentId ? (
-      <StudentSide studentId={studentId} />
+      <StudentSide key={studentId} studentId={studentId} onChanged={onChanged} />
     ) : (
       <div className="bg-white rounded-3xl border border-slate-200/80 p-6 text-center space-y-3">
         <h2 className="text-lg font-black text-slate-900">Sign in to send homework</h2>

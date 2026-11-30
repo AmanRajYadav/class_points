@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Session } from "@supabase/supabase-js";
-import { supabase } from "./supabase";
+import { FunctionsHttpError, isAuthRetryableFetchError, Session } from "@supabase/supabase-js";
+import { wait } from "./retry";
+import { AUTH_STORAGE_KEY, supabase } from "./supabase";
 
 /**
  * Accounts.
@@ -83,14 +84,23 @@ export interface Profile {
   createdAt: string;
 }
 
-async function loadProfile(userId: string): Promise<Profile | null> {
+/**
+ * Who this account is, or "unknown" when the question never got an answer.
+ *
+ * The two must not be confused. A lost request used to come back as "this
+ * account is nobody", and the app behaved as if the person had signed out: the
+ * teacher's buttons vanished mid-class, and a child halfway through scanning
+ * lost every page, because the homework screen was taken away underneath them.
+ */
+async function loadProfile(userId: string): Promise<Profile | null | "unknown"> {
   const { data, error } = await supabase
     .from("profiles")
     .select("id,username,student_id,role,created_at")
     .eq("id", userId)
     .maybeSingle();
 
-  if (error || !data) return null;
+  if (error) return "unknown";
+  if (!data) return null;
   return {
     id: data.id,
     username: data.username,
@@ -100,6 +110,47 @@ async function loadProfile(userId: string): Promise<Profile | null> {
   };
 }
 
+// The last profile read on this device, so a signed-in person is recognised at
+// once and without internet. It only decides which buttons are drawn; the
+// database checks the real role on every write.
+const PROFILE_KEY = "classpoints_profile_v1";
+
+const rememberProfile = (profile: Profile | null) => {
+  try {
+    if (profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    else localStorage.removeItem(PROFILE_KEY);
+  } catch {
+    /* private mode: it will simply be read again */
+  }
+};
+
+const rememberedProfile = (userId: string): Profile | null => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? "null") as Profile | null;
+    return saved && saved.id === userId && typeof saved.role === "string" ? saved : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * The account this device is signed in to, read straight from storage.
+ *
+ * Supabase reports "no session" when the hourly token has run out and the
+ * internet is too weak to renew it, although the sign-in is still there and
+ * starts working again by itself. Only a real sign-out clears the storage.
+ */
+const storedUserId = (): string | null => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) ?? "null");
+    return typeof saved?.user?.id === "string" ? saved.user.id : null;
+  } catch {
+    return null;
+  }
+};
+
+const PROFILE_RETRY_MS = [1000, 3000, 8000, 20000];
+
 export function useSession() {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -107,19 +158,65 @@ export function useSession() {
 
   useEffect(() => {
     let active = true;
+    let retryTimer: number | null = null;
+    /** Whose profile is on screen. */
+    let shownFor: string | null = null;
+    /** Counts sign-in changes, so a slow answer about an earlier one is ignored. */
+    let turn = 0;
 
-    const apply = async (next: Session | null) => {
-      if (!active) return;
-      setSession(next);
-      setProfile(next ? await loadProfile(next.user.id) : null);
-      if (active) setReady(true);
+    const read = async (userId: string, mine: number, attempt: number) => {
+      const found = await loadProfile(userId);
+      if (!active || mine !== turn) return;
+
+      if (found === "unknown") {
+        // Keep whatever is on screen, and ask again.
+        setReady(true);
+        const wait = PROFILE_RETRY_MS[Math.min(attempt, PROFILE_RETRY_MS.length - 1)];
+        retryTimer = window.setTimeout(() => void read(userId, mine, attempt + 1), wait);
+        return;
+      }
+      setProfile(found);
+      rememberProfile(found);
+      setReady(true);
     };
 
-    supabase.auth.getSession().then(({ data }) => void apply(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, next) => void apply(next));
+    const apply = (next: Session | null, signedOut: boolean) => {
+      if (!active) return;
+      const mine = ++turn;
+      if (retryTimer) window.clearTimeout(retryTimer);
+      retryTimer = null;
+      setSession(next);
+
+      const userId = next?.user.id ?? (signedOut ? null : storedUserId());
+      if (!userId) {
+        shownFor = null;
+        setProfile(null);
+        rememberProfile(null);
+        setReady(true);
+        return;
+      }
+
+      if (userId !== shownFor) {
+        shownFor = userId;
+        const known = rememberedProfile(userId);
+        setProfile(known);
+        if (known) setReady(true);
+      }
+      // Without a working session the profile cannot be read: every account
+      // may only read its own. Supabase announces it when the token is renewed.
+      if (next) void read(userId, mine, 0);
+      else setReady(true);
+    };
+
+    // Reports the current state straight away (INITIAL_SESSION), then every
+    // change. Deferred, because Supabase must not be called from inside it.
+    const { data: sub } = supabase.auth.onAuthStateChange((event, next) => {
+      window.setTimeout(() => apply(next, event === "SIGNED_OUT"), 0);
+    });
 
     return () => {
       active = false;
+      if (retryTimer) window.clearTimeout(retryTimer);
       sub.subscription.unsubscribe();
     };
   }, []);
@@ -150,6 +247,22 @@ export function useSession() {
 // ---------------------------------------------------------------------------
 // Signing in
 // ---------------------------------------------------------------------------
+
+export interface SignInFailure {
+  message: string;
+  /**
+   * The name or password really was wrong. Only these count towards the wait
+   * between tries. A dropped connection used to count too: a student on weak
+   * internet was told the name was wrong, and after a few tries was locked out
+   * for up to five minutes, sometimes just before 4 pm.
+   */
+  wrong: boolean;
+}
+
+const UNREACHABLE: SignInFailure = {
+  message: "The internet is weak or the server is busy. Your name may be right. Try again in a moment.",
+  wrong: false,
+};
 
 const friendly = (message: string): string => {
   const m = message.toLowerCase();
@@ -183,30 +296,40 @@ const friendly = (message: string): string => {
  * not right" forever, with no way to tell it apart from a genuinely wrong
  * password. Nothing is hardcoded now.
  */
-export async function signIn(identifier: string, password: string): Promise<string | null> {
+export async function signIn(identifier: string, password: string): Promise<SignInFailure | null> {
   const id = identifier.trim();
   const email = id.includes("@") ? id.toLowerCase() : await resolveUsername(id);
+  if (email === null) return UNREACHABLE;
 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  return error ? friendly(error.message) : null;
+  if (!error) return null;
+  // `unknown`, or the type guard leaves nothing for the lines below.
+  const cutOff = isAuthRetryableFetchError(error as unknown);
+  if (cutOff || (error.status ?? 0) >= 500) return UNREACHABLE;
+  return {
+    message: friendly(error.message),
+    wrong: error.message.toLowerCase().includes("invalid login credentials"),
+  };
 }
 
 /**
  * Username to internal address.
  *
- * Falls back to the students domain rather than failing, for two reasons: it is
- * where eleven of the thirteen accounts live, and a project that has not run
- * 11_username_login.sql yet still signs students in exactly as before.
+ * Falls back to the students domain for a name the database does not know: it
+ * is where most accounts live, and a project that has not run
+ * 11_username_login.sql yet still signs students in exactly as before. Answers
+ * null if the database could not be asked.
  */
-async function resolveUsername(username: string): Promise<string> {
-  try {
-    const { data, error } = await supabase.rpc("email_for_username", {
-      p_username: normaliseUsername(username),
-    });
-    if (!error && typeof data === "string" && data.includes("@")) return data.toLowerCase();
-  } catch {
-    /* offline, or the function is not installed — fall through */
-  }
+async function resolveUsername(username: string): Promise<string | null> {
+  const { data, error } = await supabase.rpc("email_for_username", {
+    p_username: normaliseUsername(username),
+  });
+  if (!error && typeof data === "string" && data.includes("@")) return data.toLowerCase();
+
+  // Not being able to ask is not the same as there being no such name. Guessing
+  // here told a teacher on weak internet that the password was wrong. PGRST202
+  // is a project where the function was never installed.
+  if (error && error.code !== "PGRST202") return null;
   return usernameToEmail(username);
 }
 
@@ -216,19 +339,46 @@ async function resolveUsername(username: string): Promise<string> {
  * name is a student still in the class and returns a one-time token; staff are
  * never served there and keep their passwords.
  */
-export async function signInByName(username: string): Promise<string | null> {
-  const { data, error } = await supabase.functions.invoke("student-login", {
-    body: { username: normaliseUsername(username) },
-  });
-  if (error || !data?.token_hash) {
-    return "No student login with this name. Check the spelling, or ask Sir.";
+export async function signInByName(username: string): Promise<SignInFailure | null> {
+  // Twice, with a new token each time: a token works once, so when the answer
+  // to the second step is lost, the first step has to be done again.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await wait(1200);
+
+    const { data, error } = await supabase.functions.invoke("student-login", {
+      body: { username: normaliseUsername(username) },
+    });
+    if (error instanceof FunctionsHttpError && error.context?.status === 404) {
+      return { message: "No student login with this name. Check the spelling, or ask Sir.", wrong: true };
+    }
+    if (error || !data?.token_hash) continue;
+
+    const { error: failed } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: "magiclink" });
+    if (!failed) return null;
   }
-  const { error: failed } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: "magiclink" });
-  return failed ? "Could not sign in. Please try once more." : null;
+  return UNREACHABLE;
 }
 
+/**
+ * Signs out this device only.
+ *
+ * Supabase's own default signs the account out everywhere, so locking the app
+ * on one phone also ended the session on the laptop, and the next points
+ * marked there were refused.
+ */
 export async function signOut(): Promise<void> {
-  await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut({ scope: "local" });
+  if (!error || !storedUserId()) return;
+
+  // No internet, and the token has run out: Supabase leaves the sign-in where
+  // it is. Somebody who pressed "Lock" must still be locked out.
+  try {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+  rememberProfile(null);
+  window.location.reload();
 }
 
 export async function changeOwnPassword(newPassword: string): Promise<string | null> {

@@ -11,6 +11,14 @@ const WINDOWS = [
   { days: 90, label: "90 days" },
 ] as const;
 
+/**
+ * From this day "late" is always written in the register itself. Before it, a
+ * student marked present with no on-time point had come late. That guess cannot
+ * be used any more: a homework sent in the evening also makes a points row
+ * without the on-time point, and it was turning present students into late ones.
+ */
+const LATE_IS_WRITTEN_SINCE = "2026-11-19";
+
 /** Days shown as dots. Beyond this the strip stops being readable on a phone. */
 const STRIP_DAYS = 14;
 
@@ -97,12 +105,15 @@ export const AttendanceHistory = ({ roster, branch }: Props) => {
       onTimeBy.get(p.studentId)!.set(p.date, p.onTime);
     }
 
-    // A date is a class day if anyone at all has something recorded for it,
-    // attendance or points. If the whole class has nothing, no class happened —
-    // which is what makes holidays vanish instead of reading as absences.
+    // A date is a class day if anyone in this list was marked for it, or got the
+    // on-time point. If nobody was, no class happened — which is what makes
+    // holidays vanish instead of reading as absences. Only this list: the other
+    // centre meets on other days. And not any points row: homework is sent on
+    // days without a class too.
+    const here = new Set(roster.map((s) => s.id));
     const activeDays = new Set<string>();
-    for (const r of records) activeDays.add(r.date);
-    for (const p of punctuality) activeDays.add(p.date);
+    for (const r of records) if (here.has(r.studentId)) activeDays.add(r.date);
+    for (const p of punctuality) if (here.has(p.studentId) && p.onTime > 0) activeDays.add(p.date);
 
     const stateFor = (studentId: string, date: string): DayState => {
       const status = attendanceBy.get(studentId)?.get(date);
@@ -110,6 +121,7 @@ export const AttendanceHistory = ({ roster, branch }: Props) => {
       if (status === "late") return "late";
 
       if (status === "present") {
+        if (date >= LATE_IS_WRITTEN_SINCE) return "present";
         // Present, but that day's points row says no punctuality mark, so they
         // arrived late. The row has to exist — no points entered at all means
         // unknown, not late.
@@ -229,8 +241,8 @@ export const AttendanceHistory = ({ roster, branch }: Props) => {
 
         {totalLate > 0 && (
           <p className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-3 leading-relaxed">
-            Late counts anyone marked present who did not get that day's on-time points,
-            so the register and the scoreboard agree without you entering it twice.
+            Late is what was marked in the register. Before 19 Nov 2026, it also counts anyone
+            marked present who did not get that day's on-time points.
           </p>
         )}
       </div>

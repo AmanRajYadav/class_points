@@ -5,6 +5,8 @@ import {
   RefreshCw, ScanLine, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
+import { friendlyError } from "../lib/retry";
+import { uploadFiles } from "../lib/upload";
 import { Student } from "../types";
 import { Scanner } from "./Scanner";
 
@@ -58,38 +60,8 @@ const niceDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const trim = (n: number) => (Math.round(n * 2) / 2).toString();
 
-async function prepare(file: File): Promise<{ blob: Blob; ext: string; type: string }> {
-  if (file.type === "application/pdf") {
-    if (file.size > 20 * 1024 * 1024) throw new Error("This PDF is bigger than 20 MB.");
-    return { blob: file, ext: "pdf", type: "application/pdf" };
-  }
-  if (!file.type.startsWith("image/")) throw new Error("Use a PDF or photos.");
-  if (file.name.startsWith("scan_")) return { blob: file, ext: "jpg", type: "image/jpeg" };
-  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.75));
-  if (!blob) throw new Error("Could not read one of the photos.");
-  return { blob, ext: "jpg", type: "image/jpeg" };
-}
-
-async function upload(folder: string, files: File[], onStep: (t: string) => void): Promise<string[]> {
-  const paths: string[] = [];
-  const stamp = Date.now();
-  for (let i = 0; i < files.length; i++) {
-    onStep(`Uploading ${i + 1} of ${files.length}…`);
-    const { blob, ext, type } = await prepare(files[i]);
-    const path = `${folder}/${stamp}_${String(i + 1).padStart(2, "0")}.${ext}`;
-    const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: type });
-    if (error) throw new Error(error.message);
-    paths.push(path);
-  }
-  return paths;
-}
+const upload = (folder: string, files: File[], onStep: (t: string) => void): Promise<string[]> =>
+  uploadFiles(files, { bucket: BUCKET, folder, maxPdfMb: 20, maxSide: 1600, quality: 0.75, onStep });
 
 async function openFiles(paths: string[]) {
   for (const path of paths) {
@@ -122,7 +94,7 @@ const PagesBox: React.FC<{
   const input = useRef<HTMLInputElement>(null);
   return (
     <div className={`rounded-2xl border-2 border-dashed p-4 ${files.length ? "border-emerald-300 bg-emerald-50/40" : "border-slate-200"}`}>
-      <Scanner open={scanning} title={label} onClose={() => setScanning(false)} onDone={(f) => { onChange(f); setScanning(false); }} />
+      <Scanner open={scanning} title={label} onClose={() => setScanning(false)} onDone={(f) => { onChange(f); return true; }} />
       <input ref={input} type="file" accept="image/*,application/pdf" multiple className="hidden"
         onChange={(e) => { onChange(Array.from(e.target.files ?? []).slice(0, 20)); if (input.current) input.current.value = ""; }} />
       <div className="flex items-start justify-between gap-3">
@@ -417,8 +389,8 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
     await load();
   };
 
-  const addSheet = async (student: Student, files: File[]) => {
-    if (!files.length) return;
+  const addSheet = async (student: Student, files: File[]): Promise<boolean> => {
+    if (!files.length) return false;
     try {
       const paths = await upload(`${exam.id}/sheets/${student.id}`, files, (t) => setRow(student.id, t));
       const { data, error } = await supabase
@@ -427,15 +399,14 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
         .select()
         .single();
       if (error) throw new Error(error.message);
-      setScanFor(null);
-      await load();
-      await check(student, (data as Sheet).id);
+      // Not awaited: the sheet is safe, and the AI takes about a minute. The
+      // scanner can close and the next student's sheet can be scanned.
+      void load().then(() => check(student, (data as Sheet).id));
+      return true;
     } catch (e) {
       setRow(student.id, "");
-      window.alert(e instanceof Error ? e.message : "The upload did not go through.");
-    } finally {
-      setFileFor(null);
-      if (fileInput.current) fileInput.current.value = "";
+      window.alert(`Not uploaded yet. ${friendlyError(e)}`);
+      return false;
     }
   };
 
@@ -462,9 +433,15 @@ const ExamDetail: React.FC<{ exam: Exam; students: Student[]; onBack: () => void
 
   return (
     <div className="space-y-4">
-      <Scanner open={scanFor !== null} title={scanFor ? `${scanFor.name} · answer sheet` : ""} onClose={() => setScanFor(null)} onDone={(f) => (scanFor ? addSheet(scanFor, f) : undefined)} />
+      <Scanner open={scanFor !== null} title={scanFor ? `${scanFor.name} · answer sheet` : ""} onClose={() => setScanFor(null)} progress={scanFor ? "Uploading the answer sheet…" : ""} onDone={(f) => (scanFor ? addSheet(scanFor, f) : false)} />
       <input ref={fileInput} type="file" accept="image/*,application/pdf" multiple className="hidden"
-        onChange={(e) => fileFor && void addSheet(fileFor, Array.from(e.target.files ?? []).slice(0, 20))} />
+        onChange={(e) => {
+          // Copied and cleared before the upload starts. Clearing them when an
+          // upload ended lost the file chosen for the next student meanwhile.
+          const files = Array.from(e.target.files ?? []).slice(0, 20);
+          e.target.value = "";
+          if (fileFor) void addSheet(fileFor, files);
+        }} />
 
       <div className={`${card} p-5`}>
         <div className="flex items-start gap-3">

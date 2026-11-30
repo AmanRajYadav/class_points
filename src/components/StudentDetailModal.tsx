@@ -2,14 +2,19 @@ import React, { useState, useEffect, useRef } from "react";
 import { X, Calendar, Edit2, Trash2, CheckCircle2, BookOpen, Award, Sparkles } from "lucide-react";
 import { Student, DailyPoint, PointField } from "../types";
 import { StudentAvatar, AVATAR_PRESETS } from "./StudentAvatar";
-import { dayTotal, daysBetween, formatDateString, parseDateOnly, POINT_VALUES } from "../lib/storage";
+import { istDate } from "../lib/clock";
+import { dayTotal, daysBetween, parseDateOnly, POINT_VALUES } from "../lib/storage";
 import { motion, AnimatePresence } from "motion/react";
-import { HomeworkStrip, marksFor, useHomeworkWall } from "./HomeworkWall";
+import { homeworkDaysOf, HomeworkStrip, marksFor, useHomeworkWall } from "./HomeworkWall";
 
 interface StudentDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
   student: Student | null;
+  /** Everybody, to know which days had homework. */
+  students: Student[];
+  /** The day to open on. Today if missing. */
+  initialDate?: string;
   /**
    * Two permissions, not one. A hired subject teacher awards the day's points;
    * renaming a child, changing their avatar and removing them from the class
@@ -40,6 +45,8 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
   isOpen,
   onClose,
   student,
+  students,
+  initialDate,
   canEditPoints,
   canEditStudent,
   points,
@@ -59,22 +66,34 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
   const [floatingPops, setFloatingPops] = useState<FloatingPop[]>([]);
   const [isEditingCyclePoints, setIsEditingCyclePoints] = useState<boolean>(false);
   const [tempCyclePoints, setTempCyclePoints] = useState<string>("");
+  /** The total that was on screen when editing began. */
+  const [editedFrom, setEditedFrom] = useState(0);
+  /** What is being typed in the bonus box. Null when nothing is. */
+  const [bonusDraft, setBonusDraft] = useState<string | null>(null);
 
   // Cooldown timer to prevent rapid double-taps
   const lastTapTimes = useRef<Record<string, number>>({});
 
-  // Default to today on open
+  // Opens on the day being marked, or today. By id: the student object is new
+  // after every refresh, and that must not send the card back to another day.
+  const studentKey = student?.id;
   useEffect(() => {
     if (isOpen) {
-      setSelectedDate(formatDateString(new Date()));
+      setSelectedDate(initialDate ?? istDate());
       setIsEditingProfile(false);
       setShowAvatarPicker(false);
       setConfirmDelete(false);
+      setIsEditingCyclePoints(false);
+      setBonusDraft(null);
       if (student) {
         setEditedName(student.name);
       }
     }
-  }, [isOpen, student]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, studentKey, initialDate]);
+
+  // A number typed for one day must not be saved on another.
+  useEffect(() => setBonusDraft(null), [selectedDate]);
 
   // Called before the early return below: hooks must run on every render.
   const homeworkWall = useHomeworkWall();
@@ -93,12 +112,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
   // Get date helper array for the past 5 days (relative to selectedDate or today)
   const getRecentDates = () => {
     const dates = [];
-    const today = new Date();
-    for (let i = 4; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(today.getDate() - i);
-      dates.push(formatDateString(d));
-    }
+    for (let i = 4; i >= 0; i--) dates.push(istDate(-i));
     return dates;
   };
 
@@ -176,13 +190,9 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
 
   const handleBonusChange = (delta: number, e: React.MouseEvent<HTMLButtonElement>) => {
     if (!canEditPoints) return;
-    const tapKey = `${student.id}_bonus`;
-    const Profilenow = Date.now();
-    if (Profilenow - (lastTapTimes.current[tapKey] || 0) < 350) return; // Debounce
-    lastTapTimes.current[tapKey] = Profilenow;
-
-    const currentBonus = currentDayPoints.bonus || 0;
-    const newBonus = currentBonus + delta;
+    // Every tap counts: three quick taps on +10 are 30. They used to be 10.
+    const newBonus = (currentDayPoints.bonus || 0) + delta;
+    setBonusDraft(null);
     onUpdatePoints(student.id, selectedDate, "bonus", newBonus);
 
     // Trigger floating pop
@@ -204,14 +214,31 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
     }, 800);
   };
 
+  /**
+   * Saved only if the number was really changed, and measured from the total
+   * that was on screen when editing began. It used to be measured from the
+   * total at the moment of tapping away: if a homework point arrived in
+   * between, just looking at the box saved a bonus of -100 and cancelled it.
+   */
   const handleSaveManualCyclePoints = () => {
-    const desiredTotal = parseInt(tempCyclePoints);
-    if (!isNaN(desiredTotal)) {
-      const difference = desiredTotal - cycleTotal;
-      const currentBonus = currentDayPoints.bonus || 0;
-      onUpdatePoints(student.id, selectedDate, "bonus", currentBonus + difference);
-    }
+    if (!isEditingCyclePoints) return;
     setIsEditingCyclePoints(false);
+
+    const desiredTotal = Number.parseInt(tempCyclePoints, 10);
+    const difference = desiredTotal - editedFrom;
+    if (!Number.isFinite(desiredTotal) || difference === 0) return;
+    onUpdatePoints(student.id, selectedDate, "bonus", (currentDayPoints.bonus || 0) + difference);
+  };
+
+  /** Saved once, when finished. Saving on every key sent "1", "15" and "150" as
+   *  three bonuses, and the minus of "-20" was lost on the way. */
+  const handleSaveBonus = () => {
+    if (bonusDraft === null) return;
+    setBonusDraft(null);
+
+    const bonus = bonusDraft.trim() === "" ? 0 : Number.parseInt(bonusDraft, 10);
+    if (!Number.isFinite(bonus) || bonus === (currentDayPoints.bonus || 0)) return;
+    onUpdatePoints(student.id, selectedDate, "bonus", bonus);
   };
 
   const handleSaveProfile = () => {
@@ -329,6 +356,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                   onClick={() => {
                     if (!isEditingCyclePoints) {
                       setIsEditingCyclePoints(true);
+                      setEditedFrom(cycleTotal);
                       setTempCyclePoints(cycleTotal.toString());
                     }
                   }}
@@ -449,7 +477,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
           {/* Homework, day by day: crown = sent that day, tortoise = late, sleeping = not sent. */}
           <div className="px-6 pt-5 flex items-center justify-between gap-3 flex-wrap">
             <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Homework, last 7 days</h3>
-            <HomeworkStrip marks={marksFor(student.id, homeworkWall, points)} />
+            <HomeworkStrip marks={marksFor(student.id, homeworkWall, points, homeworkDaysOf(student, students, points))} />
           </div>
 
           {/* Core Daily Point Buttons - THUMB REACH LOWER HALF */}
@@ -564,12 +592,15 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                     </button>
                     <input
                       type="number"
-                      value={currentDayPoints.bonus || 0}
-                      onChange={(e) => {
-                        const val = parseInt(e.target.value) || 0;
-                        onUpdatePoints(student.id, selectedDate, "bonus", val);
+                      value={bonusDraft ?? String(currentDayPoints.bonus || 0)}
+                      onFocus={(e) => e.target.select()}
+                      onChange={(e) => setBonusDraft(e.target.value)}
+                      onBlur={handleSaveBonus}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") e.currentTarget.blur();
+                        else if (e.key === "Escape") setBonusDraft(null);
                       }}
-                      className="w-10 bg-white border border-purple-200 rounded text-center font-black text-purple-700 text-xs focus:outline-none focus:ring-1 focus:ring-purple-400 py-0.5"
+                      className="w-14 bg-white border border-purple-200 rounded text-center font-black text-purple-700 text-xs focus:outline-none focus:ring-1 focus:ring-purple-400 py-0.5"
                       placeholder="0"
                       style={{ touchAction: "manipulation" }}
                     />

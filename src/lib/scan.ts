@@ -29,7 +29,26 @@ const makeCanvas = (w: number, h: number): HTMLCanvasElement => {
   return c;
 };
 
-const ctx2d = (c: HTMLCanvasElement) => c.getContext("2d", { willReadFrequently: true })!;
+/** Shown when the phone has no picture memory left, instead of a blank page. */
+const NO_MEMORY = "This phone is low on memory. Close other apps and try again.";
+
+const ctx2d = (c: HTMLCanvasElement): CanvasRenderingContext2D => {
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g) throw new Error(NO_MEMORY);
+  return g;
+};
+
+/**
+ * Gives a canvas's memory back now rather than whenever the browser gets to it.
+ * An iPhone puts one limit on all canvases together, and past it the next one
+ * simply does not work: after several pages, scanning stopped with no message.
+ */
+export function release(...canvases: HTMLCanvasElement[]): void {
+  for (const c of canvases) {
+    c.width = 0;
+    c.height = 0;
+  }
+}
 
 /** Draws anything drawable onto a canvas no longer than `maxSide`. */
 export function toCanvas(src: CanvasImageSource, sw: number, sh: number, maxSide: number): HTMLCanvasElement {
@@ -41,17 +60,48 @@ export function toCanvas(src: CanvasImageSource, sw: number, sh: number, maxSide
   return c;
 }
 
+/** Opens a photo the old way, for phones and formats createImageBitmap refuses. */
+function loadImage(blob: Blob): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      if (img.naturalWidth) resolve(img);
+      else reject(new Error("This photo could not be opened."));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("This photo could not be opened. Take it again with the camera, or send a screenshot of it."));
+    };
+    img.src = url;
+  });
+}
+
 export async function blobToCanvas(blob: Blob, maxSide: number): Promise<HTMLCanvasElement> {
-  // `from-image` applies the photo's EXIF turn, so a portrait photo stays portrait.
-  const bitmap = await createImageBitmap(blob, { imageOrientation: "from-image" });
-  const c = toCanvas(bitmap, bitmap.width, bitmap.height, maxSide);
-  bitmap.close();
-  return c;
+  let bitmap: ImageBitmap | null = null;
+  try {
+    // `from-image` applies the photo's EXIF turn, so a portrait photo stays portrait.
+    bitmap = await createImageBitmap(blob, { imageOrientation: "from-image" });
+  } catch {
+    // Missing or half-supported on older iPhones, and unable to read some
+    // formats (an iPhone's HEIC photos) that an <img> on the same phone opens
+    // happily. An <img> applies the EXIF turn by itself.
+  }
+  if (bitmap) {
+    try {
+      return toCanvas(bitmap, bitmap.width, bitmap.height, maxSide);
+    } finally {
+      bitmap.close();
+    }
+  }
+  const img = await loadImage(blob);
+  return toCanvas(img, img.naturalWidth, img.naturalHeight, maxSide);
 }
 
 export const canvasToBlob = (c: HTMLCanvasElement, quality: number): Promise<Blob> =>
   new Promise((resolve, reject) =>
-    c.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not save the page."))), "image/jpeg", quality)
+    c.toBlob((b) => (b && b.size > 0 ? resolve(b) : reject(new Error(NO_MEMORY))), "image/jpeg", quality)
   );
 
 export function rotate(src: HTMLCanvasElement, turn: Rotation): HTMLCanvasElement {
@@ -146,6 +196,7 @@ export function detectPage(src: HTMLCanvasElement): Quad | null {
   const small = toCanvas(src, src.width, src.height, 220);
   const w = small.width, h = small.height, n = w * h;
   const d = ctx2d(small).getImageData(0, 0, w, h).data;
+  release(small);
   const gray = new Uint8Array(n);
   const hist = new Uint32Array(256);
   for (let i = 0; i < n; i++) {
@@ -285,6 +336,7 @@ export function applyFilter(c: HTMLCanvasElement, filter: Filter): void {
   bg.imageSmoothingQuality = "high";
   bg.drawImage(small, 0, 0, w, h);
   const l = bg.getImageData(0, 0, w, h).data;
+  release(small, big);
 
   // 4. Divide the light out, then set where black and white sit.
   const black = filter === "bw" ? 0.55 : 0.42, white = filter === "bw" ? 0.86 : 0.92;
@@ -310,12 +362,34 @@ export interface PageSettings {
   filter: Filter;
 }
 
-/** Renders a page from its camera frame and settings. `maxSide` 1500 to send, 360 for a thumbnail. */
+/**
+ * Renders a page from its camera frame and settings. `maxSide` 1500 to send,
+ * 360 for a thumbnail. The caller should `release` the canvas once it is done.
+ */
 export async function renderPage(source: Blob, settings: PageSettings, maxSide: number): Promise<HTMLCanvasElement> {
   // Work from a copy no larger than needed: a thumbnail does not need 2000 px.
   const base = await blobToCanvas(source, Math.max(maxSide * 1.4, 480));
   const turned = rotate(base, settings.rotation);
-  const flat = warp(turned, settings.quad, maxSide);
-  applyFilter(flat, settings.filter);
-  return flat;
+  try {
+    const flat = warp(turned, settings.quad, maxSide);
+    applyFilter(flat, settings.filter);
+    return flat;
+  } finally {
+    release(base, turned);
+  }
+}
+
+/** The same, as a small picture address for an <img>. */
+export async function renderPageUrl(
+  source: Blob,
+  settings: PageSettings,
+  maxSide: number,
+  quality: number
+): Promise<string> {
+  const c = await renderPage(source, settings, maxSide);
+  try {
+    return c.toDataURL("image/jpeg", quality);
+  } finally {
+    release(c);
+  }
 }

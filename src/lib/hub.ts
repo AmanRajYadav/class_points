@@ -1,3 +1,6 @@
+import { classifyError, ServerRejectedError } from "./db";
+import { selectAll } from "./paging";
+import { FinalError, withRetries } from "./retry";
 import { supabase } from "./supabase";
 import {
   AttendanceRecord,
@@ -136,11 +139,10 @@ export async function fetchKindCounts(): Promise<Record<string, number>> {
 // ---------------------------------------------------------------------------
 
 export async function fetchAttendance(from: string, to: string): Promise<AttendanceRecord[]> {
-  const { data, error } = await supabase
-    .from("attendance")
-    .select("*")
-    .gte("date", from)
-    .lte("date", to);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await selectAll<any>("attendance", "*", (q) =>
+    q.gte("date", from).lte("date", to)
+  );
   guard(error);
   return (data ?? []).map(toAttendance);
 }
@@ -161,50 +163,102 @@ export interface PunctualityRow {
  * entered at all means unknown, not late.
  */
 export async function fetchPunctuality(from: string, to: string): Promise<PunctualityRow[]> {
-  const { data, error } = await supabase
-    .from("daily_points")
-    .select("student_id,date,on_time")
-    .gte("date", from)
-    .lte("date", to);
+  const { data, error } = await selectAll<{
+    id: string;
+    student_id: string;
+    date: string;
+    on_time: number;
+  }>("daily_points", "id,student_id,date,on_time", (q) => q.gte("date", from).lte("date", to));
   guard(error);
-  return ((data ?? []) as { student_id: string; date: string; on_time: number }[]).map((r) => ({
+  return (data ?? []).map((r) => ({
     studentId: r.student_id,
     date: r.date,
     onTime: r.on_time,
   }));
 }
 
-export async function markAttendance(
+const saveAttendance = (
+  rows: { id: string; student_id: string; date: string; status: AttendanceStatus }[],
+  onlyBlanks: boolean
+): Promise<void> =>
+  withRetries(async () => {
+    const { error } = await supabase
+      .from("attendance")
+      .upsert(rows, { onConflict: "student_id,date", ignoreDuplicates: onlyBlanks });
+    if (!error) return;
+
+    const failure = classifyError(error);
+    // 23505: another save of the same mark landed at the same instant. Trying
+    // again finds it there and updates it.
+    if (failure instanceof ServerRejectedError && error.code !== "23505") {
+      throw new FinalError(error.message);
+    }
+    throw failure;
+  });
+
+const attendanceRow = (studentId: string, date: string, status: AttendanceStatus) => ({
+  id: `${studentId}_${date}`,
+  student_id: studentId,
+  date,
+  status,
+});
+
+/** The mark each student should end up with, while it is being saved. */
+const wantedMark = new Map<string, AttendanceStatus>();
+const savingMark = new Map<string, Promise<void>>();
+
+/**
+ * Saves one student's mark.
+ *
+ * Absent is three taps on the Mark screen, and each used to be sent on its own.
+ * They could arrive in the wrong order and leave "late" in the register with
+ * "absent" on the screen. Now one save runs at a time for each student and day,
+ * and it always finishes with the last mark that was tapped.
+ */
+export function markAttendance(
   studentId: string,
   date: string,
   status: AttendanceStatus
 ): Promise<void> {
-  const { error } = await supabase.from("attendance").upsert({
-    id: `${studentId}_${date}`,
-    student_id: studentId,
-    date,
-    status,
-  }, { onConflict: "student_id,date" });
-  guard(error);
+  const key = `${studentId}_${date}`;
+  wantedMark.set(key, status);
+
+  const running = savingMark.get(key);
+  if (running) return running;
+
+  const run = async () => {
+    try {
+      for (;;) {
+        const next = wantedMark.get(key) ?? status;
+        await saveAttendance([attendanceRow(studentId, date, next)], false);
+        if (wantedMark.get(key) === next) return;
+      }
+    } finally {
+      wantedMark.delete(key);
+      savingMark.delete(key);
+    }
+  };
+  const saving = run();
+  savingMark.set(key, saving);
+  return saving;
 }
 
-/** One round trip for "everyone present", rather than one per student. */
+/**
+ * Marks everyone who has no mark yet, in one round trip.
+ *
+ * Only blanks are filled. "Mark the rest absent" goes by what this phone knows,
+ * and a mark it had not seen yet must not be replaced.
+ */
 export async function markAttendanceBulk(
   studentIds: string[],
   date: string,
   status: AttendanceStatus
 ): Promise<void> {
   if (studentIds.length === 0) return;
-  const { error } = await supabase.from("attendance").upsert(
-    studentIds.map((studentId) => ({
-      id: `${studentId}_${date}`,
-      student_id: studentId,
-      date,
-      status,
-    })),
-    { onConflict: "student_id,date" }
+  await saveAttendance(
+    studentIds.map((studentId) => attendanceRow(studentId, date, status)),
+    true
   );
-  guard(error);
 }
 
 // ---------------------------------------------------------------------------
@@ -274,13 +328,13 @@ export interface GameSessionRow {
 }
 
 export async function fetchActivity(from: string, to: string): Promise<ActivityDay[]> {
-  const { data, error } = await supabase
-    .from("student_activity")
-    .select("student_id,date,visits,last_seen")
-    .gte("date", from)
-    .lte("date", to);
+  const { data, error } = await selectAll<any>(
+    "student_activity",
+    "id,student_id,date,visits,last_seen",
+    (q) => q.gte("date", from).lte("date", to)
+  );
   guard(error);
-  return ((data ?? []) as any[]).map((r) => ({
+  return (data ?? []).map((r) => ({
     studentId: r.student_id,
     date: r.date,
     visits: r.visits,

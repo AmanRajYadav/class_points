@@ -10,6 +10,12 @@
 // (Aman: "First they will write maths, then they will write science"). Science
 // is the same for every child and is numbered on after the maths (Q7 onwards).
 //
+// 30 Nov 2026 (v12, not deployed yet): reads all 20 pages a student may send.
+// It read 12, and science is written last, so science on page 13 was reported
+// as not done. A page that cannot be opened now stops the check instead of
+// being judged as missing, and a reading of pages that have since been replaced
+// is thrown away.
+//
 // WHO MAY SPEND THE API CREDIT HERE
 //   Staff: any homework, as often as they like.
 //   A student: only their own homework, only when it has no reading yet, and at
@@ -20,7 +26,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
 const DEFAULT_MODEL = "gemini-2.5-flash";
-const MAX_PAGES = 12;
+/** As many as submit_homework accepts. */
+const MAX_PAGES = 20;
 const STUDENT_RUNS = 3;
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -94,6 +101,15 @@ Deno.serve(async (req) => {
     }
     await admin.from("homework_submissions").update({ ai_runs: runs + 1 }).eq("id", submission_id);
 
+    // Saved only if the student has not sent new pages in the meantime. The
+    // check takes up to two minutes, and the new pages get a check of their own.
+    const save = (ai: unknown) =>
+      admin
+        .from("homework_submissions")
+        .update({ ai, ai_checked_at: new Date().toISOString() })
+        .eq("id", submission_id)
+        .eq("submitted_at", sub.submitted_at);
+
     const { data: student } = await admin.from("students").select("branch").eq("id", sub.student_id).single();
     const { data: day } = await admin
       .from("homework_days").select("data").eq("hw_date", sub.hw_date).eq("branch", student?.branch ?? "").maybeSingle();
@@ -113,8 +129,13 @@ Deno.serve(async (req) => {
 
     const parts: unknown[] = [];
     for (const path of (sub.files as string[]).slice(0, MAX_PAGES)) {
-      const { data: blob } = await admin.storage.from("homework").download(path);
-      if (!blob) continue;
+      let { data: blob } = await admin.storage.from("homework").download(path);
+      if (!blob) ({ data: blob } = await admin.storage.from("homework").download(path));
+      if (!blob) {
+        // Judging the rest would say this page's questions were not done.
+        await save({ error: "A page could not be opened", needs_review: true, summary: "AI check failed" });
+        return json({ error: "page_missing" }, 502);
+      }
       parts.push({
         inline_data: {
           mime_type: path.endsWith(".pdf") ? "application/pdf" : "image/jpeg",
@@ -198,9 +219,7 @@ In "for_teacher" write two or three plain sentences: what this student should be
     }
     if (!res || !res.ok) {
       const text = res ? (await res.text()).slice(0, 300) : "";
-      await admin.from("homework_submissions")
-        .update({ ai: { error: res ? `Gemini ${res.status}` : "Gemini timeout", detail: text, tried, needs_review: true, summary: "AI check failed" }, ai_checked_at: new Date().toISOString() })
-        .eq("id", submission_id);
+      await save({ error: res ? `Gemini ${res.status}` : "Gemini timeout", detail: text, tried, needs_review: true, summary: "AI check failed" });
       return json({ error: "gemini", tried, detail: text }, 502);
     }
     const out = await res.json();
@@ -227,9 +246,7 @@ In "for_teacher" write two or three plain sentences: what this student should be
         ? `${attempted}/${total} done, ${right} right${nSci ? ` (maths ${verdict.maths.right}/${nMaths}, science ${verdict.science.right}/${nSci})` : ""}${verdict.needs_review ? " · needs a look" : ""}`
         : verdict.needs_review ? "Needs a look" : "Pages look fine";
 
-    await admin.from("homework_submissions")
-      .update({ ai: verdict, ai_checked_at: new Date().toISOString() })
-      .eq("id", submission_id);
+    await save(verdict);
     return json({ ok: true, ai: verdict });
   } catch (e) {
     return json({ error: "failed", message: String(e).slice(0, 300) }, 500);

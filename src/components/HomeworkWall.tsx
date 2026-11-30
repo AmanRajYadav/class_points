@@ -17,7 +17,7 @@ import { DailyPoint, Student } from "../types";
  * a miss. Today is never shown as a miss before it ends.
  */
 
-export type DayMark = "ontime" | "late" | "miss" | "open";
+export type DayMark = "ontime" | "late" | "miss" | "open" | "none";
 
 interface WallRow { student_id: string; hw_date: string; status: "accepted" | "late" }
 
@@ -45,15 +45,40 @@ export function useHomeworkWall(): Map<string, "accepted" | "late"> {
   return useMemo(() => new Map(rows.map((r) => [`${r.student_id}_${r.hw_date}`, r.status])), [rows]);
 }
 
+/**
+ * The days that count for a student, or null for a one-to-one student, who has
+ * nobody to compare with.
+ *
+ * The database counts a day only if somebody in the branch has the homework
+ * point, so a day without homework cannot break anybody's run (see
+ * recompute_homework_streaks). The wall did not know this: it showed such a day
+ * as "not sent" and said "1 day in a row" to a student who had just been given
+ * the 200 for three.
+ */
+export function homeworkDaysOf(
+  student: Student,
+  students: Student[],
+  points: Record<string, DailyPoint>
+): Set<string> | null {
+  if (student.branch === "Personal") return null;
+  const classmates = new Set(students.filter((s) => s.branch === student.branch).map((s) => s.id));
+  const days = new Set<string>();
+  for (const p of Object.values(points)) {
+    if (p.homework > 0 && classmates.has(p.studentId)) days.add(p.date);
+  }
+  return days;
+}
+
 export function marksFor(
   studentId: string,
   wall: Map<string, "accepted" | "late">,
   points: Record<string, DailyPoint>,
+  homeworkDays: Set<string> | null,
   days = 7
 ): { date: string; mark: DayMark }[] {
   const today = ist();
   // Yesterday's homework can still come in on time until 4 pm today.
-  const beforeFour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false }).format(new Date())) < 16;
+  const beforeFour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hourCycle: "h23" }).format(new Date())) < 16;
   const out: { date: string; mark: DayMark }[] = [];
   for (let i = days - 1; i >= 0; i--) {
     const date = ist(-i);
@@ -62,7 +87,15 @@ export function marksFor(
     const upload = wall.get(key);
     const ticked = (points[key]?.homework ?? 0) > 0;
     const mark: DayMark =
-      upload === "accepted" || ticked ? "ontime" : upload === "late" ? "late" : date === today || (date === ist(-1) && beforeFour) ? "open" : "miss";
+      upload === "accepted" || ticked
+        ? "ontime"
+        : upload === "late"
+          ? "late"
+          : date === today || (date === ist(-1) && beforeFour)
+            ? "open"
+            : homeworkDays && !homeworkDays.has(date)
+              ? "none"
+              : "miss";
     out.push({ date, mark });
   }
   return out;
@@ -72,7 +105,7 @@ export function marksFor(
 export const currentRun = (marks: { mark: DayMark }[]): number => {
   let run = 0;
   for (let i = marks.length - 1; i >= 0; i--) {
-    if (marks[i].mark === "open") continue;
+    if (marks[i].mark === "open" || marks[i].mark === "none") continue;
     if (marks[i].mark !== "ontime") break;
     run++;
   }
@@ -84,6 +117,7 @@ const FACE: Record<DayMark, { icon: string; label: string; cls: string }> = {
   late: { icon: "🐢", label: "Late", cls: "bg-orange-50 border-orange-200" },
   miss: { icon: "😴", label: "Not sent", cls: "bg-slate-100 border-slate-200 grayscale" },
   open: { icon: "·", label: "Still open", cls: "bg-white border-dashed border-slate-200 text-slate-300" },
+  none: { icon: "–", label: "No homework", cls: "bg-white border-slate-100 text-slate-300" },
 };
 
 const dayLetter = (iso: string) =>
@@ -123,8 +157,10 @@ export const HomeworkWall: React.FC<{
         const list = students
           .filter((s) => (s.branch as string) === branch)
           .map((s) => {
-            const marks = marksFor(s.id, wall, points);
-            return { s, marks, run: currentRun(marks), done: marks.filter((m) => m.mark === "ontime").length };
+            // The run is counted over the whole time, the strip shows a week.
+            const all = marksFor(s.id, wall, points, homeworkDaysOf(s, students, points), 120);
+            const marks = all.slice(-7);
+            return { s, marks, run: currentRun(all), done: marks.filter((m) => m.mark === "ontime").length };
           })
           .sort((a, b) => b.run - a.run || b.done - a.done || a.s.name.localeCompare(b.s.name));
         if (list.length === 0) return null;
@@ -133,7 +169,8 @@ export const HomeworkWall: React.FC<{
             <h3 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">{branch}</h3>
             <div className="divide-y divide-slate-100">
               {list.map(({ s, marks, run }) => {
-                const lastTwoMissed = marks.filter((m) => m.mark !== "open").slice(-2).every((m) => m.mark === "miss") && marks.filter((m) => m.mark !== "open").length >= 2;
+                const counted = marks.filter((m) => m.mark !== "open" && m.mark !== "none").slice(-2);
+                const lastTwoMissed = counted.length === 2 && counted.every((m) => m.mark === "miss");
                 return (
                   <div key={s.id} className={`py-2 flex items-center justify-between gap-2 ${s.id === highlightId ? "bg-indigo-50/60 -mx-2 px-2 rounded-xl" : ""}`}>
                     <div className="min-w-0">

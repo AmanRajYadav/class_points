@@ -53,9 +53,11 @@ import {
   startOfToday,
   isAppStateShaped
 } from "./lib/storage";
+import { applyOpLocally, WriteOp } from "./lib/db";
 import { useAppState, SyncStatus } from "./lib/useAppState";
 import { changeOwnPassword, signOut, useSession } from "./lib/auth";
 import { useRoute, View } from "./lib/useRoute";
+import { markAttendance } from "./lib/hub";
 import { useHub } from "./lib/useHub";
 import { useVisitLog } from "./lib/useVisitLog";
 import { StudentAvatar, AVATAR_PRESETS } from "./components/StudentAvatar";
@@ -92,22 +94,21 @@ export default function App() {
   const app = useAppState();
 
   if (!app.state) {
-    return <BootScreen status={app.status} error={app.error} onRetry={app.retry} />;
+    return <BootScreen error={app.bootError} onRetry={app.retry} />;
   }
 
   return <Scoreboard app={app} state={app.state} />;
 }
 
 function BootScreen({
-  status,
   error,
   onRetry
 }: {
-  status: SyncStatus;
+  /** Null while the first load is still being tried. */
   error: Error | null;
   onRetry: () => void;
 }) {
-  const isLoading = status === "loading";
+  const isLoading = error === null;
 
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-6 font-sans">
@@ -306,7 +307,20 @@ function SwipeMathsCard({ onOpen }: { onOpen: () => void }) {
 }
 
 function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
-  const { mutate, replaceAll, status, pendingCount, retry, celebration, dismissCelebration, celebrate } = app;
+  const {
+    mutate,
+    restore,
+    wipe,
+    status,
+    pendingCount,
+    needsSignIn,
+    lostChanges,
+    dismissLostChanges,
+    retry,
+    celebration,
+    dismissCelebration,
+    celebrate,
+  } = app;
 
   // --- Staff session ---
   // These flags only decide which controls are drawn. Row level security is
@@ -359,7 +373,11 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
 
   // --- Modals & Overlays ---
   const [isLoginOpen, setIsLoginOpen] = useState<boolean>(false);
-  const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
+  /** By id, so an open card follows a new name or avatar. */
+  const [openCard, setOpenCard] = useState<{ studentId: string; date?: string } | null>(null);
+  const selectedStudent = state.students.find((s) => s.id === openCard?.studentId) ?? null;
+  const setSelectedStudent = (student: Student | null, date?: string) =>
+    setOpenCard(student ? { studentId: student.id, date } : null);
   const [showAddStudent, setShowAddStudent] = useState<boolean>(false);
 
   // --- Add Student Form State ---
@@ -434,25 +452,24 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
     value: number
   ) => {
     mutate((prev) => {
-      const key = `${studentId}_${date}`;
-      const point: DailyPoint = {
-        ...(prev.points[key] ?? {
-          id: key,
-          studentId,
-          date,
-          onTime: 0,
-          homework: 0,
-          quiz: 0,
-          bonus: 0,
-        }),
-        [category]: value,
-      };
-
-      return {
-        next: { ...prev, points: { ...prev.points, [key]: point } },
-        ops: [{ kind: "upsertPoint", point }],
-      };
+      // Only the field that was tapped is sent, never the whole day. See WriteOp.
+      const op: WriteOp = { kind: "setPoint", studentId, date, field: category, value };
+      return { next: applyOpLocally(prev, op), ops: [op] };
     });
+  };
+
+  /**
+   * Points given on a student's card. The on-time point there also puts the
+   * student down as present, as it does on the Mark screen. It used to leave a
+   * student who had been marked absent with both: the 50 and "absent".
+   */
+  const handleCardPoints = (studentId: string, date: string, category: PointField, value: number) => {
+    handleUpdatePoints(studentId, date, category, value);
+    if (category === "onTime" && value > 0) {
+      markAttendance(studentId, date, "present").catch((e) =>
+        console.warn("The register was not updated:", e)
+      );
+    }
   };
 
   const updateStudent = (studentId: string, patch: Partial<Student>) => {
@@ -661,7 +678,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
     alert("Full backup data copied to clipboard!");
   };
 
-  // Import JSON data (replaces the cloud copy)
+  // Import JSON data. Adds what the cloud is missing; changes and deletes nothing.
   const handleImportData = () => {
     setImportError(null);
     setImportSuccess(false);
@@ -681,13 +698,13 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
 
     if (
       !window.confirm(
-        "This replaces everything currently in the cloud database with the pasted backup. Continue?"
+        "This adds whatever the backup has and the cloud does not. Nothing that is there now is changed or deleted. Continue?"
       )
     ) {
       return;
     }
 
-    replaceAll(parsed);
+    restore(parsed);
     setImportSuccess(true);
     setJsonPaste("");
   };
@@ -697,25 +714,22 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
     if (!legacyState) return;
     if (
       !window.confirm(
-        "Upload this device's saved scoreboard to the cloud? It replaces whatever is in the database now."
+        "Add this device's old scoreboard to the cloud? Nothing that is there now is changed or deleted."
       )
     ) {
       return;
     }
-    replaceAll(legacyState);
+    restore(legacyState);
     clearLegacyState();
     setLegacyUploaded(true);
   };
 
   // Hard reset app data
   const handleResetApp = () => {
-    if (
-      window.confirm(
-        "CRITICAL WARNING: This deletes all students, daily points, and history from the cloud database for every device. This cannot be undone! Are you absolutely sure?"
-      )
-    ) {
-      replaceAll({ students: [], points: {}, history: [], settings: state.settings });
-    }
+    const typed = window.prompt(
+      "This deletes every student, with ALL their points, homework, attendance and trophies, and disconnects every student's login. A backup file does not hold the homework, the attendance or the logins. It cannot be undone.\n\nTo go ahead, type DELETE EVERYTHING"
+    );
+    if (typed?.trim() === "DELETE EVERYTHING") wipe();
   };
 
   // Current Cycle progress tracker
@@ -838,14 +852,30 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
           <CloudOff className="w-4 h-4" />
           <span>
             {status === "offline"
-              ? "Showing the last copy saved on this device — the cloud database is unreachable."
-              : `${pendingCount} change${pendingCount === 1 ? "" : "s"} not saved to the cloud yet.`}
+              ? "Showing the last copy saved on this device. Points may be out of date until the internet is back."
+              : needsSignIn
+                ? `${pendingCount} change${pendingCount === 1 ? " is" : "s are"} kept on this device and will be saved once a teacher signs in.`
+                : `${pendingCount} change${pendingCount === 1 ? "" : "s"} not saved to the cloud yet. Kept on this device, and trying again by itself.`}
           </span>
           <button
-            onClick={retry}
+            onClick={needsSignIn && status !== "offline" ? () => setIsLoginOpen(true) : retry}
             className="bg-amber-950 text-amber-50 px-2.5 py-1 rounded-lg text-[10px] uppercase font-black tracking-wider hover:bg-amber-900 transition-all cursor-pointer"
           >
-            Retry now
+            {needsSignIn && status !== "offline" ? "Sign in" : "Retry now"}
+          </button>
+        </div>
+      )}
+
+      {/* A change the server would not take is never undone without saying so. */}
+      {lostChanges.length > 0 && (
+        <div role="alert" className="bg-rose-600 text-white px-4 py-2 text-center text-xs font-black tracking-wide flex flex-wrap items-center justify-center gap-2">
+          <AlertTriangle className="w-4 h-4" />
+          <span>Could not be saved, so please do it again: {lostChanges.join("; ")}.</span>
+          <button
+            onClick={dismissLostChanges}
+            className="bg-white text-rose-700 px-2.5 py-1 rounded-lg text-[10px] uppercase font-black tracking-wider cursor-pointer"
+          >
+            OK
           </button>
         </div>
       )}
@@ -934,7 +964,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               editorMode={teachMode}
               onUnlockRequest={() => setIsLoginOpen(true)}
               onUpdatePoints={handleUpdatePoints}
-              onOpenStudent={setSelectedStudent}
+              onOpenStudent={(student, date) => setSelectedStudent(student, date)}
             />
           )}
 
@@ -945,6 +975,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               studentId={studentId}
               canTeach={teachMode}
               onUnlockRequest={() => setIsLoginOpen(true)}
+              onChanged={() => void app.refresh()}
             />
           )}
 
@@ -1784,7 +1815,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
 
                         {importSuccess && (
                           <p className="text-xs text-emerald-600 font-extrabold flex items-center gap-1 mt-1">
-                            <Check className="w-3.5 h-3.5" /> Backup successfully imported and restored! State reloaded.
+                            <Check className="w-3.5 h-3.5" /> Adding what was missing. It is done when the badge at the top says Saved.
                           </p>
                         )}
                         {importError && (
@@ -1801,7 +1832,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
                         5. Danger Zone
                       </h4>
                       <p className="text-xs text-slate-400">
-                        Irreversibly erase all students, daily points records, settings, and trophy histories to start the coaching class from scratch.
+                        Deletes every student for good, with all their points, homework, attendance and trophies, and disconnects every student login.
                       </p>
                       <button
                         onClick={handleResetApp}
@@ -1952,10 +1983,12 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
         isOpen={selectedStudent !== null}
         onClose={() => setSelectedStudent(null)}
         student={selectedStudent}
+        students={state.students}
+        initialDate={openCard?.date}
         canEditPoints={teachMode}
         canEditStudent={editorMode}
         points={state.points}
-        onUpdatePoints={handleUpdatePoints}
+        onUpdatePoints={handleCardPoints}
         onRenameStudent={handleRenameStudent}
         onUpdateAvatar={handleUpdateAvatar}
         onDeleteStudent={handleDeleteStudent}
