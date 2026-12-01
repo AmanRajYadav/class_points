@@ -92,6 +92,15 @@ const IS_PICTURE = /^(photo|picture|screenshot)s?$/;
  *  name after it: "Shourya, not Utsav, did homework". */
 const AUXILIARIES = new Set("did do does has have had is was were".split(" "));
 
+/** After one of these, "nahi laya homework" is a new thought about the homework,
+ *  and takes back nothing said before it: "late aaya lekin nahi laya homework". */
+const CLAUSE_END = new Set([
+  ...CAME,
+  ...DONE,
+  ...DONE_HINDI,
+  ..."hai tha thi lekin magar but aur or and usne".split(" "),
+]);
+
 /** After an item, one of these makes it a statement of its own: "quiz done",
  *  "quiz kiya", "quiz nahi kiya". */
 const OWN_STATEMENT = new Set([...DONE, ...DONE_HINDI, ...NEGATIONS, ...HINDI_NEGATIONS]);
@@ -287,7 +296,17 @@ export function parseQuickEntry(text: string, students: Student[]): ParsedEntry 
       }
 
       if (HINDI_NEGATIONS.has(lower)) {
-        workNegated = together.length === 0 && !CAME.has(said) && !IS_PICTURE.test(said);
+        const after = pastDeterminers(i + 2);
+        const nextItem = ITEM_WORDS[wordAt(after)];
+        const opensClause =
+          DONE_HINDI.has(wordAt(i + 1)) &&
+          nextItem !== undefined &&
+          !isArrival(nextItem[0]) &&
+          !isOwnStatement(after + 1) &&
+          (CLAUSE_END.has(said) || together.every(isArrival));
+        if (opensClause) together = [];
+        workNegated =
+          opensClause || (together.length === 0 && !CAME.has(said) && !IS_PICTURE.test(said));
         for (const item of together) group.items.delete(item);
         together = [];
         // Said about the students just named, so the next name is somebody new.

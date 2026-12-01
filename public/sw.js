@@ -95,13 +95,27 @@ async function keepPage(response) {
 
   const parts = new Set(html.match(/assets\/[\w.-]+\.(?:js|css)/g));
   if (parts.size === 0) throw new Error("not the app page");
+  const missing = [];
   await Promise.all(
     [...parts].map(async (part) => {
       const url = new URL(part, PAGE_URL).href;
-      if (!(await cache.match(url))) await cache.add(url);
+      if (await cache.match(url)) return;
+      const file = await fetch(url);
+      if (!file.ok) throw new Error("a part is missing");
+      const copy = file.clone();
+      // To the end, and not only until it starts to arrive.
+      await file.arrayBuffer();
+      missing.push([url, copy]);
     })
   );
-  await cache.put(PAGE_URL, new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+  try {
+    await Promise.all(missing.map(([url, copy]) => cache.put(url, copy)));
+    await cache.put(PAGE_URL, new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+  } catch {
+    // Everything arrived, and only saving it failed. openApp needs to know the
+    // difference, and browsers do not agree on the name of this error.
+    throw Object.assign(new Error("could not save"), { downloaded: true });
+  }
 }
 
 /** How long opening the app waits for a very slow connection. */
@@ -124,7 +138,7 @@ async function openApp(download, kept) {
   // old one for ever because of that.
   const ready = kept.then(
     () => true,
-    (err) => err?.name === "QuotaExceededError"
+    (err) => err?.downloaded === true
   );
   try {
     const response = await Promise.race([download, slow]);
