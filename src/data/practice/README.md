@@ -1,12 +1,14 @@
 # Roz ka Practice: the question bank
 
-One file per chapter: `ch00.json` or `ch0.json` (Basics) ... `ch14.json`. The
+One file per chapter: `ch0.json` (Basics), `ch1.json` ... `ch14.json`. The
 number in the file name decides which chapter the file is downloaded for; each
 file is its own small download, fetched the first time its chapter is opened.
+Every item's `chapter` must match its file's number (the validator checks).
 
-`ch00.json` and `ch08.json` here are a small seed (34 items) so the game works.
-When the full bank comes in, delete them: two files for one chapter are both
-loaded, and the seed's lessons would sit beside the full ones.
+`ch0.json` and `ch8.json` here are a small seed (34 items) so the game works.
+The full bank uses the same names, so copying it in replaces the seed. Do not
+add a second file for a chapter (`ch08.json` beside `ch8.json`): both would be
+loaded, and their lessons would sit side by side.
 
 A file is a JSON list of items (or `{ "items": [...] }`) in the shared contract
 (`src/lib/practice/types.ts`, the same one the live quiz Worker uses):

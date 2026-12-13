@@ -727,7 +727,7 @@ function EndScreen({
         <div className="grid grid-cols-3 gap-2 mt-5">
           <div className="bg-white/10 rounded-2xl py-3" data-xp={xp.xp}>
             <Zap className="w-4 h-4 mx-auto text-amber-300" />
-            <p className="text-xl font-black font-mono mt-1">{xp.status === "none" ? "0" : `+${xp.xp}`}</p>
+            <p className="text-xl font-black font-mono mt-1">{xp.status === "none" || xp.status === "guest" ? "0" : `+${xp.xp}`}</p>
             <p className="text-[9px] font-black uppercase tracking-widest text-indigo-200">XP</p>
           </div>
           <div className="bg-white/10 rounded-2xl py-3" data-accuracy={pct}>
@@ -758,7 +758,9 @@ function EndScreen({
           {xp.status === "queued" && "Internet nahi mila. XP phone mein rakha hai, agli baar practice kholte hi jud jayega."}
           {xp.status === "refused" && "Server ne yeh round save nahi kiya. Sign out karke dobara sign in karo."}
           {xp.status === "guest" &&
-            (signedIn ? "Staff account: yeh XP kisi student ke naam nahi juda." : "Yeh XP tabhi judega jab tum apne account se sign in karoge.")}
+            (signedIn
+              ? "Staff account: XP kisi student ke naam nahi judta."
+              : `Sign in karke khelte to ${xp.xp} XP milte. XP sirf apne account se khelne par judta hai.`)}
           {xp.status === "none" && screen.kind === "daily" && !screen.first && "Daily quiz ka XP sirf pehli baar milta hai. Yeh round practice tha."}
         </p>
         {xp.status === "guest" && !signedIn && !studentId && (

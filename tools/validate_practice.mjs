@@ -126,7 +126,14 @@ for (const file of files) {
     bad(path.relative(root, file), "must be a list of items or { items: [...] }");
     continue;
   }
-  items.forEach((it) => checkItem(path.basename(file), it));
+  const fileChapter = /ch(?:apter)?[\s_-]*(\d{1,2})[^/\\]*\.json$/i.exec(path.basename(file));
+  items.forEach((it) => {
+    checkItem(path.basename(file), it);
+    // The app opens a file for the chapter in its name and keeps only that chapter's items.
+    if (fileChapter && it && Number.isInteger(it.chapter) && it.chapter !== Number(fileChapter[1])) {
+      bad(`${path.basename(file)} ${it.id}`, `chapter ${it.chapter} in a file for chapter ${Number(fileChapter[1])}: it would never be shown`);
+    }
+  });
 }
 
 for (const file of [sample, ...extra].filter((f) => fs.existsSync(f))) {

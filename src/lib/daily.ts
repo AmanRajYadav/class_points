@@ -38,7 +38,7 @@ export interface DailyResult {
 export function centreFor(student: { name?: string | null; branch?: string | null } | null | undefined): Centre {
   if (!student) return "all";
   const branch = String(student.branch ?? "");
-  if (/aarna/i.test(String(student.name ?? "")) || branch === "Aarna") return "Aarna";
+  if (/^aarna\b/i.test(String(student.name ?? "").trim()) || branch === "Aarna") return "Aarna";
   if (branch === "Sarkanda" || branch === "Mangla") return branch;
   return "all";
 }
