@@ -1,0 +1,1453 @@
+[
+  {
+    "id": "ch7-basics-001",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "key words",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "pairs": [
+      [
+        "abscissa",
+        "the $x$-coordinate of a point"
+      ],
+      [
+        "ordinate",
+        "the $y$-coordinate of a point"
+      ],
+      [
+        "origin",
+        "the point $(0, 0)$"
+      ],
+      [
+        "collinear points",
+        "points lying on one straight line"
+      ],
+      [
+        "quadrant",
+        "one of the four parts made by the two axes"
+      ]
+    ],
+    "explain": "Abscissa first number ($x$), ordinate second number ($y$). Dono axes plane ko four quadrants mein divide karte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-002",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "abscissa",
+    "type": "mcq",
+    "prompt": "The abscissa of the point $(-3, 5)$ is:",
+    "options": [
+      "$-3$",
+      "$5$",
+      "$3$",
+      "$-5$"
+    ],
+    "answer": 0,
+    "explain": "Abscissa $=$ $x$-coordinate, yaani first number: $-3$. Ordinate $5$ hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-003",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "points on the x-axis",
+    "type": "tf",
+    "prompt": "Every point on the $x$-axis has $y$-coordinate $0$.",
+    "answer": true,
+    "explain": "$x$-axis pe na upar jaate na neeche, isliye $y = 0$. Form: $(x, 0)$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-004",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "points on the y-axis",
+    "type": "tf",
+    "prompt": "The point $(0, 5)$ lies on the $x$-axis.",
+    "answer": false,
+    "explain": "$x = 0$ hai, toh point $y$-axis pe hai. $x$-axis pe $y = 0$ hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-005",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "quadrants",
+    "type": "mcq",
+    "prompt": "The point $(-4, -7)$ lies in quadrant:",
+    "options": [
+      "II",
+      "IV",
+      "I",
+      "III"
+    ],
+    "answer": 3,
+    "explain": "$x$ negative aur $y$ negative: third quadrant.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-006",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "where a point lies",
+    "type": "match",
+    "prompt": "Match each point with where it lies.",
+    "pairs": [
+      [
+        "$(3, 0)$",
+        "on the positive $x$-axis"
+      ],
+      [
+        "$(0, -2)$",
+        "on the negative $y$-axis"
+      ],
+      [
+        "$(-1, 4)$",
+        "in quadrant II"
+      ],
+      [
+        "$(2, -5)$",
+        "in quadrant IV"
+      ],
+      [
+        "$(0, 0)$",
+        "at the origin"
+      ]
+    ],
+    "explain": "Signs dekho: $(+, +)$ I, $(-, +)$ II, $(-, -)$ III, $(+, -)$ IV. One coordinate zero ho toh point axis pe hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-007",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "distance from an axis",
+    "type": "fill",
+    "prompt": "The distance of the point $(-3, 4)$ from the $y$-axis is ____ units.",
+    "answer": "3",
+    "accept": [],
+    "explain": "$y$-axis se distance $= |x| = 3$. Trap: $x$-axis se distance $|y| = 4$ hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-008",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "distance from an axis",
+    "type": "mcq",
+    "prompt": "The distance of the point $(5, -12)$ from the $x$-axis is:",
+    "options": [
+      "$5$",
+      "$12$",
+      "$13$",
+      "$-12$"
+    ],
+    "answer": 1,
+    "explain": "$x$-axis se distance $= |y| = 12$. Distance kabhi negative nahi hota.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-009",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "distance from an axis",
+    "type": "error",
+    "prompt": "Find the distance of $P(-6, 8)$ from the $x$-axis. Tap the first wrong step.",
+    "steps": [
+      "Distance from the $x$-axis is measured vertically",
+      "It equals the absolute value of the $x$-coordinate",
+      "So the distance $= |-6|$",
+      "$= 6$ units"
+    ],
+    "wrongStep": 1,
+    "fix": "It equals the absolute value of the $y$-coordinate, so the distance $= 8$ units",
+    "explain": "$x$-axis tak seedha upar ya neeche jaate hain, toh $y$ ki value hi distance hai: $8$ units. $y$-axis se $6$ units.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-basics-010",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "points on the y-axis",
+    "type": "mcq",
+    "prompt": "Which of these points lies on the $y$-axis?",
+    "options": [
+      "$(-3, 0)$",
+      "$(2, -3)$",
+      "$(0, -3)$",
+      "$(-3, 2)$"
+    ],
+    "answer": 2,
+    "explain": "$y$-axis ke har point pe $x = 0$ hota hai, isliye $(0, -3)$. $(-3, 0)$ toh $x$-axis pe hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-011",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "distance from the origin",
+    "type": "mcq",
+    "prompt": "The distance of the point $(a, b)$ from the origin is:",
+    "options": [
+      "$a + b$",
+      "$\\sqrt{a + b}$",
+      "$\\sqrt{a^2 + b^2}$",
+      "$a^2 + b^2$"
+    ],
+    "answer": 2,
+    "explain": "Origin $(0, 0)$ se distance formula: $\\sqrt{(a - 0)^2 + (b - 0)^2} = \\sqrt{a^2 + b^2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-basics-012",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Points and axes",
+    "concept": "point on the y-axis",
+    "type": "fill",
+    "prompt": "The point on the $y$-axis $4$ units above the origin is $(0,$ ____ $)$.",
+    "answer": "4",
+    "accept": [],
+    "explain": "$y$-axis pe $x = 0$, aur upar matlab $y$ positive: $(0, 4)$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-distance-001",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "distance formula",
+    "type": "mcq",
+    "prompt": "The distance between $P(x_1, y_1)$ and $Q(x_2, y_2)$ is:",
+    "options": [
+      "$\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$",
+      "$\\sqrt{(x_2 + x_1)^2 + (y_2 + y_1)^2}$",
+      "$(x_2 - x_1)^2 + (y_2 - y_1)^2$",
+      "$\\sqrt{(x_2 - x_1) + (y_2 - y_1)}$"
+    ],
+    "answer": 0,
+    "explain": "Pythagoras se: horizontal gap $x_2 - x_1$, vertical gap $y_2 - y_1$. Dono ka square add karo, phir square root.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-distance-002",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "order of points",
+    "type": "tf",
+    "prompt": "The distance $AB$ is the same as the distance $BA$.",
+    "answer": true,
+    "explain": "Square karne se sign ka farak khatam: $(x_2 - x_1)^2 = (x_1 - x_2)^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-distance-003",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "using the formula",
+    "type": "mcq",
+    "prompt": "The distance between $(2, 3)$ and $(4, 1)$ is:",
+    "options": [
+      "$\\sqrt{52}$",
+      "$2\\sqrt{2}$",
+      "$4$",
+      "$8$"
+    ],
+    "answer": 1,
+    "explain": "$\\sqrt{(4 - 2)^2 + (1 - 3)^2} = \\sqrt{4 + 4} = \\sqrt{8} = 2\\sqrt{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-distance-004",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "using the formula",
+    "type": "fill",
+    "prompt": "The distance between $(0, 0)$ and $(36, 15)$ is ____.",
+    "answer": "39",
+    "accept": [],
+    "explain": "$\\sqrt{36^2 + 15^2} = \\sqrt{1296 + 225} = \\sqrt{1521} = 39$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-distance-005",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "using the formula",
+    "type": "mcq",
+    "prompt": "The distance between $(-5, 7)$ and $(-1, 3)$ is:",
+    "options": [
+      "$8$",
+      "$2\\sqrt{2}$",
+      "$\\sqrt{136}$",
+      "$4\\sqrt{2}$"
+    ],
+    "answer": 3,
+    "explain": "$\\sqrt{(-1 + 5)^2 + (3 - 7)^2} = \\sqrt{16 + 16} = \\sqrt{32} = 4\\sqrt{2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-distance-006",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "using the formula",
+    "type": "mcq",
+    "prompt": "The distance between $(a, b)$ and $(-a, -b)$ is:",
+    "options": [
+      "$\\sqrt{a^2 + b^2}$",
+      "$0$",
+      "$2\\sqrt{a^2 + b^2}$",
+      "$2(a + b)$"
+    ],
+    "answer": 2,
+    "explain": "$\\sqrt{(-a - a)^2 + (-b - b)^2} = \\sqrt{4a^2 + 4b^2} = 2\\sqrt{a^2 + b^2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-distance-007",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "distance from the origin",
+    "type": "tf",
+    "prompt": "The distance of the point $(-6, 8)$ from the origin is $10$.",
+    "answer": true,
+    "explain": "$\\sqrt{36 + 64} = \\sqrt{100} = 10$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-distance-008",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "parts of the formula",
+    "type": "match",
+    "prompt": "For $A(1, 2)$ and $B(4, 6)$, match each expression with its value.",
+    "pairs": [
+      [
+        "$x_2 - x_1$",
+        "$3$"
+      ],
+      [
+        "$y_2 - y_1$",
+        "$4$"
+      ],
+      [
+        "$(x_2 - x_1)^2 + (y_2 - y_1)^2$",
+        "$25$"
+      ],
+      [
+        "$AB$",
+        "$5$"
+      ],
+      [
+        "distance of $B$ from the $x$-axis",
+        "$6$"
+      ]
+    ],
+    "explain": "$AB = \\sqrt{9 + 16} = \\sqrt{25} = 5$. $B$ ka $x$-axis se distance uska $y$ hai: $6$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-distance-009",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "using the formula",
+    "type": "match",
+    "prompt": "Match each pair of points with the distance between them.",
+    "pairs": [
+      [
+        "$(0, 0)$ and $(3, 4)$",
+        "$5$"
+      ],
+      [
+        "$(1, 1)$ and $(7, 9)$",
+        "$10$"
+      ],
+      [
+        "$(2, 3)$ and $(4, 1)$",
+        "$2\\sqrt{2}$"
+      ],
+      [
+        "$(-1, 0)$ and $(4, 12)$",
+        "$13$"
+      ],
+      [
+        "$(0, 2)$ and $(0, -6)$",
+        "$8$"
+      ]
+    ],
+    "explain": "Har pair pe $\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. Same $x$ ho toh distance seedha $|y_2 - y_1|$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-distance-010",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "minus of a negative",
+    "type": "error",
+    "prompt": "Find the distance between $A(1, -2)$ and $B(4, 2)$. Tap the first wrong step.",
+    "steps": [
+      "$AB = \\sqrt{(4 - 1)^2 + (2 - (-2))^2}$",
+      "$= \\sqrt{3^2 + 0^2}$",
+      "$= \\sqrt{9}$",
+      "$= 3$"
+    ],
+    "wrongStep": 1,
+    "fix": "$= \\sqrt{3^2 + 4^2}$",
+    "explain": "$2 - (-2) = 2 + 2 = 4$. Minus of minus plus hota hai. $AB = \\sqrt{25} = 5$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-distance-011",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "square of a negative",
+    "type": "error",
+    "prompt": "Find the distance between $(3, 4)$ and $(-1, 1)$. Tap the first wrong step.",
+    "steps": [
+      "$d = \\sqrt{(-1 - 3)^2 + (1 - 4)^2}$",
+      "$= \\sqrt{(-4)^2 + (-3)^2}$",
+      "$= \\sqrt{-16 - 9}$",
+      "$= \\sqrt{-25}$, so the distance cannot be found"
+    ],
+    "wrongStep": 2,
+    "fix": "$= \\sqrt{16 + 9}$",
+    "explain": "Negative number ka square positive hota hai: $(-4)^2 = 16$. $d = \\sqrt{25} = 5$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-distance-012",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Distance formula",
+    "concept": "using the formula",
+    "type": "order",
+    "prompt": "Arrange the steps to find the distance between $A(-2, 3)$ and $B(4, -5)$.",
+    "steps": [
+      "Write $x_1 = -2,\\ y_1 = 3,\\ x_2 = 4,\\ y_2 = -5$",
+      "$x_2 - x_1 = 6$ and $y_2 - y_1 = -8$",
+      "$AB = \\sqrt{6^2 + (-8)^2}$",
+      "$AB = \\sqrt{36 + 64} = \\sqrt{100}$",
+      "$AB = 10$ units"
+    ],
+    "explain": "Pehle coordinates label karo, phir differences, phir square, add, root.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-unknowns-001",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "point on the y-axis",
+    "type": "tf",
+    "prompt": "Any point on the $y$-axis can be taken as $(0, y)$.",
+    "answer": true,
+    "explain": "$y$-axis pe $x = 0$. Isliye \"point on the $y$-axis\" sunte hi $(0, y)$ maan lo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-unknowns-002",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "conditions to equations",
+    "type": "match",
+    "prompt": "Match each condition on a point $P(x, y)$ with the equation it gives.",
+    "pairs": [
+      [
+        "$P$ is equidistant from $A$ and $B$",
+        "$PA^2 = PB^2$"
+      ],
+      [
+        "$P$ lies on the $x$-axis",
+        "$y = 0$"
+      ],
+      [
+        "$P$ lies on the $y$-axis",
+        "$x = 0$"
+      ],
+      [
+        "$P$ is at distance $5$ from the origin",
+        "$x^2 + y^2 = 25$"
+      ],
+      [
+        "$P$ is at distance $3$ from the $y$-axis",
+        "$|x| = 3$"
+      ]
+    ],
+    "explain": "Equidistant yaani distances equal. Root hatane ke liye dono taraf square kar lo: $PA^2 = PB^2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-003",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "unknown coordinate",
+    "type": "order",
+    "prompt": "The distance between $P(2, -3)$ and $Q(10, y)$ is $10$. Arrange the steps to find $y$.",
+    "steps": [
+      "$PQ^2 = (10 - 2)^2 + (y + 3)^2$",
+      "$100 = 64 + (y + 3)^2$",
+      "$(y + 3)^2 = 36$",
+      "$y + 3 = \\pm 6$",
+      "$y = 3$ or $y = -9$"
+    ],
+    "explain": "Distance square karke equation banao. Square root lete waqt $\\pm$ dono lo, isliye two answers.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-004",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "unknown coordinate",
+    "type": "mcq",
+    "prompt": "If the distance between $(x, 3)$ and $(2, -1)$ is $5$, then $x$ is:",
+    "options": [
+      "$-5$ or $1$",
+      "$5$ only",
+      "$3$ or $-3$",
+      "$5$ or $-1$"
+    ],
+    "answer": 3,
+    "explain": "$(x - 2)^2 + 16 = 25$, so $(x - 2)^2 = 9$, $x - 2 = \\pm 3$: $x = 5$ ya $x = -1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-005",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "plus or minus",
+    "type": "error",
+    "prompt": "Find $y$ if the distance between $(1, y)$ and $(4, 1)$ is $5$. Tap the first wrong step.",
+    "steps": [
+      "$(4 - 1)^2 + (1 - y)^2 = 25$",
+      "$9 + (1 - y)^2 = 25$",
+      "$(1 - y)^2 = 16$",
+      "$1 - y = 4$, so $y = -3$ only"
+    ],
+    "wrongStep": 3,
+    "fix": "$1 - y = \\pm 4$, so $y = -3$ or $y = 5$",
+    "explain": "Square root lete waqt $\\pm$ dono lo. $y = 5$ bhi sahi hai: $(1 - 5)^2 = 16$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-006",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "equidistant point on an axis",
+    "type": "order",
+    "prompt": "Arrange the steps to find the point on the $x$-axis equidistant from $(2, -5)$ and $(-2, 9)$.",
+    "steps": [
+      "Let the point be $P(x, 0)$, since it is on the $x$-axis",
+      "$PA = PB$, so $PA^2 = PB^2$",
+      "$(x - 2)^2 + 25 = (x + 2)^2 + 81$",
+      "$-8x = 56$",
+      "$x = -7$, so the point is $(-7, 0)$"
+    ],
+    "explain": "Axis wala point: one coordinate zero. Phir $PA^2 = PB^2$, $x^2$ cancel, linear equation.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-007",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "equidistant point on an axis",
+    "type": "mcq",
+    "prompt": "The point on the $y$-axis that is equidistant from $A(6, 5)$ and $B(-4, 3)$ is:",
+    "options": [
+      "$(9, 0)$",
+      "$(0, 9)$",
+      "$(0, -9)$",
+      "$(0, 4)$"
+    ],
+    "answer": 1,
+    "explain": "$P(0, y)$: $36 + (y - 5)^2 = 16 + (y - 3)^2$ deta hai $36 = 4y$, $y = 9$. $y$-axis wala point $(0, 9)$, $(9, 0)$ nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-008",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "equidistant point",
+    "type": "mcq",
+    "prompt": "If $Q(0, 1)$ is equidistant from $P(5, -3)$ and $R(x, 6)$, then $x$ is:",
+    "options": [
+      "$\\pm 4$",
+      "$4$ only",
+      "$\\pm 16$",
+      "$\\pm \\sqrt{41}$"
+    ],
+    "answer": 0,
+    "explain": "$QP^2 = 25 + 16 = 41$ aur $QR^2 = x^2 + 25$. $x^2 = 16$, so $x = \\pm 4$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-009",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "equidistant point",
+    "type": "mcq",
+    "prompt": "The point $A(0, 2)$ is equidistant from $B(3, p)$ and $C(p, 5)$. Then $p$ is:",
+    "options": [
+      "$-1$",
+      "$2$",
+      "$4$",
+      "$1$"
+    ],
+    "answer": 3,
+    "explain": "$9 + (p - 2)^2 = p^2 + 9$ deta hai $-4p + 4 = 0$, $p = 1$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-unknowns-010",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "equidistant point",
+    "type": "tf",
+    "prompt": "The point $(3, 0)$ is equidistant from $(0, 4)$ and $(0, -4)$.",
+    "answer": true,
+    "explain": "Dono distances $\\sqrt{9 + 16} = 5$. Asal mein $x$-axis ka har point $(0, 4)$ aur $(0, -4)$ se equidistant hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-unknowns-011",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Unknowns from distance",
+    "concept": "relation between x and y",
+    "type": "error",
+    "prompt": "Find a relation between $x$ and $y$ so that $(x, y)$ is equidistant from $(3, 6)$ and $(-3, 4)$. Tap the first wrong step.",
+    "steps": [
+      "$(x - 3)^2 + (y - 6)^2 = (x + 3)^2 + (y - 4)^2$",
+      "$x^2 - 6x + 9 + y^2 - 12y + 36 = x^2 + 6x + 9 + y^2 - 8y + 16$",
+      "$-6x - 12y + 45 = 6x - 8y + 25$",
+      "$-12x - 4y + 20 = 0$",
+      "$3x + y + 5 = 0$"
+    ],
+    "wrongStep": 4,
+    "fix": "$3x + y - 5 = 0$",
+    "explain": "$-12x - 4y + 20 = 0$ ko $-4$ se divide karo: $3x + y - 5 = 0$. Har term ka sign badalta hai.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-shapes-001",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "collinear points",
+    "type": "mcq",
+    "prompt": "Using the distance formula, points $A$, $B$, $C$ are collinear if:",
+    "options": [
+      "$AB = BC = CA$",
+      "$AB^2 + BC^2 = AC^2$",
+      "the sum of two of the distances $AB$, $BC$, $AC$ equals the third",
+      "$AB \\times BC = AC$"
+    ],
+    "answer": 2,
+    "explain": "Collinear yaani same straight line pe. Tab two smaller distances ka sum largest distance deta hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-shapes-002",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "collinear points",
+    "type": "tf",
+    "prompt": "The points $(1, 5)$, $(2, 3)$ and $(-2, -11)$ are collinear.",
+    "answer": false,
+    "explain": "$AB = \\sqrt{5}$, $BC = \\sqrt{212}$, $AC = \\sqrt{265}$. Kisi bhi two ka sum third ke equal nahi, so not collinear.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-shapes-003",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "isosceles triangle",
+    "type": "tf",
+    "prompt": "The points $(5, -2)$, $(6, 4)$ and $(7, -2)$ are the vertices of an isosceles triangle.",
+    "answer": true,
+    "explain": "$AB = \\sqrt{1 + 36} = \\sqrt{37}$, $BC = \\sqrt{1 + 36} = \\sqrt{37}$, $AC = 2$. Two sides equal, so isosceles.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-shapes-004",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "equilateral triangle",
+    "type": "tf",
+    "prompt": "If $AB = BC = CA$ by the distance formula, then $\\triangle ABC$ is equilateral.",
+    "answer": true,
+    "explain": "All three sides equal ho toh triangle equilateral hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-shapes-005",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "right triangle",
+    "type": "mcq",
+    "prompt": "By the distance formula, $AB = 5$, $BC = 12$ and $AC = 13$. Then $\\triangle ABC$ is:",
+    "options": [
+      "right-angled at $A$",
+      "right-angled at $B$",
+      "right-angled at $C$",
+      "equilateral"
+    ],
+    "answer": 1,
+    "explain": "$AB^2 + BC^2 = 25 + 144 = 169 = AC^2$. Right angle sabse badi side $AC$ ke opposite vertex pe, yaani $B$ pe.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-shapes-006",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "naming quadrilaterals",
+    "type": "match",
+    "prompt": "Match what the distances show with the figure.",
+    "pairs": [
+      [
+        "4 equal sides and equal diagonals",
+        "square"
+      ],
+      [
+        "4 equal sides and unequal diagonals",
+        "rhombus"
+      ],
+      [
+        "opposite sides equal, adjacent sides unequal, equal diagonals",
+        "rectangle"
+      ],
+      [
+        "opposite sides equal, adjacent sides unequal, unequal diagonals",
+        "parallelogram"
+      ],
+      [
+        "a triangle with exactly two equal sides",
+        "isosceles triangle"
+      ]
+    ],
+    "explain": "Sides se first filter, diagonals se second. Equal diagonals: square ya rectangle. Unequal: rhombus ya parallelogram.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-shapes-007",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "square or rhombus",
+    "type": "mcq",
+    "prompt": "To show four points form a square (and not just a rhombus), you must check:",
+    "options": [
+      "all four sides are equal and both diagonals are equal",
+      "all four sides are equal only",
+      "both diagonals are equal only",
+      "opposite sides are equal only"
+    ],
+    "answer": 0,
+    "explain": "Rhombus ki bhi all four sides equal hoti hain. Square ke liye diagonals bhi equal chahiye.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-shapes-008",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "naming quadrilaterals",
+    "type": "mcq",
+    "prompt": "The points $(-1, -2)$, $(1, 0)$, $(-1, 2)$ and $(-3, 0)$, taken in order, form a:",
+    "options": [
+      "rhombus that is not a square",
+      "rectangle that is not a square",
+      "parallelogram that is not a rectangle",
+      "square"
+    ],
+    "answer": 3,
+    "explain": "All four sides $2\\sqrt{2}$ aur diagonals $AC = BD = 4$. Equal sides aur equal diagonals: square.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-shapes-009",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Shape check by distances",
+    "concept": "square or rhombus",
+    "type": "error",
+    "prompt": "$A(3, 0)$, $B(4, 5)$, $C(-1, 4)$, $D(-2, -1)$ are taken in order. Name the quadrilateral $ABCD$ and find its area. Tap the first wrong step.",
+    "steps": [
+      "$AB = BC = CD = DA = \\sqrt{26}$",
+      "All four sides are equal",
+      "So $ABCD$ is a square",
+      "Its area $= (\\sqrt{26})^2 = 26$ square units"
+    ],
+    "wrongStep": 2,
+    "fix": "Diagonals $AC = \\sqrt{32}$ and $BD = \\sqrt{72}$ are unequal, so $ABCD$ is a rhombus",
+    "explain": "Equal sides se sirf rhombus pakka hota hai. Area $= \\frac{1}{2} \\times \\sqrt{32} \\times \\sqrt{72} = 24$ square units.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-midpoint-001",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "mid-point formula",
+    "type": "mcq",
+    "prompt": "The mid-point of the line segment joining $(x_1, y_1)$ and $(x_2, y_2)$ is:",
+    "options": [
+      "$\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$",
+      "$\\left(\\frac{x_2 - x_1}{2}, \\frac{y_2 - y_1}{2}\\right)$",
+      "$(x_1 + x_2, y_1 + y_2)$",
+      "$\\left(\\frac{x_1 + y_1}{2}, \\frac{x_2 + y_2}{2}\\right)$"
+    ],
+    "answer": 0,
+    "explain": "Mid-point yaani average: dono $x$ ka average aur dono $y$ ka average.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-midpoint-002",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "mid-point",
+    "type": "fill",
+    "prompt": "The mid-point of $(2, 6)$ and $(8, 4)$ is $(5,$ ____ $)$.",
+    "answer": "5",
+    "accept": [],
+    "explain": "$y = \\frac{6 + 4}{2} = 5$. Mid-point $(5, 5)$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-midpoint-003",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "mid-point",
+    "type": "mcq",
+    "prompt": "The mid-point of $A(-1, 7)$ and $B(5, -3)$ is:",
+    "options": [
+      "$(3, 5)$",
+      "$(4, 4)$",
+      "$(2, 2)$",
+      "$(2, 5)$"
+    ],
+    "answer": 2,
+    "explain": "$\\left(\\frac{-1 + 5}{2}, \\frac{7 - 3}{2}\\right) = (2, 2)$. Mid-point mein add karte hain, subtract nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-midpoint-004",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "centre and diameter",
+    "type": "tf",
+    "prompt": "The centre of a circle is the mid-point of every diameter.",
+    "answer": true,
+    "explain": "Diameter centre se hokar jaata hai, aur centre use two equal parts mein divide karta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-midpoint-005",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "end of a diameter",
+    "type": "mcq",
+    "prompt": "$AB$ is a diameter of a circle with centre $(2, -3)$, and $B$ is $(1, 4)$. Then $A$ is:",
+    "options": [
+      "$(1.5, 0.5)$",
+      "$(3, -10)$",
+      "$(-3, 10)$",
+      "$(1, -7)$"
+    ],
+    "answer": 1,
+    "explain": "Centre $=$ mid-point of diameter. $\\frac{x + 1}{2} = 2$ deta hai $x = 3$; $\\frac{y + 4}{2} = -3$ deta hai $y = -10$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-midpoint-006",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "missing end-point",
+    "type": "error",
+    "prompt": "The mid-point of $AB$ is $M(3, 4)$ and $A$ is $(1, 2)$. Find $B$. Tap the first wrong step.",
+    "steps": [
+      "Let $B = (x, y)$",
+      "$\\frac{1 + x}{2} = 3$ and $\\frac{2 + y}{2} = 4$",
+      "$1 + x = 6$ and $2 + y = 8$",
+      "$x = 7$ and $y = 10$"
+    ],
+    "wrongStep": 3,
+    "fix": "$x = 5$ and $y = 6$",
+    "explain": "$1 + x = 6$ se $x = 5$; $2 + y = 8$ se $y = 6$. $B = (5, 6)$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-midpoint-007",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "missing end-point",
+    "type": "match",
+    "prompt": "$M$ is the mid-point of $AB$. Match each $M$ and $A$ with the point $B$.",
+    "pairs": [
+      [
+        "$M(0, 0)$, $A(2, 3)$",
+        "$B(-2, -3)$"
+      ],
+      [
+        "$M(1, 1)$, $A(0, 0)$",
+        "$B(2, 2)$"
+      ],
+      [
+        "$M(3, 4)$, $A(1, 2)$",
+        "$B(5, 6)$"
+      ],
+      [
+        "$M(2, -3)$, $A(1, 4)$",
+        "$B(3, -10)$"
+      ],
+      [
+        "$M(-1, 2)$, $A(3, 2)$",
+        "$B(-5, 2)$"
+      ]
+    ],
+    "explain": "Shortcut: $B = (2 \\times M) - A$, har coordinate ke liye alag. Jaise $2 \\times 3 - 1 = 5$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-midpoint-008",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "mid-point",
+    "type": "match",
+    "prompt": "Match each line segment with its mid-point.",
+    "pairs": [
+      [
+        "$(0, 0)$ and $(6, 8)$",
+        "$(3, 4)$"
+      ],
+      [
+        "$(-2, 3)$ and $(4, -1)$",
+        "$(1, 1)$"
+      ],
+      [
+        "$(1, 5)$ and $(7, 5)$",
+        "$(4, 5)$"
+      ],
+      [
+        "$(-3, -3)$ and $(3, 3)$",
+        "$(0, 0)$"
+      ],
+      [
+        "$(2, -7)$ and $(2, 1)$",
+        "$(2, -3)$"
+      ]
+    ],
+    "explain": "Har baar $\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-midpoint-009",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "mid-point with a condition",
+    "type": "order",
+    "prompt": "The mid-point of $A(3, 4)$ and $B(k, 6)$ is $P(x, y)$, and $x + y - 10 = 0$. Arrange the steps to find $k$.",
+    "steps": [
+      "$P = \\left(\\frac{3 + k}{2}, \\frac{4 + 6}{2}\\right)$",
+      "So $x = \\frac{3 + k}{2}$ and $y = 5$",
+      "Put in $x + y - 10 = 0$: $\\frac{3 + k}{2} + 5 - 10 = 0$",
+      "$\\frac{3 + k}{2} = 5$",
+      "$k = 7$"
+    ],
+    "explain": "Mid-point nikalo, phir given condition mein put karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-midpoint-010",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "length of a median",
+    "type": "mcq",
+    "prompt": "The vertices of $\\triangle ABC$ are $A(1, 2)$, $B(3, 6)$ and $C(5, 2)$. The length of the median $AD$ (from $A$ to the mid-point of $BC$) is:",
+    "options": [
+      "$\\sqrt{20}$",
+      "$\\sqrt{13}$",
+      "$13$",
+      "$\\sqrt{5}$"
+    ],
+    "answer": 1,
+    "explain": "Median opposite side ke mid-point tak jaati hai: $D = (4, 4)$. $AD = \\sqrt{3^2 + 2^2} = \\sqrt{13}$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-midpoint-011",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "parallelogram",
+    "type": "mcq",
+    "prompt": "$(1, 2)$, $(4, y)$, $(x, 6)$ and $(3, 5)$ are the vertices of a parallelogram taken in order. Then $(x, y)$ is:",
+    "options": [
+      "$(3, 6)$",
+      "$(6, 1)$",
+      "$(2, 3)$",
+      "$(6, 3)$"
+    ],
+    "answer": 3,
+    "explain": "Parallelogram ke diagonals bisect each other: mid-point of $AC$ $=$ mid-point of $BD$. $\\frac{1 + x}{2} = \\frac{7}{2}$ aur $4 = \\frac{y + 5}{2}$: $x = 6$, $y = 3$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-midpoint-012",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "parallelogram",
+    "type": "tf",
+    "prompt": "The points $(1, 2)$, $(4, 3)$, $(6, 6)$ and $(3, 5)$, taken in order, form a parallelogram.",
+    "answer": true,
+    "explain": "Mid-point of $AC = (3.5, 4)$ aur mid-point of $BD = (3.5, 4)$. Diagonals bisect each other, so parallelogram.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-midpoint-013",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "parallelogram",
+    "type": "order",
+    "prompt": "$A(1, 2)$, $B(3, 4)$ and $C(6, 5)$ are three vertices of parallelogram $ABCD$, taken in order. Arrange the steps to find $D$.",
+    "steps": [
+      "Use the property: the diagonals of a parallelogram bisect each other",
+      "So mid-point of $AC$ $=$ mid-point of $BD$, where $D = (x, y)$",
+      "$\\left(\\frac{7}{2}, \\frac{7}{2}\\right) = \\left(\\frac{3 + x}{2}, \\frac{4 + y}{2}\\right)$",
+      "$3 + x = 7$ and $4 + y = 7$",
+      "$D = (4, 3)$"
+    ],
+    "explain": "Fourth vertex ka standard method: diagonals ke mid-points equal rakho.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-midpoint-014",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Mid-point",
+    "concept": "parallelogram",
+    "type": "error",
+    "prompt": "$A(2, 1)$, $B(5, 3)$ and $C(6, 7)$ are three vertices of parallelogram $ABCD$, taken in order. Find $D$. Tap the first wrong step.",
+    "steps": [
+      "The diagonals of a parallelogram bisect each other",
+      "So mid-point of $AB$ $=$ mid-point of $CD$",
+      "$\\left(\\frac{7}{2}, 2\\right) = \\left(\\frac{6 + x}{2}, \\frac{7 + y}{2}\\right)$",
+      "$D = (1, -3)$"
+    ],
+    "wrongStep": 1,
+    "fix": "So mid-point of $AC$ $=$ mid-point of $BD$, giving $D = (3, 5)$",
+    "explain": "$ABCD$ mein diagonals $AC$ aur $BD$ hain; $AB$ aur $CD$ toh sides hain. Sahi answer $D = (3, 5)$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-section-001",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "section formula",
+    "type": "mcq",
+    "prompt": "The point that divides the join of $A(x_1, y_1)$ and $B(x_2, y_2)$ internally in the ratio $m_1 : m_2$ is:",
+    "options": [
+      "$\\left(\\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}, \\frac{m_1 y_1 + m_2 y_2}{m_1 + m_2}\\right)$",
+      "$\\left(\\frac{m_1 x_2 - m_2 x_1}{m_1 - m_2}, \\frac{m_1 y_2 - m_2 y_1}{m_1 - m_2}\\right)$",
+      "$\\left(\\frac{m_1 x_2 + m_2 x_1}{m_1 + m_2}, \\frac{m_1 y_2 + m_2 y_1}{m_1 + m_2}\\right)$",
+      "$\\left(\\frac{m_1 x_2 + m_2 x_1}{2}, \\frac{m_1 y_2 + m_2 y_1}{2}\\right)$"
+    ],
+    "answer": 2,
+    "explain": "Cross pattern: $m_1$ second point ($x_2$) se multiply hota hai, $m_2$ first point ($x_1$) se.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-section-002",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "mid-point as a ratio",
+    "type": "mcq",
+    "prompt": "The mid-point formula is the section formula with the ratio:",
+    "options": [
+      "$1 : 1$",
+      "$1 : 2$",
+      "$2 : 1$",
+      "$0 : 1$"
+    ],
+    "answer": 0,
+    "explain": "$m_1 = m_2 = 1$ rakho toh $\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$ milta hai, wahi mid-point formula.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-section-003",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "points of trisection",
+    "type": "tf",
+    "prompt": "The points of trisection of a line segment divide it in the ratios $1 : 2$ and $2 : 1$.",
+    "answer": true,
+    "explain": "Trisection yaani three equal parts. First point $1 : 2$ pe, second $2 : 1$ pe.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-section-004",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "meaning of the ratio",
+    "type": "tf",
+    "prompt": "If $P$ divides $AB$ internally in the ratio $2 : 3$, then $P$ is closer to $A$ than to $B$.",
+    "answer": true,
+    "explain": "$AP : PB = 2 : 3$, toh $AP$ chhota hai. Point $A$ ke paas hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-section-005",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "using the section formula",
+    "type": "mcq",
+    "prompt": "The point that divides the join of $(-1, 7)$ and $(4, -3)$ in the ratio $2 : 3$ is:",
+    "options": [
+      "$(2, 1)$",
+      "$(1.5, 2)$",
+      "$(1, 3)$",
+      "$(5, 15)$"
+    ],
+    "answer": 2,
+    "explain": "$x = \\frac{2(4) + 3(-1)}{5} = 1$, $y = \\frac{2(-3) + 3(7)}{5} = 3$. Point $(1, 3)$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-section-006",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "using the section formula",
+    "type": "fill",
+    "prompt": "The point that divides the join of $(7, -1)$ and $(-3, 4)$ internally in the ratio $2 : 3$ has $x$-coordinate ____.",
+    "answer": "3",
+    "accept": [],
+    "explain": "$x = \\frac{2(-3) + 3(7)}{5} = \\frac{-6 + 21}{5} = 3$. ($y = 1$, point $(3, 1)$.)",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-section-007",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "cross pattern",
+    "type": "error",
+    "prompt": "Find the point dividing $A(2, 4)$ and $B(8, 10)$ in the ratio $1 : 2$. Tap the first wrong step.",
+    "steps": [
+      "$m_1 = 1,\\ m_2 = 2$",
+      "$x = \\frac{1 \\times 2 + 2 \\times 8}{1 + 2}$",
+      "$x = \\frac{18}{3} = 6$",
+      "$y = \\frac{1 \\times 10 + 2 \\times 4}{3} = 6$",
+      "Point $= (6, 6)$"
+    ],
+    "wrongStep": 1,
+    "fix": "$x = \\frac{1 \\times 8 + 2 \\times 2}{1 + 2} = 4$",
+    "explain": "$m_1$ ko $x_2$ se multiply karte hain: $x = \\frac{8 + 4}{3} = 4$, $y = 6$. Point $(4, 6)$, jo $A$ ke paas hai, sahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-section-008",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "points of trisection",
+    "type": "mcq",
+    "prompt": "The points of trisection of the line segment joining $(4, -1)$ and $(-2, -3)$ are:",
+    "options": [
+      "$\\left(2, -\\frac{5}{3}\\right)$ and $\\left(0, -\\frac{7}{3}\\right)$",
+      "$(1, -2)$ only",
+      "$\\left(2, -\\frac{7}{3}\\right)$ and $\\left(0, -\\frac{5}{3}\\right)$",
+      "$(2, -5)$ and $(0, -7)$"
+    ],
+    "answer": 0,
+    "explain": "Ratio $1 : 2$: $\\left(\\frac{-2 + 8}{3}, \\frac{-3 - 2}{3}\\right)$. Ratio $2 : 1$: $\\left(\\frac{-4 + 4}{3}, \\frac{-6 - 1}{3}\\right)$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-section-009",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "using the section formula",
+    "type": "match",
+    "prompt": "Match each ratio with the point dividing the join of $A(0, 0)$ and $B(12, 6)$ in that ratio.",
+    "pairs": [
+      [
+        "$1 : 1$",
+        "$(6, 3)$"
+      ],
+      [
+        "$1 : 2$",
+        "$(4, 2)$"
+      ],
+      [
+        "$2 : 1$",
+        "$(8, 4)$"
+      ],
+      [
+        "$1 : 3$",
+        "$(3, 1.5)$"
+      ],
+      [
+        "$3 : 1$",
+        "$(9, 4.5)$"
+      ]
+    ],
+    "explain": "$A$ origin hai, toh point $= \\frac{m_1}{m_1 + m_2} \\times (12, 6)$. Jitna bada $m_1$, utna $B$ ke paas.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-section-010",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "using the section formula",
+    "type": "order",
+    "prompt": "$A$ is $(-2, -2)$ and $B$ is $(2, -4)$. Arrange the steps to find $P$ on $AB$ such that $AP = \\frac{3}{7} AB$.",
+    "steps": [
+      "$AP = \\frac{3}{7} AB$ means $PB = \\frac{4}{7} AB$",
+      "So $AP : PB = 3 : 4$",
+      "$P = \\left(\\frac{3(2) + 4(-2)}{7}, \\frac{3(-4) + 4(-2)}{7}\\right)$",
+      "$P = \\left(-\\frac{2}{7}, -\\frac{20}{7}\\right)$"
+    ],
+    "explain": "Fraction ko ratio mein badlo: $3$ parts aur baaki $4$ parts. Phir section formula.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-section-011",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Section formula",
+    "concept": "four equal parts",
+    "type": "mcq",
+    "prompt": "Three points divide the join of $A(-2, 2)$ and $B(2, 8)$ into four equal parts. The middle one of these three points is:",
+    "options": [
+      "$\\left(-1, \\frac{7}{2}\\right)$",
+      "$\\left(1, \\frac{13}{2}\\right)$",
+      "$(0, 3)$",
+      "$(0, 5)$"
+    ],
+    "answer": 3,
+    "explain": "Four equal parts mein beech wala point mid-point hi hai: $\\left(\\frac{-2 + 2}{2}, \\frac{2 + 8}{2}\\right) = (0, 5)$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-ratio-001",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "point on an axis",
+    "type": "mcq",
+    "prompt": "To find the ratio in which the $y$-axis divides a line segment, we use the fact that the point of division has:",
+    "options": [
+      "$y = 0$",
+      "$x = 0$",
+      "$x = y$",
+      "$x = 1$"
+    ],
+    "answer": 1,
+    "explain": "$y$-axis ke har point pe $x = 0$. Section formula ka $x$ wala part $0$ rakho.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch7-ratio-002",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "ratio by section formula",
+    "type": "mcq",
+    "prompt": "The ratio in which $(3, 4)$ divides the join of $(1, 2)$ and $(6, 7)$ is:",
+    "options": [
+      "$3 : 2$",
+      "$1 : 2$",
+      "$2 : 3$",
+      "$2 : 5$"
+    ],
+    "answer": 2,
+    "explain": "Ratio $k : 1$ lo: $\\frac{6k + 1}{k + 1} = 3$ deta hai $k = \\frac{2}{3}$, yaani $2 : 3$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-ratio-003",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "ratio by section formula",
+    "type": "order",
+    "prompt": "Arrange the steps to find the ratio in which $(-1, 6)$ divides the join of $(-3, 10)$ and $(6, -8)$.",
+    "steps": [
+      "Let the ratio be $k : 1$",
+      "$x$-coordinate: $\\frac{6k - 3}{k + 1} = -1$",
+      "$6k - 3 = -k - 1$, so $7k = 2$",
+      "$k = \\frac{2}{7}$",
+      "Ratio $= 2 : 7$"
+    ],
+    "explain": "$k : 1$ lene se only one unknown rehta hai. $k$ fraction aaye toh ratio mein badal do.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-ratio-004",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "ratio by section formula",
+    "type": "tf",
+    "prompt": "The point $(2, 3)$ divides the join of $(1, 2)$ and $(4, 5)$ in the ratio $1 : 2$.",
+    "answer": true,
+    "explain": "$\\frac{1(4) + 2(1)}{3} = 2$ aur $\\frac{1(5) + 2(2)}{3} = 3$. Haan, point $(2, 3)$ hi aata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-ratio-005",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "x-axis divides",
+    "type": "fill",
+    "prompt": "The $x$-axis divides the join of $(2, -3)$ and $(5, 6)$ in the ratio $1 :$ ____.",
+    "answer": "2",
+    "accept": [],
+    "explain": "$x$-axis pe $y = 0$: $\\frac{6k - 3}{k + 1} = 0$ deta hai $k = \\frac{1}{2}$, yaani ratio $1 : 2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch7-ratio-006",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "x-axis divides",
+    "type": "error",
+    "prompt": "Find the ratio in which the $x$-axis divides the join of $A(1, -5)$ and $B(-4, 5)$. Tap the first wrong step.",
+    "steps": [
+      "Let the ratio be $k : 1$; the point is on the $x$-axis",
+      "So its $x$-coordinate is $0$",
+      "$\\frac{-4k + 1}{k + 1} = 0$",
+      "$k = \\frac{1}{4}$, ratio $1 : 4$"
+    ],
+    "wrongStep": 1,
+    "fix": "So its $y$-coordinate is $0$",
+    "explain": "$x$-axis pe $y = 0$ hota hai. $\\frac{5k - 5}{k + 1} = 0$ deta hai $k = 1$: ratio $1 : 1$, point $\\left(-\\frac{3}{2}, 0\\right)$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-ratio-007",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "y-axis divides",
+    "type": "order",
+    "prompt": "Arrange the steps to find the ratio in which the $y$-axis divides the join of $A(5, -6)$ and $B(-1, -4)$, and the point of intersection.",
+    "steps": [
+      "Let the ratio be $k : 1$",
+      "On the $y$-axis $x = 0$: $\\frac{k(-1) + 1(5)}{k + 1} = 0$",
+      "$-k + 5 = 0$, so $k = 5$; ratio $5 : 1$",
+      "$y = \\frac{5(-4) + 1(-6)}{6} = -\\frac{13}{3}$",
+      "Point of intersection: $\\left(0, -\\frac{13}{3}\\right)$"
+    ],
+    "explain": "Pehle ratio (axis wali condition se), phir wahi ratio section formula mein daalkar point.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-ratio-008",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "ratio and unknown",
+    "type": "mcq",
+    "prompt": "$P(4, m)$ divides the join of $A(2, 3)$ and $B(6, -3)$. The ratio and the value of $m$ are:",
+    "options": [
+      "$1 : 2$ and $m = 1$",
+      "$2 : 1$ and $m = -1$",
+      "$1 : 1$ and $m = 3$",
+      "$1 : 1$ and $m = 0$"
+    ],
+    "answer": 3,
+    "explain": "$\\frac{6k + 2}{k + 1} = 4$ deta hai $k = 1$: mid-point! $m = \\frac{3 + (-3)}{2} = 0$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch7-ratio-009",
+    "chapter": 7,
+    "chapterName": "Coordinate Geometry",
+    "unit": "Finding the ratio",
+    "concept": "which formula",
+    "type": "match",
+    "prompt": "Match each task with the formula or step you use.",
+    "pairs": [
+      [
+        "length of $AB$",
+        "$\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$"
+      ],
+      [
+        "centre of a circle from the ends of a diameter",
+        "$\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$"
+      ],
+      [
+        "point dividing $AB$ in the ratio $m_1 : m_2$",
+        "$\\left(\\frac{m_1 x_2 + m_2 x_1}{m_1 + m_2}, \\frac{m_1 y_2 + m_2 y_1}{m_1 + m_2}\\right)$"
+      ],
+      [
+        "ratio in which the $y$-axis divides $AB$",
+        "put $x = 0$ in the section formula"
+      ],
+      [
+        "ratio in which the $x$-axis divides $AB$",
+        "put $y = 0$ in the section formula"
+      ]
+    ],
+    "explain": "Chapter ke three tools: distance, mid-point, section formula. Sawaal padhkar pehle tool chuno. $x$-axis pe $y = 0$, $y$-axis pe $x = 0$.",
+    "difficulty": 2
+  }
+]

@@ -1,0 +1,1714 @@
+[
+  {
+    "id": "ch12-cube-001",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "TSA of cube",
+    "type": "mcq",
+    "prompt": "Total surface area of a cube of edge a is:",
+    "options": [
+      "$12a$",
+      "$6a^2$",
+      "$a^3$",
+      "$4a^2$"
+    ],
+    "answer": 1,
+    "explain": "Cube ke 6 faces, har face ka area $a^2$, toh TSA $= 6a^2$. $4a^2$ sirf 4 side walls (lateral surface) hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cube-002",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "volume of cube",
+    "type": "fill",
+    "prompt": "Volume of a cube of edge 5 cm is ____ cm³.",
+    "answer": "125",
+    "accept": [],
+    "explain": "$a^3 = 5 \\times 5 \\times 5 = 125$ cm³.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cube-003",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "edge from volume",
+    "type": "mcq",
+    "prompt": "A cube has volume 64 cm³. Its edge is:",
+    "options": [
+      "8 cm",
+      "16 cm",
+      "32 cm",
+      "4 cm"
+    ],
+    "answer": 3,
+    "explain": "$a^3 = 64$, toh $a = \\sqrt[3]{64} = 4$ cm. 8 toh $\\sqrt{64}$ hai, cube root nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cube-004",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "cubes joined end to end",
+    "type": "mcq",
+    "prompt": "Two cubes, each of volume 64 cm³, are joined end to end. Surface area of the resulting cuboid is:",
+    "options": [
+      "128 cm²",
+      "96 cm²",
+      "160 cm²",
+      "192 cm²"
+    ],
+    "answer": 2,
+    "explain": "Edge 4 cm, cuboid 8 × 4 × 4: $2(32 + 16 + 32) = 160$ cm². 192 galat, kyunki join hue 2 faces andar chhup gaye. NCERT Ex 12.1 Q1.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cube-005",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "cubes joined: surface area",
+    "type": "tf",
+    "prompt": "When two equal cubes are joined end to end, the surface area of the new cuboid is 2 × TSA of one cube.",
+    "answer": false,
+    "explain": "Join karne pe har cube ka 1 face chhup jaata hai: $12a^2 - 2a^2 = 10a^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cube-006",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "two cubes joined",
+    "type": "fill",
+    "prompt": "Two cubes of edge a are joined end to end. Surface area of the cuboid formed $= k\\,a^2$, where k = ____",
+    "answer": "10",
+    "accept": [],
+    "explain": "Cuboid $2a \\times a \\times a$: $2(2a^2 + a^2 + 2a^2) = 10a^2$. 2 faces chhup gaye, toh 12 nahi, 10.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cube-007",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "three cubes joined",
+    "type": "fill",
+    "prompt": "Three cubes of edge a are joined end to end in a row. Surface area of the cuboid formed $= k\\,a^2$, where k = ____",
+    "answer": "14",
+    "accept": [],
+    "explain": "Cuboid $3a \\times a \\times a$: $2(3a^2 + a^2 + 3a^2) = 14a^2$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-cube-008",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "TSA of cuboid",
+    "type": "fill",
+    "prompt": "A cuboid is 10 cm long, 8 cm broad and 5 cm high. Its total surface area is ____ cm².",
+    "answer": "340",
+    "accept": [],
+    "explain": "$2(lb + bh + hl) = 2(80 + 40 + 50) = 340$ cm².",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cube-009",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "area of four walls",
+    "type": "mcq",
+    "prompt": "Area of the four walls of a room shaped like a cuboid (length l, breadth b, height h) is:",
+    "options": [
+      "$2h(l + b)$",
+      "$2(lb + bh + hl)$",
+      "$4lh$",
+      "$lbh$"
+    ],
+    "answer": 0,
+    "explain": "4 walls = lateral surface: $2(l + b) \\times h$. Floor aur ceiling isme nahi aate.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cube-010",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "cubes joined: volume",
+    "type": "tf",
+    "prompt": "When two cubes are joined, the volume of the cuboid formed = sum of the volumes of the two cubes.",
+    "answer": true,
+    "explain": "Volume mein kuch chhupta nahi; jitna material, utna volume: $2a^3$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cube-011",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "hidden faces",
+    "type": "error",
+    "prompt": "Two cubes, each of volume 64 cm³, are joined end to end. Find the surface area of the cuboid and the cost of painting it at ₹2 per cm². Find the first wrong step.",
+    "steps": [
+      "Volume of each cube = 64 cm³, so edge = 4 cm",
+      "TSA of one cube = 6 × 4 × 4 = 96 cm²",
+      "SA of the cuboid = 96 + 96 = 192 cm²",
+      "Cost of painting = 192 × ₹2 = ₹384"
+    ],
+    "wrongStep": 2,
+    "fix": "Two faces get hidden: SA = 192 − 2 × 16 = 160 cm², so cost = ₹320",
+    "explain": "Jahan 2 cubes chipakte hain, wahan ke 2 faces bahar se dikhte hi nahi, toh unhe subtract karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cube-012",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cube and cuboid",
+    "concept": "cubes joined end to end",
+    "type": "order",
+    "prompt": "Two cubes, each of volume 64 cm³, are joined end to end. Arrange the steps to find the surface area of the cuboid.",
+    "steps": [
+      "Edge of each cube $= \\sqrt[3]{64} = 4$ cm",
+      "New cuboid: l = 8 cm, b = 4 cm, h = 4 cm",
+      "SA = 2(lb + bh + hl) = 2(32 + 16 + 32)",
+      "SA = 160 cm²"
+    ],
+    "explain": "Volume se edge, edge se naya cuboid, phir cuboid ka TSA.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cylinder-001",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "CSA of cylinder",
+    "type": "mcq",
+    "prompt": "Curved surface area of a cylinder of radius r and height h is:",
+    "options": [
+      "$2\\pi rh$",
+      "$\\pi r l$",
+      "$2\\pi r(r + h)$",
+      "$\\pi r^2 h$"
+    ],
+    "answer": 0,
+    "explain": "Cylinder ka curved surface khol do toh rectangle banta hai: length $2\\pi r$, breadth h. Area $= 2\\pi rh$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cylinder-002",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "TSA of cylinder",
+    "type": "mcq",
+    "prompt": "Total surface area of a closed solid cylinder of radius r and height h is:",
+    "options": [
+      "$2\\pi rh$",
+      "$\\pi r(r + 2h)$",
+      "$2\\pi r(r + h)$",
+      "$\\pi r(l + r)$"
+    ],
+    "answer": 2,
+    "explain": "TSA = curved part + 2 circles $= 2\\pi rh + 2\\pi r^2 = 2\\pi r(h + r)$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cylinder-003",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "volume of cylinder",
+    "type": "fill",
+    "prompt": "Volume of a cylinder of radius 7 cm and height 10 cm is ____ cm³. (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "1540",
+    "accept": [],
+    "explain": "$\\pi r^2 h = \\frac{22}{7} \\times 7 \\times 7 \\times 10 = 1540$ cm³.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cylinder-004",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "TSA of cylinder",
+    "type": "fill",
+    "prompt": "Total surface area of a closed cylinder of radius 7 cm and height 10 cm is ____ cm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "748",
+    "accept": [],
+    "explain": "$2\\pi r(r + h) = 2 \\times \\frac{22}{7} \\times 7 \\times 17 = 748$ cm².",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cylinder-005",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "volume of cylinder",
+    "type": "mcq",
+    "prompt": "A cylindrical glass has inner diameter 5 cm and height 10 cm. Its capacity is (Use $\\pi = 3.14$):",
+    "options": [
+      "78.5 cm³",
+      "196.25 cm³",
+      "785 cm³",
+      "157 cm³"
+    ],
+    "answer": 1,
+    "explain": "r = 2.5 cm. $\\pi r^2 h = 3.14 \\times 2.5 \\times 2.5 \\times 10 = 196.25$ cm³. 785 tab aata jab diameter 5 ko hi r le lete.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cylinder-006",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "radius doubled",
+    "type": "tf",
+    "prompt": "If the radius of a cylinder is doubled (height same), its volume becomes 4 times.",
+    "answer": true,
+    "explain": "$\\pi r^2 h$ mein $r^2$ hai: $(2r)^2 = 4r^2$, toh volume 4 times.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cylinder-007",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "height doubled",
+    "type": "tf",
+    "prompt": "If the height of a cylinder is doubled (radius same), its volume becomes 4 times.",
+    "answer": false,
+    "explain": "h seedha multiply hota hai, square nahi. h double toh volume sirf double.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cylinder-008",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "open cylinder",
+    "type": "mcq",
+    "prompt": "A cylindrical tank is open at the top. Metal sheet needed to make it =",
+    "options": [
+      "$\\pi r^2 h$",
+      "$2\\pi r(r + h)$",
+      "$2\\pi rh$",
+      "$2\\pi rh + \\pi r^2$"
+    ],
+    "answer": 3,
+    "explain": "Upar se khula: sirf ek base (bottom) + curved part. Isliye $2\\pi rh + \\pi r^2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cylinder-009",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "ratio of volumes",
+    "type": "mcq",
+    "prompt": "Two cylinders have the same height. Their radii are in the ratio 2 : 3. Ratio of their volumes is:",
+    "options": [
+      "4 : 9",
+      "3 : 2",
+      "2 : 3",
+      "8 : 27"
+    ],
+    "answer": 0,
+    "explain": "Same h, toh volume $r^2$ ke ratio mein: $2^2 : 3^2 = 4 : 9$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cylinder-010",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cylinder",
+    "concept": "diameter used as radius",
+    "type": "error",
+    "prompt": "Find the volume of a cylinder of diameter 14 cm and height 10 cm. (Use $\\pi = \\frac{22}{7}$) Find the first wrong step.",
+    "steps": [
+      "Diameter = 14 cm, height = 10 cm",
+      "r = 14 cm",
+      "Volume $= \\frac{22}{7} \\times 14 \\times 14 \\times 10$",
+      "Volume = 6160 cm³"
+    ],
+    "wrongStep": 1,
+    "fix": "r = 7 cm, so volume = 1540 cm³",
+    "explain": "Formula mein radius jaata hai, diameter nahi. r = d ka half = 7 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-001",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "slant height",
+    "type": "mcq",
+    "prompt": "Slant height l of a cone of radius r and height h is:",
+    "options": [
+      "$r^2 + h^2$",
+      "$\\sqrt{r^2 + h^2}$",
+      "$r + h$",
+      "$\\sqrt{h^2 - r^2}$"
+    ],
+    "answer": 1,
+    "explain": "Height, radius aur slant height ek right triangle banate hain; l hypotenuse hai: $l^2 = r^2 + h^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-002",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "slant height",
+    "type": "fill",
+    "prompt": "A cone has radius 6 cm and height 8 cm. Its slant height is ____ cm.",
+    "answer": "10",
+    "accept": [],
+    "explain": "$l = \\sqrt{36 + 64} = \\sqrt{100} = 10$ cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-003",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "height from slant height",
+    "type": "fill",
+    "prompt": "A cone has radius 3 cm and slant height 5 cm. Its height is ____ cm.",
+    "answer": "4",
+    "accept": [],
+    "explain": "$h = \\sqrt{l^2 - r^2} = \\sqrt{25 - 9} = 4$ cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-004",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "CSA of cone",
+    "type": "mcq",
+    "prompt": "Curved surface area of a cone of radius r and slant height l is:",
+    "options": [
+      "$\\pi r(l + r)$",
+      "$\\pi r^2 h$",
+      "$\\pi r l$",
+      "$\\frac{1}{3}\\pi r^2 h$"
+    ],
+    "answer": 2,
+    "explain": "Cone ka curved surface $\\pi r l$ hai (l = slant height). $\\pi r(l + r)$ mein base bhi add hai, woh TSA hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-005",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "TSA of cone",
+    "type": "mcq",
+    "prompt": "Total surface area of a solid cone of radius r and slant height l is:",
+    "options": [
+      "$2\\pi r(l + r)$",
+      "$\\pi r(l + 2r)$",
+      "$\\pi r l$",
+      "$\\pi r(l + r)$"
+    ],
+    "answer": 3,
+    "explain": "TSA = curved part + ek circular base $= \\pi r l + \\pi r^2 = \\pi r(l + r)$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-006",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "volume of cone",
+    "type": "fill",
+    "prompt": "Volume of a cone of radius 7 cm and height 12 cm is ____ cm³. (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "616",
+    "accept": [],
+    "explain": "$\\frac{1}{3}\\pi r^2 h = \\frac{1}{3} \\times \\frac{22}{7} \\times 7 \\times 7 \\times 12 = 616$ cm³.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-007",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "cone is one-third",
+    "type": "tf",
+    "prompt": "Volume of a cone = one-third of the volume of a cylinder with the same base radius and height.",
+    "answer": true,
+    "explain": "Cylinder $\\pi r^2 h$, cone $\\frac{1}{3}\\pi r^2 h$. Same r aur h wale 3 cones milkar ek cylinder bharte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-008",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "CSA uses slant height",
+    "type": "tf",
+    "prompt": "Curved surface area of a cone is $\\pi r h$, where h is its vertical height.",
+    "answer": false,
+    "explain": "CSA $= \\pi r l$, jahan l slant height hai. Vertical height h volume mein aati hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-009",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "slant height from diameter",
+    "type": "mcq",
+    "prompt": "A cone has base diameter 5 cm and height 6 cm. Its slant height is:",
+    "options": [
+      "about 5.45 cm",
+      "about 7.81 cm",
+      "8.5 cm",
+      "6.5 cm"
+    ],
+    "answer": 3,
+    "explain": "r = 2.5 cm (diameter ka half). $l = \\sqrt{2.5^2 + 6^2} = \\sqrt{42.25} = 6.5$ cm.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cone-010",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "slant height formula",
+    "type": "error",
+    "prompt": "A cone has radius 6 cm and height 8 cm. Find its curved surface area. Find the first wrong step.",
+    "steps": [
+      "r = 6 cm, h = 8 cm",
+      "$l = \\sqrt{h^2 - r^2} = \\sqrt{64 - 36} = \\sqrt{28}$ cm",
+      "CSA $= \\pi r l = \\pi \\times 6 \\times \\sqrt{28}$",
+      "CSA $= 12\\sqrt{7}\\,\\pi$ cm²"
+    ],
+    "wrongStep": 1,
+    "fix": "$l = \\sqrt{r^2 + h^2} = \\sqrt{36 + 64} = 10$ cm, so CSA $= 60\\pi$ cm²",
+    "explain": "l hypotenuse hai, sabse badi side. Isliye squares add karo: $l^2 = r^2 + h^2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-cone-011",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "one-third in cone",
+    "type": "error",
+    "prompt": "Find the volume of a cone of radius 7 cm and height 12 cm. (Use $\\pi = \\frac{22}{7}$) Find the first wrong step.",
+    "steps": [
+      "r = 7 cm, h = 12 cm",
+      "Volume of cone $= \\pi r^2 h$",
+      "$= \\frac{22}{7} \\times 49 \\times 12$",
+      "$= 1848$ cm³"
+    ],
+    "wrongStep": 1,
+    "fix": "Volume of cone $= \\frac{1}{3}\\pi r^2 h = 616$ cm³",
+    "explain": "$\\pi r^2 h$ cylinder ka volume hai. Cone uska $\\frac{1}{3}$ hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-cone-012",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Cone",
+    "concept": "CSA of cone",
+    "type": "order",
+    "prompt": "A cone has radius 6 cm and height 8 cm. Arrange the steps to find its curved surface area. (Use $\\pi = 3.14$)",
+    "steps": [
+      "$l^2 = r^2 + h^2 = 36 + 64$",
+      "$l = \\sqrt{100} = 10$ cm",
+      "CSA $= \\pi r l = 3.14 \\times 6 \\times 10$",
+      "CSA = 188.4 cm²"
+    ],
+    "explain": "CSA mein l chahiye, toh pehle Pythagoras se l, phir $\\pi r l$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-001",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "surface area of sphere",
+    "type": "mcq",
+    "prompt": "Surface area of a sphere of radius r is:",
+    "options": [
+      "$4\\pi r^2$",
+      "$3\\pi r^2$",
+      "$2\\pi r^2$",
+      "$\\frac{4}{3}\\pi r^3$"
+    ],
+    "answer": 0,
+    "explain": "Sphere ka surface $4\\pi r^2$ (4 circles jitna). $\\frac{4}{3}\\pi r^3$ volume hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-002",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "TSA of hemisphere",
+    "type": "mcq",
+    "prompt": "Total surface area of a solid hemisphere of radius r is:",
+    "options": [
+      "$4\\pi r^2$",
+      "$3\\pi r^2$",
+      "$2\\pi r^2$",
+      "$\\pi r^2$"
+    ],
+    "answer": 1,
+    "explain": "Solid hemisphere = curved part $2\\pi r^2$ + flat circular face $\\pi r^2$ = $3\\pi r^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-003",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "CSA of hemisphere",
+    "type": "mcq",
+    "prompt": "Curved surface area of a hemisphere of radius r is:",
+    "options": [
+      "$\\frac{2}{3}\\pi r^3$",
+      "$3\\pi r^2$",
+      "$2\\pi r^2$",
+      "$4\\pi r^2$"
+    ],
+    "answer": 2,
+    "explain": "Hemisphere = half sphere, toh curved part $\\frac{1}{2} \\times 4\\pi r^2 = 2\\pi r^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-004",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "volume of hemisphere",
+    "type": "mcq",
+    "prompt": "Volume of a hemisphere of radius r is:",
+    "options": [
+      "$\\frac{2}{3}\\pi r^3$",
+      "$2\\pi r^3$",
+      "$\\frac{4}{3}\\pi r^3$",
+      "$\\frac{1}{3}\\pi r^3$"
+    ],
+    "answer": 0,
+    "explain": "Half of sphere: $\\frac{1}{2} \\times \\frac{4}{3}\\pi r^3 = \\frac{2}{3}\\pi r^3$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-005",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "volume of sphere",
+    "type": "fill",
+    "prompt": "Volume of a sphere of radius 21 cm is ____ cm³. (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "38808",
+    "accept": [],
+    "explain": "$\\frac{4}{3} \\times \\frac{22}{7} \\times 21 \\times 21 \\times 21 = 4 \\times 22 \\times 21 \\times 21 = 38808$ cm³.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-sphere-006",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "volume of hemisphere",
+    "type": "fill",
+    "prompt": "Volume of a hemisphere of radius 21 cm is ____ cm³. (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "19404",
+    "accept": [],
+    "explain": "$\\frac{2}{3} \\times \\frac{22}{7} \\times 21^3 = 2 \\times 22 \\times 21 \\times 21 = 19404$ cm³.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-sphere-007",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "TSA of hemisphere",
+    "type": "fill",
+    "prompt": "Total surface area of a solid hemisphere of radius 7 cm is ____ cm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "462",
+    "accept": [],
+    "explain": "$3\\pi r^2 = 3 \\times \\frac{22}{7} \\times 7 \\times 7 = 462$ cm².",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-008",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "solid hemisphere TSA",
+    "type": "tf",
+    "prompt": "Total surface area of a solid hemisphere is $2\\pi r^2$.",
+    "answer": false,
+    "explain": "$2\\pi r^2$ sirf curved part. Solid hemisphere mein flat circle bhi hai: TSA $= 3\\pi r^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-009",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "sphere: radius doubled, volume",
+    "type": "tf",
+    "prompt": "If the radius of a sphere is doubled, its volume becomes 8 times.",
+    "answer": true,
+    "explain": "Volume mein $r^3$: $(2r)^3 = 8r^3$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-sphere-010",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "sphere: radius doubled, area",
+    "type": "tf",
+    "prompt": "If the radius of a sphere is doubled, its surface area becomes 8 times.",
+    "answer": false,
+    "explain": "Surface area mein $r^2$ hai: $(2r)^2 = 4r^2$, toh 4 times. 8 times volume hota hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-sphere-011",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "hemisphere vs sphere",
+    "type": "mcq",
+    "prompt": "Ratio of the TSA of a solid hemisphere to the surface area of a sphere of the same radius is:",
+    "options": [
+      "3 : 2",
+      "3 : 4",
+      "1 : 2",
+      "2 : 3"
+    ],
+    "answer": 1,
+    "explain": "$3\\pi r^2 : 4\\pi r^2 = 3 : 4$. Half nahi, kyunki hemisphere ka flat face bhi count hota hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-sphere-012",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Sphere and hemisphere",
+    "concept": "solid hemisphere has a flat face",
+    "type": "error",
+    "prompt": "Find the total surface area of a solid hemisphere of radius 7 cm. (Use $\\pi = \\frac{22}{7}$) Find the first wrong step.",
+    "steps": [
+      "Solid hemisphere, r = 7 cm",
+      "TSA $= 2\\pi r^2$",
+      "$= 2 \\times \\frac{22}{7} \\times 7 \\times 7$",
+      "$= 308$ cm²"
+    ],
+    "wrongStep": 1,
+    "fix": "TSA of a solid hemisphere $= 3\\pi r^2$ (curved part + flat circle) $= 462$ cm²",
+    "explain": "Solid hemisphere ka neeche wala flat circle ($\\pi r^2$) bhi surface hai, use add karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-001",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "solid and volume",
+    "type": "match",
+    "prompt": "Match each solid with its volume.",
+    "pairs": [
+      [
+        "Cube (edge a)",
+        "$a^3$"
+      ],
+      [
+        "Cuboid",
+        "$lbh$"
+      ],
+      [
+        "Cylinder",
+        "$\\pi r^2 h$"
+      ],
+      [
+        "Cone",
+        "$\\frac{1}{3}\\pi r^2 h$"
+      ],
+      [
+        "Sphere",
+        "$\\frac{4}{3}\\pi r^3$"
+      ]
+    ],
+    "explain": "Volume hamesha cube units (cm³) mein: isliye har formula mein 3 lengths multiply hoti hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-002",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "solid and curved surface area",
+    "type": "match",
+    "prompt": "Match each solid with its curved (lateral) surface area.",
+    "pairs": [
+      [
+        "Cylinder",
+        "$2\\pi rh$"
+      ],
+      [
+        "Cone",
+        "$\\pi r l$"
+      ],
+      [
+        "Hemisphere",
+        "$2\\pi r^2$"
+      ],
+      [
+        "Sphere",
+        "$4\\pi r^2$"
+      ],
+      [
+        "Cube (edge a)",
+        "$4a^2$"
+      ]
+    ],
+    "explain": "CSA = sirf curved ya side wala part, flat top aur bottom ke bina.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-003",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "solid and total surface area",
+    "type": "match",
+    "prompt": "Match each solid with its total surface area.",
+    "pairs": [
+      [
+        "Cylinder",
+        "$2\\pi r(r + h)$"
+      ],
+      [
+        "Cone",
+        "$\\pi r(l + r)$"
+      ],
+      [
+        "Solid hemisphere",
+        "$3\\pi r^2$"
+      ],
+      [
+        "Cube (edge a)",
+        "$6a^2$"
+      ],
+      [
+        "Cuboid",
+        "$2(lb + bh + hl)$"
+      ]
+    ],
+    "explain": "TSA = CSA + flat faces. Cylinder ke 2 circles, cone ka 1, hemisphere ka 1.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-004",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "words and meanings",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "pairs": [
+      [
+        "CSA",
+        "Area of only the curved part"
+      ],
+      [
+        "TSA",
+        "Area of the whole outer surface, flat faces included"
+      ],
+      [
+        "Volume",
+        "Space occupied by a solid"
+      ],
+      [
+        "Capacity",
+        "How much a hollow vessel can hold"
+      ],
+      [
+        "Slant height",
+        "Distance from the vertex of a cone to a point on the edge of its base"
+      ]
+    ],
+    "explain": "CSA = Curved Surface Area, TSA = Total Surface Area. Paint ke liye area, paani ke liye volume ya capacity.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-005",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "change and effect",
+    "type": "match",
+    "prompt": "Match each change with how many times the quantity becomes.",
+    "pairs": [
+      [
+        "Volume of a cube when its edge is tripled",
+        "27 times"
+      ],
+      [
+        "CSA of a cylinder when its radius is doubled (height same)",
+        "2 times"
+      ],
+      [
+        "Volume of a cone when its height is tripled (radius same)",
+        "3 times"
+      ],
+      [
+        "Volume of a sphere when its radius is doubled",
+        "8 times"
+      ],
+      [
+        "Surface area of a sphere when its radius is doubled",
+        "4 times"
+      ]
+    ],
+    "explain": "Jis power mein length formula mein hai, utni power se increase hota hai: $a^3$ wala 27 times, $r^2$ wala 4 times, r wala 2 times.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-formula-006",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "paint needs area",
+    "type": "mcq",
+    "prompt": "Amount of paint needed to paint a closed box all over depends on its:",
+    "options": [
+      "height only",
+      "volume",
+      "capacity",
+      "total surface area"
+    ],
+    "answer": 3,
+    "explain": "Paint surface pe lagta hai, toh area chahiye. Box closed aur poora paint, toh TSA.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-007",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "water needs capacity",
+    "type": "mcq",
+    "prompt": "The amount of water a tank can hold is its:",
+    "options": [
+      "curved surface area",
+      "total surface area",
+      "capacity (inner volume)",
+      "slant height"
+    ],
+    "answer": 2,
+    "explain": "Andar kitna samayega, yeh volume batata hai. Hollow vessel ke volume ko capacity kehte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-008",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "volume of combination",
+    "type": "tf",
+    "prompt": "Volume of a solid formed by joining two solids = sum of their volumes.",
+    "answer": true,
+    "explain": "Join karne pe koi material gayab nahi hota, toh volumes seedha add karo. NCERT 12.3.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-009",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "TSA of combination",
+    "type": "tf",
+    "prompt": "Total surface area of a solid formed by joining two solids = sum of their total surface areas.",
+    "answer": false,
+    "explain": "Joint pe flat faces chhup jaate hain, toh TSAs ka sum zyada aa jaata hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-formula-010",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "cone, hemisphere, cylinder",
+    "type": "tf",
+    "prompt": "A cone, a hemisphere and a cylinder have the same base radius r and the same height r. Their volumes are in the ratio 1 : 2 : 3.",
+    "answer": true,
+    "explain": "$\\frac{1}{3}\\pi r^3 : \\frac{2}{3}\\pi r^3 : \\pi r^3 = 1 : 2 : 3$. Board ka favourite.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-formula-011",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Which formula",
+    "concept": "object and solids",
+    "type": "match",
+    "prompt": "Match each object with the solids it is made of.",
+    "pairs": [
+      [
+        "Gulab jamun",
+        "Cylinder with two hemispherical ends"
+      ],
+      [
+        "Ice-cream cone filled with ice-cream",
+        "Cone with a hemisphere on top"
+      ],
+      [
+        "Tent",
+        "Cylinder with a cone on top"
+      ],
+      [
+        "Test tube",
+        "Cylinder with a hemisphere at one end"
+      ],
+      [
+        "Pen stand",
+        "Cuboid with conical depressions"
+      ]
+    ],
+    "explain": "Combination ka sawaal: pehle pehchano object kin basic solids se bana hai, phir har part ka formula.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combsa-001",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "toy: cone on hemisphere",
+    "type": "mcq",
+    "prompt": "A toy is a cone mounted on a hemisphere of the same radius. Total surface area of the toy =",
+    "options": [
+      "TSA of cone + CSA of hemisphere",
+      "TSA of cone + TSA of hemisphere",
+      "CSA of cone + CSA of hemisphere",
+      "CSA of cone + TSA of hemisphere"
+    ],
+    "answer": 2,
+    "explain": "Join karne pe dono ke flat circles chipak kar chhup jaate hain. Bahar sirf dono curved surfaces dikhte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combsa-002",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "tent canvas",
+    "type": "mcq",
+    "prompt": "A tent is a cylinder with a conical top. Its base is not covered. Canvas needed =",
+    "options": [
+      "TSA of cylinder + CSA of cone",
+      "CSA of cylinder + TSA of cone",
+      "CSA of cylinder + CSA of cone + area of base",
+      "CSA of cylinder + CSA of cone"
+    ],
+    "answer": 3,
+    "explain": "Cylinder aur cone jahan milte hain wahan koi surface nahi, aur base pe canvas nahi. Bas dono curved parts.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combsa-003",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "hemisphere on cube",
+    "type": "mcq",
+    "prompt": "A hemisphere of radius r is fixed on top of a cube of edge a. Total surface area of the solid is:",
+    "options": [
+      "$6a^2 + \\pi r^2$",
+      "$6a^2 + 3\\pi r^2$",
+      "$6a^2 + 2\\pi r^2$",
+      "$6a^2 - \\pi r^2$"
+    ],
+    "answer": 0,
+    "explain": "Cube ka $\\pi r^2$ part dhak gaya (minus), hemisphere ka curved $2\\pi r^2$ add hua (plus): $6a^2 - \\pi r^2 + 2\\pi r^2 = 6a^2 + \\pi r^2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-004",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "cube with hemisphere",
+    "type": "fill",
+    "prompt": "A block is a cube of edge 5 cm with a hemisphere of diameter 4.2 cm fixed on top. Its total surface area is ____ cm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "163.86",
+    "accept": [],
+    "explain": "$150 + \\pi r^2 = 150 + \\frac{22}{7} \\times 2.1 \\times 2.1 = 150 + 13.86 = 163.86$ cm². NCERT Example 2.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-005",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "cylinder with conical cavity",
+    "type": "mcq",
+    "prompt": "From a solid cylinder, a cone of the same height and same base radius is hollowed out. TSA of the remaining solid is:",
+    "options": [
+      "$2\\pi rh + 2\\pi r^2 + \\pi r l$",
+      "$2\\pi rh + \\pi r^2 + \\pi r l$",
+      "$2\\pi r(r + h) - \\pi r l$",
+      "$2\\pi rh + \\pi r l$"
+    ],
+    "answer": 1,
+    "explain": "Bacha: cylinder ki curved surface + neeche wala base + andar cone ki curved surface. Upar wala base cone ke saath nikal gaya.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combsa-006",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "cylinder with conical cavity",
+    "type": "fill",
+    "prompt": "From a solid cylinder of height 2.4 cm and diameter 1.4 cm, a conical cavity of the same height and diameter is hollowed out. TSA of the remaining solid, to the nearest cm², is ____ cm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "18",
+    "accept": [],
+    "explain": "r = 0.7, l = 2.5. $2\\pi rh + \\pi r^2 + \\pi r l = 10.56 + 1.54 + 5.5 = 17.6 \\approx 18$ cm². NCERT Ex 12.1 Q8.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combsa-007",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "hemispheres scooped out",
+    "type": "fill",
+    "prompt": "From each end of a solid cylinder (height 10 cm, radius 3.5 cm), a hemisphere of the same radius is scooped out. TSA of the article is ____ cm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "374",
+    "accept": [],
+    "explain": "$2\\pi rh + 2 \\times 2\\pi r^2 = 220 + 154 = 374$ cm². Scoop karne pe andar 2 hemispheres ki curved surface ban jaati hai. NCERT Ex 12.1 Q9.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combsa-008",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "toy surface area",
+    "type": "fill",
+    "prompt": "A toy is a cone of radius 3.5 cm mounted on a hemisphere of the same radius. Total height of the toy is 15.5 cm. Its TSA is ____ cm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "214.5",
+    "accept": [],
+    "explain": "Cone height = 15.5 − 3.5 = 12, l = 12.5. $\\pi r l + 2\\pi r^2 = 137.5 + 77 = 214.5$ cm². NCERT Ex 12.1 Q3.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combsa-009",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "vessel inner surface",
+    "type": "fill",
+    "prompt": "A vessel is a hollow hemisphere of diameter 14 cm with a hollow cylinder on it. Total height is 13 cm. Inner surface area is ____ cm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "572",
+    "accept": [],
+    "explain": "r = 7, cylinder height = 13 − 7 = 6. $2\\pi r^2 + 2\\pi rh = 308 + 264 = 572$ cm². NCERT Ex 12.1 Q2.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-010",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "capsule surface area",
+    "type": "fill",
+    "prompt": "A capsule is a cylinder with a hemisphere stuck at each end. Total length is 14 mm and diameter is 5 mm. Its surface area is ____ mm². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "220",
+    "accept": [],
+    "explain": "r = 2.5, cylinder length = 14 − 5 = 9. $2\\pi rh + 4\\pi r^2 = \\frac{22}{7} \\times (45 + 25) = 220$ mm². NCERT Ex 12.1 Q6.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combsa-011",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "tent canvas",
+    "type": "fill",
+    "prompt": "A tent is a cylinder (height 2.1 m, diameter 4 m) with a conical top of slant height 2.8 m. Canvas needed (no base) is ____ m². (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "44",
+    "accept": [],
+    "explain": "$2\\pi rh + \\pi r l = 26.4 + 17.6 = 44$ m². NCERT Ex 12.1 Q7.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-012",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "hidden flat faces",
+    "type": "tf",
+    "prompt": "In a toy made of a cone on a hemisphere of the same radius, the flat circular faces of both are hidden.",
+    "answer": true,
+    "explain": "Dono flat faces ek doosre pe chipke hain, bahar se dikhte nahi, isliye TSA mein nahi aate.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combsa-013",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "hemisphere on cube",
+    "type": "tf",
+    "prompt": "When a hemisphere is placed on a cube, TSA of the solid = TSA of cube + CSA of hemisphere.",
+    "answer": false,
+    "explain": "Hemisphere ke neeche cube ka $\\pi r^2$ dhak gaya, use subtract karna padega: TSA of cube $- \\pi r^2 + 2\\pi r^2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-014",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "combination and surface area",
+    "type": "match",
+    "prompt": "Match each solid with its total surface area (common radius r).",
+    "pairs": [
+      [
+        "Toy: cone on a hemisphere",
+        "$\\pi r l + 2\\pi r^2$"
+      ],
+      [
+        "Tent: cylinder with a cone on top, no base",
+        "$2\\pi rh + \\pi r l$"
+      ],
+      [
+        "Capsule: cylinder with two hemispherical ends",
+        "$2\\pi rh + 4\\pi r^2$"
+      ],
+      [
+        "Cube (edge a) with a hemisphere on top",
+        "$6a^2 + \\pi r^2$"
+      ],
+      [
+        "Bird-bath: cylinder with a hemispherical depression at the top, base on the ground",
+        "$2\\pi rh + 2\\pi r^2$"
+      ]
+    ],
+    "explain": "Har baar socho: bahar kaun si surface dikh rahi hai aur kaun si chhup gayi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-015",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "toy uses CSA",
+    "type": "error",
+    "prompt": "A toy is a cone on a hemisphere, r = 3.5 cm, total height 15.5 cm. Find its TSA. Find the first wrong step.",
+    "steps": [
+      "r = 3.5 cm, cone height = 15.5 − 3.5 = 12 cm",
+      "$l = \\sqrt{3.5^2 + 12^2} = 12.5$ cm",
+      "TSA of toy = TSA of cone + TSA of hemisphere",
+      "$= \\pi r(l + r) + 3\\pi r^2$"
+    ],
+    "wrongStep": 2,
+    "fix": "TSA of toy = CSA of cone + CSA of hemisphere $= \\pi r l + 2\\pi r^2$",
+    "explain": "Joint pe flat circles bahar nahi dikhte, toh sirf curved parts lo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-016",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "cube face covered",
+    "type": "error",
+    "prompt": "A cube of edge 5 cm has a hemisphere of diameter 4.2 cm on top. Find the TSA of the block. (Use $\\pi = \\frac{22}{7}$) Find the first wrong step.",
+    "steps": [
+      "TSA of cube = 6 × 5 × 5 = 150 cm²",
+      "Radius of hemisphere = 2.1 cm",
+      "SA of block $= 150 + 2\\pi r^2$",
+      "= 150 + 27.72 = 177.72 cm²"
+    ],
+    "wrongStep": 2,
+    "fix": "SA of block $= 150 - \\pi r^2 + 2\\pi r^2 = 150 + \\pi r^2 = 163.86$ cm²",
+    "explain": "Hemisphere ke neeche cube ka circle dhak gaya, uska $\\pi r^2$ subtract karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-017",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "tent has no base",
+    "type": "error",
+    "prompt": "A tent: cylinder (r = 2 m, h = 2.1 m) with a cone on top (l = 2.8 m). Base not covered. Find the canvas needed. (Use $\\pi = \\frac{22}{7}$) Find the first wrong step.",
+    "steps": [
+      "r = 2 m, h = 2.1 m, l = 2.8 m",
+      "Canvas = CSA of cylinder + CSA of cone + area of base",
+      "= 26.4 + 17.6 + 12.57",
+      "= 56.57 m²"
+    ],
+    "wrongStep": 1,
+    "fix": "Canvas = CSA of cylinder + CSA of cone = 26.4 + 17.6 = 44 m² (the base is not covered)",
+    "explain": "Question mein likha hai base pe canvas nahi, toh base ka area add mat karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combsa-018",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "cylinder part of capsule",
+    "type": "error",
+    "prompt": "A capsule (cylinder with two hemispherical ends) has total length 14 mm and diameter 5 mm. Find its surface area. (Use $\\pi = \\frac{22}{7}$) Find the first wrong step.",
+    "steps": [
+      "Diameter = 5 mm, so r = 2.5 mm",
+      "Length of the cylinder part = 14 mm",
+      "SA $= 2 \\times \\frac{22}{7} \\times 2.5 \\times 14 + 4 \\times \\frac{22}{7} \\times 2.5^2$",
+      "= 220 + 78.57 = 298.57 mm²"
+    ],
+    "wrongStep": 1,
+    "fix": "Length of the cylinder part = 14 − 2.5 − 2.5 = 9 mm, so SA = 220 mm²",
+    "explain": "14 mm poori capsule ki length hai. Dono taraf hemisphere ki height (r) subtract karo, tab cylinder milega.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combsa-019",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "toy surface area",
+    "type": "order",
+    "prompt": "A toy is a cone on a hemisphere, r = 3.5 cm, total height 15.5 cm. Arrange the steps to find its TSA. (Use $\\pi = \\frac{22}{7}$)",
+    "steps": [
+      "Height of cone = 15.5 − 3.5 = 12 cm",
+      "$l = \\sqrt{3.5^2 + 12^2} = 12.5$ cm",
+      "TSA $= \\pi r l + 2\\pi r^2 = \\frac{22}{7} \\times 3.5 \\times 12.5 + 2 \\times \\frac{22}{7} \\times 3.5^2$",
+      "TSA = 137.5 + 77 = 214.5 cm²"
+    ],
+    "explain": "Height se l, l se cone ki CSA, phir hemisphere ki CSA add karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-020",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "capsule surface area",
+    "type": "order",
+    "prompt": "A capsule has total length 14 mm and diameter 5 mm. Arrange the steps to find its surface area. (Use $\\pi = \\frac{22}{7}$)",
+    "steps": [
+      "$r = \\frac{5}{2} = 2.5$ mm",
+      "Cylinder length = 14 − 2 × 2.5 = 9 mm",
+      "SA $= 2 \\times \\frac{22}{7} \\times 2.5 \\times 9 + 4 \\times \\frac{22}{7} \\times 2.5^2$",
+      "SA $= \\frac{22}{7} \\times 70 = 220$ mm²"
+    ],
+    "explain": "r nikalo, phir cylinder ki asli length, phir CSA of cylinder + 2 hemispheres.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combsa-021",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "tent canvas and cost",
+    "type": "order",
+    "prompt": "A tent: cylinder (r = 2 m, h = 2.1 m) with a conical top (l = 2.8 m), no base. Canvas costs ₹500 per m². Arrange the steps to find the cost. (Use $\\pi = \\frac{22}{7}$)",
+    "steps": [
+      "Canvas $= 2\\pi rh + \\pi r l$",
+      "$= 2 \\times \\frac{22}{7} \\times 2 \\times 2.1 + \\frac{22}{7} \\times 2 \\times 2.8$",
+      "= 26.4 + 17.6 = 44 m²",
+      "Cost = 44 × ₹500 = ₹22000"
+    ],
+    "explain": "Pehle area, phir rate se multiply karke cost.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combsa-022",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Surface area of combined solids",
+    "concept": "bird-bath",
+    "type": "order",
+    "prompt": "A bird-bath is a cylinder (h = 145 cm, r = 30 cm) with a hemispherical depression at the top; its base rests on the ground. Arrange the steps to find its TSA. (Use $\\pi = \\frac{22}{7}$)",
+    "steps": [
+      "TSA = CSA of cylinder + CSA of hemisphere",
+      "$= 2\\pi rh + 2\\pi r^2 = 2\\pi r(h + r)$",
+      "$= 2 \\times \\frac{22}{7} \\times 30 \\times (145 + 30)$",
+      "= 33000 cm² = 3.3 m²"
+    ],
+    "explain": "Relation likho, common $2\\pi r$ bahar nikalo, values daalo. NCERT Example 4.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-001",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "toy volume",
+    "type": "mcq",
+    "prompt": "A solid toy is a cone (height h) on a hemisphere, both of radius r. Volume of the toy =",
+    "options": [
+      "$\\frac{2}{3}\\pi r^3 + \\frac{1}{3}\\pi r^2 h$",
+      "$2\\pi r^2 + \\pi r l$",
+      "$\\frac{2}{3}\\pi r^3 + \\pi r^2 h$",
+      "$\\frac{4}{3}\\pi r^3 + \\frac{1}{3}\\pi r^2 h$"
+    ],
+    "answer": 0,
+    "explain": "Volume mein seedha add karo: hemisphere $\\frac{2}{3}\\pi r^3$ + cone $\\frac{1}{3}\\pi r^2 h$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combvol-002",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "cylinder with two hemispheres",
+    "type": "mcq",
+    "prompt": "A solid is a cylinder (radius r, height h) with a hemisphere at each end. Its volume is:",
+    "options": [
+      "$\\pi r^2 h + \\frac{2}{3}\\pi r^3$",
+      "$2\\pi rh + \\frac{4}{3}\\pi r^3$",
+      "$\\pi r^2 h + \\frac{4}{3}\\pi r^3$",
+      "$\\pi r^2 h + 4\\pi r^2$"
+    ],
+    "answer": 2,
+    "explain": "2 hemispheres = 1 complete sphere: $\\frac{4}{3}\\pi r^3$. Plus cylinder $\\pi r^2 h$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-003",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "cone on hemisphere",
+    "type": "mcq",
+    "prompt": "A solid is a cone standing on a hemisphere, both of radius 1 cm, and the height of the cone equals its radius. Its volume is:",
+    "options": [
+      "$\\frac{4}{3}\\pi$ cm³",
+      "$\\pi$ cm³",
+      "$2\\pi$ cm³",
+      "$\\frac{2}{3}\\pi$ cm³"
+    ],
+    "answer": 1,
+    "explain": "$\\frac{2}{3}\\pi(1)^3 + \\frac{1}{3}\\pi(1)^2(1) = \\frac{2}{3}\\pi + \\frac{1}{3}\\pi = \\pi$ cm³. NCERT Ex 12.2 Q1.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-004",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "cylinder with two cones",
+    "type": "fill",
+    "prompt": "A model is a cylinder with a cone at each end. Diameter 3 cm, total length 12 cm, each cone 2 cm high. Volume of air inside is ____ cm³. (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "66",
+    "accept": [],
+    "explain": "Cylinder length = 12 − 4 = 8. $\\pi(1.5)^2 \\times 8 + 2 \\times \\frac{1}{3}\\pi(1.5)^2 \\times 2 = 18\\pi + 3\\pi = 21\\pi = 66$ cm³. NCERT Ex 12.2 Q2.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combvol-005",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "gulab jamun syrup",
+    "type": "mcq",
+    "prompt": "A gulab jamun is a cylinder with two hemispherical ends: length 5 cm, diameter 2.8 cm. Syrup is 30% of its volume. Syrup in 45 gulab jamuns is about (Use $\\pi = \\frac{22}{7}$):",
+    "options": [
+      "1127 cm³",
+      "571 cm³",
+      "25 cm³",
+      "338 cm³"
+    ],
+    "answer": 3,
+    "explain": "r = 1.4, cylinder length = 5 − 2.8 = 2.2. Ek jamun $\\approx 25.05$ cm³, 45 jamun $\\approx 1127.28$, uska 30% $\\approx 338$ cm³. NCERT Ex 12.2 Q3.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combvol-006",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "glass with raised bottom",
+    "type": "tf",
+    "prompt": "A cylindrical glass has a raised hemispherical portion at its bottom. Its actual capacity = volume of the cylinder − volume of the hemisphere.",
+    "answer": true,
+    "explain": "Raised part andar ki jagah kha leta hai, isliye hemisphere ka volume subtract karo. NCERT Example 6.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combvol-007",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "total height",
+    "type": "fill",
+    "prompt": "A toy is a cone of height 4 cm on a hemisphere of radius 3 cm. Total height of the toy is ____ cm.",
+    "answer": "7",
+    "accept": [],
+    "explain": "Total height = cone ki height + hemisphere ki height (= radius) = 4 + 3 = 7 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combvol-008",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "largest sphere in a cube",
+    "type": "mcq",
+    "prompt": "The diameter of the largest sphere that can be carved out of a cube of edge 7 cm is:",
+    "options": [
+      "7 cm",
+      "14 cm",
+      "3.5 cm",
+      "$7\\sqrt{2}$ cm"
+    ],
+    "answer": 0,
+    "explain": "Sphere cube ke andar fit hoga toh uska diameter cube ke edge se zyada nahi ho sakta: diameter = 7 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch12-combvol-009",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "cylinder around a toy",
+    "type": "fill",
+    "prompt": "A toy is a cone (height 2 cm) on a hemisphere, both of radius 2 cm; its volume is 25.12 cm³. A cylinder just covers (circumscribes) the toy. Difference of the volumes of the cylinder and the toy is ____ cm³. (Use $\\pi = 3.14$)",
+    "answer": "25.12",
+    "accept": [],
+    "explain": "Circumscribe yaani bahar se chhoo kar dhakna. Cylinder: r = 2, height = 2 + 2 = 4, volume $= 3.14 \\times 4 \\times 4 = 50.24$. Difference = 25.12 cm³. NCERT Example 7.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combvol-010",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "pen stand wood",
+    "type": "fill",
+    "prompt": "A wooden pen stand is a cuboid 15 cm × 10 cm × 3.5 cm with four conical depressions, each of radius 0.5 cm and depth 1.4 cm. Volume of wood (to 2 decimal places) is ____ cm³. (Use $\\pi = \\frac{22}{7}$)",
+    "answer": "523.53",
+    "accept": [],
+    "explain": "Cuboid = 525. Ek cone $= \\frac{1}{3} \\times \\frac{22}{7} \\times 0.25 \\times 1.4 \\approx 0.367$, 4 cones $\\approx 1.47$. Wood $= 525 - 1.47 = 523.53$ cm³. NCERT Ex 12.2 Q4.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combvol-011",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "hemisphere not sphere",
+    "type": "error",
+    "prompt": "A toy is a cone (height 2 cm) on a hemisphere, both of radius 2 cm. Find its volume. (Use $\\pi = 3.14$) Find the first wrong step.",
+    "steps": [
+      "r = 2 cm, cone height = 2 cm",
+      "Volume of toy $= \\frac{4}{3}\\pi r^3 + \\frac{1}{3}\\pi r^2 h$",
+      "$= \\frac{1}{3} \\times 3.14 \\times (32 + 8)$",
+      "$\\approx 41.87$ cm³"
+    ],
+    "wrongStep": 1,
+    "fix": "Volume of toy $= \\frac{2}{3}\\pi r^3 + \\frac{1}{3}\\pi r^2 h = 25.12$ cm³ (hemisphere, not sphere)",
+    "explain": "Toy mein half sphere (hemisphere) hai, toh $\\frac{2}{3}\\pi r^3$. $\\frac{4}{3}\\pi r^3$ poore sphere ka hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-012",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "raised part takes space",
+    "type": "error",
+    "prompt": "A glass (inner radius 2.5 cm, height 10 cm) has a raised hemispherical bottom of the same radius. Find its actual capacity. (Use $\\pi = 3.14$) Find the first wrong step.",
+    "steps": [
+      "Apparent capacity $= 3.14 \\times 2.5 \\times 2.5 \\times 10 = 196.25$ cm³",
+      "Volume of hemisphere $= \\frac{2}{3} \\times 3.14 \\times 2.5^3 \\approx 32.71$ cm³",
+      "The raised part is inside the glass",
+      "Actual capacity = 196.25 + 32.71 = 228.96 cm³"
+    ],
+    "wrongStep": 3,
+    "fix": "Actual capacity = 196.25 − 32.71 = 163.54 cm³",
+    "explain": "Raised part juice ki jagah kha leta hai, isliye capacity kam hogi: subtract karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-013",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "four depressions",
+    "type": "error",
+    "prompt": "A pen stand is a cuboid 15 cm × 10 cm × 3.5 cm with four conical depressions (r = 0.5 cm, depth 1.4 cm). Find the volume of wood. (Use $\\pi = \\frac{22}{7}$) Find the first wrong step.",
+    "steps": [
+      "Volume of cuboid = 15 × 10 × 3.5 = 525 cm³",
+      "Volume of one depression $= \\frac{1}{3} \\times \\frac{22}{7} \\times 0.5^2 \\times 1.4 \\approx 0.37$ cm³",
+      "Total volume of depressions = 0.37 cm³",
+      "Wood = 525 − 0.37 = 524.63 cm³"
+    ],
+    "wrongStep": 2,
+    "fix": "Total volume of 4 depressions = 4 × 0.367 ≈ 1.47 cm³, so wood ≈ 523.53 cm³",
+    "explain": "Question mein 4 depressions hain; ek ka volume 4 se multiply karna tha.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-014",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "glass capacity",
+    "type": "order",
+    "prompt": "A glass (r = 2.5 cm, h = 10 cm) has a raised hemispherical bottom of the same radius. Arrange the steps to find its actual capacity. (Use $\\pi = 3.14$)",
+    "steps": [
+      "Actual capacity $= \\pi r^2 h - \\frac{2}{3}\\pi r^3$",
+      "$= 3.14 \\times 2.5^2 \\times 10 - \\frac{2}{3} \\times 3.14 \\times 2.5^3$",
+      "= 196.25 − 32.71",
+      "= 163.54 cm³"
+    ],
+    "explain": "Relation pehle (cylinder − hemisphere), phir values, phir subtract.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-015",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "toy volume",
+    "type": "order",
+    "prompt": "A toy is a cone (h = 2 cm) on a hemisphere, both of radius 2 cm. Arrange the steps to find its volume. (Use $\\pi = 3.14$)",
+    "steps": [
+      "Volume $= \\frac{2}{3}\\pi r^3 + \\frac{1}{3}\\pi r^2 h$",
+      "$= \\frac{2}{3} \\times 3.14 \\times 2^3 + \\frac{1}{3} \\times 3.14 \\times 2^2 \\times 2$",
+      "$= \\frac{1}{3} \\times 3.14 \\times (16 + 8)$",
+      "= 25.12 cm³"
+    ],
+    "explain": "Common $\\frac{1}{3} \\times 3.14$ bahar nikal lo, calculation chhoti ho jaati hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-016",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "cylinder with two cones",
+    "type": "order",
+    "prompt": "A model: cylinder with a cone at each end, r = 1.5 cm, cylinder length 8 cm, each cone 2 cm high. Arrange the steps to find its volume. (Use $\\pi = \\frac{22}{7}$)",
+    "steps": [
+      "Volume $= \\pi r^2 h + 2 \\times \\frac{1}{3}\\pi r^2 h_1$",
+      "$= \\pi \\times 1.5^2 \\times 8 + 2 \\times \\frac{1}{3} \\times \\pi \\times 1.5^2 \\times 2$",
+      "$= 18\\pi + 3\\pi = 21\\pi$",
+      "$= 21 \\times \\frac{22}{7} = 66$ cm³"
+    ],
+    "explain": "Pehle π ke terms mein simplify karo, π ki value last mein daalo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch12-combvol-017",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "solid and volume value",
+    "type": "match",
+    "prompt": "Match each solid with its volume. (Use $\\pi = \\frac{22}{7}$)",
+    "pairs": [
+      [
+        "Cube, edge 5 cm",
+        "125 cm³"
+      ],
+      [
+        "Cuboid 10 cm × 8 cm × 5 cm",
+        "400 cm³"
+      ],
+      [
+        "Cylinder, r = 7 cm, h = 10 cm",
+        "1540 cm³"
+      ],
+      [
+        "Cone, r = 7 cm, h = 12 cm",
+        "616 cm³"
+      ],
+      [
+        "Hemisphere, r = 21 cm",
+        "19404 cm³"
+      ]
+    ],
+    "explain": "Har solid ka apna formula: $a^3$, $lbh$, $\\pi r^2 h$, $\\frac{1}{3}\\pi r^2 h$, $\\frac{2}{3}\\pi r^3$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-018",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "surface and area value",
+    "type": "match",
+    "prompt": "Match each surface with its area (r = 7 cm). (Use $\\pi = \\frac{22}{7}$)",
+    "pairs": [
+      [
+        "Surface area of a sphere",
+        "616 cm²"
+      ],
+      [
+        "TSA of a solid hemisphere",
+        "462 cm²"
+      ],
+      [
+        "CSA of a hemisphere",
+        "308 cm²"
+      ],
+      [
+        "Area of the flat circular base",
+        "154 cm²"
+      ],
+      [
+        "CSA of a cylinder of height 10 cm",
+        "440 cm²"
+      ]
+    ],
+    "explain": "$\\pi r^2 = 154$ yaad rakho. Sphere 4 times (616), solid hemisphere 3 times (462), CSA of hemisphere 2 times (308).",
+    "difficulty": 2
+  },
+  {
+    "id": "ch12-combvol-019",
+    "chapter": 12,
+    "chapterName": "Surface Areas and Volumes",
+    "unit": "Volume of combined solids",
+    "concept": "cone dimensions",
+    "type": "match",
+    "prompt": "Match the radius and height of a cone with its slant height.",
+    "pairs": [
+      [
+        "r = 3, h = 4",
+        "l = 5"
+      ],
+      [
+        "r = 6, h = 8",
+        "l = 10"
+      ],
+      [
+        "r = 5, h = 12",
+        "l = 13"
+      ],
+      [
+        "r = 8, h = 15",
+        "l = 17"
+      ],
+      [
+        "r = 7, h = 24",
+        "l = 25"
+      ]
+    ],
+    "explain": "$l = \\sqrt{r^2 + h^2}$. Pythagorean triplets yaad ho toh seedha answer: 3-4-5, 5-12-13, 8-15-17, 7-24-25.",
+    "difficulty": 1
+  }
+]

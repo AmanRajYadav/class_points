@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "ch9-words-001",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "line of sight",
+    "type": "mcq",
+    "prompt": "The line drawn from the eye of an observer to the point in the object being viewed is called the",
+    "options": [
+      "angle of elevation",
+      "horizontal line",
+      "base of the triangle",
+      "line of sight"
+    ],
+    "answer": 3,
+    "explain": "Line of sight matlab eye se object ke point tak ki straight line. Jahan dekh rahe ho, wahi line.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-002",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "angle of elevation",
+    "type": "mcq",
+    "prompt": "The angle of elevation of an object is the angle between the line of sight and the",
+    "options": [
+      "ground below the object",
+      "horizontal through the observer's eye",
+      "vertical through the observer's eye",
+      "object"
+    ],
+    "answer": 1,
+    "explain": "Elevation hamesha horizontal se measure hota hai, vertical se nahi. Object horizontal level se above ho toh sar upar uthate ho.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-003",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "angle of depression",
+    "type": "mcq",
+    "prompt": "A girl on a balcony looks down at a flower pot on the ground. The angle between her line of sight and the horizontal is the",
+    "options": [
+      "angle of depression",
+      "angle of elevation",
+      "right angle",
+      "Sun's altitude"
+    ],
+    "answer": 0,
+    "explain": "Neeche dekhne ke liye sar jhukaya, toh yeh angle of depression hai. Line of sight horizontal level se below hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-004",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "Sun's altitude",
+    "type": "mcq",
+    "prompt": "In NCERT problems, \"the Sun's altitude\" means",
+    "options": [
+      "the angle of depression of the Sun",
+      "the angle of elevation of the Sun",
+      "the height of the Sun above the ground",
+      "the length of the shadow"
+    ],
+    "answer": 1,
+    "explain": "Sun's altitude = Sun ka angle of elevation. Yeh height nahi, angle hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-005",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "angle of depression",
+    "type": "fill",
+    "prompt": "The angle formed by the line of sight with the horizontal, when the object is below the horizontal level, is called the angle of ____.",
+    "answer": "depression",
+    "accept": [
+      "depression angle"
+    ],
+    "explain": "Object below ho toh sar jhukate ho: angle of depression. Object above ho toh angle of elevation.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-006",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "angle of elevation",
+    "type": "fill",
+    "prompt": "When we raise our head to look at an object, the angle between the line of sight and the horizontal is called the angle of ____.",
+    "answer": "elevation",
+    "accept": [
+      "elevation angle"
+    ],
+    "explain": "Sar upar uthaya, object horizontal level se above hai: angle of elevation.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-007",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "measured from the horizontal",
+    "type": "tf",
+    "prompt": "The angle of elevation is measured from the vertical.",
+    "answer": false,
+    "explain": "Elevation aur depression dono horizontal se measure hote hain. Vertical se nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-008",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "elevation equals depression",
+    "type": "tf",
+    "prompt": "The angle of elevation of the top of a tower from a point P on the ground is equal to the angle of depression of P from the top of the tower.",
+    "answer": true,
+    "explain": "Dono horizontal lines parallel hain aur line of sight unhe intersect karti hai, yaani transversal hai. Dono angles transversal ke opposite sides pe, parallel lines ke between hain: alternate angles, jo equal hote hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-words-009",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "walking closer",
+    "type": "tf",
+    "prompt": "As you walk towards a tower, the angle of elevation of its top increases.",
+    "answer": true,
+    "explain": "Paas jaoge toh sar zyada upar uthana padega. Distance d decrease hua, toh $\\tan \\theta = \\frac{h}{d}$ increase hua.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-010",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "words and meanings",
+    "type": "match",
+    "prompt": "Match each term with its meaning.",
+    "pairs": [
+      [
+        "Line of sight",
+        "line from the observer's eye to the point viewed"
+      ],
+      [
+        "Angle of elevation",
+        "line of sight is above the horizontal"
+      ],
+      [
+        "Angle of depression",
+        "line of sight is below the horizontal"
+      ],
+      [
+        "Horizontal",
+        "level line through the observer's eye"
+      ],
+      [
+        "Sun's altitude",
+        "angle of elevation of the Sun"
+      ]
+    ],
+    "explain": "Elevation: object horizontal se above. Depression: object horizontal se below. Dono angles horizontal se measure hote hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-011",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "parts of the right triangle",
+    "type": "match",
+    "prompt": "Tower AB stands on the ground and C is a point on the ground. Match each part with its role in right $\\triangle ABC$.",
+    "pairs": [
+      [
+        "Tower AB",
+        "perpendicular (vertical side)"
+      ],
+      [
+        "Distance CB from the foot",
+        "base (horizontal side)"
+      ],
+      [
+        "Line of sight CA",
+        "hypotenuse"
+      ],
+      [
+        "$\\angle ACB$",
+        "angle of elevation"
+      ]
+    ],
+    "explain": "Tower vertical aur ground horizontal, toh B pe right angle. Line of sight hypotenuse ban jaati hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-words-012",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "depression angle sits at the object",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: From the top A of a 50 m high cliff AB, the angle of depression of a boat C is 30°. Find the distance BC of the boat from the foot of the cliff.",
+    "steps": [
+      "AB = 50 m, and $\\triangle ABC$ is right-angled at B.",
+      "The angle of depression is 30°, so $\\angle ACB = 60^\\circ$.",
+      "$\\tan 60^\\circ = \\frac{AB}{BC}$",
+      "$BC = \\frac{50}{\\sqrt{3}}$ m"
+    ],
+    "wrongStep": 1,
+    "fix": "The angle of depression is 30°, so $\\angle ACB = 30^\\circ$ (alternate angles).",
+    "explain": "Angle of depression = boat se dekha gaya angle of elevation (alternate angles). 90° se subtract nahi karte. Sahi: $BC = 50\\sqrt{3}$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-words-013",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Line of sight, elevation, depression",
+    "concept": "method for any problem",
+    "type": "order",
+    "prompt": "Put the steps in order to solve a heights and distances problem.",
+    "steps": [
+      "Draw a rough diagram and mark the right angle",
+      "Mark the given side and the given angle on it",
+      "Choose the ratio that connects the given side and the side to find",
+      "Put the value from the trig table and solve",
+      "Write the answer with its unit"
+    ],
+    "explain": "Diagram pehle, phir ratio choose karo, phir table value. Unit likhna mat bhoolo, board mein mark jaata hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-001",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "height and distance: tan",
+    "type": "mcq",
+    "prompt": "In a right triangle, you know the height (opposite side) and want the horizontal distance (adjacent side). Which ratio connects them?",
+    "options": [
+      "$\\tan \\theta$",
+      "$\\cos \\theta$",
+      "$\\sec \\theta$",
+      "$\\sin \\theta$"
+    ],
+    "answer": 0,
+    "explain": "Opposite aur adjacent ko tan connect karta hai: $\\tan \\theta = \\frac{\\text{height}}{\\text{distance}}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-002",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "height and slant length: sin",
+    "type": "mcq",
+    "prompt": "A kite is at a known height. You know the angle the string makes with the ground and want the length of the string. Which ratio do you use?",
+    "options": [
+      "$\\tan \\theta$",
+      "$\\cos \\theta$",
+      "$\\sin \\theta$",
+      "$\\cot \\theta$"
+    ],
+    "answer": 2,
+    "explain": "Height = opposite, string = hypotenuse. Opposite aur hypotenuse ko sin connect karta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-003",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "distance and slant length: cos",
+    "type": "mcq",
+    "prompt": "A ladder of known length leans against a wall at a known angle θ with the ground. To find how far its foot is from the wall, use",
+    "options": [
+      "$\\operatorname{cosec} \\theta$",
+      "$\\tan \\theta$",
+      "$\\sin \\theta$",
+      "$\\cos \\theta$"
+    ],
+    "answer": 3,
+    "explain": "Ladder = hypotenuse, foot se wall tak = adjacent. Adjacent aur hypotenuse ko cos connect karta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-004",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "why a right triangle",
+    "type": "mcq",
+    "prompt": "In heights and distances problems, a tower or pole is taken to be",
+    "options": [
+      "perpendicular to the ground",
+      "parallel to the line of sight",
+      "inclined at 45° to the ground",
+      "the hypotenuse"
+    ],
+    "answer": 0,
+    "explain": "Tower vertical hota hai aur ground horizontal, toh dono ke between 90°. Isi se right triangle banta hai aur trig ratios lagte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-005",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "height and distance: tan",
+    "type": "fill",
+    "prompt": "Name one ratio that connects the height of a tower and the horizontal distance from its foot: ____",
+    "answer": "tan",
+    "accept": [
+      "tan θ",
+      "tangent",
+      "tan theta",
+      "cot",
+      "cot θ",
+      "cotangent",
+      "cot theta"
+    ],
+    "explain": "NCERT kehta hai: $\\tan A$ ya $\\cot A$, kyunki dono mein height aur distance hi aate hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-006",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "height from distance uses tan",
+    "type": "tf",
+    "prompt": "To find the height of a tower from the distance of its foot and the angle of elevation, we use $\\sin \\theta$.",
+    "answer": false,
+    "explain": "Height aur distance = opposite aur adjacent, toh $\\tan \\theta$. sin mein hypotenuse chahiye.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-007",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "tan as height upon distance",
+    "type": "tf",
+    "prompt": "If θ is the angle of elevation of the top of a tower, then $\\tan \\theta = \\frac{\\text{height of tower}}{\\text{horizontal distance}}$.",
+    "answer": true,
+    "explain": "tan = opposite upon adjacent. Height opposite hai aur ground wali distance adjacent.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-008",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "which ratio",
+    "type": "match",
+    "prompt": "Match what you know and what you want with the tool to use.",
+    "pairs": [
+      [
+        "Know the height, want the horizontal distance",
+        "$\\tan \\theta$"
+      ],
+      [
+        "Know the height, want the slant length (string, ladder)",
+        "$\\sin \\theta$"
+      ],
+      [
+        "Know the horizontal distance, want the slant length",
+        "$\\cos \\theta$"
+      ],
+      [
+        "Know two sides, want the third side",
+        "Pythagoras theorem"
+      ]
+    ],
+    "explain": "Kaunsi two sides involved hain, wahi ratio decide karti hain. Angle na ho aur two sides hon, toh Pythagoras.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-009",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "write the equation",
+    "type": "match",
+    "prompt": "Match each situation with the correct equation.",
+    "pairs": [
+      [
+        "Height h, distance 20 m, elevation 30°",
+        "$h = 20\\tan 30^\\circ$"
+      ],
+      [
+        "String l, kite height 30 m, angle 60° with the ground",
+        "$30 = l\\sin 60^\\circ$"
+      ],
+      [
+        "Ladder 10 m, angle 60° with the ground, foot distance d",
+        "$d = 10\\cos 60^\\circ$"
+      ],
+      [
+        "Height 15 m, elevation 60°, distance d",
+        "$15 = d\\tan 60^\\circ$"
+      ]
+    ],
+    "explain": "Pehle dekho kaunsi side di hai aur kaunsi chahiye. Phir wahi ratio likho aur equation banao.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-chooseratio-010",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "unknown in the denominator",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: A kite is flying at a height of 60 m. The string makes an angle of 60° with the ground. Find the length of the string.",
+    "steps": [
+      "Let the kite be at A, AB = 60 m be its height, AC be the string and $\\angle ACB = 60^\\circ$",
+      "$\\sin 60^\\circ = \\frac{AB}{AC}$",
+      "$AC = 60 \\times \\sin 60^\\circ$",
+      "$AC = 60 \\times \\frac{\\sqrt{3}}{2} = 30\\sqrt{3}$ m"
+    ],
+    "wrongStep": 2,
+    "fix": "$AC = \\frac{60}{\\sin 60^\\circ}$",
+    "explain": "AC denominator mein hai, toh cross multiply karke divide hoga: $AC = \\frac{60 \\times 2}{\\sqrt{3}} = 40\\sqrt{3}$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-chooseratio-011",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "opposite and hypotenuse: sin",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: A rope AC, 20 m long, is tied from the top A of a vertical pole AB to the point C on the ground, and $\\angle ACB = 30^\\circ$. Find the height AB.",
+    "steps": [
+      "AB and AC are connected by $\\cos 30^\\circ = \\frac{AB}{AC}$",
+      "$\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$",
+      "$AB = 20 \\times \\frac{\\sqrt{3}}{2}$",
+      "$AB = 10\\sqrt{3}$ m"
+    ],
+    "wrongStep": 0,
+    "fix": "AB is opposite to $\\angle C$ and AC is the hypotenuse, so they are connected by $\\sin 30^\\circ = \\frac{AB}{AC}$",
+    "explain": "Opposite aur hypotenuse = sin. Sahi: $AB = 20 \\times \\frac{1}{2} = 10$ m.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-chooseratio-012",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Choose the right ratio",
+    "concept": "tower from 15 m",
+    "type": "order",
+    "prompt": "Put the steps in order. From a point 15 m away from the foot of a tower, the angle of elevation of its top is 60°. Find the height of the tower.",
+    "steps": [
+      "Let AB be the tower and C the point, with CB = 15 m",
+      "In right $\\triangle ABC$, $\\tan 60^\\circ = \\frac{AB}{CB}$",
+      "$\\sqrt{3} = \\frac{AB}{15}$",
+      "$AB = 15\\sqrt{3}$ m"
+    ],
+    "explain": "Height aur distance hain, toh tan. Table value $\\tan 60^\\circ = \\sqrt{3}$ daalo aur solve karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-001",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "tower at 45°",
+    "type": "fill",
+    "prompt": "From a point on the ground 30 m away from the foot of a tower, the angle of elevation of its top is 45°. The height of the tower is ____ m.",
+    "answer": "30",
+    "accept": [
+      "30 m",
+      "30m",
+      "30 metre",
+      "30 metres"
+    ],
+    "explain": "$\\tan 45^\\circ = 1$, toh height = distance = 30 m.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-002",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "tower at 30°",
+    "type": "mcq",
+    "prompt": "The angle of elevation of the top of a tower from a point on the ground, 30 m away from its foot, is 30°. Find the height of the tower.",
+    "options": [
+      "10 m",
+      "15 m",
+      "$10\\sqrt{3}$ m",
+      "$30\\sqrt{3}$ m"
+    ],
+    "answer": 2,
+    "explain": "$\\tan 30^\\circ = \\frac{h}{30}$, toh $h = \\frac{30}{\\sqrt{3}} = 10\\sqrt{3}$ m.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-003",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "rope and pole",
+    "type": "fill",
+    "prompt": "A 20 m long rope is tied from the top of a vertical pole to the ground. It makes an angle of 30° with the ground. The height of the pole is ____ m.",
+    "answer": "10",
+    "accept": [
+      "10 m",
+      "10m",
+      "10 metre",
+      "10 metres"
+    ],
+    "explain": "$\\sin 30^\\circ = \\frac{h}{20}$, toh $h = 20 \\times \\frac{1}{2} = 10$ m.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-004",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "kite string",
+    "type": "mcq",
+    "prompt": "A kite is flying at a height of 60 m. Its string, with no slack, makes an angle of 60° with the ground. Find the length of the string.",
+    "options": [
+      "$30\\sqrt{3}$ m",
+      "$40\\sqrt{3}$ m",
+      "$20\\sqrt{3}$ m",
+      "120 m"
+    ],
+    "answer": 1,
+    "explain": "$\\sin 60^\\circ = \\frac{60}{l}$, toh $l = \\frac{120}{\\sqrt{3}} = 40\\sqrt{3}$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-onetriangle-005",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "broken tree",
+    "type": "mcq",
+    "prompt": "A tree breaks due to a storm. The broken part bends so that its top touches the ground, making an angle of 30° with it. The top touches the ground 8 m from the foot of the tree. Find the height of the tree before it broke.",
+    "options": [
+      "$\\frac{8}{\\sqrt{3}}$ m",
+      "16 m",
+      "$8\\sqrt{3}$ m",
+      "$\\frac{16}{\\sqrt{3}}$ m"
+    ],
+    "answer": 2,
+    "explain": "Standing part $= 8\\tan 30^\\circ = \\frac{8}{\\sqrt{3}}$, broken part $= \\frac{8}{\\cos 30^\\circ} = \\frac{16}{\\sqrt{3}}$. Total $= \\frac{24}{\\sqrt{3}} = 8\\sqrt{3}$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-onetriangle-006",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "slide length",
+    "type": "fill",
+    "prompt": "A slide has its top at a height of 1.5 m and is inclined at 30° to the ground. The length of the slide is ____ m.",
+    "answer": "3",
+    "accept": [
+      "3 m",
+      "3m",
+      "3 metre",
+      "3 metres"
+    ],
+    "explain": "$\\sin 30^\\circ = \\frac{1.5}{l}$, toh $l = 1.5 \\times 2 = 3$ m.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-007",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "slide length",
+    "type": "mcq",
+    "prompt": "A slide has its top at a height of 3 m and is inclined at 60° to the ground. Find the length of the slide.",
+    "options": [
+      "$3\\sqrt{3}$ m",
+      "6 m",
+      "$\\sqrt{3}$ m",
+      "$2\\sqrt{3}$ m"
+    ],
+    "answer": 3,
+    "explain": "$\\sin 60^\\circ = \\frac{3}{l}$, toh $l = \\frac{6}{\\sqrt{3}} = 2\\sqrt{3}$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-onetriangle-008",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "observer height",
+    "type": "fill",
+    "prompt": "An observer 1.5 m tall is 28.5 m away from a chimney. The angle of elevation of the top of the chimney from her eyes is 45°. The height of the chimney is ____ m.",
+    "answer": "30",
+    "accept": [
+      "30 m",
+      "30m",
+      "30 metre",
+      "30 metres"
+    ],
+    "explain": "Eye level ke above ki height $= 28.5\\tan 45^\\circ = 28.5$ m. Observer ki height add karo: 28.5 + 1.5 = 30 m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-onetriangle-009",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "ladder foot",
+    "type": "fill",
+    "prompt": "A ladder 10 m long leans against a wall and makes an angle of 60° with the ground. Its foot is ____ m from the wall.",
+    "answer": "5",
+    "accept": [
+      "5 m",
+      "5m",
+      "5 metre",
+      "5 metres"
+    ],
+    "explain": "$\\cos 60^\\circ = \\frac{d}{10}$, toh $d = 10 \\times \\frac{1}{2} = 5$ m.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-010",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "depression 45°",
+    "type": "fill",
+    "prompt": "From the top of a 50 m high cliff, the angle of depression of a boat is 45°. The boat is ____ m from the foot of the cliff.",
+    "answer": "50",
+    "accept": [
+      "50 m",
+      "50m",
+      "50 metre",
+      "50 metres"
+    ],
+    "explain": "Depression 45° toh boat se cliff ke top ka elevation bhi 45°. $\\tan 45^\\circ = 1$, toh distance = height = 50 m.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-011",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "find the angle",
+    "type": "mcq",
+    "prompt": "A tower is $100\\sqrt{3}$ m high. From a point 100 m away from its foot, the angle of elevation of its top is",
+    "options": [
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$",
+      "$30^\\circ$"
+    ],
+    "answer": 1,
+    "explain": "$\\tan \\theta = \\frac{100\\sqrt{3}}{100} = \\sqrt{3}$, toh θ = 60°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-012",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "ladder with √3 = 1.73",
+    "type": "mcq",
+    "prompt": "An electrician must reach a point 1.3 m below the top of a 5 m pole, using a ladder inclined at 60° to the horizontal. Find the length of the ladder. (Take $\\sqrt{3} = 1.73$)",
+    "options": [
+      "3.70 m",
+      "5.78 m",
+      "2.14 m",
+      "4.28 m"
+    ],
+    "answer": 3,
+    "explain": "Ladder ko 5 − 1.3 = 3.7 m tak pahunchna hai. $\\sin 60^\\circ = \\frac{3.7}{l}$, toh $l = \\frac{3.7 \\times 2}{1.73} = 4.28$ m (approx).",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-onetriangle-013",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "quick answers",
+    "type": "match",
+    "prompt": "Match each problem with its answer.",
+    "pairs": [
+      [
+        "Rope 20 m from the top of a pole to the ground, 30° with the ground: height of the pole",
+        "10 m"
+      ],
+      [
+        "Point 30 m from a tower, elevation 30°: height of the tower",
+        "$10\\sqrt{3}$ m"
+      ],
+      [
+        "Kite 60 m high, string at 60° with the ground: length of the string",
+        "$40\\sqrt{3}$ m"
+      ],
+      [
+        "Observer 1.5 m tall, 28.5 m from a chimney, elevation 45°: height of the chimney",
+        "30 m"
+      ]
+    ],
+    "explain": "Har sawaal mein pehle ratio choose karo: height aur distance = tan, height aur slant = sin.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-onetriangle-014",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "surds to decimals",
+    "type": "match",
+    "prompt": "Take $\\sqrt{3} = 1.732$. Match each value with its decimal form.",
+    "pairs": [
+      [
+        "$10\\sqrt{3}$",
+        "17.32"
+      ],
+      [
+        "$20\\sqrt{3}$",
+        "34.64"
+      ],
+      [
+        "$5\\sqrt{3}$",
+        "8.66"
+      ],
+      [
+        "$3\\sqrt{3}$",
+        "5.196"
+      ]
+    ],
+    "explain": "Bas 1.732 se multiply karo. Board mein aksar $\\sqrt{3} = 1.732$ diya hota hai, final answer decimal mein.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-015",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "add the observer height",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: An observer 1.5 m tall is 28.5 m away from a chimney. The angle of elevation of the top of the chimney from her eyes is 45°. Find the height of the chimney.",
+    "steps": [
+      "The eye is 1.5 m above the ground, and the horizontal distance from the eye to the chimney is 28.5 m",
+      "Let the top of the chimney be A and the point at eye level on the chimney be E",
+      "$AE = 28.5\\tan 45^\\circ = 28.5$ m",
+      "Height of the chimney = 28.5 m"
+    ],
+    "wrongStep": 3,
+    "fix": "Height of the chimney = AE + 1.5 = 28.5 + 1.5 = 30 m",
+    "explain": "Angle eye level se measure hua hai, ground se nahi. Isliye observer ki height add karni padti hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-016",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "rationalise correctly",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: From a point 30 m from the foot of a tower, the angle of elevation of its top is 30°. Find the height h.",
+    "steps": [
+      "$\\tan 30^\\circ = \\frac{h}{30}$",
+      "$\\frac{1}{\\sqrt{3}} = \\frac{h}{30}$",
+      "$h = \\frac{30}{\\sqrt{3}}$",
+      "$h = 30\\sqrt{3}$ m"
+    ],
+    "wrongStep": 3,
+    "fix": "$h = \\frac{30}{\\sqrt{3}} \\times \\frac{\\sqrt{3}}{\\sqrt{3}} = 10\\sqrt{3}$ m",
+    "explain": "Rationalise karte waqt denominator mein bhi $\\sqrt{3}$ se multiply hota hai: $\\frac{30\\sqrt{3}}{3} = 10\\sqrt{3}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-onetriangle-017",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "both parts of the broken tree",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: A tree breaks and its top touches the ground at A, 8 m from the foot B, making 30° with the ground. C is the point where it broke. Find the height of the tree.",
+    "steps": [
+      "In right $\\triangle ABC$, AB = 8 m and $\\angle CAB = 30^\\circ$",
+      "$\\tan 30^\\circ = \\frac{BC}{AB}$, so $BC = \\frac{8}{\\sqrt{3}}$ m",
+      "$\\cos 30^\\circ = \\frac{AB}{AC}$, so $AC = \\frac{16}{\\sqrt{3}}$ m",
+      "Height of the tree = AC $= \\frac{16}{\\sqrt{3}}$ m"
+    ],
+    "wrongStep": 3,
+    "fix": "Height of the tree = BC + AC $= \\frac{24}{\\sqrt{3}} = 8\\sqrt{3}$ m",
+    "explain": "Tree ki total height = standing part + broken part. Sirf broken part nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-onetriangle-018",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "One right triangle",
+    "concept": "observer height method",
+    "type": "order",
+    "prompt": "Put the steps in order. An observer 1.5 m tall is 28.5 m from a chimney; the angle of elevation of its top A from her eyes is 45°. Find the height of the chimney.",
+    "steps": [
+      "Draw the horizontal line from the observer's eye to the chimney, meeting it at E",
+      "In the right triangle at eye level, $\\tan 45^\\circ = \\frac{AE}{28.5}$",
+      "So AE = 28.5 m",
+      "Height of the chimney = AE + 1.5 = 30 m"
+    ],
+    "explain": "Angle eye level pe banta hai, toh pehle eye level ki horizontal line. Last mein observer ki height add.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-001",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "shadow √3 times height",
+    "type": "mcq",
+    "prompt": "The shadow of a tower is $\\sqrt{3}$ times its height. The Sun's altitude is",
+    "options": [
+      "$60^\\circ$",
+      "$90^\\circ$",
+      "$30^\\circ$",
+      "$45^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "$\\tan \\theta = \\frac{\\text{height}}{\\text{shadow}} = \\frac{h}{\\sqrt{3}h} = \\frac{1}{\\sqrt{3}}$, toh θ = 30°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-002",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "shadow equals height",
+    "type": "fill",
+    "prompt": "The height of a man is equal to the length of his shadow. The Sun's altitude is ____°.",
+    "answer": "45",
+    "accept": [
+      "45°",
+      "45 degrees",
+      "45 degree"
+    ],
+    "explain": "$\\tan \\theta = \\frac{h}{h} = 1$, toh θ = 45°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-003",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "angle from pole and shadow",
+    "type": "mcq",
+    "prompt": "A pole 6 m high casts a shadow $2\\sqrt{3}$ m long on the ground. The Sun's elevation is",
+    "options": [
+      "$90^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$30^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "$\\tan \\theta = \\frac{6}{2\\sqrt{3}} = \\frac{3}{\\sqrt{3}} = \\sqrt{3}$, toh θ = 60°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-004",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "shadow length",
+    "type": "mcq",
+    "prompt": "A 20 m tall pole stands on level ground. Find the length of its shadow when the Sun's altitude is 60°.",
+    "options": [
+      "40 m",
+      "10 m",
+      "$20\\sqrt{3}$ m",
+      "$\\frac{20}{\\sqrt{3}}$ m"
+    ],
+    "answer": 3,
+    "explain": "$\\tan 60^\\circ = \\frac{20}{s}$, toh $s = \\frac{20}{\\sqrt{3}}$ m. Angle 45° se greater hai, toh shadow height se shorter.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-shadow-005",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "shadow 40 m longer",
+    "type": "mcq",
+    "prompt": "The shadow of a tower on level ground is 40 m longer when the Sun's altitude is 30° than when it is 60°. Find the height of the tower.",
+    "options": [
+      "20 m",
+      "$20\\sqrt{3}$ m",
+      "$\\frac{40}{\\sqrt{3}}$ m",
+      "$40\\sqrt{3}$ m"
+    ],
+    "answer": 1,
+    "explain": "Shadows: $\\frac{h}{\\sqrt{3}}$ (60°) aur $h\\sqrt{3}$ (30°). Difference $\\frac{2h}{\\sqrt{3}} = 40$, toh $h = 20\\sqrt{3}$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-shadow-006",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "ratio of shadows",
+    "type": "mcq",
+    "prompt": "For the same pole, the ratio of its shadow length when the Sun's altitude is 30° to its shadow length when the altitude is 60° is",
+    "options": [
+      "3 : 1",
+      "1 : 3",
+      "$\\sqrt{3}$ : 1",
+      "2 : 1"
+    ],
+    "answer": 0,
+    "explain": "Shadow = height upon tan θ: $h\\sqrt{3}$ aur $\\frac{h}{\\sqrt{3}}$. Ratio = 3 : 1.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-shadow-007",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "higher Sun, shorter shadow",
+    "type": "tf",
+    "prompt": "As the Sun's altitude increases from 30° to 60°, the shadow of a pole becomes shorter.",
+    "answer": true,
+    "explain": "Sun's altitude increase hua, toh shadow shorter. Dopahar mein shadow sabse short hoti hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-008",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "longer shadow, lower Sun",
+    "type": "tf",
+    "prompt": "The longer the shadow of a pole, the greater the Sun's altitude.",
+    "answer": false,
+    "explain": "Opposite hai. Long shadow matlab Sun's altitude small hai. Shaam ko shadows long hoti hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-009",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "shadow of a 10 m pole",
+    "type": "match",
+    "prompt": "Match the Sun's altitude with the length of the shadow of a 10 m pole.",
+    "pairs": [
+      [
+        "$30^\\circ$",
+        "$10\\sqrt{3}$ m"
+      ],
+      [
+        "$45^\\circ$",
+        "10 m"
+      ],
+      [
+        "$60^\\circ$",
+        "$\\frac{10}{\\sqrt{3}}$ m"
+      ],
+      [
+        "$90^\\circ$",
+        "no shadow (0 m)"
+      ]
+    ],
+    "explain": "Shadow = height upon $\\tan \\theta$. Angle increase, tan increase, shadow shorter. 90° pe Sun bilkul overhead, shadow nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-shadow-010",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "shadow to angle",
+    "type": "match",
+    "prompt": "Match each fact with the Sun's altitude.",
+    "pairs": [
+      [
+        "Shadow = height",
+        "$45^\\circ$"
+      ],
+      [
+        "Shadow = $\\sqrt{3}$ times the height",
+        "$30^\\circ$"
+      ],
+      [
+        "Height = $\\sqrt{3}$ times the shadow",
+        "$60^\\circ$"
+      ],
+      [
+        "No shadow (Sun directly overhead)",
+        "$90^\\circ$"
+      ]
+    ],
+    "explain": "Har baar $\\tan \\theta = \\frac{\\text{height}}{\\text{shadow}}$ nikalo aur table se angle padho.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-011",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "tan is height upon shadow",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: A tower of height h casts a shadow $\\sqrt{3}h$ long. Find the Sun's altitude θ.",
+    "steps": [
+      "$\\tan \\theta = \\frac{\\text{shadow}}{\\text{height}}$",
+      "$\\tan \\theta = \\frac{\\sqrt{3}h}{h}$",
+      "$\\tan \\theta = \\sqrt{3}$",
+      "So θ = 60°"
+    ],
+    "wrongStep": 0,
+    "fix": "$\\tan \\theta = \\frac{\\text{height}}{\\text{shadow}}$",
+    "explain": "Sun ka angle shadow ke tip pe banta hai. Wahan se height opposite hai aur shadow adjacent. Sahi: $\\tan \\theta = \\frac{1}{\\sqrt{3}}$, θ = 30°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-shadow-012",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Shadow and Sun",
+    "concept": "shadow 40 m longer: method",
+    "type": "order",
+    "prompt": "Put the steps in order. The shadow of a tower is 40 m longer when the Sun's altitude is 30° than when it is 60°. Find the height h.",
+    "steps": [
+      "Let the shadow at 60° be x m, so the shadow at 30° is (x + 40) m",
+      "From $\\tan 60^\\circ = \\frac{h}{x}$, $h = \\sqrt{3}x$",
+      "Put $h = \\sqrt{3}x$ in $\\tan 30^\\circ = \\frac{h}{x + 40}$: $\\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}x}{x + 40}$",
+      "So x + 40 = 3x, which gives x = 20",
+      "$h = 20\\sqrt{3}$ m"
+    ],
+    "explain": "Two triangles, same height h. First equation se h ko x mein likho, second mein substitute karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-001",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "tower on a building",
+    "type": "mcq",
+    "prompt": "From a point on the ground, the angles of elevation of the bottom and the top of a transmission tower fixed on top of a 20 m high building are 45° and 60°. Find the height of the tower.",
+    "options": [
+      "20 m",
+      "$20(\\sqrt{3} - 1)$ m",
+      "$20\\sqrt{3}$ m",
+      "$20(\\sqrt{3} + 1)$ m"
+    ],
+    "answer": 1,
+    "explain": "45° se distance = 20 m (building jitna). 60° se building + tower $= 20\\sqrt{3}$. Tower $= 20\\sqrt{3} - 20$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-002",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "statue on a pedestal",
+    "type": "mcq",
+    "prompt": "A statue 1.6 m tall stands on top of a pedestal. From a point on the ground, the angle of elevation of the top of the statue is 60° and of the top of the pedestal is 45°. Find the height of the pedestal.",
+    "options": [
+      "1.6 m",
+      "$0.8(\\sqrt{3} + 1)$ m",
+      "$0.8(\\sqrt{3} - 1)$ m",
+      "$1.6\\sqrt{3}$ m"
+    ],
+    "answer": 1,
+    "explain": "45° se distance = pedestal h. $\\tan 60^\\circ = \\frac{h + 1.6}{h}$, toh $\\sqrt{3}h = h + 1.6$, $h = \\frac{1.6}{\\sqrt{3} - 1} = 0.8(\\sqrt{3} + 1)$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-003",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "building and tower",
+    "type": "mcq",
+    "prompt": "The angle of elevation of the top of a building from the foot of a tower is 30°, and the angle of elevation of the top of the tower from the foot of the building is 60°. The tower is 50 m high. Find the height of the building.",
+    "options": [
+      "$\\frac{50}{3}$ m",
+      "$\\frac{50}{\\sqrt{3}}$ m",
+      "25 m",
+      "$50\\sqrt{3}$ m"
+    ],
+    "answer": 0,
+    "explain": "Tower se: distance $= \\frac{50}{\\tan 60^\\circ} = \\frac{50}{\\sqrt{3}}$. Building $= \\frac{50}{\\sqrt{3}} \\times \\tan 30^\\circ = \\frac{50}{3}$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-004",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "two poles across a road",
+    "type": "mcq",
+    "prompt": "Two poles of equal height stand on either side of an 80 m wide road. From a point between them on the road, the angles of elevation of their tops are 60° and 30°. Find the height of the poles.",
+    "options": [
+      "$\\frac{80}{\\sqrt{3}}$ m",
+      "$20\\sqrt{3}$ m",
+      "$40\\sqrt{3}$ m",
+      "20 m"
+    ],
+    "answer": 1,
+    "explain": "$h = \\sqrt{3}x$ aur $h = \\frac{80 - x}{\\sqrt{3}}$. Toh 3x = 80 − x, x = 20, $h = 20\\sqrt{3}$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-005",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "two poles across a road",
+    "type": "fill",
+    "prompt": "Two poles of equal height stand on either side of an 80 m wide road. From a point between them, the angles of elevation of their tops are 60° and 30°. The point is ____ m from the pole with the 60° elevation.",
+    "answer": "20",
+    "accept": [
+      "20 m",
+      "20m",
+      "20 metre",
+      "20 metres"
+    ],
+    "explain": "60° wala pole closer hai (greater angle, smaller distance). $h = \\sqrt{3}x = \\frac{80 - x}{\\sqrt{3}}$ se 3x = 80 − x, x = 20 m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-006",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "canal width",
+    "type": "fill",
+    "prompt": "A TV tower stands on one bank of a canal. From a point on the other bank directly opposite the tower, the angle of elevation of its top is 60°. From another point 20 m further away on the same line, the angle is 30°. The width of the canal is ____ m.",
+    "answer": "10",
+    "accept": [
+      "10 m",
+      "10m",
+      "10 metre",
+      "10 metres"
+    ],
+    "explain": "$h = \\sqrt{3}w$ aur $h = \\frac{w + 20}{\\sqrt{3}}$. Toh 3w = w + 20, w = 10 m. Height $= 10\\sqrt{3}$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-007",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "elevation and depression together",
+    "type": "mcq",
+    "prompt": "From the top of a 7 m high building, the angle of elevation of the top of a cable tower is 60° and the angle of depression of its foot is 45°. Find the height of the tower.",
+    "options": [
+      "14 m",
+      "$7(\\sqrt{3} + 1)$ m",
+      "$7\\sqrt{3}$ m",
+      "$7(\\sqrt{3} - 1)$ m"
+    ],
+    "answer": 1,
+    "explain": "Depression 45° toh tower ki distance = 7 m. Building ke top se above wala part $= 7\\tan 60^\\circ = 7\\sqrt{3}$. Total $= 7 + 7\\sqrt{3}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-008",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "two ships, same side",
+    "type": "mcq",
+    "prompt": "From the top of a 75 m high lighthouse, the angles of depression of two ships are 30° and 45°. One ship is exactly behind the other on the same side. Find the distance between the ships.",
+    "options": [
+      "$75\\sqrt{3}$ m",
+      "75 m",
+      "$75(\\sqrt{3} + 1)$ m",
+      "$75(\\sqrt{3} - 1)$ m"
+    ],
+    "answer": 3,
+    "explain": "Distances: 45° wala ship 75 m, 30° wala $75\\sqrt{3}$ m. Same side hain, toh subtract: $75(\\sqrt{3} - 1)$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-009",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "balloon moving",
+    "type": "mcq",
+    "prompt": "A 1.2 m tall girl sees a balloon moving horizontally at a height of 88.2 m from the ground. The angle of elevation from her eyes changes from 60° to 30°. Find the distance travelled by the balloon.",
+    "options": [
+      "$29\\sqrt{3}$ m",
+      "$87\\sqrt{3}$ m",
+      "$58\\sqrt{3}$ m",
+      "$\\frac{88.2}{\\sqrt{3}}$ m"
+    ],
+    "answer": 2,
+    "explain": "Eyes se balloon ki height = 88.2 − 1.2 = 87 m. Distances $\\frac{87}{\\sqrt{3}} = 29\\sqrt{3}$ aur $87\\sqrt{3}$. Difference $= 58\\sqrt{3}$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-010",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "car approaching a tower",
+    "type": "fill",
+    "prompt": "A man at the top of a tower watches a car coming towards the tower at a uniform speed. The angle of depression of the car changes from 30° to 60° in 6 seconds. The car will take ____ more seconds to reach the foot of the tower.",
+    "answer": "3",
+    "accept": [
+      "3 s",
+      "3s",
+      "3 seconds",
+      "3 sec"
+    ],
+    "explain": "Distances $h\\sqrt{3}$ aur $\\frac{h}{\\sqrt{3}}$. 6 s mein $\\frac{2h}{\\sqrt{3}}$ cover hua, bacha $\\frac{h}{\\sqrt{3}}$, jo uska half hai. Toh 3 s.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-011",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "walking towards a building",
+    "type": "mcq",
+    "prompt": "A 1.5 m tall boy stands some distance from a 30 m tall building. The angle of elevation from his eyes to the top of the building increases from 30° to 60° as he walks towards it. How far did he walk?",
+    "options": [
+      "$9.5\\sqrt{3}$ m",
+      "$28.5\\sqrt{3}$ m",
+      "$20\\sqrt{3}$ m",
+      "$19\\sqrt{3}$ m"
+    ],
+    "answer": 3,
+    "explain": "Eyes se building ki height = 30 − 1.5 = 28.5 m. Distances $28.5\\sqrt{3}$ aur $\\frac{28.5}{\\sqrt{3}} = 9.5\\sqrt{3}$. Walked $= 19\\sqrt{3}$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-012",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "river from a bridge",
+    "type": "mcq",
+    "prompt": "From a point on a bridge 3 m above the water, the angles of depression of the banks on opposite sides of the river are 30° and 45°. Find the width of the river.",
+    "options": [
+      "6 m",
+      "$3(\\sqrt{3} - 1)$ m",
+      "$3(\\sqrt{3} + 1)$ m",
+      "$3\\sqrt{3}$ m"
+    ],
+    "answer": 2,
+    "explain": "Banks opposite sides pe hain, toh distances add hongi: $3\\sqrt{3}$ (30°) + 3 (45°) $= 3(\\sqrt{3} + 1)$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-013",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "smaller angle, farther away",
+    "type": "tf",
+    "prompt": "From the top of a lighthouse, the ship with the smaller angle of depression is farther from the lighthouse.",
+    "answer": true,
+    "explain": "Distance = height upon $\\tan \\theta$. Smaller angle, smaller tan, toh distance greater.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-twotriangles-014",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "types of two-triangle problems",
+    "type": "match",
+    "prompt": "Match each type of problem with an example.",
+    "pairs": [
+      [
+        "Same side (two points in one line with the foot)",
+        "angle changes as you walk towards a tower"
+      ],
+      [
+        "Opposite sides",
+        "two poles on either side of a road"
+      ],
+      [
+        "Object on top of another",
+        "statue on a pedestal"
+      ],
+      [
+        "Looking up and looking down from one point",
+        "elevation and depression from the top of a building to a tower"
+      ]
+    ],
+    "explain": "Same side mein distances subtract hoti hain, opposite sides mein add. Object on top mein heights subtract. One point se upar aur neeche dekho, toh dono heights add hoti hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch9-twotriangles-015",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "two poles: all answers",
+    "type": "match",
+    "prompt": "Two equal poles stand on either side of an 80 m road. From a point between them the elevations are 60° and 30°. Match each quantity with its value.",
+    "pairs": [
+      [
+        "Height of each pole",
+        "$20\\sqrt{3}$ m"
+      ],
+      [
+        "Distance of the point from the pole seen at 60°",
+        "20 m"
+      ],
+      [
+        "Distance of the point from the pole seen at 30°",
+        "60 m"
+      ],
+      [
+        "Sum of the two distances",
+        "80 m"
+      ]
+    ],
+    "explain": "3x = 80 − x se x = 20. Dusri distance 80 − 20 = 60 m, aur $h = \\sqrt{3} \\times 20$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-016",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "distance = height upon tan",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: From the top of a 75 m lighthouse, the angles of depression of two ships on the same side are 30° and 45°. Find the distance between the ships.",
+    "steps": [
+      "Distance of the ship at 45° $= \\frac{75}{\\tan 45^\\circ} = 75$ m",
+      "Distance of the ship at 30° $= 75 \\times \\tan 30^\\circ = \\frac{75}{\\sqrt{3}}$ m",
+      "Distance between the ships $= 75 - \\frac{75}{\\sqrt{3}}$",
+      "$= 75 - 25\\sqrt{3}$ m"
+    ],
+    "wrongStep": 1,
+    "fix": "Distance of the ship at 30° $= \\frac{75}{\\tan 30^\\circ} = 75\\sqrt{3}$ m",
+    "explain": "Distance = height upon tan θ. Smaller angle wala ship farther hota hai, toh uski distance greater honi chahiye. Sahi: $75(\\sqrt{3} - 1)$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-017",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "two different distances",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Two equal poles stand on either side of an 80 m road. From a point between them, the elevations of their tops are 60° and 30°. Find the height.",
+    "steps": [
+      "Let the height of each pole be h and the point be x m from the first pole",
+      "Then the point is also x m from the second pole",
+      "$\\tan 60^\\circ = \\frac{h}{x}$ and $\\tan 30^\\circ = \\frac{h}{x}$",
+      "So $\\sqrt{3} = \\frac{1}{\\sqrt{3}}$, which is impossible"
+    ],
+    "wrongStep": 1,
+    "fix": "Then the point is (80 − x) m from the second pole",
+    "explain": "Road 80 m ka hai aur point between hai. One side x, toh other side 80 − x. Sahi: x = 20, $h = 20\\sqrt{3}$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-018",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "subtract the building",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: From a point on the ground, the elevations of the bottom and the top of a tower on a 20 m building are 45° and 60°. Find the height of the tower.",
+    "steps": [
+      "From the 45° angle, the point is 20 m from the building",
+      "From the 60° angle, height of the top of the tower above the ground $= 20\\tan 60^\\circ = 20\\sqrt{3}$ m",
+      "Height of the tower $= 20\\sqrt{3}$ m",
+      "$= 34.64$ m (taking $\\sqrt{3} = 1.732$)"
+    ],
+    "wrongStep": 2,
+    "fix": "Height of the tower $= 20\\sqrt{3} - 20 = 20(\\sqrt{3} - 1)$ m",
+    "explain": "60° wala angle building + tower dono ke top tak hai. Sirf tower ke liye building ke 20 m subtract karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-019",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "distance still left",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: A car moves straight towards a tower of height h. Its angle of depression from the top changes from 30° to 60° in 6 s. Find the time it takes to reach the foot from there.",
+    "steps": [
+      "At 30°, the car is $h\\sqrt{3}$ m from the foot",
+      "At 60°, the car is $\\frac{h}{\\sqrt{3}}$ m from the foot",
+      "Distance covered in 6 s $= h\\sqrt{3} - \\frac{h}{\\sqrt{3}} = \\frac{2h}{\\sqrt{3}}$ m",
+      "Distance still left $= h\\sqrt{3}$ m",
+      "Time left $= 6 \\times h\\sqrt{3} \\times \\frac{\\sqrt{3}}{2h} = 9$ s"
+    ],
+    "wrongStep": 3,
+    "fix": "Distance still left $= \\frac{h}{\\sqrt{3}}$ m (from the 60° position to the foot)",
+    "explain": "Car ab 60° wali position pe hai, wahan se foot tak $\\frac{h}{\\sqrt{3}}$ bacha hai. Yeh covered distance ka half hai, toh 3 s.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch9-twotriangles-020",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "two poles: method",
+    "type": "order",
+    "prompt": "Put the steps in order. Two equal poles stand on either side of an 80 m road; from a point between them the elevations are 60° and 30°. Find the height.",
+    "steps": [
+      "Let each pole be h m, and the point be x m from the pole seen at 60°",
+      "From $\\tan 60^\\circ = \\frac{h}{x}$, $h = \\sqrt{3}x$",
+      "The point is (80 − x) m from the other pole, so $\\tan 30^\\circ = \\frac{\\sqrt{3}x}{80 - x}$",
+      "So 80 − x = 3x, which gives x = 20 m",
+      "$h = \\sqrt{3} \\times 20 = 20\\sqrt{3}$ m"
+    ],
+    "explain": "Two triangles, height same. First equation se h ko x mein likho, second mein substitute karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-021",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "two ships: method",
+    "type": "order",
+    "prompt": "Put the steps in order. From the top A of a 75 m lighthouse AB, the angles of depression of ships C and D on the same side are 45° and 30°. Find CD.",
+    "steps": [
+      "Angles of depression = angles of elevation of A from C and D (alternate angles): $\\angle ACB = 45^\\circ$, $\\angle ADB = 30^\\circ$",
+      "BC = 75 m (from $\\tan 45^\\circ$) and $BD = 75\\sqrt{3}$ m (from $\\tan 30^\\circ$)",
+      "D is behind C, so $CD = BD - BC = 75\\sqrt{3} - 75 = 75(\\sqrt{3} - 1)$ m"
+    ],
+    "explain": "Pehle angle of depression ko ship se dekha gaya angle of elevation banao (alternate angles). Phir dono distances, phir subtract (same side).",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-022",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "statue: method",
+    "type": "order",
+    "prompt": "Put the steps in order. A 1.6 m statue stands on a pedestal; from a point on the ground the elevations of the top of the statue and of the pedestal are 60° and 45°. Find the pedestal height h.",
+    "steps": [
+      "From the 45° angle, the point is h m from the foot of the pedestal",
+      "In the 60° triangle the base is this same h m and the height is (h + 1.6) m, so $\\tan 60^\\circ = \\frac{h + 1.6}{h}$",
+      "So $\\sqrt{3}h = h + 1.6$",
+      "$h = \\frac{1.6}{\\sqrt{3} - 1} = 0.8(\\sqrt{3} + 1)$ m"
+    ],
+    "explain": "45° ka matlab distance = height. Phir 60° wale triangle mein poori height h + 1.6.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-023",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "building and tower: method",
+    "type": "order",
+    "prompt": "Put the steps in order. From the top of a 7 m building, the elevation of the top of a tower is 60° and the depression of its foot is 45°. Find the height of the tower.",
+    "steps": [
+      "From the 45° angle of depression, the distance between the building and the tower is 7 m",
+      "Part of the tower above the level of the building's top $= 7\\tan 60^\\circ = 7\\sqrt{3}$ m",
+      "Height of the tower $= 7 + 7\\sqrt{3} = 7(\\sqrt{3} + 1)$ m"
+    ],
+    "explain": "Depression se distance, elevation se top ke above wala part. Phir building ki height add karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch9-twotriangles-024",
+    "chapter": 9,
+    "chapterName": "Some Applications of Trigonometry",
+    "unit": "Two triangles",
+    "concept": "flagstaff: method",
+    "type": "order",
+    "prompt": "Put the steps in order. From a point P, the elevation of the top of a 10 m building is 30° and of the top of a flagstaff on it is 45°. Find the length x of the flagstaff. (Take $\\sqrt{3} = 1.732$)",
+    "steps": [
+      "A is the foot of the building. From $\\tan 30^\\circ = \\frac{10}{AP}$, $AP = 10\\sqrt{3}$ m",
+      "Then $\\tan 45^\\circ = \\frac{10 + x}{10\\sqrt{3}}$",
+      "So $10 + x = 10\\sqrt{3}$",
+      "$x = 10(\\sqrt{3} - 1) = 7.32$ m"
+    ],
+    "explain": "Pehle building wale triangle se distance AP. Phir wahi AP flagstaff wale triangle mein use karo.",
+    "difficulty": 2
+  }
+]

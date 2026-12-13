@@ -1,291 +1,1817 @@
 [
- {
-  "id": "ch0-tables-001",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "13 ka table",
-  "type": "mcq",
-  "prompt": "$13 \\times 7 = ?$",
-  "options": [
-   "81",
-   "91",
-   "93",
-   "97"
-  ],
-  "answer": 1,
-  "explain": "$13 \\times 7$ ko todo: $10 \\times 7 = 70$ aur $3 \\times 7 = 21$. Total $70 + 21 = 91$.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-tables-002",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "17 ka table",
-  "type": "tf",
-  "prompt": "$17 \\times 6 = 102$",
-  "answer": true,
-  "explain": "$17 \\times 6 = 10 \\times 6 + 7 \\times 6 = 60 + 42 = 102$. Statement sahi hai.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-tables-003",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "14 ka table",
-  "type": "fill",
-  "prompt": "$14 \\times 8 =$ ____",
-  "answer": "112",
-  "accept": [],
-  "explain": "$14 \\times 8 = 10 \\times 8 + 4 \\times 8 = 80 + 32 = 112$.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-tables-004",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "tables 12 to 19",
-  "type": "match",
-  "prompt": "Har multiplication ko uske answer se jodo.",
-  "pairs": [
-   [
-    "$12 \\times 12$",
-    "144"
-   ],
-   [
-    "$15 \\times 7$",
-    "105"
-   ],
-   [
-    "$16 \\times 4$",
-    "64"
-   ],
-   [
-    "$19 \\times 3$",
-    "57"
-   ]
-  ],
-  "explain": "Har number ko $10$ aur baaki hisse mein todo, dono ko multiply karo, phir add karo. Jaise $15 \\times 7 = 70 + 35 = 105$.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-tables-005",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "19 ka table, shortcut",
-  "type": "error",
-  "prompt": "$19 \\times 6$ nikalne mein kaunsa step galat hai?",
-  "steps": [
-   "$19 \\times 6 = (20 - 1) \\times 6$",
-   "$= 20 \\times 6 - 1 \\times 6$",
-   "$= 120 - 6$",
-   "$= 116$"
-  ],
-  "wrongStep": 3,
-  "fix": "$= 114$",
-  "explain": "$120 - 6 = 114$ hota hai. Pehle ke steps sahi the: $19 = 20 - 1$ lena ek shortcut hai.",
-  "difficulty": 2
- },
- {
-  "id": "ch0-tables-006",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "18 ka table, todke",
-  "type": "order",
-  "prompt": "$18 \\times 7$ ke steps ko sahi order mein lagao.",
-  "steps": [
-   "$18 \\times 7 = (10 + 8) \\times 7$",
-   "$= 10 \\times 7 + 8 \\times 7$",
-   "$= 70 + 56$",
-   "$= 126$"
-  ],
-  "explain": "Pehle $18$ ko $10 + 8$ mein todo, phir dono ko $7$ se multiply karo, aur end mein add karo.",
-  "difficulty": 2
- },
- {
-  "id": "ch0-tables-007",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "16 ka table",
-  "type": "mcq",
-  "prompt": "$16 \\times 9 = ?$",
-  "options": [
-   "134",
-   "136",
-   "144",
-   "154"
-  ],
-  "answer": 2,
-  "explain": "$16 \\times 9 = 16 \\times 10 - 16 = 160 - 16 = 144$.",
-  "difficulty": 2
- },
- {
-  "id": "ch0-tables-008",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "13 ka square",
-  "type": "tf",
-  "prompt": "$13 \\times 13 = 159$",
-  "answer": false,
-  "explain": "$13 \\times 13 = 169$, $159$ nahi. Yaad rakho: $13^2 = 169$.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-tables-009",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Tables",
-  "concept": "17 ka table",
-  "type": "fill",
-  "prompt": "$17 \\times 8 =$ ____",
-  "answer": "136",
-  "accept": [],
-  "explain": "$17 \\times 8 = 10 \\times 8 + 7 \\times 8 = 80 + 56 = 136$.",
-  "difficulty": 2
- },
- {
-  "id": "ch0-squares-001",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "square root",
-  "type": "mcq",
-  "prompt": "$\\sqrt{196} = ?$",
-  "options": [
-   "12",
-   "13",
-   "14",
-   "16"
-  ],
-  "answer": 2,
-  "explain": "Square root matlab: kaunsa number khud se multiply hokar yeh number banata hai. $14 \\times 14 = 196$, isliye $\\sqrt{196} = 14$.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-squares-002",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "square",
-  "type": "tf",
-  "prompt": "$15^2 = 225$",
-  "answer": true,
-  "explain": "$15^2$ matlab $15 \\times 15 = 225$. Statement sahi hai.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-squares-003",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "square",
-  "type": "fill",
-  "prompt": "$18^2 =$ ____",
-  "answer": "324",
-  "accept": [],
-  "explain": "$18^2 = 18 \\times 18 = 18 \\times 10 + 18 \\times 8 = 180 + 144 = 324$.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-squares-004",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "squares 11 to 19",
-  "type": "match",
-  "prompt": "Har square ko uski value se jodo.",
-  "pairs": [
-   [
-    "$11^2$",
-    "121"
-   ],
-   [
-    "$13^2$",
-    "169"
-   ],
-   [
-    "$17^2$",
-    "289"
-   ],
-   [
-    "$19^2$",
-    "361"
-   ]
-  ],
-  "explain": "Square matlab number ko khud se multiply karna: $17^2 = 17 \\times 17 = 289$.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-squares-005",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "(a + b)^2 se square",
-  "type": "error",
-  "prompt": "$21^2$ nikalne mein kaunsa step galat hai?",
-  "steps": [
-   "$21^2 = (20 + 1)^2$",
-   "$= 20^2 + 2 \\times 20 \\times 1 + 1^2$",
-   "$= 400 + 40 + 1$",
-   "$= 431$"
-  ],
-  "wrongStep": 3,
-  "fix": "$= 441$",
-  "explain": "$400 + 40 + 1 = 441$. Identity $(a + b)^2 = a^2 + 2ab + b^2$ sahi lagi thi, galti sirf addition mein hai.",
-  "difficulty": 2
- },
- {
-  "id": "ch0-squares-006",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "(a + b)^2 se square",
-  "type": "order",
-  "prompt": "$32^2$ ke steps ko sahi order mein lagao.",
-  "steps": [
-   "$32^2 = (30 + 2)^2$",
-   "$= 30^2 + 2 \\times 30 \\times 2 + 2^2$",
-   "$= 900 + 120 + 4$",
-   "$= 1024$"
-  ],
-  "explain": "Identity $(a + b)^2 = a^2 + 2ab + b^2$ lagao, $a = 30$ aur $b = 2$ lekar.",
-  "difficulty": 2
- },
- {
-  "id": "ch0-squares-007",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "square root",
-  "type": "tf",
-  "prompt": "$\\sqrt{256} = 14$",
-  "answer": false,
-  "explain": "$16 \\times 16 = 256$, isliye $\\sqrt{256} = 16$. $14^2$ to $196$ hota hai.",
-  "difficulty": 1
- },
- {
-  "id": "ch0-squares-008",
-  "chapter": 0,
-  "chapterName": "Basics",
-  "unit": "Squares and square roots",
-  "concept": "5 pe khatam number ka square",
-  "type": "mcq",
-  "prompt": "$25^2 = ?$",
-  "options": [
-   "525",
-   "625",
-   "645",
-   "675"
-  ],
-  "answer": 1,
-  "explain": "$25^2 = 25 \\times 25 = 625$. Shortcut: $5$ pe khatam number ka square $25$ pe khatam hota hai, aur aage $2 \\times 3 = 6$ aata hai.",
-  "difficulty": 2
- }
+  {
+    "id": "ch0-tables-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "table of 17",
+    "type": "mcq",
+    "prompt": "$17 \\times 8 =$ ?",
+    "explain": "Break karo: $10 \\times 8 + 7 \\times 8 = 80 + 56 = 136$.",
+    "difficulty": 1,
+    "options": [
+      "126",
+      "119",
+      "136",
+      "144"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch0-tables-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "table of 14",
+    "type": "mcq",
+    "prompt": "$14 \\times 13 =$ ?",
+    "explain": "$14 \\times 10 + 14 \\times 3 = 140 + 42 = 182$.",
+    "difficulty": 2,
+    "options": [
+      "172",
+      "196",
+      "168",
+      "182"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch0-tables-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "table of 19",
+    "type": "mcq",
+    "prompt": "$19 \\times 7 =$ ?",
+    "explain": "19 = 20 − 1, toh $20 \\times 7 - 1 \\times 7 = 140 - 7 = 133$.",
+    "difficulty": 1,
+    "options": [
+      "126",
+      "133",
+      "143",
+      "140"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch0-tables-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "products that give 144",
+    "type": "mcq",
+    "prompt": "Which product is NOT equal to 144?",
+    "explain": "$16 \\times 8 = 128$. Baaki three products ka answer 144 hai.",
+    "difficulty": 2,
+    "options": [
+      "$16 \\times 8$",
+      "$12 \\times 12$",
+      "$16 \\times 9$",
+      "$18 \\times 8$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch0-tables-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "table of 13",
+    "type": "fill",
+    "prompt": "$13 \\times 7 =$ ____",
+    "explain": "$13 \\times 7 = 70 + 21 = 91$.",
+    "difficulty": 1,
+    "answer": "91",
+    "accept": []
+  },
+  {
+    "id": "ch0-tables-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "table of 16",
+    "type": "fill",
+    "prompt": "$16 \\times 7 =$ ____",
+    "explain": "$16 \\times 7 = 70 + 42 = 112$.",
+    "difficulty": 1,
+    "answer": "112",
+    "accept": []
+  },
+  {
+    "id": "ch0-tables-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "missing factor",
+    "type": "fill",
+    "prompt": "$18 \\times$ ____ $= 162$",
+    "explain": "$18 \\times 9 = 180 - 18 = 162$, isliye missing number 9.",
+    "difficulty": 2,
+    "answer": "9",
+    "accept": []
+  },
+  {
+    "id": "ch0-tables-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "table of 17",
+    "type": "tf",
+    "prompt": "$17 \\times 6 = 102$",
+    "explain": "$17 \\times 6 = 60 + 42 = 102$. Sahi hai.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch0-tables-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "table of 12 and 15",
+    "type": "tf",
+    "prompt": "$12 \\times 15 = 170$",
+    "explain": "$12 \\times 10 + 12 \\times 5 = 120 + 60 = 180$, 170 nahi.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch0-tables-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "tables 6 to 9",
+    "type": "match",
+    "prompt": "Tables of 6 to 9: match each product with its value.",
+    "explain": "Ye sabse zyada confuse karte hain: 54, 56, 63, 72, 48 pakka yaad karo.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$7 \\times 8$",
+        "56"
+      ],
+      [
+        "$6 \\times 9$",
+        "54"
+      ],
+      [
+        "$8 \\times 9$",
+        "72"
+      ],
+      [
+        "$7 \\times 9$",
+        "63"
+      ],
+      [
+        "$6 \\times 8$",
+        "48"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-tables-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "tables 13 to 19",
+    "type": "match",
+    "prompt": "Tables of 13 to 19: match each product with its value.",
+    "explain": "Tens aur units alag multiply karo, phir add: $16 \\times 6 = 60 + 36 = 96$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$13 \\times 6$",
+        "78"
+      ],
+      [
+        "$14 \\times 7$",
+        "98"
+      ],
+      [
+        "$16 \\times 6$",
+        "96"
+      ],
+      [
+        "$17 \\times 4$",
+        "68"
+      ],
+      [
+        "$19 \\times 3$",
+        "57"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-tables-012",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "two-digit products",
+    "type": "match",
+    "prompt": "Two-digit products: match each one with its value.",
+    "explain": "Example: $19 \\times 14 = 20 \\times 14 - 14 = 280 - 14 = 266$.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$12 \\times 13$",
+        "156"
+      ],
+      [
+        "$15 \\times 14$",
+        "210"
+      ],
+      [
+        "$17 \\times 13$",
+        "221"
+      ],
+      [
+        "$18 \\times 12$",
+        "216"
+      ],
+      [
+        "$19 \\times 14$",
+        "266"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-tables-013",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "split and multiply",
+    "type": "error",
+    "prompt": "Find $18 \\times 7$ by breaking 18. Find the first wrong step.",
+    "explain": "Method sahi tha, bas $2 \\times 7$ galat hua. Answer 126.",
+    "difficulty": 1,
+    "steps": [
+      "$18 = 20 - 2$",
+      "$18 \\times 7 = 20 \\times 7 - 2 \\times 7$",
+      "$20 \\times 7 = 140$",
+      "$2 \\times 7 = 12$",
+      "$18 \\times 7 = 140 - 12 = 128$"
+    ],
+    "wrongStep": 3,
+    "fix": "$2 \\times 7 = 14$, so $18 \\times 7 = 140 - 14 = 126$"
+  },
+  {
+    "id": "ch0-tables-014",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "split and multiply",
+    "type": "error",
+    "prompt": "Find $15 \\times 16$. Find the first wrong step.",
+    "explain": "$15 \\times 6 = 90$ hota hai, isliye answer 240.",
+    "difficulty": 1,
+    "steps": [
+      "$15 \\times 16 = 15 \\times 10 + 15 \\times 6$",
+      "$15 \\times 10 = 150$",
+      "$15 \\times 6 = 80$",
+      "$15 \\times 16 = 150 + 80 = 230$"
+    ],
+    "wrongStep": 2,
+    "fix": "$15 \\times 6 = 90$, so $15 \\times 16 = 150 + 90 = 240$"
+  },
+  {
+    "id": "ch0-tables-015",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Times tables",
+    "concept": "compare products",
+    "type": "order",
+    "prompt": "Arrange these products from smallest to largest.",
+    "explain": "Values: 84, 88, 91, 96, 98. Pehle value nikalo, phir arrange karo.",
+    "difficulty": 2,
+    "steps": [
+      "$12 \\times 7$",
+      "$11 \\times 8$",
+      "$13 \\times 7$",
+      "$16 \\times 6$",
+      "$14 \\times 7$"
+    ]
+  },
+  {
+    "id": "ch0-squares-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "square of 23",
+    "type": "mcq",
+    "prompt": "$23^2 =$ ?",
+    "explain": "$(20 + 3)^2 = 400 + 120 + 9 = 529$.",
+    "difficulty": 2,
+    "options": [
+      "469",
+      "549",
+      "529",
+      "539"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch0-squares-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "square of 27",
+    "type": "mcq",
+    "prompt": "$27^2 =$ ?",
+    "explain": "$(30 - 3)^2 = 900 - 180 + 9 = 729$.",
+    "difficulty": 2,
+    "options": [
+      "749",
+      "629",
+      "739",
+      "729"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch0-squares-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "perfect square",
+    "type": "mcq",
+    "prompt": "Which number is a perfect square?",
+    "explain": "$19^2 = 361$. Perfect square yaani kisi integer ka square.",
+    "difficulty": 1,
+    "options": [
+      "361",
+      "371",
+      "391",
+      "351"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch0-squares-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "square of 17",
+    "type": "fill",
+    "prompt": "$17^2 =$ ____",
+    "explain": "$(20 - 3)^2 = 400 - 120 + 9 = 289$.",
+    "difficulty": 1,
+    "answer": "289",
+    "accept": []
+  },
+  {
+    "id": "ch0-squares-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "square ending in 5",
+    "type": "fill",
+    "prompt": "$25^2 =$ ____",
+    "explain": "5 pe end hone wale number ka square: tens digit 2 ko agle number 3 se multiply karo, $2 \\times 3 = 6$, phir aage 25 likho: 625.",
+    "difficulty": 1,
+    "answer": "625",
+    "accept": []
+  },
+  {
+    "id": "ch0-squares-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "square of 29",
+    "type": "fill",
+    "prompt": "$29^2 =$ ____",
+    "explain": "$(30 - 1)^2 = 900 - 60 + 1 = 841$.",
+    "difficulty": 2,
+    "answer": "841",
+    "accept": []
+  },
+  {
+    "id": "ch0-squares-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "square of 21",
+    "type": "tf",
+    "prompt": "$21^2 = 441$",
+    "explain": "$(20 + 1)^2 = 400 + 40 + 1 = 441$. Sahi.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch0-squares-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "(a+b)^2 trap",
+    "type": "tf",
+    "prompt": "$13^2 = 10^2 + 3^2 = 109$",
+    "explain": "$(a + b)^2 = a^2 + 2ab + b^2$. Middle term $2 \\times 10 \\times 3 = 60$ chhoot gaya. $13^2 = 169$.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch0-squares-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "squares 11 to 15",
+    "type": "match",
+    "prompt": "Squares of 11 to 15: match each with its value.",
+    "explain": "11 se 15 tak ke squares roz kaam aate hain, ratt lo.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$11^2$",
+        "121"
+      ],
+      [
+        "$12^2$",
+        "144"
+      ],
+      [
+        "$13^2$",
+        "169"
+      ],
+      [
+        "$14^2$",
+        "196"
+      ],
+      [
+        "$15^2$",
+        "225"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-squares-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "squares 16 to 28",
+    "type": "match",
+    "prompt": "Squares of 16 to 28: match each with its value.",
+    "explain": "Check: $28^2 = (30 - 2)^2 = 900 - 120 + 4 = 784$.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$16^2$",
+        "256"
+      ],
+      [
+        "$18^2$",
+        "324"
+      ],
+      [
+        "$19^2$",
+        "361"
+      ],
+      [
+        "$26^2$",
+        "676"
+      ],
+      [
+        "$28^2$",
+        "784"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-squares-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "(a+b)^2",
+    "type": "error",
+    "prompt": "Find $26^2$ using $(a + b)^2$. Find the first wrong step.",
+    "explain": "Middle term mein 2 se multiply bhool gaye: $2 \\times 20 \\times 6 = 240$. $26^2 = 676$.",
+    "difficulty": 2,
+    "steps": [
+      "$26 = 20 + 6$",
+      "$(20 + 6)^2 = 20^2 + 2 \\times 20 \\times 6 + 6^2$",
+      "$= 400 + 120 + 36$",
+      "$= 556$"
+    ],
+    "wrongStep": 2,
+    "fix": "$2 \\times 20 \\times 6 = 240$, so $400 + 240 + 36 = 676$"
+  },
+  {
+    "id": "ch0-squares-012",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "(a-b)^2",
+    "type": "error",
+    "prompt": "Find $19^2$. Find the first wrong step.",
+    "explain": "$(a - b)^2 = a^2 - 2ab + b^2$; $a^2 - b^2$ alag identity hai. $19^2 = 361$.",
+    "difficulty": 2,
+    "steps": [
+      "$19 = 20 - 1$",
+      "$(20 - 1)^2 = 20^2 - 1^2$",
+      "$= 400 - 1$",
+      "$= 399$"
+    ],
+    "wrongStep": 1,
+    "fix": "$(20 - 1)^2 = 20^2 - 2 \\times 20 \\times 1 + 1^2 = 400 - 40 + 1 = 361$"
+  },
+  {
+    "id": "ch0-squares-013",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Squares",
+    "concept": "(a+b)^2 method",
+    "type": "order",
+    "prompt": "Find $24^2$ using $(a + b)^2$. Arrange the steps.",
+    "explain": "Number ko split karo, identity lagao, phir add karo: $24^2 = 576$.",
+    "difficulty": 1,
+    "steps": [
+      "$24 = 20 + 4$, use $(a + b)^2 = a^2 + 2ab + b^2$",
+      "$= 20^2 + 2 \\times 20 \\times 4 + 4^2$",
+      "$= 400 + 160 + 16$",
+      "$= 576$"
+    ]
+  },
+  {
+    "id": "ch0-cubes-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cube of 7",
+    "type": "mcq",
+    "prompt": "$7^3 =$ ?",
+    "explain": "$7^3 = 7 \\times 7 \\times 7 = 49 \\times 7 = 343$. Cube matlab three times multiply, $7 \\times 3$ nahi.",
+    "difficulty": 1,
+    "options": [
+      "21",
+      "343",
+      "49",
+      "243"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch0-cubes-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cube of 12",
+    "type": "mcq",
+    "prompt": "$12^3 =$ ?",
+    "explain": "$12^3 = 144 \\times 12 = 1440 + 288 = 1728$.",
+    "difficulty": 2,
+    "options": [
+      "1728",
+      "144",
+      "1448",
+      "1828"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch0-cubes-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "perfect cube",
+    "type": "mcq",
+    "prompt": "Which number is a perfect cube?",
+    "explain": "$13^3 = 169 \\times 13 = 2197$. 2187 = $3^7$, cube nahi hai.",
+    "difficulty": 2,
+    "options": [
+      "2187",
+      "2097",
+      "2107",
+      "2197"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch0-cubes-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cube of 9",
+    "type": "fill",
+    "prompt": "$9^3 =$ ____",
+    "explain": "$9^3 = 81 \\times 9 = 729$.",
+    "difficulty": 1,
+    "answer": "729",
+    "accept": []
+  },
+  {
+    "id": "ch0-cubes-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cube of 15",
+    "type": "fill",
+    "prompt": "$15^3 =$ ____",
+    "explain": "$15^3 = 225 \\times 15 = 2250 + 1125 = 3375$.",
+    "difficulty": 2,
+    "answer": "3375",
+    "accept": []
+  },
+  {
+    "id": "ch0-cubes-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cube of 11",
+    "type": "tf",
+    "prompt": "$11^3 = 1331$",
+    "explain": "$11^2 = 121$, $121 \\times 11 = 1331$. Sahi.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch0-cubes-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "power meaning",
+    "type": "tf",
+    "prompt": "$2^3 = 6$",
+    "explain": "Power ka matlab repeated multiply: $2^3 = 2 \\times 2 \\times 2 = 8$.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch0-cubes-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cubes 3 to 8",
+    "type": "match",
+    "prompt": "Cubes of 3 to 8: match each with its value.",
+    "explain": "Cube = number $\\times$ number $\\times$ number. Example: $6^3 = 36 \\times 6 = 216$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$3^3$",
+        "27"
+      ],
+      [
+        "$4^3$",
+        "64"
+      ],
+      [
+        "$5^3$",
+        "125"
+      ],
+      [
+        "$6^3$",
+        "216"
+      ],
+      [
+        "$8^3$",
+        "512"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-cubes-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cubes 9 to 15",
+    "type": "match",
+    "prompt": "Cubes of 9 to 15: match each with its value.",
+    "explain": "Check: $14^3 = 196 \\times 14 = 2744$.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$9^3$",
+        "729"
+      ],
+      [
+        "$11^3$",
+        "1331"
+      ],
+      [
+        "$12^3$",
+        "1728"
+      ],
+      [
+        "$14^3$",
+        "2744"
+      ],
+      [
+        "$15^3$",
+        "3375"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-cubes-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "cube by splitting",
+    "type": "error",
+    "prompt": "Find $14^3$. Find the first wrong step.",
+    "explain": "$196 \\times 4 = 784$ hota hai. $14^3 = 2744$.",
+    "difficulty": 2,
+    "steps": [
+      "$14^3 = 14 \\times 14 \\times 14$",
+      "$14 \\times 14 = 196$",
+      "$196 \\times 14 = 196 \\times 10 + 196 \\times 4$",
+      "$= 1960 + 724$",
+      "$= 2684$"
+    ],
+    "wrongStep": 3,
+    "fix": "$196 \\times 4 = 784$, so $1960 + 784 = 2744$"
+  },
+  {
+    "id": "ch0-cubes-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Cubes",
+    "concept": "compare powers",
+    "type": "order",
+    "prompt": "Arrange these squares and cubes from smallest to largest.",
+    "explain": "Pehle value nikalo: 25, 27, 36, 64, 125.",
+    "difficulty": 2,
+    "steps": [
+      "$5^2$",
+      "$3^3$",
+      "$6^2$",
+      "$4^3$",
+      "$5^3$"
+    ]
+  },
+  {
+    "id": "ch0-roots-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root of 729",
+    "type": "mcq",
+    "prompt": "$\\sqrt{729} =$ ?",
+    "explain": "729 ka last digit 9, toh root ka last digit 3 ya 7. $27^2 = 729$.",
+    "difficulty": 2,
+    "options": [
+      "23",
+      "27",
+      "37",
+      "33"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch0-roots-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root is not half",
+    "type": "mcq",
+    "prompt": "$\\sqrt{196} =$ ?",
+    "explain": "$14^2 = 196$. Square root ka matlab half nahi hota.",
+    "difficulty": 1,
+    "options": [
+      "98",
+      "16",
+      "14",
+      "13"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch0-roots-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root of a decimal",
+    "type": "mcq",
+    "prompt": "$\\sqrt{0.25} =$ ?",
+    "explain": "$0.5 \\times 0.5 = 0.25$.",
+    "difficulty": 2,
+    "options": [
+      "0.05",
+      "5",
+      "0.025",
+      "0.5"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch0-roots-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root of 484",
+    "type": "fill",
+    "prompt": "$\\sqrt{484} =$ ____",
+    "explain": "$22^2 = 484$.",
+    "difficulty": 1,
+    "answer": "22",
+    "accept": []
+  },
+  {
+    "id": "ch0-roots-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root of 841",
+    "type": "fill",
+    "prompt": "$\\sqrt{841} =$ ____",
+    "explain": "Last digit 1, toh root 1 ya 9 pe end hoga. $29^2 = 841$.",
+    "difficulty": 2,
+    "answer": "29",
+    "accept": []
+  },
+  {
+    "id": "ch0-roots-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root of a sum",
+    "type": "tf",
+    "prompt": "$\\sqrt{9 + 16} = \\sqrt{9} + \\sqrt{16} = 7$",
+    "explain": "Pehle add karo: $\\sqrt{25} = 5$. Root sum par split nahi hota.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch0-roots-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root of a product",
+    "type": "tf",
+    "prompt": "$\\sqrt{4 \\times 9} = \\sqrt{4} \\times \\sqrt{9} = 6$",
+    "explain": "Product ka root = roots ka product. $\\sqrt{36} = 6$, sahi.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch0-roots-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "roots 16 to 30",
+    "type": "match",
+    "prompt": "Match each square root with its value.",
+    "explain": "Squares ki list ulta padho: $18^2 = 324$, isliye $\\sqrt{324} = 18$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$\\sqrt{256}$",
+        "16"
+      ],
+      [
+        "$\\sqrt{324}$",
+        "18"
+      ],
+      [
+        "$\\sqrt{361}$",
+        "19"
+      ],
+      [
+        "$\\sqrt{625}$",
+        "25"
+      ],
+      [
+        "$\\sqrt{900}$",
+        "30"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-roots-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root by prime factorisation",
+    "type": "error",
+    "prompt": "Find $\\sqrt{576}$ by prime factorisation. Find the first wrong step.",
+    "explain": "Har pair se ek number liya, sahi. Bas multiply galat: $2 \\times 2 \\times 2 \\times 3 = 24$.",
+    "difficulty": 2,
+    "steps": [
+      "$576 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 3$",
+      "Make pairs: $(2 \\times 2)(2 \\times 2)(2 \\times 2)(3 \\times 3)$",
+      "Take one from each pair: $2 \\times 2 \\times 2 \\times 3$",
+      "$\\sqrt{576} = 12$"
+    ],
+    "wrongStep": 3,
+    "fix": "$2 \\times 2 \\times 2 \\times 3 = 24$, so $\\sqrt{576} = 24$"
+  },
+  {
+    "id": "ch0-roots-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root of a decimal",
+    "type": "error",
+    "prompt": "Find $\\sqrt{1.44}$. Find the first wrong step.",
+    "explain": "Denominator ka bhi root lena hai: $\\sqrt{100} = 10$. Answer 1.2.",
+    "difficulty": 2,
+    "steps": [
+      "$1.44 = \\frac{144}{100}$",
+      "$\\sqrt{144} = 12$",
+      "$\\sqrt{100} = 10$",
+      "$\\sqrt{1.44} = \\frac{12}{100} = 0.12$"
+    ],
+    "wrongStep": 3,
+    "fix": "$\\sqrt{1.44} = \\frac{12}{10} = 1.2$"
+  },
+  {
+    "id": "ch0-roots-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Square roots",
+    "concept": "root by prime factorisation",
+    "type": "order",
+    "prompt": "Find $\\sqrt{324}$ by prime factorisation. Arrange the steps.",
+    "explain": "Factorise, pair banao, har pair se ek lo, multiply karo.",
+    "difficulty": 1,
+    "steps": [
+      "$324 = 2 \\times 2 \\times 3 \\times 3 \\times 3 \\times 3$",
+      "Make pairs: $(2 \\times 2)(3 \\times 3)(3 \\times 3)$",
+      "Take one from each pair: $2 \\times 3 \\times 3$",
+      "$\\sqrt{324} = 18$"
+    ]
+  },
+  {
+    "id": "ch0-fractions-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "add fractions",
+    "type": "mcq",
+    "prompt": "$\\frac{1}{2} + \\frac{1}{3} =$ ?",
+    "explain": "LCM of 2 and 3 = 6: $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$. Numerators aur denominators ko seedha add nahi karte; pehle denominators same karo.",
+    "difficulty": 1,
+    "options": [
+      "$\\frac{2}{5}$",
+      "$\\frac{5}{6}$",
+      "$\\frac{2}{6}$",
+      "$\\frac{1}{6}$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch0-fractions-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "fraction to decimal",
+    "type": "mcq",
+    "prompt": "$\\frac{3}{8}$ as a decimal is",
+    "explain": "Numerator aur denominator dono ko 125 se multiply: $\\frac{375}{1000} = 0.375$.",
+    "difficulty": 2,
+    "options": [
+      "0.38",
+      "0.83",
+      "0.375",
+      "2.67"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch0-fractions-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "compare fractions",
+    "type": "mcq",
+    "prompt": "Which is the largest?",
+    "explain": "Decimal mein badlo: 0.667, 0.6, 0.625, 0.583. Largest hai $\\frac{2}{3}$.",
+    "difficulty": 2,
+    "options": [
+      "$\\frac{2}{3}$",
+      "$\\frac{3}{5}$",
+      "$\\frac{5}{8}$",
+      "$\\frac{7}{12}$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch0-fractions-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "divide fractions",
+    "type": "mcq",
+    "prompt": "$\\frac{3}{4}$ divided by $\\frac{1}{2}$ is",
+    "explain": "Fraction se divide = uske reciprocal (ulta fraction) se multiply: $\\frac{3}{4} \\times \\frac{2}{1} = \\frac{3}{2}$.",
+    "difficulty": 2,
+    "options": [
+      "$\\frac{3}{8}$",
+      "$\\frac{3}{2}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{4}$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch0-fractions-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "fraction to decimal",
+    "type": "fill",
+    "prompt": "As a decimal, $\\frac{7}{20} =$ ____",
+    "explain": "$\\frac{7}{20} = \\frac{35}{100} = 0.35$.",
+    "difficulty": 1,
+    "answer": "0.35",
+    "accept": [
+      ".35"
+    ]
+  },
+  {
+    "id": "ch0-fractions-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "add, then decimal",
+    "type": "fill",
+    "prompt": "$\\frac{2}{5} + \\frac{1}{10} =$ ____ (write as a decimal)",
+    "explain": "$\\frac{4}{10} + \\frac{1}{10} = \\frac{5}{10} = 0.5$.",
+    "difficulty": 2,
+    "answer": "0.5",
+    "accept": [
+      ".5",
+      "0.50"
+    ]
+  },
+  {
+    "id": "ch0-fractions-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "multiply fractions",
+    "type": "tf",
+    "prompt": "$\\frac{2}{3} \\times \\frac{3}{4} = \\frac{1}{2}$",
+    "explain": "$\\frac{2 \\times 3}{3 \\times 4} = \\frac{6}{12} = \\frac{1}{2}$. Sahi.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch0-fractions-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "multiply decimals",
+    "type": "tf",
+    "prompt": "$0.1 \\times 0.1 = 0.1$",
+    "explain": "Decimal places add hote hain: 1 + 1 = 2, toh $0.1 \\times 0.1 = 0.01$.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch0-fractions-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "fraction-decimal pairs",
+    "type": "match",
+    "prompt": "Match each fraction with its decimal.",
+    "explain": "Denominator ko 10, 100 ya 1000 banao: $\\frac{1}{8} = \\frac{125}{1000} = 0.125$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$\\frac{1}{4}$",
+        "0.25"
+      ],
+      [
+        "$\\frac{1}{5}$",
+        "0.2"
+      ],
+      [
+        "$\\frac{1}{8}$",
+        "0.125"
+      ],
+      [
+        "$\\frac{3}{4}$",
+        "0.75"
+      ],
+      [
+        "$\\frac{1}{20}$",
+        "0.05"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-fractions-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "fraction words",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "explain": "Ye words har chapter mein aayenge, meaning clear rakho.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "Numerator",
+        "the number on top of a fraction"
+      ],
+      [
+        "Denominator",
+        "the number at the bottom of a fraction"
+      ],
+      [
+        "Reciprocal of $\\frac{a}{b}$",
+        "$\\frac{b}{a}$"
+      ],
+      [
+        "Proper fraction",
+        "numerator smaller than denominator"
+      ],
+      [
+        "Equivalent fractions",
+        "same value, like $\\frac{1}{2}$ and $\\frac{2}{4}$"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-fractions-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "add fractions",
+    "type": "error",
+    "prompt": "Find $\\frac{1}{4} + \\frac{2}{3}$. Find the first wrong step.",
+    "explain": "Denominator 3 ko 4 se multiply kiya, toh numerator 2 ko bhi 4 se multiply karo: $\\frac{8}{12}$.",
+    "difficulty": 2,
+    "steps": [
+      "LCM of 4 and 3 is 12",
+      "$\\frac{1}{4} = \\frac{3}{12}$",
+      "$\\frac{2}{3} = \\frac{6}{12}$",
+      "$\\frac{3}{12} + \\frac{6}{12} = \\frac{9}{12} = \\frac{3}{4}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\frac{2}{3} = \\frac{8}{12}$, so the sum is $\\frac{11}{12}$"
+  },
+  {
+    "id": "ch0-fractions-012",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "subtract fractions",
+    "type": "error",
+    "prompt": "Find $\\frac{5}{6} - \\frac{1}{4}$. Find the first wrong step.",
+    "explain": "Same denominator ho toh sirf numerator subtract hota hai; 12 waisa hi rehta hai.",
+    "difficulty": 1,
+    "steps": [
+      "LCM of 6 and 4 is 12",
+      "$\\frac{5}{6} = \\frac{10}{12}$",
+      "$\\frac{1}{4} = \\frac{3}{12}$",
+      "$\\frac{10}{12} - \\frac{3}{12} = \\frac{7}{24}$"
+    ],
+    "wrongStep": 3,
+    "fix": "$\\frac{10}{12} - \\frac{3}{12} = \\frac{7}{12}$"
+  },
+  {
+    "id": "ch0-fractions-013",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "add fractions method",
+    "type": "order",
+    "prompt": "Add $\\frac{3}{4} + \\frac{5}{6}$. Arrange the steps.",
+    "explain": "LCM, same denominator banao, numerators add karo, phir mixed number.",
+    "difficulty": 2,
+    "steps": [
+      "LCM of 4 and 6 is 12",
+      "$\\frac{3}{4} = \\frac{9}{12}$ and $\\frac{5}{6} = \\frac{10}{12}$",
+      "$\\frac{9}{12} + \\frac{10}{12} = \\frac{19}{12}$",
+      "$\\frac{19}{12} = 1\\frac{7}{12}$"
+    ]
+  },
+  {
+    "id": "ch0-fractions-014",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Fractions and decimals",
+    "concept": "compare fractions and decimals",
+    "type": "order",
+    "prompt": "Arrange these fractions and decimals from smallest to largest.",
+    "explain": "Sabko decimal mein: 0.333, 0.35, 0.375, 0.4, 0.5.",
+    "difficulty": 2,
+    "steps": [
+      "$\\frac{1}{3}$",
+      "0.35",
+      "$\\frac{3}{8}$",
+      "0.4",
+      "$\\frac{1}{2}$"
+    ]
+  },
+  {
+    "id": "ch0-percent-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "percent of a number",
+    "type": "mcq",
+    "prompt": "20% of 150 is",
+    "explain": "$\\frac{20}{100} \\times 150 = 30$. Shortcut: 10% = 15, toh 20% = 30.",
+    "difficulty": 1,
+    "options": [
+      "20",
+      "75",
+      "300",
+      "30"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch0-percent-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "fraction to percent",
+    "type": "mcq",
+    "prompt": "$\\frac{3}{5}$ as a percent is",
+    "explain": "$\\frac{3}{5} \\times 100 = 60$, so 60%.",
+    "difficulty": 1,
+    "options": [
+      "35%",
+      "53%",
+      "60%",
+      "0.6%"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch0-percent-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "successive percent",
+    "type": "mcq",
+    "prompt": "A price of ₹500 goes up by 10%, then down by 10%. The new price is",
+    "explain": "₹500 + 10% = ₹550. Ab 10% of 550 = 55, toh 550 − 55 = ₹495. Dusra 10% naye price par lagta hai.",
+    "difficulty": 3,
+    "options": [
+      "₹495",
+      "₹500",
+      "₹490",
+      "₹505"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch0-percent-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "percent increase",
+    "type": "mcq",
+    "prompt": "Marks went up from 40 to 50. The percent increase is",
+    "explain": "Increase = 10. Original se divide: $\\frac{10}{40} \\times 100 = 25$, so 25%.",
+    "difficulty": 2,
+    "options": [
+      "10%",
+      "20%",
+      "25%",
+      "50%"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch0-percent-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "percent of a number",
+    "type": "fill",
+    "prompt": "15% of 80 = ____",
+    "explain": "10% = 8 aur 5% = 4, toh 15% = 12.",
+    "difficulty": 1,
+    "answer": "12",
+    "accept": [
+      "12.0"
+    ]
+  },
+  {
+    "id": "ch0-percent-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "decimal to percent",
+    "type": "fill",
+    "prompt": "0.4 = ____%",
+    "explain": "Decimal ko percent banane ke liye 100 se multiply: $0.4 \\times 100 = 40$.",
+    "difficulty": 1,
+    "answer": "40",
+    "accept": [
+      "40%"
+    ]
+  },
+  {
+    "id": "ch0-percent-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "swap trick",
+    "type": "tf",
+    "prompt": "8% of 50 is the same as 50% of 8, and both are 4.",
+    "explain": "$\\frac{8 \\times 50}{100} = 4$ dono taraf. x% of y = y% of x.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch0-percent-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "percent to fraction",
+    "type": "tf",
+    "prompt": "25% = $\\frac{1}{5}$",
+    "explain": "25% = $\\frac{25}{100} = \\frac{1}{4}$. $\\frac{1}{5}$ toh 20% hai.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch0-percent-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "percent-fraction pairs",
+    "type": "match",
+    "prompt": "Match each percent with its fraction.",
+    "explain": "Percent yaani \"per hundred\": 20% = $\\frac{20}{100} = \\frac{1}{5}$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "50%",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "25%",
+        "$\\frac{1}{4}$"
+      ],
+      [
+        "20%",
+        "$\\frac{1}{5}$"
+      ],
+      [
+        "75%",
+        "$\\frac{3}{4}$"
+      ],
+      [
+        "10%",
+        "$\\frac{1}{10}$"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-percent-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "discount",
+    "type": "error",
+    "prompt": "A shirt costs ₹800. Find its price after a 15% discount. Find the first wrong step.",
+    "explain": "$15 \\times 8 = 120$. Discount ₹120, price ₹680.",
+    "difficulty": 2,
+    "steps": [
+      "Discount = 15% of 800",
+      "$= \\frac{15}{100} \\times 800$",
+      "$= 150$",
+      "Price = 800 − 150 = ₹650"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\frac{15}{100} \\times 800 = 120$, so the price is ₹680"
+  },
+  {
+    "id": "ch0-percent-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "what percent",
+    "type": "error",
+    "prompt": "60 is what percent of 240? Find the first wrong step.",
+    "explain": "Part numerator mein, whole denominator mein: $\\frac{60}{240} = \\frac{1}{4}$, yaani 25%.",
+    "difficulty": 2,
+    "steps": [
+      "Percent $= \\frac{\\text{part}}{\\text{whole}} \\times 100$",
+      "$= \\frac{240}{60} \\times 100$",
+      "$= 4 \\times 100$",
+      "So the answer is 400%"
+    ],
+    "wrongStep": 1,
+    "fix": "$= \\frac{60}{240} \\times 100 = 25$, so 25%"
+  },
+  {
+    "id": "ch0-percent-012",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Percent",
+    "concept": "percent increase method",
+    "type": "order",
+    "prompt": "A price goes from ₹200 to ₹250. Find the percent increase. Arrange the steps.",
+    "explain": "Increase nikalo, original price se divide karo, 100 se multiply karo.",
+    "difficulty": 1,
+    "steps": [
+      "Increase = 250 − 200 = 50",
+      "Divide by the original price: $\\frac{50}{200}$",
+      "Multiply by 100: $\\frac{50}{200} \\times 100$",
+      "Percent increase = 25%"
+    ]
+  },
+  {
+    "id": "ch0-bodmas-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "multiply before add",
+    "type": "mcq",
+    "prompt": "$8 + 4 \\times 3 =$ ?",
+    "explain": "Multiply pehle: $4 \\times 3 = 12$, phir $8 + 12 = 20$. Left se seedha chalne par 36 aata hai, jo galat hai.",
+    "difficulty": 1,
+    "options": [
+      "36",
+      "15",
+      "24",
+      "20"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch0-bodmas-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "brackets first",
+    "type": "mcq",
+    "prompt": "$20 - 2 \\times (3 + 4) =$ ?",
+    "explain": "Bracket: $3 + 4 = 7$. Multiply: $2 \\times 7 = 14$. Subtract: $20 - 14 = 6$.",
+    "difficulty": 1,
+    "options": [
+      "6",
+      "126",
+      "18",
+      "16"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch0-bodmas-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "power before multiply",
+    "type": "mcq",
+    "prompt": "$2 \\times 3^2 =$ ?",
+    "explain": "Power (O) pehle: $3^2 = 9$, phir $2 \\times 9 = 18$.",
+    "difficulty": 2,
+    "options": [
+      "36",
+      "18",
+      "12",
+      "9"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch0-bodmas-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "divide before subtract",
+    "type": "fill",
+    "prompt": "$10 - \\frac{12}{4} + 2 =$ ____",
+    "explain": "$\\frac{12}{4} = 3$ pehle. Phir left se right: $10 - 3 + 2 = 9$.",
+    "difficulty": 2,
+    "answer": "9",
+    "accept": []
+  },
+  {
+    "id": "ch0-bodmas-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "bracket, power, multiply",
+    "type": "fill",
+    "prompt": "$(5 + 3)^2 - 4 \\times 5 =$ ____",
+    "explain": "$8^2 = 64$, $4 \\times 5 = 20$, $64 - 20 = 44$.",
+    "difficulty": 2,
+    "answer": "44",
+    "accept": []
+  },
+  {
+    "id": "ch0-bodmas-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "minus with power",
+    "type": "tf",
+    "prompt": "$-3^2 = 9$",
+    "explain": "$-3^2$ mein power sirf 3 par hai: $-(3^2) = -9$. $(-3)^2 = 9$ hota hai.",
+    "difficulty": 3,
+    "answer": false
+  },
+  {
+    "id": "ch0-bodmas-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "add and subtract left to right",
+    "type": "tf",
+    "prompt": "$12 - 5 + 3 = 10$",
+    "explain": "Add aur subtract same level ke hain, left se right: $12 - 5 = 7$, $7 + 3 = 10$.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch0-bodmas-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "same numbers, different order",
+    "type": "match",
+    "prompt": "Match each expression with its value.",
+    "explain": "Same numbers, bracket ki jagah badli toh answer badal gaya. Isliye order zaroori hai.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$6 + 2 \\times 5$",
+        "16"
+      ],
+      [
+        "$(6 + 2) \\times 5$",
+        "40"
+      ],
+      [
+        "$6 \\times 2 + 5$",
+        "17"
+      ],
+      [
+        "$6 \\times (2 + 5)$",
+        "42"
+      ],
+      [
+        "$6 + 2 + 5$",
+        "13"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-bodmas-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "multiply before subtract",
+    "type": "error",
+    "prompt": "Simplify $18 - 6 \\times 2 + 4$. Find the first wrong step.",
+    "explain": "$18 - 6$ pehle kar diya. Multiply pehle hota hai: $6 \\times 2 = 12$, answer 10.",
+    "difficulty": 1,
+    "steps": [
+      "$18 - 6 \\times 2 + 4$",
+      "$= 12 \\times 2 + 4$",
+      "$= 24 + 4$",
+      "$= 28$"
+    ],
+    "wrongStep": 1,
+    "fix": "$= 18 - 12 + 4 = 10$ (multiply first)"
+  },
+  {
+    "id": "ch0-bodmas-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "multiply before add",
+    "type": "error",
+    "prompt": "Simplify $5 + 2(8 - 3)^2$. Find the first wrong step.",
+    "explain": "$2 \\times 25$ pehle, phir add: $5 + 50 = 55$.",
+    "difficulty": 2,
+    "steps": [
+      "$= 5 + 2(5)^2$",
+      "$= 5 + 2 \\times 25$",
+      "$= 7 \\times 25$",
+      "$= 175$"
+    ],
+    "wrongStep": 2,
+    "fix": "$= 5 + 50 = 55$"
+  },
+  {
+    "id": "ch0-bodmas-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "simplify step by step",
+    "type": "order",
+    "prompt": "Simplify $3 + 4 \\times (6 - 2)^2$. Arrange the steps.",
+    "explain": "Bracket, power, multiply, add. Answer 67.",
+    "difficulty": 2,
+    "steps": [
+      "$= 3 + 4 \\times 4^2$",
+      "$= 3 + 4 \\times 16$",
+      "$= 3 + 64$",
+      "$= 67$"
+    ]
+  },
+  {
+    "id": "ch0-bodmas-012",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "BODMAS",
+    "concept": "BODMAS order",
+    "type": "order",
+    "prompt": "Arrange the BODMAS order in which we do the work.",
+    "explain": "D aur M same level, A aur S same level: jo pehle aaye (left se) wo pehle.",
+    "difficulty": 1,
+    "steps": [
+      "Brackets",
+      "Orders (powers and roots)",
+      "Division and Multiplication, left to right",
+      "Addition and Subtraction, left to right"
+    ]
+  },
+  {
+    "id": "ch0-negatives-001",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "minus times minus",
+    "type": "mcq",
+    "prompt": "$(-7) \\times (-8) =$ ?",
+    "explain": "Minus $\\times$ minus = plus. $7 \\times 8 = 56$.",
+    "difficulty": 1,
+    "options": [
+      "−56",
+      "−15",
+      "56",
+      "15"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch0-negatives-002",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "subtract a negative",
+    "type": "mcq",
+    "prompt": "$-5 - (-3) =$ ?",
+    "explain": "Minus of minus = plus: $-5 + 3 = -2$.",
+    "difficulty": 2,
+    "options": [
+      "−8",
+      "2",
+      "8",
+      "−2"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch0-negatives-003",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "power of -1",
+    "type": "mcq",
+    "prompt": "$(-1)^{25} =$ ?",
+    "explain": "$-1$ ki odd power = $-1$, even power = 1. 25 odd hai.",
+    "difficulty": 2,
+    "options": [
+      "−1",
+      "1",
+      "−25",
+      "25"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch0-negatives-004",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "add with signs",
+    "type": "fill",
+    "prompt": "$-12 + 7 =$ ____",
+    "explain": "Number line par $-12$ se 7 steps right chalo, toh $-5$ aata hai.",
+    "difficulty": 1,
+    "answer": "-5",
+    "accept": [
+      "−5"
+    ]
+  },
+  {
+    "id": "ch0-negatives-005",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "divide with signs",
+    "type": "fill",
+    "prompt": "$\\frac{-24}{-6} =$ ____",
+    "explain": "Minus upon minus = plus: $\\frac{24}{6} = 4$.",
+    "difficulty": 1,
+    "answer": "4",
+    "accept": [
+      "+4"
+    ]
+  },
+  {
+    "id": "ch0-negatives-006",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "compare negatives",
+    "type": "tf",
+    "prompt": "$-9 < -4$",
+    "explain": "Number line par $-9$, $-4$ se left mein hai, isliye $-9$ smaller hai.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch0-negatives-007",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "cube of a negative",
+    "type": "tf",
+    "prompt": "$(-2)^3 = 8$",
+    "explain": "$(-2) \\times (-2) \\times (-2) = 4 \\times (-2) = -8$.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch0-negatives-008",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "sign rules",
+    "type": "match",
+    "prompt": "Signs: match each expression with its value.",
+    "explain": "Multiply mein sign rule; add-subtract mein number line pe chalo.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$(-6) \\times 4$",
+        "$-24$"
+      ],
+      [
+        "$(-6) \\times (-4)$",
+        "$24$"
+      ],
+      [
+        "$-6 + 4$",
+        "$-2$"
+      ],
+      [
+        "$-6 - 4$",
+        "$-10$"
+      ],
+      [
+        "$6 - (-4)$",
+        "$10$"
+      ]
+    ]
+  },
+  {
+    "id": "ch0-negatives-009",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "subtract with signs",
+    "type": "error",
+    "prompt": "Simplify $-5 - 3 + 10$. Find the first wrong step.",
+    "explain": "$-5$ se 3 aur left jaao: $-8$. Answer 2.",
+    "difficulty": 1,
+    "steps": [
+      "Start with $-5 - 3 + 10$",
+      "$-5 - 3 = -2$",
+      "$-2 + 10 = 8$",
+      "Answer: 8"
+    ],
+    "wrongStep": 1,
+    "fix": "$-5 - 3 = -8$, so $-8 + 10 = 2$"
+  },
+  {
+    "id": "ch0-negatives-010",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "product of three negatives",
+    "type": "error",
+    "prompt": "Find $(-3) \\times (-4) \\times (-5)$. Find the first wrong step.",
+    "explain": "Odd number of minus signs, toh answer minus: $-60$.",
+    "difficulty": 2,
+    "steps": [
+      "There are 3 minus signs",
+      "$(-3) \\times (-4) = 12$",
+      "$12 \\times (-5) = 60$",
+      "So the product is 60"
+    ],
+    "wrongStep": 2,
+    "fix": "$12 \\times (-5) = -60$"
+  },
+  {
+    "id": "ch0-negatives-011",
+    "chapter": 0,
+    "chapterName": "Basics",
+    "unit": "Negative numbers",
+    "concept": "order integers",
+    "type": "order",
+    "prompt": "Arrange these numbers from smallest to largest.",
+    "explain": "Number line par left se right: jitna zyada minus, utna smaller.",
+    "difficulty": 1,
+    "steps": [
+      "$-12$",
+      "$-7$",
+      "$-\\frac{1}{2}$",
+      "$0$",
+      "$3$"
+    ]
+  }
 ]

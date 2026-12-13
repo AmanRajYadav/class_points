@@ -1,0 +1,1749 @@
+[
+  {
+    "id": "ch2-degree-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "degree",
+    "type": "mcq",
+    "prompt": "The degree of $5x^3 - 4x^2 + x - 2$ is",
+    "explain": "Degree = $x$ ki highest power = 3. Terms count karna degree nahi hai.",
+    "difficulty": 1,
+    "options": [
+      "2",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-degree-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "what is a polynomial",
+    "type": "mcq",
+    "prompt": "Which of these is NOT a polynomial?",
+    "explain": "$\\frac{1}{x} = x^{-1}$. Polynomial mein power whole number honi chahiye, negative nahi.",
+    "difficulty": 2,
+    "options": [
+      "$x^2 - 2x + 3$",
+      "$x + \\frac{1}{x}$",
+      "$\\sqrt{2}x + 1$",
+      "$3$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-degree-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "quadratic",
+    "type": "mcq",
+    "prompt": "Which of these is a quadratic polynomial?",
+    "explain": "Quadratic yaani degree 2. $\\sqrt{x} + 2$ toh polynomial hi nahi hai.",
+    "difficulty": 1,
+    "options": [
+      "$2x^2 - 3x + 5$",
+      "$2x + 3$",
+      "$x^3 + 1$",
+      "$\\sqrt{x} + 2$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-degree-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "general form",
+    "type": "mcq",
+    "prompt": "The general form of a quadratic polynomial is $ax^2 + bx + c$, where $a$, $b$, $c$ are real numbers and",
+    "explain": "Agar $a = 0$ ho gaya toh $x^2$ term hi gayab, degree 2 nahi rahegi.",
+    "difficulty": 1,
+    "options": [
+      "$b \\neq 0$",
+      "$c \\neq 0$",
+      "$a = 0$",
+      "$a \\neq 0$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-degree-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "name by degree",
+    "type": "fill",
+    "prompt": "A polynomial of degree 3 is called a ____ polynomial.",
+    "explain": "Degree 1 linear, degree 2 quadratic, degree 3 cubic.",
+    "difficulty": 1,
+    "answer": "cubic",
+    "accept": [
+      "Cubic"
+    ]
+  },
+  {
+    "id": "ch2-degree-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "degree",
+    "type": "fill",
+    "prompt": "The degree of $7u^6 - \\frac{3}{2}u^4 + 4u^2 + u - 8$ is ____.",
+    "explain": "Variable $u$ hai; highest power 6.",
+    "difficulty": 1,
+    "answer": "6",
+    "accept": [
+      "six",
+      "Six"
+    ]
+  },
+  {
+    "id": "ch2-degree-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "root x is not allowed",
+    "type": "tf",
+    "prompt": "$x^2 + 2\\sqrt{x}$ is a polynomial.",
+    "explain": "$\\sqrt{x} = x^{\\frac{1}{2}}$; power whole number nahi, toh polynomial nahi.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch2-degree-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "irrational coefficient is fine",
+    "type": "tf",
+    "prompt": "$\\sqrt{3}x^2 + 2x$ is a quadratic polynomial.",
+    "explain": "Coefficient $\\sqrt{3}$ real number hai, chalega. Power 2 hai, toh quadratic.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch2-degree-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "type by degree",
+    "type": "match",
+    "prompt": "Match each polynomial with its type.",
+    "explain": "Highest power dekho. Constant polynomial (jaise 7) mein $x$ hai hi nahi.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$3z + 4$",
+        "linear"
+      ],
+      [
+        "$y^2 - 2$",
+        "quadratic"
+      ],
+      [
+        "$x^3 + 1$",
+        "cubic"
+      ],
+      [
+        "$7$",
+        "constant"
+      ],
+      [
+        "$x^4 - 1$",
+        "degree 4"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-degree-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "read the degree",
+    "type": "error",
+    "prompt": "Write $2x + 5 - x^2$ in standard form and name it. Find the first wrong step.",
+    "explain": "Highest power 2 matlab quadratic. Linear degree 1 hota hai.",
+    "difficulty": 1,
+    "steps": [
+      "Standard form: write the powers of $x$ from highest to lowest",
+      "$-x^2 + 2x + 5$",
+      "The highest power of $x$ is 2",
+      "So it is a linear polynomial"
+    ],
+    "wrongStep": 3,
+    "fix": "Degree 2, so it is a quadratic polynomial"
+  },
+  {
+    "id": "ch2-degree-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Degree and types",
+    "concept": "sort by degree",
+    "type": "order",
+    "prompt": "Arrange these polynomials by degree, smallest first.",
+    "explain": "Degrees: 0, 1, 2, 3, 4. Order mein likha ho ya na ho, highest power hi degree hai.",
+    "difficulty": 1,
+    "steps": [
+      "$7$",
+      "$3x - 1$",
+      "$x^2 + x$",
+      "$2 - x^3$",
+      "$x^4 + x$"
+    ]
+  },
+  {
+    "id": "ch2-value-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "value at a point",
+    "type": "mcq",
+    "prompt": "If $p(x) = x^2 - 3x - 4$, then $p(2)$ is",
+    "explain": "$p(2) = 4 - 6 - 4 = -6$. $x$ ki jagah 2 rakho, sab terms lo.",
+    "difficulty": 1,
+    "options": [
+      "$6$",
+      "$-2$",
+      "$-6$",
+      "$0$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-value-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "zero of a linear polynomial",
+    "type": "mcq",
+    "prompt": "The zero of $2x + 3$ is",
+    "explain": "$2x + 3 = 0$ gives $x = -\\frac{3}{2}$. Zero of $ax + b$ is $-\\frac{b}{a}$.",
+    "difficulty": 1,
+    "options": [
+      "$\\frac{3}{2}$",
+      "$-\\frac{2}{3}$",
+      "$3$",
+      "$-\\frac{3}{2}$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-value-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "test a zero",
+    "type": "mcq",
+    "prompt": "Which of these is a zero of $x^2 - 3x - 4$?",
+    "explain": "$p(4) = 16 - 12 - 4 = 0$. Zero yaani jahan value 0 aaye.",
+    "difficulty": 1,
+    "options": [
+      "4",
+      "3",
+      "−4",
+      "1"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-value-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "meaning of zero",
+    "type": "mcq",
+    "prompt": "\"$k$ is a zero of $p(x)$\" means",
+    "explain": "Zero of polynomial = wo value jahan polynomial 0 ho jaye.",
+    "difficulty": 1,
+    "options": [
+      "$p(0) = k$",
+      "$p(k) = 0$",
+      "$k = 0$",
+      "$p(k) = k$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-value-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "value at a point",
+    "type": "fill",
+    "prompt": "If $p(x) = x^2 - 3x - 4$, then $p(-1) =$ ____.",
+    "explain": "$1 + 3 - 4 = 0$. Isliye $-1$ ek zero hai.",
+    "difficulty": 1,
+    "answer": "0",
+    "accept": []
+  },
+  {
+    "id": "ch2-value-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "zero of a linear polynomial",
+    "type": "fill",
+    "prompt": "The zero of the linear polynomial $3x - 6$ is ____.",
+    "explain": "$3x - 6 = 0$ gives $x = 2$.",
+    "difficulty": 1,
+    "answer": "2",
+    "accept": []
+  },
+  {
+    "id": "ch2-value-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "0 is not always a zero",
+    "type": "tf",
+    "prompt": "0 is a zero of every polynomial.",
+    "explain": "$p(x) = x + 1$: $p(0) = 1 \\neq 0$. 0 tabhi zero hai jab constant term 0 ho.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch2-value-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "linear has one zero",
+    "type": "tf",
+    "prompt": "A linear polynomial $ax + b$ ($a \\neq 0$) has exactly one zero.",
+    "explain": "Ek hi zero hota hai: $-\\frac{b}{a}$.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch2-value-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "zeroes of linear polynomials",
+    "type": "match",
+    "prompt": "Match each polynomial with its zero.",
+    "explain": "Polynomial = 0 rakh ke solve karo: $4x + 16 = 0$ gives $x = -\\frac{16}{4} = -4$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$x - 5$",
+        "$5$"
+      ],
+      [
+        "$x + 2$",
+        "$-2$"
+      ],
+      [
+        "$2x - 1$",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "$3x$",
+        "$0$"
+      ],
+      [
+        "$4x + 16$",
+        "$-4$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-value-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "values of x^2 - 4",
+    "type": "match",
+    "prompt": "For $p(x) = x^2 - 4$, match each value.",
+    "explain": "$x$ ki jagah number rakho: $p(3) = 9 - 4 = 5$. $p(2) = 0$, toh 2 ek zero hai.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$p(0)$",
+        "$-4$"
+      ],
+      [
+        "$p(1)$",
+        "$-3$"
+      ],
+      [
+        "$p(2)$",
+        "$0$"
+      ],
+      [
+        "$p(3)$",
+        "$5$"
+      ],
+      [
+        "$p(4)$",
+        "$12$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-value-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "substitute a negative",
+    "type": "error",
+    "prompt": "Find $p(-2)$ for $p(x) = x^2 + 3x - 1$. Find the first wrong step.",
+    "explain": "Negative number ka square positive: $(-2)^2 = 4$.",
+    "difficulty": 1,
+    "steps": [
+      "$p(-2) = (-2)^2 + 3(-2) - 1$",
+      "$= -4 + 3(-2) - 1$",
+      "$= -4 - 6 - 1$",
+      "$= -11$"
+    ],
+    "wrongStep": 1,
+    "fix": "$(-2)^2 = 4$, so $p(-2) = 4 - 6 - 1 = -3$"
+  },
+  {
+    "id": "ch2-value-012",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Value and zeroes",
+    "concept": "check a zero",
+    "type": "order",
+    "prompt": "Check whether $-1$ is a zero of $p(x) = x^2 - 3x - 4$. Arrange the steps.",
+    "explain": "Value rakho, simplify karo, 0 aaya toh zero hai.",
+    "difficulty": 1,
+    "steps": [
+      "Put $x = -1$: $p(-1) = (-1)^2 - 3(-1) - 4$",
+      "$= 1 + 3 - 4$",
+      "$= 0$",
+      "Since $p(-1) = 0$, $-1$ is a zero"
+    ]
+  },
+  {
+    "id": "ch2-graph-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "count zeroes from a graph",
+    "type": "mcq",
+    "prompt": "The graph of $y = p(x)$ cuts the x-axis at exactly 3 points. The number of zeroes of $p(x)$ is",
+    "explain": "Zeroes = graph x-axis ko jitni jagah milta hai.",
+    "difficulty": 1,
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-graph-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "parabola opens up",
+    "type": "mcq",
+    "prompt": "The graph of $y = ax^2 + bx + c$ is a parabola that opens upwards when",
+    "explain": "Shape sirf $a$ ke sign se decide hota hai: $a > 0$ toh parabola opens upwards, $a < 0$ toh opens downwards.",
+    "difficulty": 1,
+    "options": [
+      "$a < 0$",
+      "$a > 0$",
+      "$c > 0$",
+      "$b > 0$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-graph-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "graph above the x-axis",
+    "type": "mcq",
+    "prompt": "The graph of $y = p(x)$ lies completely above the x-axis and never touches it. The number of zeroes of $p(x)$ is",
+    "explain": "x-axis ko kahin nahi chhua, toh koi zero nahi.",
+    "difficulty": 1,
+    "options": [
+      "0",
+      "1",
+      "2",
+      "cannot be found"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-graph-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "graph touching the x-axis",
+    "type": "mcq",
+    "prompt": "The graph of $y = p(x)$ touches the x-axis at exactly one point and does not cross it. The number of zeroes of $p(x)$ is",
+    "explain": "Ek point pe milta hai (two coincident points), toh ek hi zero.",
+    "difficulty": 2,
+    "options": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-graph-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "at most two zeroes",
+    "type": "mcq",
+    "prompt": "The maximum number of zeroes a quadratic polynomial can have is",
+    "explain": "Degree 2, toh at most 2 zeroes.",
+    "difficulty": 1,
+    "options": [
+      "1",
+      "3",
+      "2",
+      "infinitely many"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-graph-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "geometric meaning",
+    "type": "mcq",
+    "prompt": "The zeroes of a polynomial $p(x)$ are",
+    "explain": "Zero pe $y = p(x) = 0$, aur $y = 0$ x-axis par hota hai.",
+    "difficulty": 1,
+    "options": [
+      "the y-coordinates of the points where the graph meets the y-axis",
+      "the x-coordinates of the points where the graph of $y = p(x)$ meets the x-axis",
+      "the highest points of the graph",
+      "the points where the graph meets the y-axis"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-graph-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "at most n zeroes",
+    "type": "fill",
+    "prompt": "A polynomial of degree $n$ has at most ____ zeroes.",
+    "explain": "Degree $n$ ka graph x-axis ko at most $n$ points pe milta hai.",
+    "difficulty": 1,
+    "answer": "n",
+    "accept": [
+      "N"
+    ]
+  },
+  {
+    "id": "ch2-graph-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "read the second zero",
+    "type": "fill",
+    "prompt": "The graph of $y = x^2 - 3x - 4$ meets the x-axis at $x = -1$ and at $x =$ ____.",
+    "explain": "$x^2 - 3x - 4 = (x + 1)(x - 4)$, toh dusra zero 4.",
+    "difficulty": 1,
+    "answer": "4",
+    "accept": []
+  },
+  {
+    "id": "ch2-graph-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "parabola opens down",
+    "type": "tf",
+    "prompt": "The graph of $y = -x^2 + 4$ is a parabola that opens downwards.",
+    "explain": "$a = -1 < 0$, toh parabola opens downwards.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch2-graph-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "cubic has at most 3 zeroes",
+    "type": "tf",
+    "prompt": "The graph of a cubic polynomial $y = p(x)$ can cut the x-axis at 4 points.",
+    "explain": "Cubic yaani degree 3, toh at most 3 zeroes.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch2-graph-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "graph to number of zeroes",
+    "type": "match",
+    "prompt": "Match each graph of $y = p(x)$ with the number of zeroes of $p(x)$.",
+    "explain": "Hamesha count karo graph x-axis ko kitni baar milta hai.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "parabola cutting the x-axis at two points",
+        "2 zeroes"
+      ],
+      [
+        "parabola completely below the x-axis",
+        "no zero"
+      ],
+      [
+        "curve cutting the x-axis at three points",
+        "3 zeroes"
+      ],
+      [
+        "curve cutting the x-axis at four points",
+        "4 zeroes"
+      ],
+      [
+        "straight line, not parallel to the x-axis",
+        "1 zero"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-graph-012",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "read a parabola",
+    "type": "error",
+    "prompt": "The graph of $y = p(x)$ is a parabola opening downwards that crosses the x-axis at $(-2, 0)$ and $(3, 0)$. Find the first wrong step.",
+    "explain": "Parabola opens downwards matlab $a < 0$.",
+    "difficulty": 2,
+    "steps": [
+      "The graph is a parabola, so $p(x)$ is a quadratic polynomial",
+      "It opens downwards, so $a > 0$",
+      "It meets the x-axis at $x = -2$ and $x = 3$",
+      "So the zeroes are $-2$ and $3$"
+    ],
+    "wrongStep": 1,
+    "fix": "Opening downwards means $a < 0$"
+  },
+  {
+    "id": "ch2-graph-013",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Graph and number of zeroes",
+    "concept": "fewest zeroes first",
+    "type": "order",
+    "prompt": "Arrange these graphs of $y = p(x)$ by number of zeroes, fewest first.",
+    "explain": "0, 1, 2, 3 zeroes.",
+    "difficulty": 1,
+    "steps": [
+      "parabola entirely above the x-axis",
+      "parabola touching the x-axis at one point",
+      "parabola cutting the x-axis at two points",
+      "curve cutting the x-axis at three points"
+    ]
+  },
+  {
+    "id": "ch2-findzeroes-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "split the middle term",
+    "type": "mcq",
+    "prompt": "The zeroes of $x^2 - 2x - 8$ are",
+    "explain": "$x^2 - 4x + 2x - 8 = (x - 4)(x + 2)$, toh zeroes $4$ and $-2$.",
+    "difficulty": 1,
+    "options": [
+      "$-4$ and $2$",
+      "$8$ and $-1$",
+      "$4$ and $2$",
+      "$4$ and $-2$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-findzeroes-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "split the middle term",
+    "type": "mcq",
+    "prompt": "The zeroes of $6x^2 - 7x - 3$ are",
+    "explain": "$6x^2 - 9x + 2x - 3 = (3x + 1)(2x - 3)$. Zeroes $-\\frac{1}{3}$ and $\\frac{3}{2}$.",
+    "difficulty": 2,
+    "options": [
+      "$\\frac{3}{2}$ and $-\\frac{1}{3}$",
+      "$-\\frac{3}{2}$ and $\\frac{1}{3}$",
+      "$\\frac{2}{3}$ and $-3$",
+      "$9$ and $-2$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-findzeroes-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "equal zeroes",
+    "type": "mcq",
+    "prompt": "The zeroes of $4s^2 - 4s + 1$ are",
+    "explain": "$4s^2 - 4s + 1 = (2s - 1)^2$, toh dono zeroes $\\frac{1}{2}$.",
+    "difficulty": 2,
+    "options": [
+      "$-\\frac{1}{2}$ and $-\\frac{1}{2}$",
+      "$1$ and $\\frac{1}{4}$",
+      "$\\frac{1}{2}$ and $\\frac{1}{2}$",
+      "$2$ and $2$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-findzeroes-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "difference of squares",
+    "type": "mcq",
+    "prompt": "The zeroes of $t^2 - 15$ are",
+    "explain": "$t^2 - 15 = (t - \\sqrt{15})(t + \\sqrt{15})$. Dono signs aate hain.",
+    "difficulty": 1,
+    "options": [
+      "$15$ and $-15$",
+      "only $\\sqrt{15}$",
+      "$0$ and $15$",
+      "$\\sqrt{15}$ and $-\\sqrt{15}$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-findzeroes-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "take out the common factor",
+    "type": "mcq",
+    "prompt": "The zeroes of $4u^2 + 8u$ are",
+    "explain": "$4u(u + 2) = 0$, toh $u = 0$ ya $u = -2$. 0 ko mat bhoolo.",
+    "difficulty": 1,
+    "options": [
+      "$0$ and $2$",
+      "$0$ and $-2$",
+      "only $-2$",
+      "$4$ and $8$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-findzeroes-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "numbers for splitting",
+    "type": "fill",
+    "prompt": "To split the middle term of $x^2 + 7x + 10$, we need two numbers whose sum is 7 and whose product is ____.",
+    "explain": "Product = $a \\times c = 1 \\times 10 = 10$. Numbers 2 aur 5.",
+    "difficulty": 1,
+    "answer": "10",
+    "accept": []
+  },
+  {
+    "id": "ch2-findzeroes-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "complete the factors",
+    "type": "fill",
+    "prompt": "$x^2 + 7x + 10 = (x + 2)(x +$ ____$)$",
+    "explain": "$2 + 5 = 7$ aur $2 \\times 5 = 10$.",
+    "difficulty": 1,
+    "answer": "5",
+    "accept": []
+  },
+  {
+    "id": "ch2-findzeroes-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "negative zero",
+    "type": "fill",
+    "prompt": "The negative zero of $3x^2 - x - 4$ is ____.",
+    "explain": "$3x^2 - 4x + 3x - 4 = (3x - 4)(x + 1)$. Zeroes $\\frac{4}{3}$ and $-1$.",
+    "difficulty": 2,
+    "answer": "-1",
+    "accept": [
+      "−1"
+    ]
+  },
+  {
+    "id": "ch2-findzeroes-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "sign of the zeroes",
+    "type": "tf",
+    "prompt": "The zeroes of $x^2 + 7x + 10$ are 2 and 5.",
+    "explain": "$(x + 2)(x + 5) = 0$ gives $x = -2$, $x = -5$. Factor mein plus, zero mein minus.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch2-findzeroes-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "no real zero",
+    "type": "tf",
+    "prompt": "$x^2 + 1$ has no real zero.",
+    "explain": "$x^2 + 1 \\geq 1$ hamesha, kabhi 0 nahi hota. Graph poora x-axis ke above rehta hai.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch2-findzeroes-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "polynomial to zeroes",
+    "type": "match",
+    "prompt": "Match each polynomial with its zeroes.",
+    "explain": "Sum = $-\\frac{b}{a}$ se check: $x^2 - x - 6$ mein sum 1, toh $3 + (-2) = 1$.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$x^2 - 5x + 6$",
+        "$2$ and $3$"
+      ],
+      [
+        "$x^2 + 5x + 6$",
+        "$-2$ and $-3$"
+      ],
+      [
+        "$x^2 - x - 6$",
+        "$3$ and $-2$"
+      ],
+      [
+        "$x^2 + x - 6$",
+        "$-3$ and $2$"
+      ],
+      [
+        "$x^2 - 9$",
+        "$3$ and $-3$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-findzeroes-012",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "sign of the zeroes",
+    "type": "error",
+    "prompt": "Find the zeroes of $x^2 - 5x + 6$. Find the first wrong step.",
+    "explain": "$x - 2 = 0$ gives $x = 2$. Factor ka sign ulta karke zero milta hai.",
+    "difficulty": 1,
+    "steps": [
+      "Split: $-5x = -2x - 3x$",
+      "$x^2 - 2x - 3x + 6$",
+      "$x(x - 2) - 3(x - 2)$",
+      "$(x - 2)(x - 3)$",
+      "Zeroes: $-2$ and $-3$"
+    ],
+    "wrongStep": 4,
+    "fix": "$(x - 2)(x - 3) = 0$ gives zeroes $2$ and $3$"
+  },
+  {
+    "id": "ch2-findzeroes-013",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "sign while grouping",
+    "type": "error",
+    "prompt": "Find the zeroes of $6x^2 - 7x - 3$. Find the first wrong step.",
+    "explain": "$+2x - 3$ se common nikalne par $+1(2x - 3)$ aata hai.",
+    "difficulty": 2,
+    "steps": [
+      "$6 \\times (-3) = -18$; the numbers are $-9$ and $2$",
+      "$6x^2 - 9x + 2x - 3$",
+      "$3x(2x - 3) - 1(2x - 3)$",
+      "$(3x - 1)(2x - 3)$",
+      "Zeroes: $\\frac{1}{3}$ and $\\frac{3}{2}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$3x(2x - 3) + 1(2x - 3) = (3x + 1)(2x - 3)$, zeroes $-\\frac{1}{3}$ and $\\frac{3}{2}$"
+  },
+  {
+    "id": "ch2-findzeroes-014",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "split the middle term",
+    "type": "order",
+    "prompt": "Find the zeroes of $x^2 + 7x + 10$. Arrange the steps.",
+    "explain": "Numbers dhoondo, split karo, group karo, factor, phir zeroes.",
+    "difficulty": 1,
+    "steps": [
+      "Find two numbers with sum 7 and product 10: 2 and 5",
+      "$x^2 + 2x + 5x + 10$",
+      "$x(x + 2) + 5(x + 2)$",
+      "$(x + 2)(x + 5)$",
+      "Zeroes: $-2$ and $-5$"
+    ]
+  },
+  {
+    "id": "ch2-findzeroes-015",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Finding zeroes",
+    "concept": "difference of squares",
+    "type": "order",
+    "prompt": "Find the zeroes of $x^2 - 3$. Arrange the steps.",
+    "explain": "3 ko $(\\sqrt{3})^2$ samjho, phir identity.",
+    "difficulty": 1,
+    "steps": [
+      "Use $a^2 - b^2 = (a - b)(a + b)$",
+      "$x^2 - 3 = (x - \\sqrt{3})(x + \\sqrt{3})$",
+      "Put each factor equal to 0",
+      "Zeroes: $\\sqrt{3}$ and $-\\sqrt{3}$"
+    ]
+  },
+  {
+    "id": "ch2-sumproduct-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "sum formula",
+    "type": "mcq",
+    "prompt": "For $ax^2 + bx + c$, the sum of zeroes $\\alpha + \\beta$ is",
+    "explain": "Sum $= -\\frac{\\text{coefficient of } x}{\\text{coefficient of } x^2}$.",
+    "difficulty": 1,
+    "options": [
+      "$-\\frac{b}{a}$",
+      "$\\frac{b}{a}$",
+      "$\\frac{c}{a}$",
+      "$-\\frac{c}{a}$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-sumproduct-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "product of zeroes",
+    "type": "mcq",
+    "prompt": "The product of zeroes of $3x^2 + 5x - 2$ is",
+    "explain": "Product $= \\frac{c}{a} = \\frac{-2}{3}$. Zeroes $\\frac{1}{3}$ and $-2$ se check: $\\frac{1}{3} \\times (-2) = -\\frac{2}{3}$.",
+    "difficulty": 1,
+    "options": [
+      "$\\frac{2}{3}$",
+      "$-\\frac{5}{3}$",
+      "$-\\frac{2}{3}$",
+      "$-2$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-sumproduct-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "sum of zeroes",
+    "type": "mcq",
+    "prompt": "The sum of zeroes of $2x^2 - 8x + 6$ is",
+    "explain": "$-\\frac{b}{a} = -\\frac{-8}{2} = 4$. Zeroes 1 aur 3 hain.",
+    "difficulty": 1,
+    "options": [
+      "4",
+      "−4",
+      "3",
+      "8"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-sumproduct-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "sum when b = 0",
+    "type": "mcq",
+    "prompt": "The sum of zeroes of $x^2 - 3$ is",
+    "explain": "$b = 0$, toh sum = 0. Check: $\\sqrt{3} + (-\\sqrt{3}) = 0$.",
+    "difficulty": 2,
+    "options": [
+      "3",
+      "−3",
+      "$\\sqrt{3}$",
+      "0"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-sumproduct-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "product of zeroes",
+    "type": "fill",
+    "prompt": "The product of zeroes of $x^2 + 7x + 10$ is ____.",
+    "explain": "$\\frac{c}{a} = \\frac{10}{1} = 10$.",
+    "difficulty": 1,
+    "answer": "10",
+    "accept": []
+  },
+  {
+    "id": "ch2-sumproduct-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "sum of zeroes",
+    "type": "fill",
+    "prompt": "The sum of zeroes of $x^2 + 7x + 10$ is ____.",
+    "explain": "$-\\frac{b}{a} = -7$. Zeroes $-2$ aur $-5$ ka sum bhi $-7$.",
+    "difficulty": 1,
+    "answer": "-7",
+    "accept": [
+      "−7"
+    ]
+  },
+  {
+    "id": "ch2-sumproduct-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "product when c = 0",
+    "type": "fill",
+    "prompt": "The product of zeroes of $4u^2 + 8u$ is ____.",
+    "explain": "$c = 0$, toh product $\\frac{0}{4} = 0$. Ek zero 0 hai.",
+    "difficulty": 2,
+    "answer": "0",
+    "accept": []
+  },
+  {
+    "id": "ch2-sumproduct-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "product formula",
+    "type": "tf",
+    "prompt": "The product of zeroes of $ax^2 + bx + c$ is $-\\frac{c}{a}$.",
+    "explain": "Product $= \\frac{c}{a}$; minus sirf sum mein aata hai.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch2-sumproduct-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "check sum and product",
+    "type": "tf",
+    "prompt": "For $x^2 - 2x - 8$, the sum of zeroes is 2 and the product is $-8$.",
+    "explain": "Zeroes 4 aur $-2$: sum 2, product $-8$. Formula se bhi $-\\frac{-2}{1} = 2$, $\\frac{-8}{1} = -8$.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch2-sumproduct-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "read sum and product",
+    "type": "match",
+    "prompt": "Match each polynomial with the sum and product of its zeroes.",
+    "explain": "Sum $= -\\frac{b}{a}$, product $= \\frac{c}{a}$. Sign dhyan se.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$x^2 - 5x + 6$",
+        "sum $5$, product $6$"
+      ],
+      [
+        "$x^2 + 5x + 6$",
+        "sum $-5$, product $6$"
+      ],
+      [
+        "$x^2 - 5x - 6$",
+        "sum $5$, product $-6$"
+      ],
+      [
+        "$x^2 + 5x - 6$",
+        "sum $-5$, product $-6$"
+      ],
+      [
+        "$2x^2 - 7x + 6$",
+        "sum $\\frac{7}{2}$, product $3$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-sumproduct-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "sign of b",
+    "type": "error",
+    "prompt": "Verify the relation for $x^2 - 2x - 8$, whose zeroes are 4 and $-2$. Find the first wrong step.",
+    "explain": "$b = -2$ hai, toh $-b = 2$. Relation kabhi fail nahi hota; galti sign mein thi.",
+    "difficulty": 2,
+    "steps": [
+      "$a = 1$, $b = -2$, $c = -8$",
+      "Sum of zeroes $= 4 + (-2) = 2$",
+      "$-\\frac{b}{a} = -\\frac{2}{1} = -2$",
+      "So the sum is not equal to $-\\frac{b}{a}$; the relation fails"
+    ],
+    "wrongStep": 2,
+    "fix": "$-\\frac{b}{a} = -\\frac{-2}{1} = 2$, which matches the sum"
+  },
+  {
+    "id": "ch2-sumproduct-012",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Sum and product of zeroes",
+    "concept": "verify the relation",
+    "type": "order",
+    "prompt": "Find the zeroes of $x^2 + 7x + 10$ and verify the relation with the coefficients. Arrange the steps.",
+    "explain": "NCERT Exercise 2.2 Q1 mein \"verify the relationship\" aata hai: zeroes nikalo, sum-product karo, formula se compare karo.",
+    "difficulty": 1,
+    "steps": [
+      "Factorise: $(x + 2)(x + 5)$",
+      "Zeroes: $-2$ and $-5$",
+      "Sum $= -7$ and product $= 10$",
+      "Compare: $-\\frac{b}{a} = -7$ and $\\frac{c}{a} = 10$, so verified"
+    ]
+  },
+  {
+    "id": "ch2-form-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "from sum and product",
+    "type": "mcq",
+    "prompt": "A quadratic polynomial whose sum of zeroes is $-3$ and product is $2$ is",
+    "explain": "$x^2 - (\\text{sum})x + \\text{product} = x^2 - (-3)x + 2 = x^2 + 3x + 2$.",
+    "difficulty": 1,
+    "options": [
+      "$x^2 - 3x + 2$",
+      "$x^2 + 3x + 2$",
+      "$x^2 + 2x - 3$",
+      "$x^2 - 3x - 2$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-form-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "from zeroes",
+    "type": "mcq",
+    "prompt": "A quadratic polynomial with zeroes $2$ and $-3$ is",
+    "explain": "Sum $= -1$, product $= -6$: $x^2 - (-1)x + (-6) = x^2 + x - 6$.",
+    "difficulty": 1,
+    "options": [
+      "$x^2 - x - 6$",
+      "$x^2 + x - 6$",
+      "$x^2 + x + 6$",
+      "$x^2 - 5x - 6$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-form-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "fraction in the sum",
+    "type": "mcq",
+    "prompt": "A quadratic polynomial whose sum of zeroes is $\\frac{1}{4}$ and product is $-1$ is",
+    "explain": "$x^2 - \\frac{1}{4}x - 1$; 4 se multiply karke fraction hatao: $4x^2 - x - 4$.",
+    "difficulty": 2,
+    "options": [
+      "$4x^2 + x - 4$",
+      "$4x^2 - x + 4$",
+      "$x^2 - 4x - 1$",
+      "$4x^2 - x - 4$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-form-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "surd in the sum",
+    "type": "mcq",
+    "prompt": "A quadratic polynomial whose sum of zeroes is $\\sqrt{2}$ and product is $\\frac{1}{3}$ is",
+    "explain": "$x^2 - \\sqrt{2}x + \\frac{1}{3}$; poore ko 3 se multiply: $3x^2 - 3\\sqrt{2}x + 1$.",
+    "difficulty": 3,
+    "options": [
+      "$3x^2 - 3\\sqrt{2}x + 1$",
+      "$3x^2 + 3\\sqrt{2}x + 1$",
+      "$x^2 - \\sqrt{2}x + 3$",
+      "$3x^2 - \\sqrt{2}x + 1$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-form-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "sum 0",
+    "type": "fill",
+    "prompt": "A quadratic polynomial with sum of zeroes 0 and product 5 is $x^2 +$ ____",
+    "explain": "$x^2 - 0 \\cdot x + 5 = x^2 + 5$.",
+    "difficulty": 1,
+    "answer": "5",
+    "accept": []
+  },
+  {
+    "id": "ch2-form-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "from zeroes",
+    "type": "fill",
+    "prompt": "A quadratic polynomial with zeroes 4 and 1 is $x^2 -$ ____ $x + 4$.",
+    "explain": "Sum $= 5$, product $= 4$: $x^2 - 5x + 4$.",
+    "difficulty": 1,
+    "answer": "5",
+    "accept": []
+  },
+  {
+    "id": "ch2-form-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "every such polynomial",
+    "type": "tf",
+    "prompt": "Every quadratic polynomial with sum of zeroes 1 and product 1 is of the form $k(x^2 - x + 1)$, where $k \\neq 0$.",
+    "explain": "$k$ se multiply karne par zeroes nahi badalte. Isliye \"a\" quadratic polynomial bolte hain, \"the\" nahi.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch2-form-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "sign of the sum",
+    "type": "tf",
+    "prompt": "A quadratic polynomial with zeroes 3 and 5 is $x^2 + 8x + 15$.",
+    "explain": "$x^2 - (\\text{sum})x + \\text{product} = x^2 - 8x + 15$.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch2-form-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "zeroes to polynomial",
+    "type": "match",
+    "prompt": "Match each pair of zeroes with its quadratic polynomial.",
+    "explain": "Har baar $x^2 - (\\text{sum})x + \\text{product}$.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$1$ and $2$",
+        "$x^2 - 3x + 2$"
+      ],
+      [
+        "$-1$ and $-2$",
+        "$x^2 + 3x + 2$"
+      ],
+      [
+        "$1$ and $-2$",
+        "$x^2 + x - 2$"
+      ],
+      [
+        "$-1$ and $2$",
+        "$x^2 - x - 2$"
+      ],
+      [
+        "$0$ and $3$",
+        "$x^2 - 3x$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-form-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "sign of the sum",
+    "type": "error",
+    "prompt": "Find a quadratic polynomial with sum of zeroes $-3$ and product $2$. Find the first wrong step.",
+    "explain": "Minus into minus = plus.",
+    "difficulty": 1,
+    "steps": [
+      "Use $x^2 - (\\text{sum})x + \\text{product}$",
+      "Sum $= -3$, product $= 2$",
+      "$x^2 - (-3)x + 2$",
+      "$= x^2 - 3x + 2$"
+    ],
+    "wrongStep": 3,
+    "fix": "$x^2 - (-3)x + 2 = x^2 + 3x + 2$"
+  },
+  {
+    "id": "ch2-form-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Forming a quadratic",
+    "concept": "clear the fraction",
+    "type": "order",
+    "prompt": "Form a quadratic polynomial with sum of zeroes $\\frac{1}{4}$ and product $-1$. Arrange the steps.",
+    "explain": "Formula, values, fraction hatao.",
+    "difficulty": 2,
+    "steps": [
+      "Write $x^2 - (\\text{sum})x + \\text{product}$",
+      "$x^2 - \\frac{1}{4}x - 1$",
+      "Multiply by 4 to clear the fraction",
+      "$4x^2 - x - 4$"
+    ]
+  },
+  {
+    "id": "ch2-findk-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "one zero given",
+    "type": "mcq",
+    "prompt": "If one zero of $x^2 + kx - 6$ is 2, then $k$ is",
+    "explain": "$p(2) = 0$: $4 + 2k - 6 = 0$, so $k = 1$.",
+    "difficulty": 2,
+    "options": [
+      "−1",
+      "5",
+      "1",
+      "−5"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-findk-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "find a and b",
+    "type": "mcq",
+    "prompt": "The zeroes of $x^2 + (a + 1)x + b$ are 2 and $-3$. Then",
+    "explain": "Sum: $-(a + 1) = 2 + (-3) = -1$, so $a = 0$. Product: $b = 2 \\times (-3) = -6$.",
+    "difficulty": 3,
+    "options": [
+      "$a = -2$, $b = -6$",
+      "$a = 0$, $b = -6$",
+      "$a = 0$, $b = 6$",
+      "$a = 1$, $b = -6$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-findk-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "reciprocal zeroes",
+    "type": "mcq",
+    "prompt": "One zero of $6x^2 + 37x - (k - 2)$ is the reciprocal of the other. Then $k$ is",
+    "explain": "Reciprocal zeroes: product $= 1$. $\\frac{-(k - 2)}{6} = 1$, so $k - 2 = -6$, $k = -4$.",
+    "difficulty": 3,
+    "options": [
+      "4",
+      "8",
+      "−4",
+      "−8"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-findk-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "reciprocal zeroes rule",
+    "type": "mcq",
+    "prompt": "If the zeroes of $ax^2 + bx + c$ are reciprocals of each other, then",
+    "explain": "$\\alpha \\times \\frac{1}{\\alpha} = 1 = \\frac{c}{a}$, so $c = a$.",
+    "difficulty": 2,
+    "options": [
+      "$a = b$",
+      "$b = c$",
+      "$b = 0$",
+      "$a = c$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-findk-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "sum equals product",
+    "type": "mcq",
+    "prompt": "If the sum of zeroes of $kx^2 + 2x + 3k$ equals their product, then $k$ is",
+    "explain": "Sum $= -\\frac{2}{k}$, product $= \\frac{3k}{k} = 3$. $-\\frac{2}{k} = 3$ gives $k = -\\frac{2}{3}$.",
+    "difficulty": 3,
+    "options": [
+      "$-\\frac{2}{3}$",
+      "$\\frac{2}{3}$",
+      "$-\\frac{3}{2}$",
+      "$3$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-findk-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "one zero given",
+    "type": "fill",
+    "prompt": "If 3 is a zero of $x^2 - kx + 6$, then $k =$ ____.",
+    "explain": "$9 - 3k + 6 = 0$, so $3k = 15$, $k = 5$.",
+    "difficulty": 1,
+    "answer": "5",
+    "accept": []
+  },
+  {
+    "id": "ch2-findk-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "product gives q",
+    "type": "fill",
+    "prompt": "If the zeroes of $x^2 + px + q$ are 1 and 4, then $q =$ ____.",
+    "explain": "Product $= \\frac{q}{1} = 1 \\times 4 = 4$.",
+    "difficulty": 1,
+    "answer": "4",
+    "accept": []
+  },
+  {
+    "id": "ch2-findk-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "zero 0 means c = 0",
+    "type": "tf",
+    "prompt": "If one zero of a quadratic polynomial $ax^2 + bx + c$ is 0, then $c = 0$.",
+    "explain": "$p(0) = c$, aur 0 zero hai toh $p(0) = 0$, isliye $c = 0$.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch2-findk-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "opposite zeroes",
+    "type": "tf",
+    "prompt": "If the zeroes of $x^2 + bx + c$ are $\\alpha$ and $-\\alpha$ ($\\alpha \\neq 0$), then $b = 0$.",
+    "explain": "Sum $= \\alpha + (-\\alpha) = 0 = -b$, toh $b = 0$.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch2-findk-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "condition to coefficients",
+    "type": "match",
+    "prompt": "For $ax^2 + bx + c$, match each condition on the zeroes with what it gives.",
+    "explain": "Sum $= -\\frac{b}{a}$ aur product $= \\frac{c}{a}$ mein condition daalo.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "one zero is 0",
+        "$c = 0$"
+      ],
+      [
+        "the zeroes are reciprocals of each other",
+        "$a = c$"
+      ],
+      [
+        "the zeroes are $\\alpha$ and $-\\alpha$",
+        "$b = 0$"
+      ],
+      [
+        "sum of zeroes = product of zeroes",
+        "$c = -b$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-findk-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "one zero given",
+    "type": "error",
+    "prompt": "If one zero of $2x^2 - 5x + k$ is 2, find $k$. Find the first wrong step.",
+    "explain": "$k - 2 = 0$ toh $k = 2$. Side badalne par sign badalta hai.",
+    "difficulty": 1,
+    "steps": [
+      "Put $x = 2$, since $p(2) = 0$",
+      "$2(2)^2 - 5(2) + k = 0$",
+      "$8 - 10 + k = 0$",
+      "$k = -2$"
+    ],
+    "wrongStep": 3,
+    "fix": "$-2 + k = 0$ gives $k = 2$"
+  },
+  {
+    "id": "ch2-findk-012",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "find a and b",
+    "type": "error",
+    "prompt": "The zeroes of $x^2 + (a + 1)x + b$ are 2 and $-3$. Find $a$ and $b$. Find the first wrong step.",
+    "explain": "Dono taraf minus hai, cancel karo: $a + 1 = 1$.",
+    "difficulty": 3,
+    "steps": [
+      "Sum of zeroes $= 2 + (-3) = -1$",
+      "Sum of zeroes $= -(a + 1)$",
+      "$-(a + 1) = -1$, so $a + 1 = -1$ and $a = -2$",
+      "Product $= b = 2 \\times (-3) = -6$"
+    ],
+    "wrongStep": 2,
+    "fix": "$-(a + 1) = -1$ gives $a + 1 = 1$, so $a = 0$"
+  },
+  {
+    "id": "ch2-findk-013",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Find k from zeroes",
+    "concept": "reciprocal zeroes",
+    "type": "order",
+    "prompt": "One zero of $6x^2 + 37x - (k - 2)$ is the reciprocal of the other. Find $k$. Arrange the steps.",
+    "explain": "Reciprocal sunte hi product = 1 socho.",
+    "difficulty": 3,
+    "steps": [
+      "Let the zeroes be $\\alpha$ and $\\frac{1}{\\alpha}$",
+      "Product of zeroes $= \\alpha \\times \\frac{1}{\\alpha} = 1$",
+      "$\\frac{c}{a} = 1$: $\\frac{-(k - 2)}{6} = 1$",
+      "$k - 2 = -6$",
+      "$k = -4$"
+    ]
+  },
+  {
+    "id": "ch2-symmetric-001",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "alpha^2 + beta^2",
+    "type": "mcq",
+    "prompt": "If $\\alpha$ and $\\beta$ are the zeroes of $x^2 - 5x + 6$, then $\\alpha^2 + \\beta^2$ is",
+    "explain": "$(\\alpha + \\beta)^2 - 2\\alpha\\beta = 25 - 12 = 13$. Check: $2^2 + 3^2 = 13$.",
+    "difficulty": 2,
+    "options": [
+      "25",
+      "13",
+      "37",
+      "19"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch2-symmetric-002",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "sum of reciprocals of zeroes",
+    "type": "mcq",
+    "prompt": "If $\\alpha$ and $\\beta$ are the zeroes of $x^2 - 5x + 6$, then $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$ is",
+    "explain": "$\\frac{\\alpha + \\beta}{\\alpha\\beta} = \\frac{5}{6}$.",
+    "difficulty": 2,
+    "options": [
+      "$\\frac{6}{5}$",
+      "$-\\frac{5}{6}$",
+      "$\\frac{5}{6}$",
+      "$\\frac{1}{5}$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch2-symmetric-003",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "alpha beta (alpha + beta)",
+    "type": "mcq",
+    "prompt": "If $\\alpha$ and $\\beta$ are the zeroes of $x^2 + 7x + 10$, then $\\alpha\\beta(\\alpha + \\beta)$ is",
+    "explain": "$\\alpha\\beta = 10$, $\\alpha + \\beta = -7$, toh $10 \\times (-7) = -70$.",
+    "difficulty": 2,
+    "options": [
+      "70",
+      "−17",
+      "17",
+      "−70"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch2-symmetric-004",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "doubled zeroes",
+    "type": "mcq",
+    "prompt": "A polynomial has zeroes $\\alpha$ and $\\beta$. A new polynomial has zeroes $2\\alpha$ and $2\\beta$. Its sum and product of zeroes are",
+    "explain": "$2\\alpha + 2\\beta = 2(\\alpha + \\beta)$ aur $2\\alpha \\times 2\\beta = 4\\alpha\\beta$.",
+    "difficulty": 3,
+    "options": [
+      "sum $2(\\alpha + \\beta)$, product $4\\alpha\\beta$",
+      "sum $2(\\alpha + \\beta)$, product $2\\alpha\\beta$",
+      "sum $4(\\alpha + \\beta)$, product $4\\alpha\\beta$",
+      "sum $\\alpha + \\beta + 2$, product $\\alpha\\beta + 2$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch2-symmetric-005",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "alpha^2 + beta^2",
+    "type": "fill",
+    "prompt": "If $\\alpha$ and $\\beta$ are the zeroes of $x^2 - 6x + 8$, then $\\alpha^2 + \\beta^2 =$ ____.",
+    "explain": "$36 - 2 \\times 8 = 20$. Zeroes 2 aur 4: $4 + 16 = 20$.",
+    "difficulty": 2,
+    "answer": "20",
+    "accept": []
+  },
+  {
+    "id": "ch2-symmetric-006",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "(alpha - beta)^2",
+    "type": "fill",
+    "prompt": "If $\\alpha + \\beta = 4$ and $\\alpha\\beta = 3$, then $(\\alpha - \\beta)^2 =$ ____.",
+    "explain": "$(\\alpha + \\beta)^2 - 4\\alpha\\beta = 16 - 12 = 4$.",
+    "difficulty": 2,
+    "answer": "4",
+    "accept": []
+  },
+  {
+    "id": "ch2-symmetric-007",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "identity sign",
+    "type": "tf",
+    "prompt": "$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 + 2\\alpha\\beta$",
+    "explain": "$(\\alpha + \\beta)^2 = \\alpha^2 + 2\\alpha\\beta + \\beta^2$, toh $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch2-symmetric-008",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "identities",
+    "type": "match",
+    "prompt": "Match each expression with the form that uses only $\\alpha + \\beta$ and $\\alpha\\beta$.",
+    "explain": "Har expression ko sum aur product mein badlo, phir values daalo.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$\\alpha^2 + \\beta^2$",
+        "$(\\alpha + \\beta)^2 - 2\\alpha\\beta$"
+      ],
+      [
+        "$\\frac{1}{\\alpha} + \\frac{1}{\\beta}$",
+        "$\\frac{\\alpha + \\beta}{\\alpha\\beta}$"
+      ],
+      [
+        "$(\\alpha - \\beta)^2$",
+        "$(\\alpha + \\beta)^2 - 4\\alpha\\beta$"
+      ],
+      [
+        "$\\alpha^2\\beta + \\alpha\\beta^2$",
+        "$\\alpha\\beta(\\alpha + \\beta)$"
+      ],
+      [
+        "$\\frac{\\alpha}{\\beta} + \\frac{\\beta}{\\alpha}$",
+        "$\\frac{(\\alpha + \\beta)^2 - 2\\alpha\\beta}{\\alpha\\beta}$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-symmetric-009",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "values from sum 5, product 6",
+    "type": "match",
+    "prompt": "$\\alpha + \\beta = 5$ and $\\alpha\\beta = 6$. Match each expression with its value.",
+    "explain": "Zeroes 2 aur 3 hain, unse bhi check kar sakte ho: $\\frac{2}{3} + \\frac{3}{2} = \\frac{13}{6}$.",
+    "difficulty": 3,
+    "pairs": [
+      [
+        "$\\alpha^2 + \\beta^2$",
+        "$13$"
+      ],
+      [
+        "$\\frac{1}{\\alpha} + \\frac{1}{\\beta}$",
+        "$\\frac{5}{6}$"
+      ],
+      [
+        "$(\\alpha - \\beta)^2$",
+        "$1$"
+      ],
+      [
+        "$\\alpha^2\\beta + \\alpha\\beta^2$",
+        "$30$"
+      ],
+      [
+        "$\\frac{\\alpha}{\\beta} + \\frac{\\beta}{\\alpha}$",
+        "$\\frac{13}{6}$"
+      ]
+    ]
+  },
+  {
+    "id": "ch2-symmetric-010",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "forgot the 2",
+    "type": "error",
+    "prompt": "If $\\alpha$ and $\\beta$ are the zeroes of $x^2 - 4x + 3$, find $\\alpha^2 + \\beta^2$. Find the first wrong step.",
+    "explain": "$2\\alpha\\beta = 6$, sirf 3 nahi. Zeroes 1 aur 3 se check: $1 + 9 = 10$.",
+    "difficulty": 2,
+    "steps": [
+      "$\\alpha + \\beta = 4$",
+      "$\\alpha\\beta = 3$",
+      "$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$",
+      "$= 16 - 3 = 13$"
+    ],
+    "wrongStep": 3,
+    "fix": "$= 16 - 2 \\times 3 = 10$"
+  },
+  {
+    "id": "ch2-symmetric-011",
+    "chapter": 2,
+    "chapterName": "Polynomials",
+    "unit": "Expressions in α and β",
+    "concept": "sum of reciprocals of zeroes",
+    "type": "order",
+    "prompt": "If $\\alpha$ and $\\beta$ are the zeroes of $x^2 - 5x + 6$, find $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$. Arrange the steps.",
+    "explain": "Pehle expression ko sum-product mein badlo, phir values.",
+    "difficulty": 2,
+    "steps": [
+      "Write $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$ with a common denominator",
+      "$= \\frac{\\beta + \\alpha}{\\alpha\\beta}$",
+      "Put $\\alpha + \\beta = 5$ and $\\alpha\\beta = 6$",
+      "$= \\frac{5}{6}$"
+    ]
+  }
+]

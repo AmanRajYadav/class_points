@@ -1,302 +1,1897 @@
 [
- {
-  "id": "ch8-trigtable-001",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "sin values 0-90",
-  "type": "mcq",
-  "prompt": "$\\sin 30^\\circ = ?$",
-  "options": [
-   "$\\frac{1}{2}$",
-   "$\\frac{\\sqrt{3}}{2}$",
-   "$\\frac{1}{\\sqrt{2}}$",
-   "$1$"
-  ],
-  "answer": 0,
-  "explain": "Trig table: $\\sin$ ki values $0^\\circ$ se $90^\\circ$ tak $0, \\frac{1}{2}, \\frac{1}{\\sqrt{2}}, \\frac{\\sqrt{3}}{2}, 1$ hoti hain. $30^\\circ$ pe $\\frac{1}{2}$.",
-  "difficulty": 1
- },
- {
-  "id": "ch8-trigtable-002",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "tan values 0-90",
-  "type": "tf",
-  "prompt": "$\\tan 45^\\circ = 1$",
-  "answer": true,
-  "explain": "$45^\\circ$ pe $\\sin$ aur $\\cos$ dono $\\frac{1}{\\sqrt{2}}$ hain, aur $\\tan = \\frac{\\sin}{\\cos}$. Isliye $\\tan 45^\\circ = 1$.",
-  "difficulty": 1
- },
- {
-  "id": "ch8-trigtable-003",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "cos values 0-90",
-  "type": "fill",
-  "prompt": "$\\cos 60^\\circ =$ ____",
-  "answer": "\\frac{1}{2}",
-  "accept": [
-   "1/2",
-   "0.5",
-   ".5"
-  ],
-  "explain": "$\\cos$ ki values $\\sin$ ki ulti order mein chalti hain: $1, \\frac{\\sqrt{3}}{2}, \\frac{1}{\\sqrt{2}}, \\frac{1}{2}, 0$. $60^\\circ$ pe $\\frac{1}{2}$.",
-  "difficulty": 1
- },
- {
-  "id": "ch8-trigtable-004",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "trig table mix",
-  "type": "match",
-  "prompt": "Har ratio ko uski value se jodo.",
-  "pairs": [
-   [
-    "$\\sin 0^\\circ$",
-    "$0$"
-   ],
-   [
-    "$\\cos 0^\\circ$",
-    "$1$"
-   ],
-   [
-    "$\\tan 60^\\circ$",
-    "$\\sqrt{3}$"
-   ],
-   [
-    "$\\sin 45^\\circ$",
-    "$\\frac{1}{\\sqrt{2}}$"
-   ]
-  ],
-  "explain": "$\\tan 60^\\circ = \\frac{\\sin 60^\\circ}{\\cos 60^\\circ} = \\frac{\\sqrt{3}}{2} \\times \\frac{2}{1} = \\sqrt{3}$. Baaki seedhe table se.",
-  "difficulty": 1
- },
- {
-  "id": "ch8-trigtable-005",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "evaluate with table values",
-  "type": "error",
-  "prompt": "Evaluate: $\\sin 60^\\circ \\cos 30^\\circ + \\sin 30^\\circ \\cos 60^\\circ$ (NCERT Exercise 8.2, Q1). Kaunsa step galat hai?",
-  "steps": [
-   "$\\sin 60^\\circ \\cos 30^\\circ + \\sin 30^\\circ \\cos 60^\\circ$",
-   "$= \\frac{\\sqrt{3}}{2} \\times \\frac{1}{2} + \\frac{1}{2} \\times \\frac{1}{2}$",
-   "$= \\frac{\\sqrt{3}}{4} + \\frac{1}{4}$",
-   "$= \\frac{\\sqrt{3} + 1}{4}$"
-  ],
-  "wrongStep": 1,
-  "fix": "$= \\frac{\\sqrt{3}}{2} \\times \\frac{\\sqrt{3}}{2} + \\frac{1}{2} \\times \\frac{1}{2} = \\frac{3}{4} + \\frac{1}{4} = 1$",
-  "explain": "$\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$ hota hai, $\\frac{1}{2}$ nahi. Sahi value se: $\\frac{3}{4} + \\frac{1}{4} = 1$.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-trigtable-006",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "evaluate with table values",
-  "type": "order",
-  "prompt": "Evaluate: $2\\tan^2 45^\\circ + \\cos^2 30^\\circ - \\sin^2 60^\\circ$ (NCERT Exercise 8.2, Q1). Steps ko sahi order mein lagao.",
-  "steps": [
-   "$2\\tan^2 45^\\circ + \\cos^2 30^\\circ - \\sin^2 60^\\circ$",
-   "$= 2(1)^2 + \\left(\\frac{\\sqrt{3}}{2}\\right)^2 - \\left(\\frac{\\sqrt{3}}{2}\\right)^2$",
-   "$= 2 + \\frac{3}{4} - \\frac{3}{4}$",
-   "$= 2$"
-  ],
-  "explain": "Pehle har ratio ki value table se rakho, phir square karo, phir simplify karo.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-trigtable-007",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "cos values 0-90",
-  "type": "mcq",
-  "prompt": "$\\cos 90^\\circ = ?$",
-  "options": [
-   "$0$",
-   "$1$",
-   "$\\frac{1}{2}$",
-   "not defined"
-  ],
-  "answer": 0,
-  "explain": "$\\cos$ ki value $0^\\circ$ pe $1$ se ghat-te ghat-te $90^\\circ$ pe $0$ ho jaati hai.",
-  "difficulty": 1
- },
- {
-  "id": "ch8-trigtable-008",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "tan 90 not defined",
-  "type": "tf",
-  "prompt": "$\\tan 90^\\circ = 0$",
-  "answer": false,
-  "explain": "$\\tan 90^\\circ = \\frac{\\sin 90^\\circ}{\\cos 90^\\circ} = \\frac{1}{0}$, aur $0$ se divide nahi kar sakte. Isliye $\\tan 90^\\circ$ not defined hai.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-trigtable-009",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig table",
-  "concept": "square of a ratio",
-  "type": "fill",
-  "prompt": "$\\sin^2 45^\\circ =$ ____",
-  "answer": "\\frac{1}{2}",
-  "accept": [
-   "1/2",
-   "0.5",
-   ".5"
-  ],
-  "explain": "$\\sin^2 45^\\circ$ matlab $(\\sin 45^\\circ)^2 = \\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2}$.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-ratios-001",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "sin as sides",
-  "type": "mcq",
-  "prompt": "In right $\\triangle ABC$, right-angled at $B$, $\\sin A = ?$",
-  "options": [
-   "$\\frac{BC}{AC}$",
-   "$\\frac{AB}{AC}$",
-   "$\\frac{BC}{AB}$",
-   "$\\frac{AC}{BC}$"
-  ],
-  "answer": 0,
-  "explain": "$\\sin A = \\frac{\\text{opposite side}}{\\text{hypotenuse}}$. $\\angle A$ ke saamne $BC$ hai, aur hypotenuse (right angle ke saamne wali, sabse lambi side) $AC$ hai.",
-  "difficulty": 1
- },
- {
-  "id": "ch8-ratios-002",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "reciprocal ratios",
-  "type": "tf",
-  "prompt": "$\\operatorname{cosec} A = \\frac{1}{\\sin A}$",
-  "answer": true,
-  "explain": "cosec A, $\\sin A$ ka reciprocal hai. Reciprocal matlab ulta: $\\frac{1}{\\text{value}}$. Isliye sahi hai.",
-  "difficulty": 1
- },
- {
-  "id": "ch8-ratios-003",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "tan = sin over cos",
-  "type": "fill",
-  "prompt": "If $\\sin A = \\frac{3}{5}$ and $\\cos A = \\frac{4}{5}$, then $\\tan A =$ ____",
-  "answer": "\\frac{3}{4}",
-  "accept": [
-   "3/4",
-   "0.75"
-  ],
-  "explain": "$\\tan A = \\frac{\\sin A}{\\cos A} = \\frac{3}{5} \\times \\frac{5}{4} = \\frac{3}{4}$.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-ratios-004",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "ratios as sides",
-  "type": "match",
-  "prompt": "$\\triangle ABC$ is right-angled at $B$. $\\angle A$ ke har ratio ko sides se jodo.",
-  "pairs": [
-   [
-    "$\\sin A$",
-    "$\\frac{BC}{AC}$"
-   ],
-   [
-    "$\\cos A$",
-    "$\\frac{AB}{AC}$"
-   ],
-   [
-    "$\\tan A$",
-    "$\\frac{BC}{AB}$"
-   ],
-   [
-    "$\\sec A$",
-    "$\\frac{AC}{AB}$"
-   ]
-  ],
-  "explain": "$\\angle A$ ke liye: opposite side $BC$, adjacent side $AB$, hypotenuse $AC$. $\\sec A$, $\\cos A$ ka reciprocal hai.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-ratios-005",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "one ratio given, find another",
-  "type": "error",
-  "prompt": "$\\sin A = \\frac{3}{5}$ diya hai, $\\tan A$ nikalna hai. Kaunsa step galat hai?",
-  "steps": [
-   "$\\sin A = \\frac{BC}{AC} = \\frac{3}{5}$, so $BC = 3k$ and $AC = 5k$",
-   "$AB^2 = AC^2 - BC^2 = 25k^2 - 9k^2 = 16k^2$ (Pythagoras theorem)",
-   "$AB = 4k$",
-   "$\\tan A = \\frac{AB}{BC} = \\frac{4}{3}$"
-  ],
-  "wrongStep": 3,
-  "fix": "$\\tan A = \\frac{BC}{AB} = \\frac{3k}{4k} = \\frac{3}{4}$",
-  "explain": "$\\tan A = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{BC}{AB}$. Last step mein ratio ulta likh diya tha.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-ratios-006",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "identity proof",
-  "type": "order",
-  "prompt": "Prove: $\\sin^2 A + \\cos^2 A = 1$. Steps ko sahi order mein lagao.",
-  "steps": [
-   "In right $\\triangle ABC$ (right angle at $B$): $AB^2 + BC^2 = AC^2$ (Pythagoras theorem)",
-   "Divide each term by $AC^2$: $\\frac{AB^2}{AC^2} + \\frac{BC^2}{AC^2} = \\frac{AC^2}{AC^2}$",
-   "$\\left(\\frac{AB}{AC}\\right)^2 + \\left(\\frac{BC}{AC}\\right)^2 = 1$",
-   "$\\cos^2 A + \\sin^2 A = 1$"
-  ],
-  "explain": "Pythagoras theorem se shuru karo, har term ko $AC^2$ se divide karo, phir $\\frac{AB}{AC} = \\cos A$ aur $\\frac{BC}{AC} = \\sin A$ pehchano.",
-  "difficulty": 3
- },
- {
-  "id": "ch8-ratios-007",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "sin is at most 1",
-  "type": "tf",
-  "prompt": "For some acute angle $A$, $\\sin A$ can be greater than $1$.",
-  "answer": false,
-  "explain": "Acute angle matlab $90^\\circ$ se chhota. $\\sin A = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, aur hypotenuse sabse lambi side hai, isliye $\\sin A$ kabhi $1$ se zyada nahi hota.",
-  "difficulty": 2
- },
- {
-  "id": "ch8-ratios-008",
-  "chapter": 8,
-  "chapterName": "Introduction to Trigonometry",
-  "unit": "Trig ratios",
-  "concept": "reciprocal ratios",
-  "type": "mcq",
-  "prompt": "If $\\cos A = \\frac{4}{5}$, then $\\sec A = ?$",
-  "options": [
-   "$\\frac{5}{4}$",
-   "$\\frac{4}{5}$",
-   "$\\frac{3}{5}$",
-   "$\\frac{5}{3}$"
-  ],
-  "answer": 0,
-  "explain": "$\\sec A = \\frac{1}{\\cos A}$, yaani $\\cos A$ ka reciprocal: $\\frac{5}{4}$.",
-  "difficulty": 1
- }
+  {
+    "id": "ch8-trigtable-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "sin 30°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\sin 30^\\circ$?",
+    "options": [
+      "$0$",
+      "$\\frac{1}{2}$",
+      "$2$",
+      "$\\frac{\\sqrt{3}}{2}$"
+    ],
+    "answer": 1,
+    "explain": "sin row ka trick: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$ for 0°, 30°, 45°, 60°, 90°. Isliye $\\sin 30^\\circ = \\frac{1}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "sin 45°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\sin 45^\\circ$?",
+    "options": [
+      "$\\frac{1}{\\sqrt{2}}$",
+      "$\\sqrt{2}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$"
+    ],
+    "answer": 0,
+    "explain": "sin row ka trick: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$ for 0°, 30°, 45°, 60°, 90°. Isliye $\\sin 45^\\circ = \\frac{1}{\\sqrt{2}}$. ($\\frac{\\sqrt{2}}{2} = \\frac{1}{\\sqrt{2}}$, same value.)",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "sin 60°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\sin 60^\\circ$?",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$\\frac{1}{\\sqrt{2}}$",
+      "$\\frac{2}{\\sqrt{3}}$"
+    ],
+    "answer": 1,
+    "explain": "sin row ka trick: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$ for 0°, 30°, 45°, 60°, 90°. Isliye $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "cos 30°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\cos 30^\\circ$?",
+    "options": [
+      "$\\frac{2}{\\sqrt{3}}$",
+      "$1$",
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$"
+    ],
+    "answer": 3,
+    "explain": "cos row = sin row in reverse order: 1, $\\frac{\\sqrt{3}}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{1}{2}$, 0. Isliye $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "cos 45°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\cos 45^\\circ$?",
+    "options": [
+      "$\\frac{1}{\\sqrt{2}}$",
+      "$\\frac{1}{2}$",
+      "$\\sqrt{2}$",
+      "$\\frac{\\sqrt{3}}{2}$"
+    ],
+    "answer": 0,
+    "explain": "cos row = sin row in reverse order: 1, $\\frac{\\sqrt{3}}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{1}{2}$, 0. Isliye $\\cos 45^\\circ = \\frac{1}{\\sqrt{2}}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "cos 60°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\cos 60^\\circ$?",
+    "options": [
+      "$2$",
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$\\frac{1}{\\sqrt{2}}$"
+    ],
+    "answer": 1,
+    "explain": "cos row = sin row in reverse order: 1, $\\frac{\\sqrt{3}}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{1}{2}$, 0. Isliye $\\cos 60^\\circ = \\frac{1}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "tan 30°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\tan 30^\\circ$?",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{\\sqrt{3}}$",
+      "$1$",
+      "$\\sqrt{3}$"
+    ],
+    "answer": 1,
+    "explain": "tan = sin upon cos. $\\sin 30^\\circ = \\frac{1}{2}$ upon $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, toh $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "tan 60°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\tan 60^\\circ$?",
+    "options": [
+      "$\\sqrt{3}$",
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$1$",
+      "$\\frac{1}{\\sqrt{3}}$"
+    ],
+    "answer": 0,
+    "explain": "tan = sin upon cos. $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ upon $\\cos 60^\\circ = \\frac{1}{2}$, toh $\\tan 60^\\circ = \\sqrt{3}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cosec 45°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\operatorname{cosec} 45^\\circ$?",
+    "options": [
+      "$\\frac{1}{\\sqrt{2}}$",
+      "$\\sqrt{2}$",
+      "$2$",
+      "$\\frac{2}{\\sqrt{3}}$"
+    ],
+    "answer": 1,
+    "explain": "cosec = 1 upon sin. $\\sin 45^\\circ = \\frac{1}{\\sqrt{2}}$, iska reciprocal lo: $\\operatorname{cosec} 45^\\circ = \\sqrt{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cosec 60°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\operatorname{cosec} 60^\\circ$?",
+    "options": [
+      "$\\frac{1}{\\sqrt{3}}$",
+      "$\\frac{2}{\\sqrt{3}}$",
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$2$"
+    ],
+    "answer": 1,
+    "explain": "cosec = 1 upon sin. $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, iska reciprocal lo: $\\operatorname{cosec} 60^\\circ = \\frac{2}{\\sqrt{3}}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "sec 30°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\sec 30^\\circ$?",
+    "options": [
+      "$2$",
+      "$\\sqrt{3}$",
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$\\frac{2}{\\sqrt{3}}$"
+    ],
+    "answer": 3,
+    "explain": "sec = 1 upon cos. $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, iska reciprocal lo: $\\sec 30^\\circ = \\frac{2}{\\sqrt{3}}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cot 60°",
+    "type": "mcq",
+    "prompt": "What is the value of $\\cot 60^\\circ$?",
+    "options": [
+      "$\\frac{2}{\\sqrt{3}}$",
+      "$\\sqrt{3}$",
+      "$\\frac{1}{\\sqrt{3}}$",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": 2,
+    "explain": "cot = 1 upon tan. $\\tan 60^\\circ = \\sqrt{3}$, iska reciprocal lo: $\\cot 60^\\circ = \\frac{1}{\\sqrt{3}}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "sin 90°",
+    "type": "fill",
+    "prompt": "Fill in the blank: $\\sin 90^\\circ$ = ____ (write a number, or \"not defined\").",
+    "answer": "1",
+    "accept": [],
+    "explain": "sin row ka trick: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$ for 0°, 30°, 45°, 60°, 90°. Isliye $\\sin 90^\\circ = 1$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-010",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "tan 90°",
+    "type": "fill",
+    "prompt": "Fill in the blank: $\\tan 90^\\circ$ = ____ (write a number, or \"not defined\").",
+    "answer": "not defined",
+    "accept": [
+      "notdefined",
+      "undefined",
+      "not-defined",
+      "nd"
+    ],
+    "explain": "$\\tan 90^\\circ = \\frac{\\sin 90^\\circ}{\\cos 90^\\circ} = \\frac{1}{0}$. Zero se divide nahi kar sakte, isliye not defined.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cosec 30°",
+    "type": "fill",
+    "prompt": "Fill in the blank: $\\operatorname{cosec} 30^\\circ$ = ____ (write a number, or \"not defined\").",
+    "answer": "2",
+    "accept": [],
+    "explain": "cosec = 1 upon sin. $\\sin 30^\\circ = \\frac{1}{2}$, iska reciprocal lo: $\\operatorname{cosec} 30^\\circ = 2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "sec 60°",
+    "type": "fill",
+    "prompt": "Fill in the blank: $\\sec 60^\\circ$ = ____ (write a number, or \"not defined\").",
+    "answer": "2",
+    "accept": [],
+    "explain": "sec = 1 upon cos. $\\cos 60^\\circ = \\frac{1}{2}$, iska reciprocal lo: $\\sec 60^\\circ = 2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "sec 90°",
+    "type": "fill",
+    "prompt": "Fill in the blank: $\\sec 90^\\circ$ = ____ (write a number, or \"not defined\").",
+    "answer": "not defined",
+    "accept": [
+      "notdefined",
+      "undefined",
+      "not-defined",
+      "nd"
+    ],
+    "explain": "$\\sec 90^\\circ = \\frac{1}{\\cos 90^\\circ} = \\frac{1}{0}$. Zero se divide nahi hota, isliye not defined.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-011",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "sin row",
+    "type": "match",
+    "prompt": "Match each angle θ with the value of $\\sin \\theta$.",
+    "pairs": [
+      [
+        "$0^\\circ$",
+        "$0$"
+      ],
+      [
+        "$30^\\circ$",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "$45^\\circ$",
+        "$\\frac{1}{\\sqrt{2}}$"
+      ],
+      [
+        "$60^\\circ$",
+        "$\\frac{\\sqrt{3}}{2}$"
+      ],
+      [
+        "$90^\\circ$",
+        "$1$"
+      ]
+    ],
+    "explain": "sin row ka trick: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$ for 0°, 30°, 45°, 60°, 90°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-012",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "cos row",
+    "type": "match",
+    "prompt": "Match each angle θ with the value of $\\cos \\theta$.",
+    "pairs": [
+      [
+        "$0^\\circ$",
+        "$1$"
+      ],
+      [
+        "$30^\\circ$",
+        "$\\frac{\\sqrt{3}}{2}$"
+      ],
+      [
+        "$45^\\circ$",
+        "$\\frac{1}{\\sqrt{2}}$"
+      ],
+      [
+        "$60^\\circ$",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "$90^\\circ$",
+        "$0$"
+      ]
+    ],
+    "explain": "cos row = sin row in reverse order: 1, $\\frac{\\sqrt{3}}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{1}{2}$, 0.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-013",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "tan row",
+    "type": "match",
+    "prompt": "Match each angle θ with the value of $\\tan \\theta$.",
+    "pairs": [
+      [
+        "$0^\\circ$",
+        "$0$"
+      ],
+      [
+        "$30^\\circ$",
+        "$\\frac{1}{\\sqrt{3}}$"
+      ],
+      [
+        "$45^\\circ$",
+        "$1$"
+      ],
+      [
+        "$60^\\circ$",
+        "$\\sqrt{3}$"
+      ],
+      [
+        "$90^\\circ$",
+        "not defined"
+      ]
+    ],
+    "explain": "tan = sin upon cos har angle pe: 0, $\\frac{1}{\\sqrt{3}}$, 1, $\\sqrt{3}$, aur 90° pe $\\frac{1}{0}$, yaani not defined.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cosec row",
+    "type": "match",
+    "prompt": "Match each angle θ with the value of $\\operatorname{cosec} \\theta$.",
+    "pairs": [
+      [
+        "$0^\\circ$",
+        "not defined"
+      ],
+      [
+        "$30^\\circ$",
+        "$2$"
+      ],
+      [
+        "$45^\\circ$",
+        "$\\sqrt{2}$"
+      ],
+      [
+        "$60^\\circ$",
+        "$\\frac{2}{\\sqrt{3}}$"
+      ],
+      [
+        "$90^\\circ$",
+        "$1$"
+      ]
+    ],
+    "explain": "cosec = sin ka reciprocal. sin row 0, $\\frac{1}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{\\sqrt{3}}{2}$, 1 ke reciprocals lo. $\\frac{1}{0}$ not defined.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-trigtablerecip-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "sec row",
+    "type": "match",
+    "prompt": "Match each angle θ with the value of $\\sec \\theta$.",
+    "pairs": [
+      [
+        "$0^\\circ$",
+        "$1$"
+      ],
+      [
+        "$30^\\circ$",
+        "$\\frac{2}{\\sqrt{3}}$"
+      ],
+      [
+        "$45^\\circ$",
+        "$\\sqrt{2}$"
+      ],
+      [
+        "$60^\\circ$",
+        "$2$"
+      ],
+      [
+        "$90^\\circ$",
+        "not defined"
+      ]
+    ],
+    "explain": "sec = cos ka reciprocal. cos row 1, $\\frac{\\sqrt{3}}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{1}{2}$, 0 ke reciprocals lo. 90° pe $\\frac{1}{0}$ not defined.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-trigtablerecip-010",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cot row",
+    "type": "match",
+    "prompt": "Match each angle θ with the value of $\\cot \\theta$.",
+    "pairs": [
+      [
+        "$0^\\circ$",
+        "not defined"
+      ],
+      [
+        "$30^\\circ$",
+        "$\\sqrt{3}$"
+      ],
+      [
+        "$45^\\circ$",
+        "$1$"
+      ],
+      [
+        "$60^\\circ$",
+        "$\\frac{1}{\\sqrt{3}}$"
+      ],
+      [
+        "$90^\\circ$",
+        "$0$"
+      ]
+    ],
+    "explain": "cot = tan ka reciprocal. tan row 0, $\\frac{1}{\\sqrt{3}}$, 1, $\\sqrt{3}$ ke reciprocals lo. 0° pe $\\frac{1}{0}$ not defined, 90° pe 0.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-trigtablerecip-011",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "all ratios at 30°",
+    "type": "match",
+    "prompt": "Match each ratio of 30° with its value.",
+    "pairs": [
+      [
+        "$\\sin 30^\\circ$",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "$\\cos 30^\\circ$",
+        "$\\frac{\\sqrt{3}}{2}$"
+      ],
+      [
+        "$\\tan 30^\\circ$",
+        "$\\frac{1}{\\sqrt{3}}$"
+      ],
+      [
+        "$\\operatorname{cosec} 30^\\circ$",
+        "$2$"
+      ],
+      [
+        "$\\cot 30^\\circ$",
+        "$\\sqrt{3}$"
+      ]
+    ],
+    "explain": "30° pe sin = $\\frac{1}{2}$ aur cos = $\\frac{\\sqrt{3}}{2}$. tan = sin upon cos = $\\frac{1}{\\sqrt{3}}$. cosec aur cot unke reciprocal.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-trigtablerecip-012",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "all ratios at 60°",
+    "type": "match",
+    "prompt": "Match each ratio of 60° with its value.",
+    "pairs": [
+      [
+        "$\\sin 60^\\circ$",
+        "$\\frac{\\sqrt{3}}{2}$"
+      ],
+      [
+        "$\\cos 60^\\circ$",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "$\\tan 60^\\circ$",
+        "$\\sqrt{3}$"
+      ],
+      [
+        "$\\sec 60^\\circ$",
+        "$2$"
+      ],
+      [
+        "$\\cot 60^\\circ$",
+        "$\\frac{1}{\\sqrt{3}}$"
+      ]
+    ],
+    "explain": "60° pe sin = $\\frac{\\sqrt{3}}{2}$, cos = $\\frac{1}{2}$, toh tan = $\\sqrt{3}$. sec = cos ka reciprocal = 2, cot = tan ka reciprocal = $\\frac{1}{\\sqrt{3}}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-trigtable-014",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "cos decreases",
+    "type": "tf",
+    "prompt": "As θ increases from 0° to 90°, the value of $\\cos \\theta$ increases.",
+    "answer": false,
+    "explain": "cos row: 1, $\\frac{\\sqrt{3}}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{1}{2}$, 0. Yeh decrease ho raha hai, increase nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-015",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "sin increases",
+    "type": "tf",
+    "prompt": "As θ increases from 0° to 90°, the value of $\\sin \\theta$ increases.",
+    "answer": true,
+    "explain": "sin row: 0, $\\frac{1}{2}$, $\\frac{1}{\\sqrt{2}}$, $\\frac{\\sqrt{3}}{2}$, 1. Har step pe increase ho raha hai, 0 se 1 tak.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-013",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "sec 0°",
+    "type": "tf",
+    "prompt": "$\\sec 0^\\circ = 0$",
+    "answer": false,
+    "explain": "$\\sec 0^\\circ = \\frac{1}{\\cos 0^\\circ} = \\frac{1}{1} = 1$. 0 nahi. 0 toh $\\sin 0^\\circ$ hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtablerecip-014",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cot 0° not defined",
+    "type": "tf",
+    "prompt": "$\\cot A$ is not defined for A = 0°.",
+    "answer": true,
+    "explain": "$\\cot 0^\\circ = \\frac{\\cos 0^\\circ}{\\sin 0^\\circ} = \\frac{1}{0}$. Zero se divide nahi hota, isliye not defined.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-trigtable-016",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "deriving sin 45°",
+    "type": "order",
+    "prompt": "Put the steps in order to find $\\sin 45^\\circ$.",
+    "steps": [
+      "Take $\\triangle ABC$, right-angled at B, with $\\angle A = 45^\\circ$.",
+      "Then $\\angle C = 45^\\circ$ too, so BC = AB.",
+      "Let BC = AB = a. By Pythagoras theorem, $AC^2 = a^2 + a^2 = 2a^2$.",
+      "So $AC = a\\sqrt{2}$.",
+      "$\\sin 45^\\circ = \\frac{BC}{AC} = \\frac{a}{a\\sqrt{2}} = \\frac{1}{\\sqrt{2}}$."
+    ],
+    "explain": "Angles equal hain toh opposite sides bhi equal. Phir Pythagoras se hypotenuse, phir ratio likho.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-trigtable-017",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: sin, cos, tan",
+    "concept": "tan 60° from sin and cos",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Find $\\tan 60^\\circ$.",
+    "steps": [
+      "$\\tan 60^\\circ = \\frac{\\sin 60^\\circ}{\\cos 60^\\circ}$",
+      "$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ and $\\cos 60^\\circ = \\frac{1}{2}$",
+      "$\\tan 60^\\circ = \\frac{1}{2} \\times \\frac{2}{\\sqrt{3}}$",
+      "$\\tan 60^\\circ = \\frac{1}{\\sqrt{3}}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\tan 60^\\circ = \\frac{\\sqrt{3}}{2} \\times \\frac{2}{1}$",
+    "explain": "sin numerator mein, cos denominator mein. Fraction se divide karne ka matlab hai uske reciprocal se multiply karna. Sahi answer $\\sqrt{3}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-trigtablerecip-015",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig table: cosec, sec, cot",
+    "concept": "cosec is 1 upon sin",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Find $\\operatorname{cosec} 60^\\circ$.",
+    "steps": [
+      "$\\operatorname{cosec} 60^\\circ = \\frac{1}{\\cos 60^\\circ}$",
+      "$\\cos 60^\\circ = \\frac{1}{2}$",
+      "$\\operatorname{cosec} 60^\\circ = 1 \\times \\frac{2}{1}$",
+      "$\\operatorname{cosec} 60^\\circ = 2$"
+    ],
+    "wrongStep": 0,
+    "fix": "$\\operatorname{cosec} 60^\\circ = \\frac{1}{\\sin 60^\\circ}$",
+    "explain": "cosec ka partner sin hai, cos nahi. $\\operatorname{cosec} 60^\\circ = \\frac{2}{\\sqrt{3}}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "sin from sides",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, right-angled at B, what is $\\sin A$?",
+    "options": [
+      "$\\frac{AC}{BC}$",
+      "$\\frac{BC}{AB}$",
+      "$\\frac{AB}{AC}$",
+      "$\\frac{BC}{AC}$"
+    ],
+    "answer": 3,
+    "explain": "sin = opposite upon hypotenuse. ∠A ke saamne BC hai, aur hypotenuse AC hai (right angle B ke saamne).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "cos from sides",
+    "type": "mcq",
+    "prompt": "In $\\triangle PQR$, right-angled at Q, what is $\\cos R$?",
+    "options": [
+      "$\\frac{PQ}{QR}$",
+      "$\\frac{PQ}{PR}$",
+      "$\\frac{QR}{PR}$",
+      "$\\frac{PR}{QR}$"
+    ],
+    "answer": 2,
+    "explain": "cos = adjacent upon hypotenuse. ∠R ki adjacent side QR hai, hypotenuse PR hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "tan as sin upon cos",
+    "type": "mcq",
+    "prompt": "Which of these is equal to $\\tan A$?",
+    "options": [
+      "$\\frac{\\sin A}{\\cos A}$",
+      "$\\sin A \\times \\cos A$",
+      "$\\frac{\\cos A}{\\sin A}$",
+      "$\\frac{1}{\\sin A}$"
+    ],
+    "answer": 0,
+    "explain": "tan = opposite upon adjacent. Numerator aur denominator dono ko hypotenuse se divide karo, toh sin A upon cos A milta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "ratios from two sides",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, right-angled at B, AB = 24 cm and BC = 7 cm. What is $\\sin A$?",
+    "options": [
+      "$\\frac{7}{25}$",
+      "$\\frac{7}{24}$",
+      "$\\frac{25}{7}$",
+      "$\\frac{24}{25}$"
+    ],
+    "answer": 0,
+    "explain": "Pehle Pythagoras: $AC = \\sqrt{24^2 + 7^2} = 25$. sin A = opposite upon hypotenuse = $\\frac{BC}{AC} = \\frac{7}{25}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-ratio-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "six ratios as sides",
+    "type": "match",
+    "prompt": "Match each ratio of angle A with its sides.",
+    "pairs": [
+      [
+        "$\\sin A$",
+        "$\\frac{\\text{opposite}}{\\text{hypotenuse}}$"
+      ],
+      [
+        "$\\cos A$",
+        "$\\frac{\\text{adjacent}}{\\text{hypotenuse}}$"
+      ],
+      [
+        "$\\tan A$",
+        "$\\frac{\\text{opposite}}{\\text{adjacent}}$"
+      ],
+      [
+        "$\\operatorname{cosec} A$",
+        "$\\frac{\\text{hypotenuse}}{\\text{opposite}}$"
+      ],
+      [
+        "$\\cot A$",
+        "$\\frac{\\text{adjacent}}{\\text{opposite}}$"
+      ]
+    ],
+    "explain": "Pehle three yaad karo: sin, cos, tan. Baaki three unke reciprocal hain: numerator aur denominator swap.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "reciprocal pairs",
+    "type": "match",
+    "prompt": "Match each ratio with its reciprocal.",
+    "pairs": [
+      [
+        "$\\sin A$",
+        "$\\operatorname{cosec} A$"
+      ],
+      [
+        "$\\cos A$",
+        "$\\sec A$"
+      ],
+      [
+        "$\\tan A$",
+        "$\\cot A$"
+      ],
+      [
+        "$\\sec A$",
+        "$\\cos A$"
+      ]
+    ],
+    "explain": "Reciprocal matlab 1 upon. sin ka partner cosec, cos ka sec, tan ka cot. Pehla letter match nahi karta, yahi trap hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "reciprocal of sin",
+    "type": "fill",
+    "prompt": "Fill in the blank: the reciprocal of $\\sin A$ is ____ A.",
+    "answer": "cosec",
+    "accept": [
+      "cosec a",
+      "cosec A",
+      "coseca",
+      "cosecant",
+      "cosecant a"
+    ],
+    "explain": "$\\operatorname{cosec} A = \\frac{1}{\\sin A}$. sin ka reciprocal cosec hai, sec nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "meaning of cos",
+    "type": "tf",
+    "prompt": "\"cos A\" is the short form of the cosecant of angle A.",
+    "answer": false,
+    "explain": "cos matlab cosine. Cosecant ka short form cosec hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "sin never more than 1",
+    "type": "tf",
+    "prompt": "For every acute angle A, the value of $\\sin A$ is never more than 1.",
+    "answer": true,
+    "explain": "sin = opposite upon hypotenuse, aur hypotenuse longest side hai. Isliye sin A kabhi 1 se greater nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-ratio-010",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Trig ratios",
+    "concept": "opposite, adjacent, hypotenuse",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: In $\\triangle PQR$, right-angled at Q, write $\\tan P$.",
+    "steps": [
+      "The right angle is at Q, so the hypotenuse is PR.",
+      "The side opposite to $\\angle P$ is QR.",
+      "The side adjacent to $\\angle P$ is PR.",
+      "So $\\tan P = \\frac{QR}{PR}$."
+    ],
+    "wrongStep": 2,
+    "fix": "The side adjacent to $\\angle P$ (other than the hypotenuse) is PQ.",
+    "explain": "Hypotenuse kabhi adjacent nahi hoti, woh right angle ke saamne hoti hai. Sahi: $\\tan P = \\frac{QR}{PQ}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-evaluate-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "evaluate expression",
+    "type": "fill",
+    "prompt": "Evaluate: $\\sin 60^\\circ \\cos 30^\\circ + \\sin 30^\\circ \\cos 60^\\circ$ = ____",
+    "answer": "1",
+    "accept": [],
+    "explain": "$\\frac{\\sqrt{3}}{2} \\times \\frac{\\sqrt{3}}{2} + \\frac{1}{2} \\times \\frac{1}{2} = \\frac{3}{4} + \\frac{1}{4} = 1$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-evaluate-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "evaluate expression",
+    "type": "fill",
+    "prompt": "Evaluate: $2\\tan^2 45^\\circ + \\cos^2 30^\\circ - \\sin^2 60^\\circ$ = ____",
+    "answer": "2",
+    "accept": [],
+    "explain": "$2 \\times 1 + \\frac{3}{4} - \\frac{3}{4} = 2$. $\\cos^2 30^\\circ$ aur $\\sin^2 60^\\circ$ dono $\\frac{3}{4}$ hain, cancel ho gaye.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-evaluate-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "evaluate expression",
+    "type": "fill",
+    "prompt": "Evaluate: $\\frac{1 - \\tan^2 45^\\circ}{1 + \\tan^2 45^\\circ}$ = ____",
+    "answer": "0",
+    "accept": [],
+    "explain": "$\\tan 45^\\circ = 1$, toh numerator $1 - 1 = 0$. Zero upon 2 = 0.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-evaluate-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "which ratio is equal",
+    "type": "mcq",
+    "prompt": "$\\frac{2\\tan 30^\\circ}{1 + \\tan^2 30^\\circ}$ is equal to",
+    "options": [
+      "$\\sin 30^\\circ$",
+      "$\\cos 60^\\circ$",
+      "$\\tan 60^\\circ$",
+      "$\\sin 60^\\circ$"
+    ],
+    "answer": 3,
+    "explain": "$\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$. Numerator $\\frac{2}{\\sqrt{3}}$, denominator $1 + \\frac{1}{3} = \\frac{4}{3}$. $\\frac{2}{\\sqrt{3}} \\times \\frac{3}{4} = \\frac{\\sqrt{3}}{2} = \\sin 60^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-evaluate-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "which ratio is equal",
+    "type": "mcq",
+    "prompt": "$\\frac{2\\tan 30^\\circ}{1 - \\tan^2 30^\\circ}$ is equal to",
+    "options": [
+      "$\\sin 60^\\circ$",
+      "$\\sin 30^\\circ$",
+      "$\\tan 60^\\circ$",
+      "$\\cos 60^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "Numerator $\\frac{2}{\\sqrt{3}}$, denominator $1 - \\frac{1}{3} = \\frac{2}{3}$. $\\frac{2}{\\sqrt{3}} \\times \\frac{3}{2} = \\sqrt{3} = \\tan 60^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-evaluate-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "evaluate expression",
+    "type": "mcq",
+    "prompt": "Evaluate: $\\frac{5\\cos^2 60^\\circ + 4\\sec^2 30^\\circ - \\tan^2 45^\\circ}{\\sin^2 30^\\circ + \\cos^2 30^\\circ}$",
+    "options": [
+      "$\\frac{79}{12}$",
+      "$\\frac{13}{4}$",
+      "$\\frac{67}{12}$",
+      "$\\frac{41}{6}$"
+    ],
+    "answer": 2,
+    "explain": "Denominator $\\sin^2 30^\\circ + \\cos^2 30^\\circ = 1$. Numerator: $5 \\times \\frac{1}{4} + 4 \\times \\frac{4}{3} - 1 = \\frac{15 + 64 - 12}{12} = \\frac{67}{12}$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch8-evaluate-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "square of a ratio",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Evaluate $\\cos^2 30^\\circ + \\sin^2 45^\\circ$.",
+    "steps": [
+      "$\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$ and $\\sin 45^\\circ = \\frac{1}{\\sqrt{2}}$",
+      "$\\cos^2 30^\\circ = \\frac{\\sqrt{3}}{2}$",
+      "$\\sin^2 45^\\circ = \\frac{1}{2}$",
+      "Sum $= \\frac{\\sqrt{3}}{2} + \\frac{1}{2} = \\frac{\\sqrt{3} + 1}{2}$"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\cos^2 30^\\circ = \\left(\\frac{\\sqrt{3}}{2}\\right)^2 = \\frac{3}{4}$",
+    "explain": "$\\cos^2 30^\\circ$ matlab $(\\cos 30^\\circ)^2$. Square karna bhool gaye. Sahi answer $\\frac{3}{4} + \\frac{1}{2} = \\frac{5}{4}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-evaluate-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "sin(A + B) is not sin A + sin B",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: For A = 30° and B = 60°, find $\\sin(A + B)$.",
+    "steps": [
+      "$A + B = 30^\\circ + 60^\\circ$",
+      "$\\sin(A + B) = \\sin 30^\\circ + \\sin 60^\\circ$",
+      "$= \\frac{1}{2} + \\frac{\\sqrt{3}}{2}$",
+      "$= \\frac{1 + \\sqrt{3}}{2}$"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\sin(A + B) = \\sin 90^\\circ$",
+    "explain": "Pehle angles add karo: A + B = 90°, phir sin lo. $\\sin 90^\\circ = 1$. sin ko bracket ke terms pe distribute nahi karte.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-evaluate-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Evaluate with table values",
+    "concept": "order of evaluating",
+    "type": "order",
+    "prompt": "Put the steps in order. Evaluate $\\frac{\\sin 30^\\circ + \\tan 45^\\circ}{\\cos 60^\\circ}$.",
+    "steps": [
+      "Write the values: $\\sin 30^\\circ = \\frac{1}{2}$, $\\tan 45^\\circ = 1$, $\\cos 60^\\circ = \\frac{1}{2}$",
+      "Substitute: $\\frac{\\frac{1}{2} + 1}{\\frac{1}{2}}$",
+      "Add in the numerator: $\\frac{\\frac{3}{2}}{\\frac{1}{2}}$",
+      "Divide: $\\frac{3}{2} \\times \\frac{2}{1}$",
+      "Answer: 3"
+    ],
+    "explain": "Hamesha pehle table values likho, phir substitute, phir simplify. Step skip mat karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-oneratio-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "third side by Pythagoras",
+    "type": "mcq",
+    "prompt": "If $\\sin A = \\frac{3}{4}$ (A acute), what is $\\cos A$?",
+    "options": [
+      "$\\frac{1}{4}$",
+      "$\\frac{\\sqrt{7}}{3}$",
+      "$\\frac{4}{3}$",
+      "$\\frac{\\sqrt{7}}{4}$"
+    ],
+    "answer": 3,
+    "explain": "Opposite = 3k, hypotenuse = 4k. Adjacent = $\\sqrt{16k^2 - 9k^2} = \\sqrt{7}k$. Toh $\\cos A = \\frac{\\sqrt{7}}{4}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-oneratio-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "cot given",
+    "type": "mcq",
+    "prompt": "Given $15\\cot A = 8$, find $\\sin A$.",
+    "options": [
+      "$\\frac{8}{15}$",
+      "$\\frac{17}{15}$",
+      "$\\frac{15}{17}$",
+      "$\\frac{8}{17}$"
+    ],
+    "answer": 2,
+    "explain": "$\\cot A = \\frac{8}{15}$ = adjacent upon opposite. Hypotenuse = $\\sqrt{64 + 225} = 17$. $\\sin A = \\frac{15}{17}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-oneratio-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "value of an expression",
+    "type": "mcq",
+    "prompt": "If $\\cot \\theta = \\frac{7}{8}$, evaluate $\\frac{(1 + \\sin \\theta)(1 - \\sin \\theta)}{(1 + \\cos \\theta)(1 - \\cos \\theta)}$.",
+    "options": [
+      "$1$",
+      "$\\frac{64}{49}$",
+      "$\\frac{49}{64}$",
+      "$\\frac{7}{8}$"
+    ],
+    "answer": 2,
+    "explain": "Numerator $1 - \\sin^2 \\theta = \\cos^2 \\theta$, denominator $1 - \\cos^2 \\theta = \\sin^2 \\theta$. Toh answer $\\cot^2 \\theta = \\frac{49}{64}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-oneratio-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "two sides, find a ratio",
+    "type": "mcq",
+    "prompt": "In $\\triangle PQR$, right-angled at Q, PR + QR = 25 cm and PQ = 5 cm. Find $\\sin P$.",
+    "options": [
+      "$\\frac{12}{5}$",
+      "$\\frac{5}{12}$",
+      "$\\frac{12}{13}$",
+      "$\\frac{5}{13}$"
+    ],
+    "answer": 2,
+    "explain": "Let QR = x, PR = 25 − x. $(25 - x)^2 = x^2 + 25$ gives x = 12, toh PR = 13. $\\sin P = \\frac{QR}{PR} = \\frac{12}{13}$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch8-oneratio-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "all ratios from sec",
+    "type": "match",
+    "prompt": "Given $\\sec \\theta = \\frac{13}{12}$ (θ acute). Match each ratio with its value.",
+    "pairs": [
+      [
+        "$\\cos \\theta$",
+        "$\\frac{12}{13}$"
+      ],
+      [
+        "$\\sin \\theta$",
+        "$\\frac{5}{13}$"
+      ],
+      [
+        "$\\tan \\theta$",
+        "$\\frac{5}{12}$"
+      ],
+      [
+        "$\\cot \\theta$",
+        "$\\frac{12}{5}$"
+      ],
+      [
+        "$\\operatorname{cosec} \\theta$",
+        "$\\frac{13}{5}$"
+      ]
+    ],
+    "explain": "sec = hypotenuse upon adjacent: 13 aur 12. Opposite = $\\sqrt{169 - 144} = 5$. Ab har ratio sides se likho.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-oneratio-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "ratios from two sides",
+    "type": "match",
+    "prompt": "In $\\triangle ABC$, right-angled at B, AB = 24 cm and BC = 7 cm. Match each ratio with its value.",
+    "pairs": [
+      [
+        "$\\sin A$",
+        "$\\frac{7}{25}$"
+      ],
+      [
+        "$\\cos A$",
+        "$\\frac{24}{25}$"
+      ],
+      [
+        "$\\tan A$",
+        "$\\frac{7}{24}$"
+      ],
+      [
+        "$\\tan C$",
+        "$\\frac{24}{7}$"
+      ]
+    ],
+    "explain": "AC = 25 (Pythagoras). Angle A ke liye opposite BC = 7, angle C ke liye opposite AB = 24.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-oneratio-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "check an expression",
+    "type": "tf",
+    "prompt": "If $3\\cot A = 4$, then $\\frac{1 - \\tan^2 A}{1 + \\tan^2 A} = \\cos^2 A - \\sin^2 A$.",
+    "answer": true,
+    "explain": "$\\tan A = \\frac{3}{4}$, sides 3, 4, 5. LHS = $\\frac{1 - \\frac{9}{16}}{1 + \\frac{9}{16}} = \\frac{7}{25}$, RHS = $\\frac{16}{25} - \\frac{9}{25} = \\frac{7}{25}$. Equal.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch8-oneratio-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "possible values of sin",
+    "type": "tf",
+    "prompt": "$\\sin \\theta = \\frac{4}{3}$ for some angle θ.",
+    "answer": false,
+    "explain": "sin = opposite upon hypotenuse. Opposite hypotenuse se greater nahi ho sakti, aur $\\frac{4}{3} > 1$. Impossible.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-oneratio-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "third side by Pythagoras",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: If $\\sin A = \\frac{3}{4}$, find $\\cos A$.",
+    "steps": [
+      "$\\sin A = \\frac{\\text{opposite}}{\\text{hypotenuse}} = \\frac{3}{4}$",
+      "Let opposite = 3k and hypotenuse = 4k",
+      "Adjacent = 4k − 3k = k",
+      "$\\cos A = \\frac{k}{4k} = \\frac{1}{4}$"
+    ],
+    "wrongStep": 2,
+    "fix": "Adjacent $= \\sqrt{(4k)^2 - (3k)^2} = \\sqrt{7}k$",
+    "explain": "Third side Pythagoras se aati hai, direct subtract karke nahi. Sahi: $\\cos A = \\frac{\\sqrt{7}}{4}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-oneratio-010",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "reading 15 cot A = 8",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Given $15\\cot A = 8$, find $\\sin A$.",
+    "steps": [
+      "$\\cot A = \\frac{15}{8}$",
+      "Adjacent = 15k, opposite = 8k",
+      "Hypotenuse $= \\sqrt{225k^2 + 64k^2} = 17k$",
+      "$\\sin A = \\frac{8k}{17k} = \\frac{8}{17}$"
+    ],
+    "wrongStep": 0,
+    "fix": "$\\cot A = \\frac{8}{15}$",
+    "explain": "15 cot A = 8 mein 15 RHS mein jaake divide karta hai: $\\cot A = \\frac{8}{15}$. Sahi answer $\\sin A = \\frac{15}{17}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-oneratio-011",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "One ratio given",
+    "concept": "method: one ratio given",
+    "type": "order",
+    "prompt": "Put the steps in order. If $\\tan A = \\frac{4}{3}$, find $\\sin A$.",
+    "steps": [
+      "$\\tan A = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{4}{3}$",
+      "Let opposite = 4k and adjacent = 3k",
+      "Hypotenuse $= \\sqrt{(4k)^2 + (3k)^2} = 5k$",
+      "$\\sin A = \\frac{4k}{5k} = \\frac{4}{5}$"
+    ],
+    "explain": "Ratio se sides lo (k ke saath), Pythagoras se third side, phir jo ratio chahiye woh likho.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-angle-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "two equations in A and B",
+    "type": "mcq",
+    "prompt": "If $\\tan(A + B) = \\sqrt{3}$ and $\\tan(A - B) = \\frac{1}{\\sqrt{3}}$, with $0^\\circ < A + B \\le 90^\\circ$ and A > B, find A and B.",
+    "options": [
+      "$A = 60^\\circ, B = 30^\\circ$",
+      "$A = 30^\\circ, B = 15^\\circ$",
+      "$A = 45^\\circ, B = 30^\\circ$",
+      "$A = 45^\\circ, B = 15^\\circ$"
+    ],
+    "answer": 3,
+    "explain": "$\\tan 60^\\circ = \\sqrt{3}$ toh A + B = 60°. $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$ toh A − B = 30°. Add karo: 2A = 90°, A = 45°, B = 15°.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-angle-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "two equations in A and B",
+    "type": "mcq",
+    "prompt": "If $\\sin(A - B) = \\frac{1}{2}$ and $\\cos(A + B) = \\frac{1}{2}$, with $0^\\circ < A + B \\le 90^\\circ$ and A > B, find A and B.",
+    "options": [
+      "$A = 60^\\circ, B = 30^\\circ$",
+      "$A = 45^\\circ, B = 15^\\circ$",
+      "$A = 50^\\circ, B = 10^\\circ$",
+      "$A = 40^\\circ, B = 20^\\circ$"
+    ],
+    "answer": 1,
+    "explain": "$\\sin 30^\\circ = \\frac{1}{2}$ toh A − B = 30°. $\\cos 60^\\circ = \\frac{1}{2}$ toh A + B = 60°. Solve: A = 45°, B = 15°.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-angle-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "sin 2A = 2 sin A",
+    "type": "mcq",
+    "prompt": "$\\sin 2A = 2\\sin A$ is true when A =",
+    "options": [
+      "$45^\\circ$",
+      "$30^\\circ$",
+      "$0^\\circ$",
+      "$60^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "A = 0° pe dono side 0. A = 30° pe $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ par $2\\sin 30^\\circ = 1$, equal nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-angle-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "angle from cosec",
+    "type": "mcq",
+    "prompt": "If $\\operatorname{cosec} \\theta = 2$ and θ is acute, then θ =",
+    "options": [
+      "$90^\\circ$",
+      "$60^\\circ$",
+      "$30^\\circ$",
+      "$45^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "cosec = 1 upon sin, toh $\\sin \\theta = \\frac{1}{2}$, yaani θ = 30°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-angle-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "solve for θ",
+    "type": "fill",
+    "prompt": "If $2\\sin 2\\theta = \\sqrt{3}$ and 2θ is acute, then θ = ____°",
+    "answer": "30",
+    "accept": [
+      "30°",
+      "30 degrees",
+      "30 degree"
+    ],
+    "explain": "$\\sin 2\\theta = \\frac{\\sqrt{3}}{2}$, toh 2θ = 60°. Ab 2 se divide: θ = 30°.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-angle-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "solve for θ",
+    "type": "fill",
+    "prompt": "If $\\sin \\theta = \\cos \\theta$ and θ is acute, then θ = ____°",
+    "answer": "45",
+    "accept": [
+      "45°",
+      "45 degrees",
+      "45 degree"
+    ],
+    "explain": "Sirf 45° pe sin aur cos dono $\\frac{1}{\\sqrt{2}}$ hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-angle-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "value to angle",
+    "type": "match",
+    "prompt": "Match each equation with the angle θ (0° ≤ θ ≤ 90°).",
+    "pairs": [
+      [
+        "$\\sin \\theta = \\frac{1}{2}$",
+        "$30^\\circ$"
+      ],
+      [
+        "$\\cos \\theta = \\frac{1}{2}$",
+        "$60^\\circ$"
+      ],
+      [
+        "$\\tan \\theta = 1$",
+        "$45^\\circ$"
+      ],
+      [
+        "$\\cos \\theta = 1$",
+        "$0^\\circ$"
+      ],
+      [
+        "$\\sin \\theta = 1$",
+        "$90^\\circ$"
+      ]
+    ],
+    "explain": "Table ko reverse mein padho: value se angle. sin aur cos ki $\\frac{1}{2}$ wali values alag angles pe hain, 30° aur 60°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-angle-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "divide by 2 at the end",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Solve $\\sin 2\\theta = \\frac{\\sqrt{3}}{2}$, where 2θ is acute.",
+    "steps": [
+      "$\\sin 2\\theta = \\frac{\\sqrt{3}}{2}$",
+      "$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$",
+      "So $2\\theta = 60^\\circ$",
+      "So $\\theta = 60^\\circ$"
+    ],
+    "wrongStep": 3,
+    "fix": "So $\\theta = 30^\\circ$",
+    "explain": "2θ = 60° hai, θ nahi. Last step mein 2 se divide karna zaroori hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-angle-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "tan 60° vs tan 30°",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: $\\tan(A + B) = \\sqrt{3}$, $\\tan(A - B) = \\frac{1}{\\sqrt{3}}$, $0^\\circ < A + B \\le 90^\\circ$, A > B. Find A and B.",
+    "steps": [
+      "$\\tan(A + B) = \\sqrt{3}$, so $A + B = 30^\\circ$",
+      "$\\tan(A - B) = \\frac{1}{\\sqrt{3}}$, so $A - B = 30^\\circ$",
+      "Adding, $2A = 60^\\circ$, so $A = 30^\\circ$",
+      "So $B = 0^\\circ$"
+    ],
+    "wrongStep": 0,
+    "fix": "$\\tan(A + B) = \\sqrt{3}$, so $A + B = 60^\\circ$",
+    "explain": "$\\tan 60^\\circ = \\sqrt{3}$ aur $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$. Dono ko mix mat karo. Sahi: A = 45°, B = 15°.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-angle-010",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Find the angle",
+    "concept": "method: find A and B",
+    "type": "order",
+    "prompt": "Put the steps in order. $\\tan(A + B) = \\sqrt{3}$, $\\tan(A - B) = \\frac{1}{\\sqrt{3}}$, $0^\\circ < A + B \\le 90^\\circ$, A > B. Find A and B.",
+    "steps": [
+      "$A + B = 60^\\circ$ and $A - B = 30^\\circ$",
+      "Add the two equations: $2A = 90^\\circ$",
+      "So $A = 45^\\circ$",
+      "Put $A = 45^\\circ$ in $A + B = 60^\\circ$",
+      "So $B = 15^\\circ$"
+    ],
+    "explain": "Pehle dono angles ki equations, phir add karke A, phir substitute karke B.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-identity-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "sec² − tan²",
+    "type": "fill",
+    "prompt": "Fill in the blank: $9\\sec^2 A - 9\\tan^2 A$ = ____",
+    "answer": "9",
+    "accept": [],
+    "explain": "$9(\\sec^2 A - \\tan^2 A) = 9 \\times 1 = 9$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-identity-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "simplify with identities",
+    "type": "mcq",
+    "prompt": "$(1 + \\tan \\theta + \\sec \\theta)(1 + \\cot \\theta - \\operatorname{cosec} \\theta)$ =",
+    "options": [
+      "$1$",
+      "$-1$",
+      "$0$",
+      "$2$"
+    ],
+    "answer": 3,
+    "explain": "sin, cos mein likho: $\\frac{(\\cos \\theta + \\sin \\theta + 1)(\\sin \\theta + \\cos \\theta - 1)}{\\sin \\theta \\cos \\theta} = \\frac{(\\sin \\theta + \\cos \\theta)^2 - 1}{\\sin \\theta \\cos \\theta} = \\frac{2\\sin \\theta \\cos \\theta}{\\sin \\theta \\cos \\theta} = 2$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch8-identity-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "simplify with identities",
+    "type": "mcq",
+    "prompt": "$(\\sec A + \\tan A)(1 - \\sin A)$ =",
+    "options": [
+      "$\\sec A$",
+      "$\\operatorname{cosec} A$",
+      "$\\sin A$",
+      "$\\cos A$"
+    ],
+    "answer": 3,
+    "explain": "$\\frac{1 + \\sin A}{\\cos A} \\times (1 - \\sin A) = \\frac{1 - \\sin^2 A}{\\cos A} = \\frac{\\cos^2 A}{\\cos A} = \\cos A$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-identity-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "simplify with identities",
+    "type": "mcq",
+    "prompt": "$\\frac{1 + \\tan^2 A}{1 + \\cot^2 A}$ =",
+    "options": [
+      "$-1$",
+      "$\\tan^2 A$",
+      "$\\sec^2 A$",
+      "$\\cot^2 A$"
+    ],
+    "answer": 1,
+    "explain": "$\\frac{\\sec^2 A}{\\operatorname{cosec}^2 A} = \\frac{\\sin^2 A}{\\cos^2 A} = \\tan^2 A$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-identity-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "one ratio in terms of another",
+    "type": "mcq",
+    "prompt": "Which of these is $\\cos A$ in terms of $\\sin A$ (A acute)?",
+    "options": [
+      "$1 - \\sin^2 A$",
+      "$1 - \\sin A$",
+      "$\\sqrt{1 + \\sin^2 A}$",
+      "$\\sqrt{1 - \\sin^2 A}$"
+    ],
+    "answer": 3,
+    "explain": "$\\cos^2 A = 1 - \\sin^2 A$, toh $\\cos A = \\sqrt{1 - \\sin^2 A}$. Square root todkar $1 - \\sin A$ nahi likh sakte.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-identity-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "use sec² − tan² = 1",
+    "type": "mcq",
+    "prompt": "If $\\sec \\theta + \\tan \\theta = 3$, then $\\sec \\theta - \\tan \\theta$ =",
+    "options": [
+      "$3$",
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{3}$",
+      "$-3$"
+    ],
+    "answer": 2,
+    "explain": "$\\sec^2 \\theta - \\tan^2 \\theta = 1$, yaani $(\\sec \\theta + \\tan \\theta)(\\sec \\theta - \\tan \\theta) = 1$. Toh $\\sec \\theta - \\tan \\theta = \\frac{1}{3}$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch8-identity-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "eliminate θ",
+    "type": "mcq",
+    "prompt": "If $x = a\\cos \\theta$ and $y = b\\sin \\theta$, which of these is true?",
+    "options": [
+      "$x^2 + y^2 = a^2 + b^2$",
+      "$ax + by = 1$",
+      "$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$",
+      "$\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$"
+    ],
+    "answer": 2,
+    "explain": "$\\frac{x}{a} = \\cos \\theta$ aur $\\frac{y}{b} = \\sin \\theta$. Square karke add karo: $\\cos^2 \\theta + \\sin^2 \\theta = 1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-identity-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "where the identity holds",
+    "type": "tf",
+    "prompt": "$\\sec^2 A - \\tan^2 A = 1$ is true for A = 90°.",
+    "answer": false,
+    "explain": "90° pe $\\sec A$ aur $\\tan A$ not defined hain. Isliye yeh identity sirf $0^\\circ \\le A < 90^\\circ$ ke liye hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-identity-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "meaning of identity",
+    "type": "tf",
+    "prompt": "A trigonometric identity is an equation that is true for all values of the angle for which both sides are defined.",
+    "answer": true,
+    "explain": "Identity matlab har angle pe sach, sirf one angle pe nahi. Jaise $\\sin^2 A + \\cos^2 A = 1$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-identity-010",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "identity partners",
+    "type": "match",
+    "prompt": "Match each expression with what it equals.",
+    "pairs": [
+      [
+        "$1 + \\tan^2 A$",
+        "$\\sec^2 A$"
+      ],
+      [
+        "$1 + \\cot^2 A$",
+        "$\\operatorname{cosec}^2 A$"
+      ],
+      [
+        "$1 - \\sin^2 A$",
+        "$\\cos^2 A$"
+      ],
+      [
+        "$1 - \\cos^2 A$",
+        "$\\sin^2 A$"
+      ],
+      [
+        "$\\sec^2 A - 1$",
+        "$\\tan^2 A$"
+      ]
+    ],
+    "explain": "Three identities: $\\sin^2 A + \\cos^2 A = 1$, $1 + \\tan^2 A = \\sec^2 A$, $1 + \\cot^2 A = \\operatorname{cosec}^2 A$. Baaki inko rearrange karke.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-identity-011",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "tan goes with sec",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Simplify $(1 + \\tan^2 \\theta)(1 - \\sin^2 \\theta)$.",
+    "steps": [
+      "$1 + \\tan^2 \\theta = \\operatorname{cosec}^2 \\theta$",
+      "$1 - \\sin^2 \\theta = \\cos^2 \\theta$",
+      "Product $= \\operatorname{cosec}^2 \\theta \\cos^2 \\theta$",
+      "$= \\cot^2 \\theta$"
+    ],
+    "wrongStep": 0,
+    "fix": "$1 + \\tan^2 \\theta = \\sec^2 \\theta$",
+    "explain": "tan ka partner sec hai, cot ka partner cosec. Sahi: $\\sec^2 \\theta \\cos^2 \\theta = 1$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-identity-012",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "square of a sum",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: If $\\sin A + \\cos A = \\sqrt{2}$, find $\\sin A \\cos A$.",
+    "steps": [
+      "Square both sides: $(\\sin A + \\cos A)^2 = 2$",
+      "$\\sin^2 A + \\cos^2 A = 2$",
+      "$1 = 2$",
+      "So no value of $\\sin A \\cos A$ is possible"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\sin^2 A + \\cos^2 A + 2\\sin A \\cos A = 2$",
+    "explain": "$(a + b)^2 = a^2 + b^2 + 2ab$, middle term 2ab bhool gaye. Sahi: $1 + 2\\sin A \\cos A = 2$, toh $\\sin A \\cos A = \\frac{1}{2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-identity-013",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "square root of a difference",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Write $\\sec A$ in terms of $\\sin A$.",
+    "steps": [
+      "$\\sin^2 A + \\cos^2 A = 1$",
+      "$\\cos^2 A = 1 - \\sin^2 A$",
+      "$\\cos A = 1 - \\sin A$",
+      "So $\\sec A = \\frac{1}{1 - \\sin A}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\cos A = \\sqrt{1 - \\sin^2 A}$",
+    "explain": "Square root har term pe alag se nahi lagta: $\\sqrt{1 - \\sin^2 A} \\ne 1 - \\sin A$. Sahi: $\\sec A = \\frac{1}{\\sqrt{1 - \\sin^2 A}}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-identity-014",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "where 1 + tan² = sec² comes from",
+    "type": "order",
+    "prompt": "Put the steps in order to get $1 + \\tan^2 A = \\sec^2 A$ in $\\triangle ABC$, right-angled at B.",
+    "steps": [
+      "Start with $AB^2 + BC^2 = AC^2$",
+      "Divide each term by $AB^2$",
+      "$\\left(\\frac{AB}{AB}\\right)^2 + \\left(\\frac{BC}{AB}\\right)^2 = \\left(\\frac{AC}{AB}\\right)^2$",
+      "So $1 + \\tan^2 A = \\sec^2 A$"
+    ],
+    "explain": "Pythagoras ko adjacent ke square se divide karo. $\\frac{BC}{AB} = \\tan A$ aur $\\frac{AC}{AB} = \\sec A$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-identity-015",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Identities",
+    "concept": "sin A in terms of cot A",
+    "type": "order",
+    "prompt": "Put the steps in order to write $\\sin A$ in terms of $\\cot A$.",
+    "steps": [
+      "Use the identity $\\operatorname{cosec}^2 A = 1 + \\cot^2 A$",
+      "Take the square root: $\\operatorname{cosec} A = \\sqrt{1 + \\cot^2 A}$",
+      "Take the reciprocal of both sides: $\\sin A = \\frac{1}{\\sqrt{1 + \\cot^2 A}}$"
+    ],
+    "explain": "cot ka partner cosec hai, aur cosec ka reciprocal sin. Isliye pehle cosec nikalo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-001",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "prove: write in sin and cos",
+    "type": "order",
+    "prompt": "Put the steps in order to prove $\\sec A(1 - \\sin A)(\\sec A + \\tan A) = 1$.",
+    "steps": [
+      "LHS $= \\frac{1}{\\cos A}(1 - \\sin A)\\left(\\frac{1}{\\cos A} + \\frac{\\sin A}{\\cos A}\\right)$",
+      "$= \\frac{(1 - \\sin A)(1 + \\sin A)}{\\cos^2 A}$",
+      "$= \\frac{1 - \\sin^2 A}{\\cos^2 A}$",
+      "$= \\frac{\\cos^2 A}{\\cos^2 A} = 1 =$ RHS"
+    ],
+    "explain": "Sab kuch sin, cos mein badlo. $(1 - \\sin A)(1 + \\sin A) = 1 - \\sin^2 A = \\cos^2 A$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-002",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "prove: square and factorise",
+    "type": "order",
+    "prompt": "Put the steps in order to prove $(\\operatorname{cosec} \\theta - \\cot \\theta)^2 = \\frac{1 - \\cos \\theta}{1 + \\cos \\theta}$.",
+    "steps": [
+      "LHS $= \\left(\\frac{1}{\\sin \\theta} - \\frac{\\cos \\theta}{\\sin \\theta}\\right)^2$",
+      "$= \\frac{(1 - \\cos \\theta)^2}{\\sin^2 \\theta}$",
+      "$= \\frac{(1 - \\cos \\theta)^2}{1 - \\cos^2 \\theta}$",
+      "$= \\frac{(1 - \\cos \\theta)^2}{(1 - \\cos \\theta)(1 + \\cos \\theta)}$",
+      "$= \\frac{1 - \\cos \\theta}{1 + \\cos \\theta} =$ RHS"
+    ],
+    "explain": "sin, cos mein likho. $\\sin^2 \\theta = 1 - \\cos^2 \\theta$ likho taaki factor cancel ho sake.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-003",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "prove: take LCM",
+    "type": "order",
+    "prompt": "Put the steps in order to prove $\\frac{\\cos A}{1 + \\sin A} + \\frac{1 + \\sin A}{\\cos A} = 2\\sec A$.",
+    "steps": [
+      "LHS $= \\frac{\\cos^2 A + (1 + \\sin A)^2}{(1 + \\sin A)\\cos A}$",
+      "$= \\frac{\\cos^2 A + 1 + 2\\sin A + \\sin^2 A}{(1 + \\sin A)\\cos A}$",
+      "$= \\frac{2 + 2\\sin A}{(1 + \\sin A)\\cos A}$",
+      "$= \\frac{2(1 + \\sin A)}{(1 + \\sin A)\\cos A}$",
+      "$= \\frac{2}{\\cos A} = 2\\sec A =$ RHS"
+    ],
+    "explain": "LCM lo, expand karo, phir $\\sin^2 A + \\cos^2 A = 1$ lagao. $(1 + \\sin A)$ cancel ho jaata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-004",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "prove: multiply inside the root",
+    "type": "order",
+    "prompt": "Put the steps in order to prove $\\sqrt{\\frac{1 + \\sin A}{1 - \\sin A}} = \\sec A + \\tan A$.",
+    "steps": [
+      "Multiply the numerator and denominator inside the root by $(1 + \\sin A)$",
+      "$= \\sqrt{\\frac{(1 + \\sin A)^2}{1 - \\sin^2 A}}$",
+      "$= \\sqrt{\\frac{(1 + \\sin A)^2}{\\cos^2 A}}$",
+      "$= \\frac{1 + \\sin A}{\\cos A}$",
+      "$= \\frac{1}{\\cos A} + \\frac{\\sin A}{\\cos A} = \\sec A + \\tan A =$ RHS"
+    ],
+    "explain": "Denominator ko $1 - \\sin^2 A = \\cos^2 A$ banao, taaki numerator aur denominator dono perfect square ho jaayein aur root hat jaaye.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-005",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "first move in a proof",
+    "type": "mcq",
+    "prompt": "To prove $\\frac{\\tan \\theta}{1 - \\cot \\theta} + \\frac{\\cot \\theta}{1 - \\tan \\theta} = 1 + \\sec \\theta \\operatorname{cosec} \\theta$, the best first step is to",
+    "options": [
+      "square both sides",
+      "put θ = 45° and check",
+      "multiply both sides by $\\tan \\theta$",
+      "write everything in terms of $\\sin \\theta$ and $\\cos \\theta$"
+    ],
+    "answer": 3,
+    "explain": "NCERT ka hint bhi yahi hai: sin, cos mein likho, phir LCM lo aur $a^3 - b^3$ ko factorise karo. Sirf one angle pe check karna proof nahi hota.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-006",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "first move in a proof",
+    "type": "mcq",
+    "prompt": "To prove $\\frac{\\cos A - \\sin A + 1}{\\cos A + \\sin A - 1} = \\operatorname{cosec} A + \\cot A$ using $\\operatorname{cosec}^2 A = 1 + \\cot^2 A$, first divide the numerator and denominator by",
+    "options": [
+      "$\\sin A$",
+      "$\\cos A$",
+      "$\\operatorname{cosec} A$",
+      "$\\cot A$"
+    ],
+    "answer": 0,
+    "explain": "Humein cosec aur cot chahiye, aur dono ka denominator sin A hai. Isliye sin A se divide karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-007",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "simplify both sides",
+    "type": "tf",
+    "prompt": "To prove an identity, we may simplify the LHS and the RHS separately and show that both are equal to the same expression.",
+    "answer": true,
+    "explain": "NCERT ka hint \"simplify LHS and RHS separately\" yahi kehta hai. Dono same expression pe pahunch jaayein toh proved.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-prove-008",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "(1 − a)(1 + a)",
+    "type": "error",
+    "prompt": "Find the first wrong step. Prove: $\\sec A(1 - \\sin A)(\\sec A + \\tan A) = 1$.",
+    "steps": [
+      "LHS $= \\frac{1}{\\cos A}(1 - \\sin A) \\times \\frac{1 + \\sin A}{\\cos A}$",
+      "$= \\frac{(1 - \\sin A)(1 + \\sin A)}{\\cos^2 A}$",
+      "$= \\frac{1 + \\sin^2 A}{\\cos^2 A}$",
+      "$= \\sec^2 A + \\tan^2 A$"
+    ],
+    "wrongStep": 2,
+    "fix": "$= \\frac{1 - \\sin^2 A}{\\cos^2 A}$",
+    "explain": "$(a - b)(a + b) = a^2 - b^2$, plus nahi. $1 - \\sin^2 A = \\cos^2 A$, toh LHS = 1.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch8-prove-009",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "replace cos² carefully",
+    "type": "error",
+    "prompt": "Find the first wrong step. Prove: $\\frac{\\sin \\theta - 2\\sin^3 \\theta}{2\\cos^3 \\theta - \\cos \\theta} = \\tan \\theta$.",
+    "steps": [
+      "LHS $= \\frac{\\sin \\theta (1 - 2\\sin^2 \\theta)}{\\cos \\theta (2\\cos^2 \\theta - 1)}$",
+      "$2\\cos^2 \\theta - 1 = 2(1 - \\sin^2 \\theta) - 1$",
+      "$= 1 + 2\\sin^2 \\theta$",
+      "LHS $= \\frac{\\sin \\theta (1 - 2\\sin^2 \\theta)}{\\cos \\theta (1 + 2\\sin^2 \\theta)}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$= 1 - 2\\sin^2 \\theta$",
+    "explain": "$2 - 2\\sin^2 \\theta - 1 = 1 - 2\\sin^2 \\theta$. Ab bracket cancel hota hai aur $\\frac{\\sin \\theta}{\\cos \\theta} = \\tan \\theta$ bachta hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-010",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "difference of squares",
+    "type": "error",
+    "prompt": "Find the first wrong step. Prove: $\\frac{1 + \\sec A}{\\sec A} = \\frac{\\sin^2 A}{1 - \\cos A}$.",
+    "steps": [
+      "LHS $= \\frac{1 + \\frac{1}{\\cos A}}{\\frac{1}{\\cos A}} = \\cos A + 1$",
+      "RHS $= \\frac{1 - \\cos^2 A}{1 - \\cos A}$",
+      "$= \\frac{(1 - \\cos A)^2}{1 - \\cos A}$",
+      "$= 1 - \\cos A$"
+    ],
+    "wrongStep": 2,
+    "fix": "$= \\frac{(1 - \\cos A)(1 + \\cos A)}{1 - \\cos A}$",
+    "explain": "$1 - \\cos^2 A$ difference of squares hai: $(1 - \\cos A)(1 + \\cos A)$. Toh RHS = $1 + \\cos A$ = LHS.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-011",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "middle term of a square",
+    "type": "error",
+    "prompt": "Find the first wrong step. Prove: $(\\sin A + \\operatorname{cosec} A)^2 + (\\cos A + \\sec A)^2 = 7 + \\tan^2 A + \\cot^2 A$.",
+    "steps": [
+      "LHS $= \\sin^2 A + \\operatorname{cosec}^2 A + \\cos^2 A + \\sec^2 A$",
+      "$= (\\sin^2 A + \\cos^2 A) + \\operatorname{cosec}^2 A + \\sec^2 A$",
+      "$= 1 + (1 + \\cot^2 A) + (1 + \\tan^2 A)$",
+      "$= 3 + \\tan^2 A + \\cot^2 A$"
+    ],
+    "wrongStep": 0,
+    "fix": "LHS $= \\sin^2 A + \\operatorname{cosec}^2 A + 2 + \\cos^2 A + \\sec^2 A + 2$",
+    "explain": "$(a + b)^2$ mein 2ab bhi aata hai: $2\\sin A \\operatorname{cosec} A = 2$ aur $2\\cos A \\sec A = 2$. Yahi 4 milkar 3 ko 7 banate hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch8-prove-012",
+    "chapter": 8,
+    "chapterName": "Introduction to Trigonometry",
+    "unit": "Proving identities",
+    "concept": "LCM in the denominator",
+    "type": "error",
+    "prompt": "Find the first wrong step. Prove: $(\\operatorname{cosec} A - \\sin A)(\\sec A - \\cos A) = \\frac{1}{\\tan A + \\cot A}$.",
+    "steps": [
+      "$\\operatorname{cosec} A - \\sin A = \\frac{1 - \\sin^2 A}{\\sin A} = \\frac{\\cos^2 A}{\\sin A}$",
+      "$\\sec A - \\cos A = \\frac{1 - \\cos^2 A}{\\cos A} = \\frac{\\sin^2 A}{\\cos A}$",
+      "LHS $= \\frac{\\cos^2 A}{\\sin A} \\times \\frac{\\sin^2 A}{\\cos A} = \\sin A \\cos A$",
+      "RHS $= \\frac{1}{\\frac{\\sin A}{\\cos A} + \\frac{\\cos A}{\\sin A}} = \\frac{1}{\\sin^2 A + \\cos^2 A}$",
+      "$= 1$, so LHS $\\ne$ RHS"
+    ],
+    "wrongStep": 3,
+    "fix": "RHS $= \\frac{1}{\\frac{\\sin^2 A + \\cos^2 A}{\\sin A \\cos A}} = \\sin A \\cos A$",
+    "explain": "LCM lete waqt denominator $\\sin A \\cos A$ gaayab ho gaya. Sahi RHS = $\\sin A \\cos A$ = LHS.",
+    "difficulty": 3
+  }
 ]

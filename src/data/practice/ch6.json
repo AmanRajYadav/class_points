@@ -1,0 +1,1470 @@
+[
+  {
+    "id": "ch6-similar-figures-001",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "meaning of similar",
+    "type": "mcq",
+    "prompt": "Two figures having the same shape but not necessarily the same size are called:",
+    "options": [
+      "congruent figures",
+      "equal figures",
+      "similar figures",
+      "symmetric figures"
+    ],
+    "answer": 2,
+    "explain": "Similar yaani shape same, size chhota-bada ho sakta hai. Jaise a photo aur uska enlargement.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-similar-figures-002",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "key words",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "pairs": [
+      [
+        "similar",
+        "same shape, size may differ"
+      ],
+      [
+        "congruent",
+        "same shape and same size"
+      ],
+      [
+        "proportional",
+        "in the same ratio"
+      ],
+      [
+        "corresponding angles",
+        "angles in matching positions of the two figures"
+      ],
+      [
+        "$\\sim$",
+        "symbol for \"is similar to\""
+      ]
+    ],
+    "explain": "Congruent figures similar bhi hote hain (ratio $1$). $\\triangle ABC \\sim \\triangle PQR$ padho: triangle ABC is similar to triangle PQR.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-similar-figures-003",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "circles",
+    "type": "tf",
+    "prompt": "All circles are similar.",
+    "answer": true,
+    "explain": "Har circle ka shape same hai, sirf radius badalta hai. Isliye all circles are similar.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-similar-figures-004",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "isosceles triangles",
+    "type": "tf",
+    "prompt": "All isosceles triangles are similar.",
+    "answer": false,
+    "explain": "Isosceles triangles ke angles alag ho sakte hain ($30^\\circ, 30^\\circ, 120^\\circ$ aur $70^\\circ, 70^\\circ, 40^\\circ$). All equilateral triangles similar hote hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-similar-figures-005",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "equilateral triangles",
+    "type": "fill",
+    "prompt": "All ____ triangles are similar. (isosceles or equilateral)",
+    "answer": "equilateral",
+    "accept": [
+      "EQUILATERAL",
+      "Equilateral"
+    ],
+    "explain": "Equilateral triangle ke all three angles hamesha $60^\\circ$ hote hain, toh shape hamesha same.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-similar-figures-006",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "congruent vs similar",
+    "type": "tf",
+    "prompt": "All congruent figures are similar, but similar figures need not be congruent.",
+    "answer": true,
+    "explain": "Congruent mein shape aur size dono same. Similar mein sirf shape same, size alag ho sakta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-similar-figures-007",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "similar polygons",
+    "type": "mcq",
+    "prompt": "Two polygons with the same number of sides are similar if:",
+    "options": [
+      "corresponding angles are equal, whatever the sides",
+      "corresponding sides are in the same ratio, whatever the angles",
+      "corresponding sides are equal",
+      "corresponding angles are equal and corresponding sides are in the same ratio"
+    ],
+    "answer": 3,
+    "explain": "Polygons ke liye dono conditions chahiye. Square aur rhombus: sides proportional, angles nahi. Square aur rectangle: angles equal, sides nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-similar-figures-008",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "always similar",
+    "type": "mcq",
+    "prompt": "Which pair of figures is always similar?",
+    "options": [
+      "two squares",
+      "two rectangles",
+      "two rhombuses",
+      "two isosceles triangles"
+    ],
+    "answer": 0,
+    "explain": "Har square ke angles $90^\\circ$ aur sides ka ratio same. Rectangles aur rhombuses ke ratio ya angles badal sakte hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-similar-figures-009",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "square and rhombus",
+    "type": "tf",
+    "prompt": "A square and a rhombus that is not a square, both with the same side length, are similar.",
+    "answer": false,
+    "explain": "Sides proportional hain, par rhombus ke angles $90^\\circ$ nahi hote. Polygons ke liye angles equal bhi chahiye.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-similar-figures-010",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "enlargement",
+    "type": "mcq",
+    "prompt": "A photo is $10$ cm wide and $15$ cm long. It is enlarged so that the new photo is similar to it and $20$ cm wide. The new length is:",
+    "options": [
+      "$25$ cm",
+      "$30$ cm",
+      "$20$ cm",
+      "$35$ cm"
+    ],
+    "answer": 1,
+    "explain": "Similar yaani sides same ratio mein: $\\frac{20}{10} = 2$, toh length $15 \\times 2 = 30$ cm. $5$ add karna galat hai, multiply karte hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-similar-figures-011",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similar figures",
+    "concept": "similar polygons",
+    "type": "error",
+    "prompt": "Are a $2$ cm by $3$ cm rectangle and a $4$ cm by $5$ cm rectangle similar? Tap the first wrong step.",
+    "steps": [
+      "Both are rectangles, so all angles are $90^\\circ$",
+      "Ratio of lengths $= \\frac{3}{5}$",
+      "Ratio of breadths $= \\frac{2}{4} = \\frac{1}{2}$",
+      "Angles are equal, so the rectangles are similar"
+    ],
+    "wrongStep": 3,
+    "fix": "Sides are not in the same ratio ($\\frac{3}{5} \\neq \\frac{1}{2}$), so they are not similar",
+    "explain": "Polygons ke liye angles equal aur sides same ratio, dono chahiye. Yahan ratio alag hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-001",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "BPT statement",
+    "type": "mcq",
+    "prompt": "Basic Proportionality Theorem: if a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, then:",
+    "options": [
+      "the other two sides are bisected",
+      "the line is half of the third side",
+      "the other two sides are divided in the same ratio",
+      "the triangle is divided into two congruent parts"
+    ],
+    "answer": 2,
+    "explain": "BPT (Thales theorem): parallel line baaki two sides ko same ratio mein divide karti hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-bpt-002",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "BPT statement",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. By BPT:",
+    "options": [
+      "$\\frac{AD}{DB} = \\frac{EC}{AE}$",
+      "$\\frac{AD}{DB} = \\frac{AE}{EC}$",
+      "$\\frac{AD}{DB} = \\frac{DE}{BC}$",
+      "$\\frac{AD}{AB} = \\frac{EC}{AC}$"
+    ],
+    "answer": 1,
+    "explain": "Upar wala piece upon neeche wala piece, dono sides pe: $\\frac{AD}{DB} = \\frac{AE}{EC}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-bpt-003",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "converse of BPT",
+    "type": "mcq",
+    "prompt": "Converse of BPT: if a line divides any two sides of a triangle in the same ratio, then the line is:",
+    "options": [
+      "perpendicular to the third side",
+      "equal to the third side",
+      "half of the third side",
+      "parallel to the third side"
+    ],
+    "answer": 3,
+    "explain": "BPT ulta: ratio same hai toh line third side ke parallel hai. Parallel prove karne ke liye yahi use karte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-bpt-004",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "using BPT",
+    "type": "fill",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = 1.5$ cm, $DB = 3$ cm and $AE = 1$ cm. Then $EC =$ ____ cm.",
+    "answer": "2",
+    "accept": [],
+    "explain": "$\\frac{1.5}{3} = \\frac{1}{EC}$, so $EC = 2$ cm.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-005",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "using BPT",
+    "type": "fill",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = 6$ cm, $DB = 9$ cm and $AE = 8$ cm. Then $EC =$ ____ cm.",
+    "answer": "12",
+    "accept": [],
+    "explain": "$\\frac{6}{9} = \\frac{8}{EC}$, so $6 \\times EC = 72$, $EC = 12$ cm.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-006",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "find x with BPT",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = x$, $DB = x - 2$, $AE = x + 2$ and $EC = x - 1$. Then $x$ is:",
+    "options": [
+      "$4$",
+      "$2$",
+      "$-4$",
+      "$1$"
+    ],
+    "answer": 0,
+    "explain": "$\\frac{x}{x - 2} = \\frac{x + 2}{x - 1}$. Cross multiply: $x^2 - x = x^2 - 4$, so $x = 4$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-007",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "find x with BPT",
+    "type": "order",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = x + 1$, $DB = 3x - 1$, $AE = x + 3$ and $EC = 3x + 4$. Arrange the steps to find $x$.",
+    "steps": [
+      "By BPT: $\\frac{x + 1}{3x - 1} = \\frac{x + 3}{3x + 4}$",
+      "Cross multiply: $(x + 1)(3x + 4) = (x + 3)(3x - 1)$",
+      "Expand: $3x^2 + 7x + 4 = 3x^2 + 8x - 3$",
+      "$x = 7$",
+      "Check: $\\frac{8}{20} = \\frac{10}{25} = \\frac{2}{5}$"
+    ],
+    "explain": "BPT likho, cross multiply karo, $x^2$ cancel ho jaata hai, linear equation bachti hai.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-bpt-008",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "cross multiply",
+    "type": "error",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = 4$, $DB = 6$ and $AE = 5$. Find $AC$. Tap the first wrong step.",
+    "steps": [
+      "$DE \\parallel BC$, so $\\frac{AD}{DB} = \\frac{AE}{EC}$ (BPT)",
+      "$\\frac{4}{6} = \\frac{5}{EC}$",
+      "$EC = \\frac{4 \\times 5}{6}$",
+      "$EC = \\frac{10}{3}$, so $AC = 5 + \\frac{10}{3} = \\frac{25}{3}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$EC = \\frac{6 \\times 5}{4} = 7.5$",
+    "explain": "Cross multiply: $4 \\times EC = 6 \\times 5$, so $EC = 7.5$ aur $AC = 12.5$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-009",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "using BPT",
+    "type": "match",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ ($D$ on $AB$, $E$ on $AC$), $AD = 2$, $DB = 3$ and $AE = 4$. Match.",
+    "pairs": [
+      [
+        "$EC$",
+        "$6$"
+      ],
+      [
+        "$AB$",
+        "$5$"
+      ],
+      [
+        "$AC$",
+        "$10$"
+      ],
+      [
+        "$\\frac{AD}{DB}$",
+        "$\\frac{2}{3}$"
+      ],
+      [
+        "$\\frac{AE}{AC}$",
+        "$\\frac{2}{5}$"
+      ]
+    ],
+    "explain": "$\\frac{2}{3} = \\frac{4}{EC}$ deta hai $EC = 6$. $AB = 2 + 3 = 5$, $AC = 4 + 6 = 10$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-010",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "using BPT",
+    "type": "match",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. Match the given lengths with the missing length.",
+    "pairs": [
+      [
+        "$AD = 2,\\ DB = 4,\\ AE = 3$; find $EC$",
+        "$6$"
+      ],
+      [
+        "$AD = 3,\\ DB = 6,\\ EC = 8$; find $AE$",
+        "$4$"
+      ],
+      [
+        "$AE = 5,\\ EC = 10,\\ DB = 6$; find $AD$",
+        "$3$"
+      ],
+      [
+        "$AD = 4,\\ AB = 10,\\ AE = 6$; find $AC$",
+        "$15$"
+      ]
+    ],
+    "explain": "Pieces ke saath $\\frac{AD}{DB} = \\frac{AE}{EC}$; poori side ke saath $\\frac{AD}{AB} = \\frac{AE}{AC}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-011",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "converse of BPT",
+    "type": "tf",
+    "prompt": "In $\\triangle PQR$, $E$ is on $PQ$ and $F$ is on $PR$ with $PE = 3.9$ cm, $EQ = 3$ cm, $PF = 3.6$ cm and $FR = 2.4$ cm. Then $EF \\parallel QR$.",
+    "answer": false,
+    "explain": "$\\frac{PE}{EQ} = 1.3$ aur $\\frac{PF}{FR} = 1.5$. Ratio same nahi, isliye $EF$ parallel nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-012",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "converse of BPT",
+    "type": "tf",
+    "prompt": "In $\\triangle PQR$, $E$ is on $PQ$ and $F$ is on $PR$ with $PE = 4$ cm, $EQ = 4.5$ cm, $PF = 8$ cm and $FR = 9$ cm. Then $EF \\parallel QR$.",
+    "answer": true,
+    "explain": "$\\frac{PE}{EQ} = \\frac{4}{4.5} = \\frac{8}{9}$ aur $\\frac{PF}{FR} = \\frac{8}{9}$: ratio same. Converse of BPT se $EF \\parallel QR$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-013",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "converse of BPT",
+    "type": "error",
+    "prompt": "In $\\triangle PQR$, $E$ is on $PQ$ and $F$ is on $PR$ with $PE = 4$, $EQ = 5$, $PF = 6$ and $FR = 8$. Is $EF \\parallel QR$? Tap the first wrong step.",
+    "steps": [
+      "$\\frac{PE}{EQ} = \\frac{4}{5} = 0.8$",
+      "$\\frac{PF}{FR} = \\frac{6}{8} = 0.8$",
+      "The ratios are equal",
+      "So $EF \\parallel QR$ (converse of BPT)"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\frac{PF}{FR} = \\frac{6}{8} = 0.75$",
+    "explain": "$\\frac{6}{8} = 0.75$, jo $0.8$ nahi hai. Ratio alag, toh $EF$ parallel nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-014",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "mid-point result",
+    "type": "mcq",
+    "prompt": "A line drawn through the mid-point of one side of a triangle, parallel to another side:",
+    "options": [
+      "bisects the third side",
+      "trisects the third side",
+      "is perpendicular to the third side",
+      "is equal to the third side"
+    ],
+    "answer": 0,
+    "explain": "BPT se $\\frac{AD}{DB} = \\frac{AE}{EC}$. $AD = DB$ hai, toh $AE = EC$: third side bisect ho gayi. (NCERT Ex 6.2 Q7)",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-015",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "mid-point result",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, $D$ and $E$ are the mid-points of $AB$ and $AC$. Then:",
+    "options": [
+      "$DE \\perp BC$",
+      "$DE \\parallel BC$",
+      "$DE = BC$",
+      "$DE = 2BC$"
+    ],
+    "answer": 1,
+    "explain": "$\\frac{AD}{DB} = 1 = \\frac{AE}{EC}$, ratio same. Converse of BPT se $DE \\parallel BC$. (NCERT Ex 6.2 Q8)",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-bpt-016",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "trapezium diagonals",
+    "type": "mcq",
+    "prompt": "$ABCD$ is a trapezium with $AB \\parallel DC$, and its diagonals meet at $O$. Then:",
+    "options": [
+      "$\\frac{AO}{CO} = \\frac{DO}{BO}$",
+      "$AO = CO$",
+      "$\\frac{AO}{BO} = \\frac{DO}{CO}$",
+      "$\\frac{AO}{BO} = \\frac{CO}{DO}$"
+    ],
+    "answer": 3,
+    "explain": "Trapezium ke diagonals divide each other in the same ratio: $\\frac{AO}{OC} = \\frac{BO}{OD}$. Rearrange karo toh $\\frac{AO}{BO} = \\frac{CO}{DO}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-bpt-017",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "trapezium converse",
+    "type": "tf",
+    "prompt": "If the diagonals of a quadrilateral $ABCD$ meet at $O$ such that $\\frac{AO}{BO} = \\frac{CO}{DO}$, then $ABCD$ is a trapezium.",
+    "answer": true,
+    "explain": "NCERT Ex 6.2 Q10: yeh ratio diya ho toh converse of BPT se one pair of opposite sides parallel hota hai, so trapezium.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-bpt-018",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "BPT and its converse",
+    "concept": "proof of BPT",
+    "type": "order",
+    "prompt": "Arrange the steps of the proof of BPT: in $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$; prove $\\frac{AD}{DB} = \\frac{AE}{EC}$.",
+    "steps": [
+      "Join $BE$ and $CD$; draw $DM \\perp AC$ and $EN \\perp AB$",
+      "$\\text{ar}(ADE) = \\frac{1}{2} AD \\times EN$ and $\\text{ar}(BDE) = \\frac{1}{2} DB \\times EN$, so $\\frac{\\text{ar}(ADE)}{\\text{ar}(BDE)} = \\frac{AD}{DB}$",
+      "Similarly, using height $DM$: $\\frac{\\text{ar}(ADE)}{\\text{ar}(DEC)} = \\frac{AE}{EC}$",
+      "But $\\text{ar}(BDE) = \\text{ar}(DEC)$: same base $DE$, between the same parallels $BC$ and $DE$",
+      "Therefore $\\frac{AD}{DB} = \\frac{AE}{EC}$"
+    ],
+    "explain": "BPT proof ka order: construction, two area ratios, equal areas (same base, same parallels), conclusion.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-criteria-001",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "the criteria",
+    "type": "match",
+    "prompt": "Match each similarity criterion with its condition.",
+    "pairs": [
+      [
+        "AAA",
+        "all three corresponding angles are equal"
+      ],
+      [
+        "AA",
+        "two angles of one triangle are equal to two angles of the other"
+      ],
+      [
+        "SSS",
+        "all three pairs of corresponding sides are in the same ratio"
+      ],
+      [
+        "SAS",
+        "one angle is equal and the sides including it are in the same ratio"
+      ],
+      [
+        "RHS",
+        "in right triangles, hypotenuse and one side are proportional"
+      ]
+    ],
+    "explain": "Triangles ke liye one condition hi kaafi hai: ya angles (AA) ya sides (SSS) ya mix (SAS).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-criteria-002",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "the criteria",
+    "type": "mcq",
+    "prompt": "\"If in two triangles the corresponding angles are equal, the triangles are similar.\" This is the:",
+    "options": [
+      "SSS similarity criterion",
+      "SAS similarity criterion",
+      "AAA similarity criterion",
+      "RHS congruence rule"
+    ],
+    "answer": 2,
+    "explain": "All three angles (Angle Angle Angle) equal: AAA criterion. Two angles equal ho toh third angle khud equal, isliye AA bhi kaafi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-criteria-003",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "AA is enough",
+    "type": "tf",
+    "prompt": "If two angles of one triangle are equal to two angles of another triangle, then their third angles are also equal.",
+    "answer": true,
+    "explain": "Angle sum $180^\\circ$ hai, toh third angle automatic equal. Isliye AA hi AAA ban jaata hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-criteria-004",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "RHS",
+    "type": "tf",
+    "prompt": "In two right triangles, if the hypotenuse and one side of one triangle are proportional to the hypotenuse and one side of the other, the triangles are similar.",
+    "answer": true,
+    "explain": "Yeh RHS similarity criterion hai (NCERT \"Note to the reader\").",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-criteria-005",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "using AA",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$ and $\\triangle DEF$, $\\angle A = \\angle D = 50^\\circ$ and $\\angle B = \\angle E = 70^\\circ$. Then:",
+    "options": [
+      "$\\triangle ABC \\sim \\triangle DEF$ by AA",
+      "$\\triangle ABC \\cong \\triangle DEF$",
+      "$\\triangle ABC \\sim \\triangle EDF$ by AA",
+      "they are not similar"
+    ],
+    "answer": 0,
+    "explain": "Two angles equal: AA criterion. Order bhi match karo: $A \\to D$, $B \\to E$, toh $\\triangle ABC \\sim \\triangle DEF$. Congruent bolne ke liye sides bhi chahiye.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-criteria-006",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "using SSS",
+    "type": "mcq",
+    "prompt": "The sides of $\\triangle ABC$ are $4$, $5$, $6$ cm and the sides of $\\triangle PQR$ are $8$, $10$, $12$ cm. No angle is given. They are similar by:",
+    "options": [
+      "SAS",
+      "AA",
+      "they are not similar",
+      "SSS"
+    ],
+    "answer": 3,
+    "explain": "$\\frac{4}{8} = \\frac{5}{10} = \\frac{6}{12} = \\frac{1}{2}$. Sirf sides di hain aur all three sides same ratio mein hain: SSS.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-criteria-007",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "using SSS",
+    "type": "mcq",
+    "prompt": "Two triangles have sides $2$, $3$, $4$ and $4$, $6$, $7$. They are:",
+    "options": [
+      "similar by SSS",
+      "similar by SAS",
+      "not similar",
+      "congruent"
+    ],
+    "answer": 2,
+    "explain": "$\\frac{2}{4} = \\frac{3}{6} = \\frac{1}{2}$ par $\\frac{4}{7} \\neq \\frac{1}{2}$. All three ratios same nahi, so not similar.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-criteria-008",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "SAS needs the included angle",
+    "type": "tf",
+    "prompt": "If two sides of one triangle are proportional to two sides of another triangle, the triangles are similar.",
+    "answer": false,
+    "explain": "Sirf two sides proportional kaafi nahi. SAS mein dono sides ke beech ka (included) angle bhi equal chahiye.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-criteria-009",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "SAS included angle",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$ and $\\triangle DEF$, $\\frac{AB}{DE} = \\frac{BC}{FD}$. They will be similar if:",
+    "options": [
+      "$\\angle A = \\angle D$",
+      "$\\angle B = \\angle D$",
+      "$\\angle B = \\angle E$",
+      "$\\angle A = \\angle F$"
+    ],
+    "answer": 1,
+    "explain": "$AB$ aur $BC$ ka common vertex $B$ hai; $DE$ aur $FD$ ka common vertex $D$. SAS ke liye included angles: $\\angle B = \\angle D$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-criteria-010",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "which criterion",
+    "type": "match",
+    "prompt": "Match the given information with the criterion it uses.",
+    "pairs": [
+      [
+        "$\\angle A = \\angle P$ and $\\angle B = \\angle Q$",
+        "AA"
+      ],
+      [
+        "$\\frac{AB}{PQ} = \\frac{BC}{QR} = \\frac{CA}{RP}$",
+        "SSS"
+      ],
+      [
+        "$\\frac{AB}{PQ} = \\frac{AC}{PR}$ and $\\angle A = \\angle P$",
+        "SAS"
+      ],
+      [
+        "$\\angle B = \\angle Q = 90^\\circ$ and $\\frac{AC}{PR} = \\frac{AB}{PQ}$",
+        "RHS"
+      ]
+    ],
+    "explain": "Sirf angles: AA. Sirf sides: SSS. Two sides aur included angle: SAS. Right angle, hypotenuse aur one side: RHS.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-criteria-011",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "SAS included angle",
+    "type": "error",
+    "prompt": "In $\\triangle PQR$ and $\\triangle XYZ$: $PQ = 4$, $QR = 6$, $\\angle Q = 50^\\circ$ and $XY = 6$, $YZ = 9$, $\\angle X = 50^\\circ$. Are they similar by SAS? Tap the first wrong step.",
+    "steps": [
+      "$\\frac{PQ}{XY} = \\frac{4}{6} = \\frac{2}{3}$",
+      "$\\frac{QR}{YZ} = \\frac{6}{9} = \\frac{2}{3}$",
+      "The angle between $PQ$ and $QR$ is $\\angle Q = 50^\\circ$",
+      "The angle between $XY$ and $YZ$ is $\\angle X = 50^\\circ$",
+      "So $\\triangle PQR \\sim \\triangle XYZ$ by SAS"
+    ],
+    "wrongStep": 3,
+    "fix": "The angle between $XY$ and $YZ$ is $\\angle Y$, which is not given, so SAS cannot be used",
+    "explain": "Included angle woh hai jo dono sides ke beech ho: $XY$ aur $YZ$ ke beech $\\angle Y$. Yahan $\\angle X$ diya hai, SAS nahi lagta.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-criteria-012",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "matching the angles",
+    "type": "error",
+    "prompt": "$\\triangle ABC$ has $\\angle A = 40^\\circ$, $\\angle B = 60^\\circ$; $\\triangle PQR$ has $\\angle P = 60^\\circ$, $\\angle Q = 80^\\circ$. Are they similar? Tap the first wrong step.",
+    "steps": [
+      "$\\triangle ABC$: $\\angle C = 180^\\circ - 100^\\circ = 80^\\circ$",
+      "$\\triangle PQR$: $\\angle R = 180^\\circ - 140^\\circ = 40^\\circ$",
+      "$\\angle A \\neq \\angle P$ and $\\angle B \\neq \\angle Q$",
+      "So the triangles are not similar"
+    ],
+    "wrongStep": 3,
+    "fix": "Angles match as $A = R$, $B = P$, $C = Q$, so $\\triangle ABC \\sim \\triangle RPQ$ (AAA)",
+    "explain": "Dono triangles ke angles $40^\\circ, 60^\\circ, 80^\\circ$ hain, bas order alag. Correct correspondence: $\\triangle ABC \\sim \\triangle RPQ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-criteria-013",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Similarity criteria",
+    "concept": "parallel line gives similar triangles",
+    "type": "order",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. Arrange the steps to show $\\triangle ADE \\sim \\triangle ABC$.",
+    "steps": [
+      "Given: $DE \\parallel BC$ in $\\triangle ABC$",
+      "With $AB$ as transversal: $\\angle ADE = \\angle ABC$ (corresponding angles)",
+      "Similarly, with $AC$ as transversal: $\\angle AED = \\angle ACB$",
+      "Two pairs of angles are equal",
+      "So $\\triangle ADE \\sim \\triangle ABC$ (AA similarity criterion)"
+    ],
+    "explain": "Parallel line se corresponding angles equal milte hain. Two angles equal, toh AA.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-correspondence-001",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "ratio of sides",
+    "type": "mcq",
+    "prompt": "If $\\triangle ABC \\sim \\triangle PQR$, which is correct?",
+    "options": [
+      "$\\frac{AB}{QR} = \\frac{BC}{PQ} = \\frac{CA}{RP}$",
+      "$\\frac{AB}{PQ} = \\frac{BC}{QR} = \\frac{CA}{RP}$",
+      "$\\frac{AB}{PQ} = \\frac{BC}{RP} = \\frac{CA}{QR}$",
+      "$AB = PQ,\\ BC = QR,\\ CA = RP$"
+    ],
+    "answer": 1,
+    "explain": "Letters ki order se pairs: $A \\leftrightarrow P$, $B \\leftrightarrow Q$, $C \\leftrightarrow R$. Sides proportional hoti hain, equal nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-correspondence-002",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "corresponding angle",
+    "type": "fill",
+    "prompt": "If $\\triangle ABC \\sim \\triangle DEF$, then $\\angle B = \\angle$ ____.",
+    "answer": "E",
+    "accept": [
+      "e",
+      "∠E",
+      "angle E"
+    ],
+    "explain": "Second position ka letter second position se match: $B \\leftrightarrow E$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-correspondence-003",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "jumbled correspondence",
+    "type": "mcq",
+    "prompt": "If $\\triangle ABC \\sim \\triangle QRP$, then $\\frac{AB}{QR}$ is equal to:",
+    "options": [
+      "$\\frac{BC}{RP}$",
+      "$\\frac{BC}{QR}$",
+      "$\\frac{BC}{PQ}$",
+      "$\\frac{AC}{QR}$"
+    ],
+    "answer": 0,
+    "explain": "Order follow karo: $A \\to Q$, $B \\to R$, $C \\to P$. $BC$ ka partner $RP$ hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-correspondence-004",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "corresponding parts",
+    "type": "match",
+    "prompt": "$\\triangle PQR \\sim \\triangle XYZ$. Match each part with its corresponding part.",
+    "pairs": [
+      [
+        "$\\angle P$",
+        "$\\angle X$"
+      ],
+      [
+        "$\\angle R$",
+        "$\\angle Z$"
+      ],
+      [
+        "$PQ$",
+        "$XY$"
+      ],
+      [
+        "$QR$",
+        "$YZ$"
+      ],
+      [
+        "$PR$",
+        "$XZ$"
+      ]
+    ],
+    "explain": "Same position ke letters pair banate hain: $P \\leftrightarrow X$, $Q \\leftrightarrow Y$, $R \\leftrightarrow Z$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-correspondence-005",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "jumbled correspondence",
+    "type": "match",
+    "prompt": "$\\triangle ABC \\sim \\triangle QRP$. Match each part with its corresponding part.",
+    "pairs": [
+      [
+        "$\\angle A$",
+        "$\\angle Q$"
+      ],
+      [
+        "$\\angle C$",
+        "$\\angle P$"
+      ],
+      [
+        "$AB$",
+        "$QR$"
+      ],
+      [
+        "$BC$",
+        "$RP$"
+      ],
+      [
+        "$CA$",
+        "$PQ$"
+      ]
+    ],
+    "explain": "Alphabetical order mat dekho, position dekho: $A \\to Q$, $B \\to R$, $C \\to P$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-correspondence-006",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "same correspondence",
+    "type": "tf",
+    "prompt": "If $\\triangle ABC \\sim \\triangle PQR$, then $\\triangle BCA \\sim \\triangle QRP$.",
+    "answer": true,
+    "explain": "Pairs wahi hain: $B \\to Q$, $C \\to R$, $A \\to P$. Sirf likhne ka order ghuma diya.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-correspondence-007",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "same correspondence",
+    "type": "tf",
+    "prompt": "If $\\triangle ABC \\sim \\triangle PQR$, then we can always write $\\triangle ABC \\sim \\triangle QPR$.",
+    "answer": false,
+    "explain": "$\\triangle ABC \\sim \\triangle QPR$ ka matlab $A \\to Q$, jo given pairing ($A \\to P$) se alag hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-correspondence-008",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "ratio of sides",
+    "type": "error",
+    "prompt": "$\\triangle ABC \\sim \\triangle DEF$, $AB = 4$, $BC = 6$ and $DE = 6$. Find $EF$. Tap the first wrong step.",
+    "steps": [
+      "$\\triangle ABC \\sim \\triangle DEF$",
+      "$\\frac{AB}{DE} = \\frac{EF}{BC}$",
+      "$\\frac{4}{6} = \\frac{EF}{6}$",
+      "$EF = 4$"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\frac{AB}{DE} = \\frac{BC}{EF}$",
+    "explain": "Ratio mein first triangle ki sides numerator mein aur second ki denominator mein, dono taraf. $\\frac{4}{6} = \\frac{6}{EF}$ deta hai $EF = 9$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-correspondence-009",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "ratio of sides",
+    "type": "order",
+    "prompt": "$\\triangle ABC \\sim \\triangle PQR$ with $AB = 3$, $PQ = 6$ and $QR = 10$. Arrange the steps to find $BC$.",
+    "steps": [
+      "Write the pairs: $A \\to P$, $B \\to Q$, $C \\to R$",
+      "So $\\frac{AB}{PQ} = \\frac{BC}{QR}$",
+      "$\\frac{3}{6} = \\frac{BC}{10}$",
+      "$BC = 5$"
+    ],
+    "explain": "Pehle pairing likho, phir sahi ratio, phir cross multiply.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch6-correspondence-010",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "angles in similar triangles",
+    "type": "mcq",
+    "prompt": "Line segments $AC$ and $BD$ intersect at $O$, and $\\triangle ODC \\sim \\triangle OBA$. If $\\angle BOC = 125^\\circ$ and $\\angle CDO = 70^\\circ$, then $\\angle DOC$ is:",
+    "options": [
+      "$125^\\circ$",
+      "$70^\\circ$",
+      "$35^\\circ$",
+      "$55^\\circ$"
+    ],
+    "answer": 3,
+    "explain": "$\\angle DOC$ aur $\\angle BOC$ linear pair hain: $180^\\circ - 125^\\circ = 55^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-correspondence-011",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Corresponding parts",
+    "concept": "angles in similar triangles",
+    "type": "mcq",
+    "prompt": "Line segments $AC$ and $BD$ intersect at $O$, and $\\triangle ODC \\sim \\triangle OBA$. If $\\angle BOC = 125^\\circ$ and $\\angle CDO = 70^\\circ$, then $\\angle OAB$ is:",
+    "options": [
+      "$70^\\circ$",
+      "$125^\\circ$",
+      "$55^\\circ$",
+      "$35^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "$\\angle DOC = 55^\\circ$, toh $\\angle DCO = 180^\\circ - 70^\\circ - 55^\\circ = 55^\\circ$. Pairing $C \\to A$: $\\angle OAB = \\angle OCD = 55^\\circ$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-lengths-001",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "shadow problem",
+    "type": "mcq",
+    "prompt": "A vertical pole $6$ m long casts a shadow $4$ m long, and at the same time a tower casts a shadow $28$ m long. The height of the tower is:",
+    "options": [
+      "$42$ m",
+      "$18.67$ m",
+      "$30$ m",
+      "$168$ m"
+    ],
+    "answer": 0,
+    "explain": "Same time pe sun rays same angle banati hain, toh triangles similar (AA). $\\frac{6}{4} = \\frac{h}{28}$, $h = 42$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-002",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "shadow problem",
+    "type": "fill",
+    "prompt": "A girl $1.6$ m tall casts a shadow $2$ m long. At the same time a tree casts a shadow $15$ m long. The height of the tree is ____ m.",
+    "answer": "12",
+    "accept": [],
+    "explain": "$\\frac{1.6}{2} = \\frac{h}{15}$, so $h = 0.8 \\times 15 = 12$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-003",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "shadow problem",
+    "type": "error",
+    "prompt": "A $2$ m stick casts a $3$ m shadow. At the same time a building casts a $45$ m shadow. Find its height. Tap the first wrong step.",
+    "steps": [
+      "Sun's rays make the same angle, so the two triangles are similar (AA)",
+      "$\\frac{\\text{height of stick}}{\\text{shadow of stick}} = \\frac{\\text{height of building}}{\\text{shadow of building}}$",
+      "$\\frac{2}{3} = \\frac{h}{45}$",
+      "$h = \\frac{3 \\times 45}{2} = 67.5$ m"
+    ],
+    "wrongStep": 3,
+    "fix": "$h = \\frac{2 \\times 45}{3} = 30$ m",
+    "explain": "Cross multiply: $3h = 2 \\times 45$, so $h = 30$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-004",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "lamp-post problem",
+    "type": "mcq",
+    "prompt": "A lamp is $4.8$ m above the ground. A boy $1.2$ m tall stands $6$ m from the foot of the lamp-post. The length of his shadow is:",
+    "options": [
+      "$1.5$ m",
+      "$24$ m",
+      "$2$ m",
+      "$8$ m"
+    ],
+    "answer": 2,
+    "explain": "Boy aur lamp-post ke triangles similar: $\\frac{1.2}{s} = \\frac{4.8}{6 + s}$. $7.2 + 1.2s = 4.8s$, so $s = 2$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-lengths-005",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "lamp-post problem",
+    "type": "order",
+    "prompt": "A boy $1.5$ m tall stands $9$ m from the foot of a $6$ m high lamp-post. Arrange the steps to find the length $s$ of his shadow.",
+    "steps": [
+      "The boy and the lamp-post are both vertical, so the two triangles are similar (AA)",
+      "$\\frac{1.5}{s} = \\frac{6}{9 + s}$",
+      "$1.5(9 + s) = 6s$",
+      "$13.5 = 4.5s$",
+      "$s = 3$ m"
+    ],
+    "explain": "Shadow ka end point dono triangles ka common vertex hai. Bade triangle ka base $9 + s$ hai, sirf $9$ nahi.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-lengths-006",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "ratio of perimeters",
+    "type": "mcq",
+    "prompt": "$\\triangle ABC \\sim \\triangle PQR$ with $AB = 4$ cm and $PQ = 10$ cm. If the perimeter of $\\triangle PQR$ is $45$ cm, the perimeter of $\\triangle ABC$ is:",
+    "options": [
+      "$112.5$ cm",
+      "$18$ cm",
+      "$7.2$ cm",
+      "$39$ cm"
+    ],
+    "answer": 1,
+    "explain": "Similar triangles mein perimeters ka ratio $=$ sides ka ratio: $\\frac{4}{10} = \\frac{P}{45}$, $P = 18$ cm.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-007",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "ratio of perimeters",
+    "type": "tf",
+    "prompt": "If $\\triangle ABC \\sim \\triangle DEF$ and $\\frac{AB}{DE} = \\frac{2}{3}$, then the ratio of their perimeters is $\\frac{2}{3}$.",
+    "answer": true,
+    "explain": "Har side same ratio mein hai, toh unka sum (perimeter) bhi same ratio mein.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-008",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "ratio of perimeters",
+    "type": "error",
+    "prompt": "$\\triangle ABC \\sim \\triangle DEF$, $BC = 6$, $EF = 9$, and the perimeter of $\\triangle ABC$ is $20$. Find the perimeter $P$ of $\\triangle DEF$. Tap the first wrong step.",
+    "steps": [
+      "$\\frac{BC}{EF} = \\frac{6}{9} = \\frac{2}{3}$",
+      "Ratio of perimeters $=$ ratio of corresponding sides",
+      "$\\frac{20}{P} = \\frac{3}{2}$",
+      "$P = \\frac{40}{3}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\frac{20}{P} = \\frac{2}{3}$, so $P = 30$",
+    "explain": "Chhote triangle ($ABC$) ka perimeter chhota hoga: $\\frac{20}{P} = \\frac{2}{3}$, $P = 30$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-009",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "ratio of medians",
+    "type": "mcq",
+    "prompt": "$AD$ and $PM$ are medians of triangles $ABC$ and $PQR$, where $\\triangle ABC \\sim \\triangle PQR$. If $AB = 6$, $PQ = 9$ and $AD = 4$, then $PM$ is:",
+    "options": [
+      "$\\frac{8}{3}$",
+      "$7$",
+      "$13.5$",
+      "$6$"
+    ],
+    "answer": 3,
+    "explain": "NCERT Ex 6.3 Q16: $\\frac{AB}{PQ} = \\frac{AD}{PM}$. $\\frac{6}{9} = \\frac{4}{PM}$, $PM = 6$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-010",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "ratio of altitudes",
+    "type": "tf",
+    "prompt": "The ratio of corresponding altitudes of two similar triangles is equal to the ratio of their corresponding sides.",
+    "answer": true,
+    "explain": "Altitudes se bane chhote right triangles bhi AA se similar hote hain, isliye altitudes bhi same ratio mein.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-lengths-011",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "ratio of altitudes",
+    "type": "fill",
+    "prompt": "$\\triangle ABC \\sim \\triangle PQR$ with $\\frac{AB}{PQ} = \\frac{3}{5}$. The altitude from $A$ is $6$ cm. The corresponding altitude from $P$ is ____ cm.",
+    "answer": "10",
+    "accept": [],
+    "explain": "Altitudes bhi sides wale ratio mein: $\\frac{3}{5} = \\frac{6}{h}$, so $h = 10$ cm.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-lengths-012",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "parallel line and length",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = 3$ cm, $DB = 5$ cm and $BC = 16$ cm. Then $DE$ is:",
+    "options": [
+      "$9.6$ cm",
+      "$10$ cm",
+      "$26.7$ cm",
+      "$6$ cm"
+    ],
+    "answer": 3,
+    "explain": "$\\triangle ADE \\sim \\triangle ABC$, toh $\\frac{DE}{BC} = \\frac{AD}{AB} = \\frac{3}{8}$. $DE = 6$ cm. ($\\frac{3}{5}$ lena galat hai.)",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-013",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "parallel line and length",
+    "type": "error",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = 3$, $DB = 2$ and $DE = 6$. Find $BC$. Tap the first wrong step.",
+    "steps": [
+      "$DE \\parallel BC$, so $\\triangle ADE \\sim \\triangle ABC$ (AA)",
+      "$\\frac{AD}{DB} = \\frac{DE}{BC}$",
+      "$\\frac{3}{2} = \\frac{6}{BC}$",
+      "$BC = 4$"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\frac{AD}{AB} = \\frac{DE}{BC}$, i.e. $\\frac{3}{5} = \\frac{6}{BC}$, so $BC = 10$",
+    "explain": "$DE$ ko poori side $AB$ wale ratio se compare karo: $AD$ ka partner $AB$ hai, $DB$ nahi. $BC = 10$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-lengths-014",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "parallel line and length",
+    "type": "order",
+    "prompt": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$, $AD = 2$, $AB = 6$, $DE = 3$ and $BC = x$. Arrange the steps to find $x$.",
+    "steps": [
+      "$DE \\parallel BC$ gives $\\angle ADE = \\angle ABC$ and $\\angle AED = \\angle ACB$",
+      "So $\\triangle ADE \\sim \\triangle ABC$ (AA)",
+      "Therefore $\\frac{AD}{AB} = \\frac{DE}{BC}$",
+      "$\\frac{2}{6} = \\frac{3}{x}$",
+      "$x = 9$"
+    ],
+    "explain": "Parallel line se AA, phir corresponding sides ka ratio. Yahan BPT nahi, similarity lagti hai kyunki $DE$ aur $BC$ compare ho rahe hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-015",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "similar triangle lengths",
+    "type": "match",
+    "prompt": "$\\triangle ABC \\sim \\triangle DEF$ with $AB = 3$, $BC = 4$, $CA = 5$ and $DE = 6$. Match.",
+    "pairs": [
+      [
+        "$EF$",
+        "$8$"
+      ],
+      [
+        "$FD$",
+        "$10$"
+      ],
+      [
+        "perimeter of $\\triangle ABC$",
+        "$12$"
+      ],
+      [
+        "perimeter of $\\triangle DEF$",
+        "$24$"
+      ],
+      [
+        "$\\frac{AB}{DE}$",
+        "$\\frac{1}{2}$"
+      ]
+    ],
+    "explain": "$\\frac{AB}{DE} = \\frac{3}{6} = \\frac{1}{2}$, toh $DEF$ ki har side double: $EF = 8$, $FD = 10$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-lengths-016",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Lengths from similar triangles",
+    "concept": "what changes, what stays",
+    "type": "match",
+    "prompt": "Two similar triangles have corresponding sides in the ratio $2 : 5$. Match each measure of the smaller triangle with the larger one.",
+    "pairs": [
+      [
+        "side $4$ cm",
+        "side $10$ cm"
+      ],
+      [
+        "perimeter $18$ cm",
+        "perimeter $45$ cm"
+      ],
+      [
+        "median $6$ cm",
+        "median $15$ cm"
+      ],
+      [
+        "altitude $2.4$ cm",
+        "altitude $6$ cm"
+      ],
+      [
+        "angle $50^\\circ$",
+        "angle $50^\\circ$"
+      ]
+    ],
+    "explain": "Saari lengths (side, perimeter, median, altitude) $\\frac{5}{2}$ times ho jaati hain. Angles kabhi nahi badalte: similar triangles ke angles equal hote hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-results-001",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "CA squared result",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, $D$ is a point on $BC$ such that $\\angle ADC = \\angle BAC$. Then $\\triangle ADC \\sim$",
+    "options": [
+      "$\\triangle ABC$",
+      "$\\triangle CAB$",
+      "$\\triangle BAC$",
+      "$\\triangle BCA$"
+    ],
+    "answer": 2,
+    "explain": "$\\angle ADC = \\angle BAC$ ($D \\leftrightarrow A$) aur $\\angle C$ common ($C \\leftrightarrow C$). Bacha $A \\leftrightarrow B$: $\\triangle ADC \\sim \\triangle BAC$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-results-002",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "CA squared result",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, $D$ is a point on $BC$ such that $\\angle ADC = \\angle BAC$. Then:",
+    "options": [
+      "$CA^2 = CB \\cdot CD$",
+      "$AB^2 = BC \\cdot BD$",
+      "$AD^2 = BD \\cdot DC$",
+      "$CA^2 = AB \\cdot AD$"
+    ],
+    "answer": 0,
+    "explain": "$\\triangle ADC \\sim \\triangle BAC$ deta hai $\\frac{CA}{CB} = \\frac{CD}{CA}$, so $CA^2 = CB \\cdot CD$. (NCERT Ex 6.3 Q13)",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-results-003",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "CA squared result",
+    "type": "order",
+    "prompt": "$D$ is a point on side $BC$ of $\\triangle ABC$ with $\\angle ADC = \\angle BAC$. Arrange the steps to prove $CA^2 = CB \\cdot CD$.",
+    "steps": [
+      "$\\angle ADC = \\angle BAC$ (given) and $\\angle C$ is common to $\\triangle ADC$ and $\\triangle BAC$",
+      "So $\\triangle ADC \\sim \\triangle BAC$ (AA similarity criterion)",
+      "Corresponding sides are proportional: $\\frac{CA}{CB} = \\frac{CD}{CA}$",
+      "Cross multiply: $CA^2 = CB \\cdot CD$"
+    ],
+    "explain": "Result mein jo sides hain ($CA$, $CB$, $CD$), unhi wale triangles chuno, AA lagao, phir ratio.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-results-004",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "trapezium by similarity",
+    "type": "mcq",
+    "prompt": "Diagonals $AC$ and $BD$ of trapezium $ABCD$ ($AB \\parallel DC$) meet at $O$. Which similarity gives $\\frac{OA}{OC} = \\frac{OB}{OD}$?",
+    "options": [
+      "$\\triangle AOB \\sim \\triangle DOC$",
+      "$\\triangle AOB \\sim \\triangle COD$",
+      "$\\triangle AOD \\sim \\triangle BOC$",
+      "$\\triangle AOB \\sim \\triangle COB$"
+    ],
+    "answer": 1,
+    "explain": "$AB \\parallel DC$: $\\angle OAB = \\angle OCD$ (alternate) aur $\\angle AOB = \\angle COD$ (vertically opposite). So $\\triangle AOB \\sim \\triangle COD$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-results-005",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "parallelogram result",
+    "type": "tf",
+    "prompt": "In parallelogram $ABCD$, $E$ is a point on side $AD$ produced, and $BE$ meets $CD$ at $F$. Then $\\triangle ABE \\sim \\triangle CFB$.",
+    "answer": true,
+    "explain": "$\\angle A = \\angle C$ (opposite angles of a parallelogram) aur $\\angle AEB = \\angle CBF$ (alternate angles, $AE \\parallel BC$). AA se similar. (NCERT Ex 6.3 Q8)",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-results-006",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "common angle",
+    "type": "tf",
+    "prompt": "$S$ and $T$ are points on sides $PR$ and $QR$ of $\\triangle PQR$ such that $\\angle P = \\angle RTS$. Then $\\triangle RPQ \\sim \\triangle RTS$.",
+    "answer": true,
+    "explain": "$\\angle P = \\angle RTS$ aur $\\angle R$ common: AA. Pairing $R \\to R$, $P \\to T$, $Q \\to S$. (NCERT Ex 6.3 Q5)",
+    "difficulty": 2
+  },
+  {
+    "id": "ch6-results-007",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "altitudes",
+    "type": "mcq",
+    "prompt": "Altitudes $AD$ and $CE$ of $\\triangle ABC$ meet at $P$. Then $\\triangle ABD \\sim$",
+    "options": [
+      "$\\triangle CBE$",
+      "$\\triangle BCE$",
+      "$\\triangle CEB$",
+      "$\\triangle EBC$"
+    ],
+    "answer": 0,
+    "explain": "$\\angle B$ common aur $\\angle ADB = \\angle CEB = 90^\\circ$. Pairing $A \\to C$, $B \\to B$, $D \\to E$: $\\triangle ABD \\sim \\triangle CBE$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-results-008",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "perpendicular in a right triangle",
+    "type": "mcq",
+    "prompt": "In $\\triangle ABC$, $\\angle B = 90^\\circ$ and $BD \\perp AC$. Then $\\triangle ADB \\sim$",
+    "options": [
+      "$\\triangle ACB$",
+      "$\\triangle BAC$",
+      "$\\triangle CBA$",
+      "$\\triangle ABC$"
+    ],
+    "answer": 3,
+    "explain": "$\\angle A$ common aur $\\angle ADB = \\angle ABC = 90^\\circ$. Pairing $A \\to A$, $D \\to B$, $B \\to C$: $\\triangle ADB \\sim \\triangle ABC$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-results-009",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "altitudes",
+    "type": "error",
+    "prompt": "$\\triangle ABC \\sim \\triangle PQR$, $AD \\perp BC$ and $PM \\perp QR$. Prove $\\frac{AB}{PQ} = \\frac{AD}{PM}$. Tap the first wrong step.",
+    "steps": [
+      "$\\triangle ABC \\sim \\triangle PQR$, so $\\angle B = \\angle Q$",
+      "$\\angle ADB = \\angle PMQ = 90^\\circ$",
+      "So $\\triangle ABD \\sim \\triangle PQM$ (SAS)",
+      "Therefore $\\frac{AB}{PQ} = \\frac{AD}{PM}$"
+    ],
+    "wrongStep": 2,
+    "fix": "So $\\triangle ABD \\sim \\triangle PQM$ (AA similarity criterion)",
+    "explain": "Yahan two angles equal diye hain ($\\angle B = \\angle Q$ aur $90^\\circ$), sides nahi. Isliye AA, SAS nahi.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-results-010",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "medians result",
+    "type": "order",
+    "prompt": "$AD$ and $PM$ are medians of $\\triangle ABC \\sim \\triangle PQR$. Arrange the steps to prove $\\frac{AB}{PQ} = \\frac{AD}{PM}$.",
+    "steps": [
+      "$\\triangle ABC \\sim \\triangle PQR$ gives $\\frac{AB}{PQ} = \\frac{BC}{QR}$ and $\\angle B = \\angle Q$",
+      "$BC = 2BD$ and $QR = 2QM$ (medians), so $\\frac{AB}{PQ} = \\frac{BD}{QM}$",
+      "In $\\triangle ABD$ and $\\triangle PQM$: $\\frac{AB}{PQ} = \\frac{BD}{QM}$ and $\\angle B = \\angle Q$",
+      "So $\\triangle ABD \\sim \\triangle PQM$ (SAS)",
+      "Therefore $\\frac{AB}{PQ} = \\frac{AD}{PM}$"
+    ],
+    "explain": "Median side ko half karti hai, toh half sides ka ratio bhi same. Phir SAS se chhote triangles similar.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch6-results-011",
+    "chapter": 6,
+    "chapterName": "Triangles",
+    "unit": "Standard results",
+    "concept": "which similarity proves it",
+    "type": "match",
+    "prompt": "Match each result with the similarity used to prove it.",
+    "pairs": [
+      [
+        "$CA^2 = CB \\cdot CD$ when $\\angle ADC = \\angle BAC$",
+        "$\\triangle ADC \\sim \\triangle BAC$"
+      ],
+      [
+        "$\\frac{OA}{OC} = \\frac{OB}{OD}$ in trapezium $ABCD$ with $AB \\parallel DC$",
+        "$\\triangle AOB \\sim \\triangle COD$"
+      ],
+      [
+        "$\\frac{AB}{PQ} = \\frac{AD}{PM}$ for medians $AD$ and $PM$",
+        "$\\triangle ABD \\sim \\triangle PQM$"
+      ],
+      [
+        "Height of a tower from its shadow and a pole's shadow",
+        "two right triangles with the same sun angle (AA)"
+      ]
+    ],
+    "explain": "Har standard result ke peeche one pair of similar triangles hota hai. Pehle woh pair dhoondo.",
+    "difficulty": 3
+  }
+]

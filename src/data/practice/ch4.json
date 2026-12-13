@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "ch4-standard-form-001",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "standard form",
+    "type": "mcq",
+    "prompt": "Which of these is the standard form of a quadratic equation?",
+    "options": [
+      "$ax^2 + bx + c = 0,\\ a = 0$",
+      "$ax + b = 0,\\ a \\neq 0$",
+      "$ax^3 + bx^2 + c = 0,\\ a \\neq 0$",
+      "$ax^2 + bx + c = 0,\\ a \\neq 0$"
+    ],
+    "answer": 3,
+    "explain": "Quadratic ka matlab highest power of $x$ is 2. Aur $a \\neq 0$ zaroori hai, warna $x^2$ wala term hi gayab ho jayega.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-standard-form-002",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "why a is not zero",
+    "type": "tf",
+    "prompt": "In a quadratic equation $ax^2 + bx + c = 0$, the value of $a$ can be $0$.",
+    "answer": false,
+    "explain": "$a = 0$ hua toh $x^2$ term khatam aur equation linear ban jaati hai. Isliye quadratic mein $a \\neq 0$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-standard-form-003",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "reading a, b, c",
+    "type": "fill",
+    "prompt": "In $3x^2 - 7x + 2 = 0$, the value of $b$ is ____.",
+    "answer": "-7",
+    "accept": [
+      "−7"
+    ],
+    "explain": "$b$ = coefficient of $x$, sign ke saath. Yahan $b = -7$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-standard-form-004",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "reading a, b, c",
+    "type": "match",
+    "prompt": "Match each equation with its $a$, $b$, $c$.",
+    "pairs": [
+      [
+        "$2x^2 - 5x + 3 = 0$",
+        "$a = 2,\\ b = -5,\\ c = 3$"
+      ],
+      [
+        "$x^2 + 7 = 0$",
+        "$a = 1,\\ b = 0,\\ c = 7$"
+      ],
+      [
+        "$4x^2 - 3x = 0$",
+        "$a = 4,\\ b = -3,\\ c = 0$"
+      ],
+      [
+        "$-x^2 + 3x - 5 = 0$",
+        "$a = -1,\\ b = 3,\\ c = -5$"
+      ],
+      [
+        "$x^2 - 3x - 5 = 0$",
+        "$a = 1,\\ b = -3,\\ c = -5$"
+      ]
+    ],
+    "explain": "$x^2$ ka coefficient $a$, $x$ ka coefficient $b$, constant term $c$. Jo term missing hai uska coefficient $0$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-standard-form-005",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "key words",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "pairs": [
+      [
+        "coefficient",
+        "the number multiplying a power of $x$, like $b$ in $bx$"
+      ],
+      [
+        "root",
+        "a value of $x$ that satisfies the equation"
+      ],
+      [
+        "discriminant",
+        "$b^2 - 4ac$"
+      ],
+      [
+        "standard form",
+        "$ax^2 + bx + c = 0$ with $a \\neq 0$"
+      ],
+      [
+        "quadratic formula",
+        "$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$"
+      ]
+    ],
+    "explain": "Yeh five words poore chapter mein baar baar aayenge. Root yaani woh value jo equation ko satisfy kare.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-standard-form-006",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "simplify before deciding",
+    "type": "tf",
+    "prompt": "$(x + 2)^3 = x^3 - 4$ is a quadratic equation.",
+    "answer": true,
+    "explain": "Expand karo: $x^3 + 6x^2 + 12x + 8 = x^3 - 4$. $x^3$ cancel, bacha $6x^2 + 12x + 12 = 0$. Degree 2, so quadratic.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-standard-form-007",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "simplify before deciding",
+    "type": "tf",
+    "prompt": "$x(x + 1) + 8 = (x + 2)(x - 2)$ is a quadratic equation.",
+    "answer": false,
+    "explain": "$x^2 + x + 8 = x^2 - 4$. $x^2$ dono side cancel, bacha $x + 12 = 0$. Linear hai, quadratic nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-standard-form-008",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "simplify before deciding",
+    "type": "mcq",
+    "prompt": "Which of the following is a quadratic equation?",
+    "options": [
+      "$(x - 3)(2x + 1) = x(x + 5)$",
+      "$(x - 2)(x + 1) = (x - 1)(x + 3)$",
+      "$x^2 + 3x + 1 = (x - 2)^2$",
+      "$(x + 2)^3 = 2x(x^2 - 1)$"
+    ],
+    "answer": 0,
+    "explain": "$2x^2 - 5x - 3 = x^2 + 5x$ deta hai $x^2 - 10x - 3 = 0$. Baaki options mein $x^2$ cancel ho jaata hai ya $x^3$ bach jaata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-standard-form-009",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "writing in standard form",
+    "type": "mcq",
+    "prompt": "$(x - 2)^2 + 1 = 2x - 3$ written in standard form is:",
+    "options": [
+      "$x^2 - 4x + 5 = 0$",
+      "$x^2 - 2x + 2 = 0$",
+      "$x^2 - 6x + 8 = 0$",
+      "$x^2 - 6x + 2 = 0$"
+    ],
+    "answer": 2,
+    "explain": "$x^2 - 4x + 4 + 1 = 2x - 3$. Sab terms LHS pe laao: $x^2 - 6x + 8 = 0$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-standard-form-010",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "expanding a square",
+    "type": "error",
+    "prompt": "Riya checks whether $(x + 1)^2 = 2(x - 3)$ is quadratic. Tap the first wrong step.",
+    "steps": [
+      "$(x + 1)^2 = 2(x - 3)$",
+      "$x^2 + 1 = 2x - 6$",
+      "$x^2 - 2x + 7 = 0$",
+      "Degree is 2, so it is a quadratic equation."
+    ],
+    "wrongStep": 1,
+    "fix": "$x^2 + 2x + 1 = 2x - 6$",
+    "explain": "$(a + b)^2 = a^2 + 2ab + b^2$, middle term $2x$ mat bhoolo. Sahi equation $x^2 + 7 = 0$ banti hai, jo quadratic hi hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-standard-form-011",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "checking a quadratic",
+    "type": "order",
+    "prompt": "Arrange the steps to check whether $x(2x + 3) = x^2 + 1$ is a quadratic equation.",
+    "steps": [
+      "Expand the LHS: $2x^2 + 3x = x^2 + 1$",
+      "Bring all terms to one side: $2x^2 - x^2 + 3x - 1 = 0$",
+      "Simplify: $x^2 + 3x - 1 = 0$",
+      "Highest power of $x$ is 2 and $a = 1 \\neq 0$",
+      "So it is a quadratic equation"
+    ],
+    "explain": "Pehle simplify, phir decide. Bina simplify kiye \"dikhne\" se decide mat karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-standard-form-012",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic or not",
+    "concept": "number of roots",
+    "type": "tf",
+    "prompt": "Every quadratic equation has exactly two real roots.",
+    "answer": false,
+    "explain": "Quadratic ke at most two roots hote hain. Discriminant negative ho toh no real roots bhi ho sakte hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-roots-001",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "meaning of root",
+    "type": "mcq",
+    "prompt": "A real number $\\alpha$ is a root of $ax^2 + bx + c = 0$ if:",
+    "options": [
+      "$a\\alpha^2 + b\\alpha + c > 0$",
+      "$a\\alpha^2 + b\\alpha + c = 0$",
+      "$\\alpha = \\frac{c}{a}$",
+      "$a\\alpha + b = 0$"
+    ],
+    "answer": 1,
+    "explain": "Root yaani woh value jo equation ko satisfy kare: $x = \\alpha$ put karo toh LHS $= 0$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-roots-002",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "checking a root",
+    "type": "mcq",
+    "prompt": "Which of these is a root of $x^2 - 5x + 6 = 0$?",
+    "options": [
+      "$3$",
+      "$-3$",
+      "$-2$",
+      "$6$"
+    ],
+    "answer": 0,
+    "explain": "$x = 3$ put karo: $9 - 15 + 6 = 0$. LHS zero hai, so 3 is a root.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-roots-003",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "checking a root",
+    "type": "tf",
+    "prompt": "$x = 1$ is a root of $2x^2 - 3x + 1 = 0$.",
+    "answer": true,
+    "explain": "$2(1)^2 - 3(1) + 1 = 2 - 3 + 1 = 0$. Equation satisfy hoti hai, so 1 is a root.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-roots-004",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "checking a root",
+    "type": "tf",
+    "prompt": "$x = -2$ is a root of $x^2 + x - 6 = 0$.",
+    "answer": false,
+    "explain": "$(-2)^2 + (-2) - 6 = 4 - 2 - 6 = -4 \\neq 0$. Root $2$ hai, $-2$ nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-roots-005",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "at most two roots",
+    "type": "mcq",
+    "prompt": "A quadratic equation can have at most how many roots?",
+    "options": [
+      "1",
+      "3",
+      "infinitely many",
+      "2"
+    ],
+    "answer": 3,
+    "explain": "Degree 2 hai, isliye at most two roots. Chapter 2 wala rule: quadratic polynomial ke at most 2 zeroes.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-roots-006",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "roots and zeroes",
+    "type": "tf",
+    "prompt": "The zeroes of the polynomial $x^2 - 3x + 2$ and the roots of the equation $x^2 - 3x + 2 = 0$ are the same.",
+    "answer": true,
+    "explain": "NCERT: zeroes of $ax^2 + bx + c$ aur roots of $ax^2 + bx + c = 0$ same hote hain. Yahan dono $1$ aur $2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-roots-007",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "find k from a root",
+    "type": "fill",
+    "prompt": "If $x = 2$ is a root of $x^2 + kx - 10 = 0$, then $k =$ ____.",
+    "answer": "3",
+    "accept": [],
+    "explain": "Root hai toh put karo: $4 + 2k - 10 = 0$, so $2k = 6$, $k = 3$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-roots-008",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "find k from a root",
+    "type": "mcq",
+    "prompt": "If $x = -1$ is a root of $2x^2 + kx + 3 = 0$, then $k$ is:",
+    "options": [
+      "$-5$",
+      "$5$",
+      "$1$",
+      "$-1$"
+    ],
+    "answer": 1,
+    "explain": "$2(-1)^2 + k(-1) + 3 = 0$, yaani $2 - k + 3 = 0$, so $k = 5$. Dhyan: $(-1)^2 = 1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-roots-009",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "find k from a root",
+    "type": "mcq",
+    "prompt": "If $x = \\frac{1}{2}$ is a root of $x^2 + kx - \\frac{5}{4} = 0$, then $k$ is:",
+    "options": [
+      "$-2$",
+      "$1$",
+      "$2$",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": 2,
+    "explain": "Put $x = \\frac{1}{2}$: $\\frac{1}{4} + \\frac{k}{2} - \\frac{5}{4} = 0$, so $\\frac{k}{2} = 1$, $k = 2$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-roots-010",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "find k from a root",
+    "type": "error",
+    "prompt": "Find $k$ if $x = 3$ is a root of $kx^2 - 2x - 3 = 0$. Tap the first wrong step.",
+    "steps": [
+      "Put $x = 3$: $k(3)^2 - 2(3) - 3 = 0$",
+      "$6k - 6 - 3 = 0$",
+      "$6k = 9$",
+      "$k = \\frac{3}{2}$"
+    ],
+    "wrongStep": 1,
+    "fix": "$9k - 6 - 3 = 0$",
+    "explain": "$3^2 = 9$, $6$ nahi. Sahi: $9k = 9$, so $k = 1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-roots-011",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "find k from a root",
+    "type": "order",
+    "prompt": "Arrange the steps to find $k$ when $x = 2$ is a root of $3x^2 + kx - 4 = 0$.",
+    "steps": [
+      "Root means it satisfies the equation, so put $x = 2$",
+      "$3(2)^2 + k(2) - 4 = 0$",
+      "$12 + 2k - 4 = 0$",
+      "$2k = -8$",
+      "$k = -4$"
+    ],
+    "explain": "Root ko equation mein put karo, phir simple linear equation solve karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-roots-012",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Roots of an equation",
+    "concept": "checking a root",
+    "type": "match",
+    "prompt": "Match each equation with one of its roots.",
+    "pairs": [
+      [
+        "$x^2 - 9 = 0$",
+        "$-3$"
+      ],
+      [
+        "$2x^2 + x - 1 = 0$",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "$x^2 - 7x + 12 = 0$",
+        "$4$"
+      ],
+      [
+        "$x^2 + 5x = 0$",
+        "$0$"
+      ],
+      [
+        "$x^2 - 6x + 5 = 0$",
+        "$5$"
+      ]
+    ],
+    "explain": "Har value ko put karke check karo: jo value LHS ko $0$ kare wahi root hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-001",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "splitting the middle term",
+    "type": "mcq",
+    "prompt": "To factorise $x^2 - 5x + 6$ by splitting the middle term, we need two numbers whose sum is $-5$ and whose product is:",
+    "options": [
+      "$-6$",
+      "$5$",
+      "$-5$",
+      "$6$"
+    ],
+    "answer": 3,
+    "explain": "Splitting rule: sum $= b$ aur product $= a \\times c$. Yahan $a \\times c = 1 \\times 6 = 6$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-factorisation-002",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "splitting the middle term",
+    "type": "mcq",
+    "prompt": "For $2x^2 - 5x + 3$, which split of the middle term is correct?",
+    "options": [
+      "$-2x - 3x$",
+      "$-x - 4x$",
+      "$-6x + x$",
+      "$-10x + 5x$"
+    ],
+    "answer": 0,
+    "explain": "Product chahiye $2 \\times 3 = 6$ aur sum $-5$: $(-2) \\times (-3) = 6$ aur $(-2) + (-3) = -5$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-003",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "roots from factors",
+    "type": "fill",
+    "prompt": "The roots of $(x - 4)(x + 7) = 0$ are $4$ and ____.",
+    "answer": "-7",
+    "accept": [
+      "−7"
+    ],
+    "explain": "Har factor ko zero rakho: $x + 7 = 0$ gives $x = -7$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-factorisation-004",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "why each factor is zero",
+    "type": "tf",
+    "prompt": "If $(x - a)(x - b) = 0$, then either $x = a$ or $x = b$.",
+    "answer": true,
+    "explain": "Two numbers ka product zero tabhi hota hai jab at least one of them zero ho. Isliye har factor ko zero rakhte hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-005",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "solve by factorisation",
+    "type": "mcq",
+    "prompt": "The roots of $x^2 - 3x - 10 = 0$ are:",
+    "options": [
+      "$-5,\\ 2$",
+      "$5,\\ 2$",
+      "$5,\\ -2$",
+      "$10,\\ -1$"
+    ],
+    "answer": 2,
+    "explain": "Sum $-3$, product $-10$: $-5$ aur $2$. $(x - 5)(x + 2) = 0$, so $x = 5$ ya $x = -2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-factorisation-006",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "solve by factorisation",
+    "type": "mcq",
+    "prompt": "The roots of $2x^2 + x - 6 = 0$ are:",
+    "options": [
+      "$-\\frac{3}{2},\\ 2$",
+      "$\\frac{3}{2},\\ -2$",
+      "$3,\\ -2$",
+      "$\\frac{2}{3},\\ -2$"
+    ],
+    "answer": 1,
+    "explain": "Product $2 \\times (-6) = -12$, sum $1$: $4$ aur $-3$. $(2x - 3)(x + 2) = 0$, so $x = \\frac{3}{2}$ ya $-2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-007",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "repeated root",
+    "type": "mcq",
+    "prompt": "The roots of $100x^2 - 20x + 1 = 0$ are:",
+    "options": [
+      "$-\\frac{1}{10},\\ -\\frac{1}{10}$",
+      "$\\frac{1}{10},\\ \\frac{1}{10}$",
+      "$\\frac{1}{10},\\ -\\frac{1}{10}$",
+      "$10,\\ 10$"
+    ],
+    "answer": 1,
+    "explain": "$100x^2 - 20x + 1 = (10x - 1)^2$. Same factor two times aaya, isliye root $\\frac{1}{10}$ repeated.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-008",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "complete the factors",
+    "type": "fill",
+    "prompt": "$x^2 + 9x + 20 = (x + 4)(x +$ ____ $)$",
+    "answer": "5",
+    "accept": [],
+    "explain": "Sum $9$ aur product $20$: $4$ aur $5$. So $(x + 4)(x + 5)$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-009",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "factorising",
+    "type": "match",
+    "prompt": "Match each quadratic polynomial with its factors.",
+    "pairs": [
+      [
+        "$x^2 + 5x + 6$",
+        "$(x + 2)(x + 3)$"
+      ],
+      [
+        "$x^2 - 5x + 6$",
+        "$(x - 2)(x - 3)$"
+      ],
+      [
+        "$x^2 + x - 6$",
+        "$(x + 3)(x - 2)$"
+      ],
+      [
+        "$x^2 - x - 6$",
+        "$(x - 3)(x + 2)$"
+      ],
+      [
+        "$x^2 - 9$",
+        "$(x - 3)(x + 3)$"
+      ]
+    ],
+    "explain": "Expand karke check karo: middle term ka sign sum batata hai, constant ka sign product.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-010",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "roots from factors",
+    "type": "match",
+    "prompt": "Match each equation with its roots.",
+    "pairs": [
+      [
+        "$(x - 3)(x + 5) = 0$",
+        "$3,\\ -5$"
+      ],
+      [
+        "$(x + 3)(x - 5) = 0$",
+        "$-3,\\ 5$"
+      ],
+      [
+        "$(2x - 1)(x + 2) = 0$",
+        "$\\frac{1}{2},\\ -2$"
+      ],
+      [
+        "$x(x - 4) = 0$",
+        "$0,\\ 4$"
+      ],
+      [
+        "$(x - 4)^2 = 0$",
+        "$4,\\ 4$"
+      ]
+    ],
+    "explain": "Factor $x - p$ se root $p$ milta hai, sign ulta. $2x - 1 = 0$ se $x = \\frac{1}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-factorisation-011",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "roots from factors",
+    "type": "error",
+    "prompt": "Solve $x^2 - 2x - 8 = 0$ by factorisation. Tap the first wrong step.",
+    "steps": [
+      "$x^2 - 4x + 2x - 8 = 0$",
+      "$x(x - 4) + 2(x - 4) = 0$",
+      "$(x - 4)(x + 2) = 0$",
+      "$x = -4$ or $x = 2$"
+    ],
+    "wrongStep": 3,
+    "fix": "$x = 4$ or $x = -2$",
+    "explain": "$x - 4 = 0$ se $x = 4$, $x + 2 = 0$ se $x = -2$. Factor ka sign ulta karke root milta hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-012",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "grouping",
+    "type": "error",
+    "prompt": "Solve $6x^2 - x - 2 = 0$ by factorisation. Tap the first wrong step.",
+    "steps": [
+      "$6x^2 + 3x - 4x - 2 = 0$",
+      "$3x(2x + 1) + 2(2x + 1) = 0$",
+      "$(3x + 2)(2x + 1) = 0$",
+      "$x = -\\frac{2}{3}$ or $x = -\\frac{1}{2}$"
+    ],
+    "wrongStep": 1,
+    "fix": "$3x(2x + 1) - 2(2x + 1) = 0$",
+    "explain": "$-4x - 2$ se $-2$ common nikalo: $-2(2x + 1)$. Sahi roots $\\frac{2}{3}$ aur $-\\frac{1}{2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-013",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "solve by factorisation",
+    "type": "order",
+    "prompt": "Arrange the steps to solve $x^2 - 7x + 12 = 0$ by factorisation.",
+    "steps": [
+      "Find two numbers with sum $-7$ and product $12$: $-3$ and $-4$",
+      "Split the middle term: $x^2 - 3x - 4x + 12 = 0$",
+      "Group: $x(x - 3) - 4(x - 3) = 0$",
+      "Factorise: $(x - 3)(x - 4) = 0$",
+      "Roots: $x = 3$ or $x = 4$"
+    ],
+    "explain": "Factorisation ka standard order: numbers dhoondo, split, group, factorise, har factor $= 0$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-factorisation-014",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Factorisation",
+    "concept": "rejecting a root",
+    "type": "mcq",
+    "prompt": "The breadth $x$ (in m) of a prayer hall satisfies $(x - 12)(2x + 25) = 0$. The breadth is:",
+    "options": [
+      "$-12.5$ m",
+      "$25$ m",
+      "$12$ m",
+      "$12.5$ m"
+    ],
+    "answer": 2,
+    "explain": "Roots $12$ aur $-12.5$. Breadth negative nahi ho sakti, so breadth $12$ m (length $2x + 1 = 25$ m).",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-formula-001",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "the formula",
+    "type": "mcq",
+    "prompt": "The quadratic formula for the roots of $ax^2 + bx + c = 0$ is:",
+    "options": [
+      "$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+      "$x = \\frac{b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+      "$x = \\frac{-b \\pm \\sqrt{b^2 + 4ac}}{2a}$",
+      "$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{a}$"
+    ],
+    "answer": 0,
+    "explain": "Yaad rakho: minus $b$, plus-minus root of $b^2 - 4ac$, upon $2a$. Yeh formula Sridharacharya ne diya tha.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-formula-002",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "complete the formula",
+    "type": "mcq",
+    "prompt": "Complete the formula: $x = \\frac{-b \\pm \\sqrt{\\ ?\\ }}{2a}$",
+    "options": [
+      "$b^2 + 4ac$",
+      "$4ac - b^2$",
+      "$b - 4ac$",
+      "$b^2 - 4ac$"
+    ],
+    "answer": 3,
+    "explain": "Square root ke andar discriminant $b^2 - 4ac$ hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-formula-003",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "sign of b",
+    "type": "tf",
+    "prompt": "For $3x^2 - 5x + 2 = 0$, we take $b = 5$ in the quadratic formula.",
+    "answer": false,
+    "explain": "$b$ hamesha sign ke saath lete hain: $b = -5$. Formula mein $-b = 5$ aata hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-formula-004",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "value under the root",
+    "type": "fill",
+    "prompt": "For $x^2 + 7x - 60 = 0$, the value of $\\sqrt{b^2 - 4ac}$ is ____.",
+    "answer": "17",
+    "accept": [],
+    "explain": "$b^2 - 4ac = 49 - 4(1)(-60) = 49 + 240 = 289$, aur $\\sqrt{289} = 17$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-formula-005",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "using the formula",
+    "type": "mcq",
+    "prompt": "Using the quadratic formula, the roots of $x^2 + 7x - 60 = 0$ are:",
+    "options": [
+      "$-5,\\ 12$",
+      "$5,\\ 12$",
+      "$5,\\ -12$",
+      "$10,\\ -24$"
+    ],
+    "answer": 2,
+    "explain": "$x = \\frac{-7 \\pm \\sqrt{289}}{2} = \\frac{-7 \\pm 17}{2}$, so $x = 5$ ya $x = -12$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-formula-006",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "using the formula",
+    "type": "mcq",
+    "prompt": "The roots of $x^2 - 2x - 1 = 0$ are:",
+    "options": [
+      "$1 \\pm \\sqrt{2}$",
+      "$-1 \\pm \\sqrt{2}$",
+      "$2 \\pm \\sqrt{2}$",
+      "$1 \\pm 2\\sqrt{2}$"
+    ],
+    "answer": 0,
+    "explain": "$x = \\frac{2 \\pm \\sqrt{8}}{2} = \\frac{2 \\pm 2\\sqrt{2}}{2} = 1 \\pm \\sqrt{2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-formula-007",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "when real roots exist",
+    "type": "tf",
+    "prompt": "The quadratic formula gives real roots only when $b^2 - 4ac \\geq 0$.",
+    "answer": true,
+    "explain": "NCERT: roots $\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$, provided $b^2 - 4ac \\geq 0$. Negative number ka square root real nahi hota.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-formula-008",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "parts of the formula",
+    "type": "match",
+    "prompt": "For $2x^2 - 3x - 5 = 0$, match each part of the formula with its value.",
+    "pairs": [
+      [
+        "$a$",
+        "$2$"
+      ],
+      [
+        "$b$",
+        "$-3$"
+      ],
+      [
+        "$c$",
+        "$-5$"
+      ],
+      [
+        "$b^2 - 4ac$",
+        "$49$"
+      ],
+      [
+        "$2a$",
+        "$4$"
+      ]
+    ],
+    "explain": "$b^2 - 4ac = 9 - 4(2)(-5) = 9 + 40 = 49$. Roots $\\frac{3 \\pm 7}{4}$: $\\frac{5}{2}$ aur $-1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-formula-009",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "minus b",
+    "type": "error",
+    "prompt": "Solve $2x^2 - 7x + 3 = 0$ by the quadratic formula. Tap the first wrong step.",
+    "steps": [
+      "$a = 2,\\ b = -7,\\ c = 3$",
+      "$b^2 - 4ac = 49 - 24 = 25$",
+      "$x = \\frac{-7 \\pm 5}{4}$",
+      "$x = -\\frac{1}{2}$ or $x = -3$"
+    ],
+    "wrongStep": 2,
+    "fix": "$x = \\frac{7 \\pm 5}{4}$",
+    "explain": "$-b = -(-7) = 7$. Sahi roots: $x = 3$ ya $x = \\frac{1}{2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-formula-010",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "sign of minus 4ac",
+    "type": "error",
+    "prompt": "Solve $x^2 - 4x - 5 = 0$ using the formula. Tap the first wrong step.",
+    "steps": [
+      "$a = 1,\\ b = -4,\\ c = -5$",
+      "$b^2 - 4ac = 16 - 20 = -4$",
+      "$b^2 - 4ac < 0$",
+      "So, no real roots"
+    ],
+    "wrongStep": 1,
+    "fix": "$b^2 - 4ac = 16 + 20 = 36$",
+    "explain": "$-4ac = -4(1)(-5) = +20$. $D = 36 > 0$, roots $5$ aur $-1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-formula-011",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Quadratic formula",
+    "concept": "using the formula",
+    "type": "order",
+    "prompt": "Arrange the steps to solve $x^2 - 2x - 3 = 0$ using the quadratic formula.",
+    "steps": [
+      "Compare with $ax^2 + bx + c = 0$: $a = 1,\\ b = -2,\\ c = -3$",
+      "Find $b^2 - 4ac = 4 + 12 = 16$",
+      "$16 > 0$, so real roots exist",
+      "Put in the formula: $x = \\frac{2 \\pm \\sqrt{16}}{2} = \\frac{2 \\pm 4}{2}$",
+      "Roots: $x = 3$ or $x = -1$"
+    ],
+    "explain": "Formula ka order: $a, b, c$ likho, discriminant nikalo, check karo, phir formula.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-001",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "discriminant",
+    "type": "mcq",
+    "prompt": "For $ax^2 + bx + c = 0$, the discriminant is:",
+    "options": [
+      "$\\sqrt{b^2 - 4ac}$",
+      "$b^2 + 4ac$",
+      "$-b \\pm \\sqrt{b^2 - 4ac}$",
+      "$b^2 - 4ac$"
+    ],
+    "answer": 3,
+    "explain": "Discriminant yaani $D = b^2 - 4ac$. Yeh batata hai roots kaise honge, isliye naam discriminant.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-nature-002",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "D and nature of roots",
+    "type": "match",
+    "prompt": "Match each condition with what it tells us.",
+    "pairs": [
+      [
+        "$b^2 - 4ac > 0$",
+        "two distinct real roots"
+      ],
+      [
+        "$b^2 - 4ac = 0$",
+        "two equal real roots"
+      ],
+      [
+        "$b^2 - 4ac < 0$",
+        "no real roots"
+      ],
+      [
+        "$-\\frac{b}{2a}$",
+        "each root when the roots are equal"
+      ]
+    ],
+    "explain": "NCERT ke exact words likho: two distinct real roots, two equal real roots, no real roots. $D = 0$ pe dono roots $-\\frac{b}{2a}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-nature-003",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "finding D",
+    "type": "fill",
+    "prompt": "The discriminant of $x^2 - 5x + 6 = 0$ is ____.",
+    "answer": "1",
+    "accept": [],
+    "explain": "$D = (-5)^2 - 4(1)(6) = 25 - 24 = 1$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-nature-004",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "finding D",
+    "type": "fill",
+    "prompt": "The discriminant of $3x^2 - 4\\sqrt{3}x + 4 = 0$ is ____.",
+    "answer": "0",
+    "accept": [],
+    "explain": "$D = (4\\sqrt{3})^2 - 4(3)(4) = 48 - 48 = 0$, so two equal real roots.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-005",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "finding D",
+    "type": "match",
+    "prompt": "Match each equation with its discriminant.",
+    "pairs": [
+      [
+        "$x^2 - 4x + 4 = 0$",
+        "$0$"
+      ],
+      [
+        "$x^2 - 5x + 6 = 0$",
+        "$1$"
+      ],
+      [
+        "$x^2 + x + 1 = 0$",
+        "$-3$"
+      ],
+      [
+        "$2x^2 - 4x + 3 = 0$",
+        "$-8$"
+      ],
+      [
+        "$x^2 + 7x - 60 = 0$",
+        "$289$"
+      ]
+    ],
+    "explain": "Har baar $b^2 - 4ac$, sign ke saath. Negative $c$ ho toh $-4ac$ positive ban jaata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-006",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "nature of roots",
+    "type": "mcq",
+    "prompt": "The nature of the roots of $2x^2 - 4x + 3 = 0$ is:",
+    "options": [
+      "two distinct real roots",
+      "no real roots",
+      "two equal real roots",
+      "one real root"
+    ],
+    "answer": 1,
+    "explain": "$D = (-4)^2 - 4(2)(3) = 16 - 24 = -8 < 0$, isliye no real roots.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-nature-007",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "nature of roots",
+    "type": "mcq",
+    "prompt": "The nature of the roots of $3x^2 - 2x + \\frac{1}{3} = 0$ is:",
+    "options": [
+      "two distinct real roots",
+      "no real roots",
+      "two equal real roots",
+      "two real roots, $\\frac{1}{3}$ and $-\\frac{1}{3}$"
+    ],
+    "answer": 2,
+    "explain": "$D = 4 - 4 \\times 3 \\times \\frac{1}{3} = 4 - 4 = 0$, so two equal real roots, each $\\frac{1}{3}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-008",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "nature of roots",
+    "type": "mcq",
+    "prompt": "The nature of the roots of $2x^2 - 6x + 3 = 0$ is:",
+    "options": [
+      "two distinct real roots",
+      "two equal real roots",
+      "no real roots",
+      "roots cannot be found"
+    ],
+    "answer": 0,
+    "explain": "$D = 36 - 24 = 12 > 0$, isliye two distinct real roots.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-009",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "equal roots",
+    "type": "tf",
+    "prompt": "If $b^2 - 4ac = 0$, both roots of $ax^2 + bx + c = 0$ are equal to $-\\frac{b}{2a}$.",
+    "answer": true,
+    "explain": "$D = 0$ pe formula $\\frac{-b \\pm 0}{2a}$ deta hai, toh dono roots $-\\frac{b}{2a}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-010",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "no real roots",
+    "type": "tf",
+    "prompt": "$x^2 + 1 = 0$ has two equal real roots.",
+    "answer": false,
+    "explain": "$D = 0 - 4(1)(1) = -4 < 0$, isliye no real roots. Kisi real number ka square $-1$ nahi hota.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-011",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "opposite signs of a and c",
+    "type": "tf",
+    "prompt": "If $a$ and $c$ have opposite signs in $ax^2 + bx + c = 0$, the equation always has two distinct real roots.",
+    "answer": true,
+    "explain": "$ac < 0$ ho toh $-4ac > 0$, aur $b^2 \\geq 0$. So $D > 0$ always: two distinct real roots.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-nature-012",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "finding D",
+    "type": "error",
+    "prompt": "Find the nature of the roots of $x^2 + 4x + 5 = 0$. Tap the first wrong step.",
+    "steps": [
+      "$a = 1,\\ b = 4,\\ c = 5$",
+      "$D = b^2 - 4ac = 16 - 20$",
+      "$D = 4$",
+      "$D > 0$, so two distinct real roots"
+    ],
+    "wrongStep": 2,
+    "fix": "$D = -4$",
+    "explain": "$16 - 20 = -4$, negative. $D < 0$, isliye no real roots.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-013",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "k for equal roots",
+    "type": "mcq",
+    "prompt": "For what values of $k$ does $2x^2 + kx + 3 = 0$ have two equal roots?",
+    "options": [
+      "$\\pm 24$",
+      "$\\pm 2\\sqrt{6}$",
+      "$\\pm 2\\sqrt{3}$",
+      "$\\pm 6$"
+    ],
+    "answer": 1,
+    "explain": "Equal roots: $b^2 - 4ac = 0$, so $k^2 - 24 = 0$, $k = \\pm\\sqrt{24} = \\pm 2\\sqrt{6}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-014",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "k for equal roots",
+    "type": "mcq",
+    "prompt": "The value of $m$ for which $x^2 - 2x + m = 0$ has real and equal roots is:",
+    "options": [
+      "$-1$",
+      "$2$",
+      "$4$",
+      "$1$"
+    ],
+    "answer": 3,
+    "explain": "$D = 0$: $(-2)^2 - 4(1)(m) = 0$, so $4 - 4m = 0$, $m = 1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-015",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "k for equal roots",
+    "type": "order",
+    "prompt": "Arrange the steps to find $k$ for which $x^2 - kx + 9 = 0$ has two equal real roots.",
+    "steps": [
+      "Compare: $a = 1,\\ b = -k,\\ c = 9$",
+      "Equal roots means $b^2 - 4ac = 0$, so $(-k)^2 - 4(1)(9) = 0$",
+      "$k^2 - 36 = 0$",
+      "$k^2 = 36$",
+      "$k = \\pm 6$"
+    ],
+    "explain": "Equal roots ke liye $D = 0$ lagao, phir $k$ solve karo. Square root lete waqt $\\pm$ dono lo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-nature-016",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "k for equal roots",
+    "type": "error",
+    "prompt": "Find $k$ so that $kx(x - 2) + 6 = 0$ has two equal roots. Tap the first wrong step.",
+    "steps": [
+      "$kx^2 - 2kx + 6 = 0$, so $a = k,\\ b = -2k,\\ c = 6$",
+      "For equal roots, $b^2 - 4ac = 0$",
+      "$4k^2 - 24k = 0$",
+      "$4k(k - 6) = 0$, so $k = 0$ or $k = 6$",
+      "So $k = 0$ and $k = 6$ both work"
+    ],
+    "wrongStep": 4,
+    "fix": "$k = 0$ makes $a = 0$ (not quadratic), so $k = 6$",
+    "explain": "$k = 0$ pe $kx^2$ term hi khatam, equation quadratic nahi rehti. Isliye sirf $k = 6$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-nature-017",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "k for real roots",
+    "type": "mcq",
+    "prompt": "For what values of $k$ does $x^2 + 4x + k = 0$ have real roots?",
+    "options": [
+      "$k \\geq 4$",
+      "$k > 4$",
+      "$k = 4$ only",
+      "$k \\leq 4$"
+    ],
+    "answer": 3,
+    "explain": "Real roots: $D \\geq 0$. $16 - 4k \\geq 0$ deta hai $k \\leq 4$. ($k = 4$ pe equal roots, $k < 4$ pe distinct.)",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-nature-018",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Nature of roots",
+    "concept": "k for no real roots",
+    "type": "mcq",
+    "prompt": "For what values of $k$ does $kx^2 + 6x + 1 = 0$ have no real roots?",
+    "options": [
+      "$k < 9$",
+      "$k > 9$",
+      "$k = 9$",
+      "$k \\geq 9$"
+    ],
+    "answer": 1,
+    "explain": "No real roots: $D < 0$. $36 - 4k < 0$, so $k > 9$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-sum-product-001",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "sum of roots",
+    "type": "mcq",
+    "prompt": "For $ax^2 + bx + c = 0$, the sum of the roots is:",
+    "options": [
+      "$\\frac{b}{a}$",
+      "$\\frac{c}{a}$",
+      "$-\\frac{b}{a}$",
+      "$-\\frac{c}{a}$"
+    ],
+    "answer": 2,
+    "explain": "Chapter 2 se: sum of zeroes $= -\\frac{b}{a}$, yaani coefficient of $x$ ka negative upon coefficient of $x^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-sum-product-002",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "product of roots",
+    "type": "tf",
+    "prompt": "The product of the roots of $ax^2 + bx + c = 0$ is $\\frac{c}{a}$.",
+    "answer": true,
+    "explain": "Product of zeroes $= \\frac{c}{a}$, constant term upon coefficient of $x^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-sum-product-003",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "product of roots",
+    "type": "fill",
+    "prompt": "The product of the roots of $x^2 - 7x + 10 = 0$ is ____.",
+    "answer": "10",
+    "accept": [],
+    "explain": "Product $= \\frac{c}{a} = \\frac{10}{1} = 10$. Check: roots $2$ aur $5$, $2 \\times 5 = 10$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch4-sum-product-004",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "sum of roots",
+    "type": "fill",
+    "prompt": "The sum of the roots of $3x^2 + 9x - 2 = 0$ is ____.",
+    "answer": "-3",
+    "accept": [
+      "−3"
+    ],
+    "explain": "Sum $= -\\frac{b}{a} = -\\frac{9}{3} = -3$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-sum-product-005",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "sum, product and D",
+    "type": "match",
+    "prompt": "For $2x^2 - 8x + 6 = 0$, match each item with its value.",
+    "pairs": [
+      [
+        "sum of roots",
+        "$4$"
+      ],
+      [
+        "product of roots",
+        "$3$"
+      ],
+      [
+        "discriminant",
+        "$16$"
+      ],
+      [
+        "the two roots",
+        "$1$ and $3$"
+      ]
+    ],
+    "explain": "Sum $= -\\frac{-8}{2} = 4$, product $= \\frac{6}{2} = 3$, $D = 64 - 48 = 16$. Roots $1$ aur $3$: $1 + 3 = 4$, $1 \\times 3 = 3$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-sum-product-006",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "equation from roots",
+    "type": "mcq",
+    "prompt": "A quadratic equation whose roots are $2$ and $-3$ is:",
+    "options": [
+      "$x^2 + x - 6 = 0$",
+      "$x^2 - x - 6 = 0$",
+      "$x^2 + x + 6 = 0$",
+      "$x^2 - x + 6 = 0$"
+    ],
+    "answer": 0,
+    "explain": "$x^2 - (\\text{sum})x + \\text{product} = 0$. Sum $= -1$, product $= -6$: $x^2 + x - 6 = 0$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-sum-product-007",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "sign of the sum",
+    "type": "tf",
+    "prompt": "If the roots of $x^2 + px + q = 0$ are $3$ and $4$, then $p = 7$.",
+    "answer": false,
+    "explain": "Sum $= -p = 7$, so $p = -7$. Sign ka dhyan rakho: sum of roots $= -\\frac{b}{a}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-sum-product-008",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "equation from roots",
+    "type": "error",
+    "prompt": "Form a quadratic equation whose roots are $5$ and $-2$. Tap the first wrong step.",
+    "steps": [
+      "Sum of roots $= 5 + (-2) = 3$",
+      "Product of roots $= 5 \\times (-2) = -10$",
+      "Equation: $x^2 + (\\text{sum})x + \\text{product} = 0$",
+      "$x^2 + 3x - 10 = 0$"
+    ],
+    "wrongStep": 2,
+    "fix": "Equation: $x^2 - (\\text{sum})x + \\text{product} = 0$",
+    "explain": "Formula mein sum ke aage minus hai. Sahi: $x^2 - 3x - 10 = 0$. Check: $(x - 5)(x + 2)$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-sum-product-009",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "other root",
+    "type": "mcq",
+    "prompt": "If one root of $x^2 - 6x + k = 0$ is $2$, the other root is:",
+    "options": [
+      "$-4$",
+      "$4$",
+      "$8$",
+      "$3$"
+    ],
+    "answer": 1,
+    "explain": "Sum of roots $= 6$. One root $2$ hai, toh other root $6 - 2 = 4$. (Aur $k =$ product $= 8$.)",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-sum-product-010",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Sum and product of roots",
+    "concept": "equation from roots",
+    "type": "order",
+    "prompt": "Arrange the steps to form a quadratic equation with roots $\\frac{1}{2}$ and $3$.",
+    "steps": [
+      "Find sum $= \\frac{7}{2}$ and product $= \\frac{3}{2}$",
+      "Write $x^2 - \\frac{7}{2}x + \\frac{3}{2} = 0$",
+      "Multiply by $2$: $2x^2 - 7x + 3 = 0$",
+      "Check: $x = 3$ gives $18 - 21 + 3 = 0$"
+    ],
+    "explain": "$x^2 - (\\text{sum})x + \\text{product} = 0$, phir fractions hatane ke liye multiply karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-001",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "area problem",
+    "type": "mcq",
+    "prompt": "A rectangular plot has area $528\\ \\text{m}^2$. Its length is one more than twice its breadth $x$. The equation is:",
+    "options": [
+      "$x^2 + 2x - 528 = 0$",
+      "$2x^2 - x - 528 = 0$",
+      "$2x^2 + x - 528 = 0$",
+      "$2x^2 + x + 528 = 0$"
+    ],
+    "answer": 2,
+    "explain": "Length $= 2x + 1$, area $= x(2x + 1) = 528$, so $2x^2 + x - 528 = 0$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-002",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "consecutive integers",
+    "type": "mcq",
+    "prompt": "The product of two consecutive positive integers is $306$. Taking the smaller integer as $x$, the equation is:",
+    "options": [
+      "$x^2 + x - 306 = 0$",
+      "$x^2 + 2x - 306 = 0$",
+      "$x^2 - x - 306 = 0$",
+      "$2x + 1 = 306$"
+    ],
+    "answer": 0,
+    "explain": "Consecutive yaani agla integer $x + 1$. $x(x + 1) = 306$ deta hai $x^2 + x - 306 = 0$. Integers: $17$ aur $18$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-003",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "ages problem",
+    "type": "mcq",
+    "prompt": "Rohan's mother is $26$ years older than him. The product of their ages $3$ years from now will be $360$. If Rohan's present age is $x$, the equation is:",
+    "options": [
+      "$x^2 + 26x - 360 = 0$",
+      "$x^2 + 32x + 87 = 0$",
+      "$x^2 + 29x - 360 = 0$",
+      "$x^2 + 32x - 273 = 0$"
+    ],
+    "answer": 3,
+    "explain": "3 years baad: Rohan $x + 3$, mother $x + 29$. $(x + 3)(x + 29) = 360$ deta hai $x^2 + 32x - 273 = 0$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-word-problems-004",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "speed and time",
+    "type": "mcq",
+    "prompt": "Time taken to travel $d$ km at a uniform speed of $x$ km/h is:",
+    "options": [
+      "$dx$ hours",
+      "$\\frac{x}{d}$ hours",
+      "$d + x$ hours",
+      "$\\frac{d}{x}$ hours"
+    ],
+    "answer": 3,
+    "explain": "Time $= \\frac{\\text{distance}}{\\text{speed}}$. Train aur boat wale sawaalon mein yahi equation banata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-005",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "speed and time",
+    "type": "order",
+    "prompt": "A train travels $480$ km at a uniform speed of $x$ km/h. If the speed were $8$ km/h less, it would take $3$ hours more. Arrange the steps.",
+    "steps": [
+      "Times: $\\frac{480}{x}$ h at speed $x$, and $\\frac{480}{x - 8}$ h at speed $x - 8$",
+      "Given: $\\frac{480}{x - 8} - \\frac{480}{x} = 3$",
+      "Multiply both sides by $x(x - 8)$: $480x - 480(x - 8) = 3x(x - 8)$",
+      "So $3840 = 3x^2 - 24x$, i.e. $x^2 - 8x - 1280 = 0$",
+      "$(x - 40)(x + 32) = 0$, so speed $= 40$ km/h"
+    ],
+    "explain": "Slow speed pe time zyada, isliye bada time minus chhota time $= 3$. Speed negative nahi ho sakti.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-word-problems-006",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "rejecting a root",
+    "type": "tf",
+    "prompt": "If the breadth of a hall comes out as $12$ or $-12.5$, both values are accepted as answers.",
+    "answer": false,
+    "explain": "Length ya breadth negative nahi ho sakti, isliye $-12.5$ reject. Answer sirf $12$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-007",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "area problem",
+    "type": "mcq",
+    "prompt": "A rectangular mango grove has length twice its breadth and area $800\\ \\text{m}^2$. Its breadth is:",
+    "options": [
+      "$20$ m",
+      "$40$ m",
+      "$400$ m",
+      "$20\\sqrt{2}$ m"
+    ],
+    "answer": 0,
+    "explain": "$x \\times 2x = 800$ deta hai $x^2 = 400$, $x = 20$ m. Length $40$ m.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-008",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "is it possible",
+    "type": "mcq",
+    "prompt": "Is a rectangular park of perimeter $80$ m and area $400\\ \\text{m}^2$ possible?",
+    "options": [
+      "No, because $D < 0$",
+      "Yes, $40$ m by $10$ m",
+      "Yes, $20$ m by $20$ m",
+      "Yes, $30$ m by $10$ m"
+    ],
+    "answer": 2,
+    "explain": "$l + b = 40$, toh $x(40 - x) = 400$, yaani $x^2 - 40x + 400 = 0$. $D = 0$, so $x = 20$: park $20$ m by $20$ m.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-word-problems-009",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "right triangle problem",
+    "type": "order",
+    "prompt": "The altitude of a right triangle is $7$ cm less than its base and the hypotenuse is $13$ cm. Arrange the steps.",
+    "steps": [
+      "Let base $= x$ cm, so altitude $= (x - 7)$ cm",
+      "Pythagoras: $x^2 + (x - 7)^2 = 13^2$",
+      "Simplify: $2x^2 - 14x - 120 = 0$, i.e. $x^2 - 7x - 60 = 0$",
+      "Factorise: $(x - 12)(x + 5) = 0$",
+      "Base $= 12$ cm (length cannot be negative), altitude $= 5$ cm"
+    ],
+    "explain": "Unknown ko $x$ lo, condition se equation banao, solve karo, aur negative value reject karo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-word-problems-010",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "sum and product problem",
+    "type": "error",
+    "prompt": "Find two numbers whose sum is $27$ and product is $182$. Tap the first wrong step.",
+    "steps": [
+      "Let one number $= x$, the other $= 27 - x$",
+      "$x(27 - x) = 182$",
+      "$27x - x^2 = 182$",
+      "$x^2 + 27x + 182 = 0$",
+      "$(x + 13)(x + 14) = 0$, so the numbers are $-13$ and $-14$"
+    ],
+    "wrongStep": 3,
+    "fix": "$x^2 - 27x + 182 = 0$",
+    "explain": "Terms ko other side le jaate waqt sign badlo: $x^2 - 27x + 182 = 0$. Numbers $13$ aur $14$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-011",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "is it possible",
+    "type": "error",
+    "prompt": "The sum of the ages of two friends is $20$. Four years ago the product of their ages was $48$. Is this possible? Tap the first wrong step.",
+    "steps": [
+      "Ages now: $x$ and $20 - x$",
+      "Four years ago: $x - 4$ and $16 - x$",
+      "$(x - 4)(16 - x) = 48$",
+      "$x^2 - 20x + 112 = 0$",
+      "$D = 400 - 448 = 48 > 0$, so it is possible"
+    ],
+    "wrongStep": 4,
+    "fix": "$D = 400 - 448 = -48 < 0$, so it is not possible",
+    "explain": "$400 - 448$ negative hai. $D < 0$, no real roots, isliye yeh situation possible nahi.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch4-word-problems-012",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "words to equation",
+    "type": "match",
+    "prompt": "Match each situation with its equation ($x$ is the unknown).",
+    "pairs": [
+      [
+        "Product of two consecutive positive integers is $132$",
+        "$x(x + 1) = 132$"
+      ],
+      [
+        "Sum of a number and its reciprocal is $\\frac{5}{2}$",
+        "$x + \\frac{1}{x} = \\frac{5}{2}$"
+      ],
+      [
+        "Rectangle: length is $3$ m more than the breadth $x$, area $40\\ \\text{m}^2$",
+        "$x(x + 3) = 40$"
+      ],
+      [
+        "Sum of squares of two consecutive integers is $365$",
+        "$x^2 + (x + 1)^2 = 365$"
+      ],
+      [
+        "Right triangle: legs $x$ and $x + 7$, hypotenuse $13$",
+        "$x^2 + (x + 7)^2 = 169$"
+      ]
+    ],
+    "explain": "Words ko maths mein badlo: consecutive yaani $x + 1$, reciprocal yaani $\\frac{1}{x}$, right triangle yaani Pythagoras.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-013",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "consecutive integers",
+    "type": "fill",
+    "prompt": "Two consecutive positive integers have the sum of their squares equal to $365$. The smaller integer is ____.",
+    "answer": "13",
+    "accept": [],
+    "explain": "$x^2 + (x + 1)^2 = 365$ deta hai $x^2 + x - 182 = 0$, $(x - 13)(x + 14) = 0$. Positive: $13$ (aur $14$).",
+    "difficulty": 2
+  },
+  {
+    "id": "ch4-word-problems-014",
+    "chapter": 4,
+    "chapterName": "Quadratic Equations",
+    "unit": "Word problems",
+    "concept": "cost problem",
+    "type": "fill",
+    "prompt": "On a day, the cost of each pottery article (in ₹) was $3$ more than twice the number of articles $x$, and the total cost was ₹ $90$. The number of articles is ____.",
+    "answer": "6",
+    "accept": [],
+    "explain": "$x(2x + 3) = 90$ deta hai $2x^2 + 3x - 90 = 0$, $(x - 6)(2x + 15) = 0$. So $6$ articles, each ₹ $15$.",
+    "difficulty": 2
+  }
+]

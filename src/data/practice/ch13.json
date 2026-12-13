@@ -1,0 +1,1767 @@
+[
+  {
+    "id": "ch13-basics-001",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "class mark",
+    "type": "mcq",
+    "prompt": "Class mark of the class 10–25 is:",
+    "options": [
+      "17.5",
+      "35",
+      "15",
+      "12.5"
+    ],
+    "answer": 0,
+    "explain": "Class mark $= \\frac{\\text{upper limit} + \\text{lower limit}}{2} = \\frac{10 + 25}{2} = 17.5$. Yahi class ka representative $x_i$ banta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-002",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "class mark",
+    "type": "fill",
+    "prompt": "Class mark of the class 40–50 is ____",
+    "answer": "45",
+    "accept": [],
+    "explain": "$\\frac{40 + 50}{2} = 45$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-003",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "class size",
+    "type": "fill",
+    "prompt": "Classes are 10–20, 20–30, 30–40. The class size is ____",
+    "answer": "10",
+    "accept": [],
+    "explain": "Class size h = upper limit − lower limit = 20 − 10 = 10.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-004",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "class from class mark",
+    "type": "fill",
+    "prompt": "A class has class mark 25 and class size 10. Its lower limit is ____",
+    "answer": "20",
+    "accept": [],
+    "explain": "Class mark beech mein hota hai: $25 - \\frac{10}{2} = 20$. Class 20–30 hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-basics-005",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "upper limit goes to next class",
+    "type": "mcq",
+    "prompt": "Marks are grouped as 30–40, 40–50, 50–60. A student who scored exactly 40 is counted in:",
+    "options": [
+      "neither class",
+      "30–40",
+      "40–50",
+      "both classes"
+    ],
+    "answer": 2,
+    "explain": "NCERT rule: upper limit wala number agli class mein jaata hai. 40, class 30–40 ki upper limit hai, toh 40–50 mein.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-006",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "continuous classes",
+    "type": "tf",
+    "prompt": "Before using the median or mode formula, the class intervals must be continuous.",
+    "answer": true,
+    "explain": "NCERT ka note: classes 10–19, 20–29 jaisi ho toh pehle continuous banao (9.5–19.5, 19.5–29.5...).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-007",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "cumulative frequency",
+    "type": "fill",
+    "prompt": "Frequencies of the first three classes are 5, 3 and 4. Cumulative frequency of the third class is ____",
+    "answer": "12",
+    "accept": [],
+    "explain": "Cumulative frequency = ab tak ki saari frequencies ka running total: 5 + 3 + 4 = 12.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-008",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "making classes continuous",
+    "type": "mcq",
+    "prompt": "Classes 10–19, 20–29, 30–39 are made continuous as:",
+    "options": [
+      "10–20, 20–30, 30–40",
+      "9.5–19.5, 19.5–29.5, 29.5–39.5",
+      "9–19, 19–29, 29–39",
+      "10.5–19.5, 20.5–29.5, 30.5–39.5"
+    ],
+    "answer": 1,
+    "explain": "Gap = 20 − 19 = 1, uska half 0.5. Har lower limit se 0.5 subtract karo, har upper limit mein 0.5 add karo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch13-basics-009",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "class size from class marks",
+    "type": "mcq",
+    "prompt": "The class marks of a distribution are 15, 25, 35, 45. The class size is:",
+    "options": [
+      "15",
+      "5",
+      "20",
+      "10"
+    ],
+    "answer": 3,
+    "explain": "2 consecutive class marks ka difference = class size: 25 − 15 = 10.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-010",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "last cf is n",
+    "type": "tf",
+    "prompt": "The cumulative frequency of the last class equals the total frequency n.",
+    "answer": true,
+    "explain": "Last class tak saari frequencies add ho chuki hoti hain, toh last cf = n.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-011",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "words and meanings",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "pairs": [
+      [
+        "Class mark",
+        "Mid-point of a class"
+      ],
+      [
+        "Class size",
+        "Upper limit − lower limit"
+      ],
+      [
+        "Frequency",
+        "Number of observations in a class"
+      ],
+      [
+        "Cumulative frequency",
+        "Running total of frequencies up to that class"
+      ],
+      [
+        "Modal class",
+        "Class with the highest frequency"
+      ]
+    ],
+    "explain": "Har formula in hi words se banta hai, isliye pehle words pakke karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-012",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "class and class mark",
+    "type": "match",
+    "prompt": "Match each class with its class mark.",
+    "pairs": [
+      [
+        "0–10",
+        "5"
+      ],
+      [
+        "10–25",
+        "17.5"
+      ],
+      [
+        "25–40",
+        "32.5"
+      ],
+      [
+        "40–55",
+        "47.5"
+      ],
+      [
+        "100–120",
+        "110"
+      ]
+    ],
+    "explain": "Class mark $= \\frac{\\text{lower} + \\text{upper}}{2}$, yaani class ka mid-point.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-basics-013",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "class and cumulative frequency",
+    "type": "match",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40, 40–50 have frequencies 5, 13, 10, 8, 4. Match each class with its cumulative frequency.",
+    "pairs": [
+      [
+        "0–10",
+        "5"
+      ],
+      [
+        "10–20",
+        "18"
+      ],
+      [
+        "20–30",
+        "28"
+      ],
+      [
+        "30–40",
+        "36"
+      ],
+      [
+        "40–50",
+        "40"
+      ]
+    ],
+    "explain": "cf = pichhli cf + is class ki frequency: 5, 5 + 13 = 18, 18 + 10 = 28, 28 + 8 = 36, 36 + 4 = 40.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-basics-014",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Class basics",
+    "concept": "making classes continuous",
+    "type": "order",
+    "prompt": "Classes are 10–19, 20–29, 30–39. Arrange the steps to make them continuous before using a formula.",
+    "steps": [
+      "Find the gap between one upper limit and the next lower limit: 20 − 19 = 1",
+      "Take half of the gap: 0.5",
+      "Subtract 0.5 from every lower limit and add 0.5 to every upper limit",
+      "Now use the median or mode formula on 9.5–19.5, 19.5–29.5, 29.5–39.5"
+    ],
+    "explain": "Gap ka half lower aur upper dono limits pe lagao, taaki classes ke beech koi khaali jagah na rahe.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-meandirect-001",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "direct method formula",
+    "type": "mcq",
+    "prompt": "Mean of grouped data by the direct method is:",
+    "options": [
+      "$\\bar{x} = \\frac{\\sum f_i x_i}{\\sum f_i}$",
+      "$\\bar{x} = \\frac{\\sum x_i}{\\sum f_i}$",
+      "$\\bar{x} = \\frac{\\sum f_i x_i}{\\text{number of classes}}$",
+      "$\\bar{x} = \\frac{\\sum f_i}{\\sum f_i x_i}$"
+    ],
+    "answer": 0,
+    "explain": "Har class mark ko uski frequency se multiply karo, sab add karo, phir total frequency se divide.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-002",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "direct method",
+    "type": "fill",
+    "prompt": "$\\sum f_i x_i = 1860$ and $\\sum f_i = 30$. Mean = ____",
+    "answer": "62",
+    "accept": [],
+    "explain": "$\\bar{x} = \\frac{1860}{30} = 62$. NCERT Example 1.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-003",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "direct method",
+    "type": "fill",
+    "prompt": "$\\sum f_i x_i = 1779$ and $\\sum f_i = 30$. Mean = ____",
+    "answer": "59.3",
+    "accept": [],
+    "explain": "$\\bar{x} = \\frac{1779}{30} = 59.3$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-004",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "what x_i means",
+    "type": "mcq",
+    "prompt": "In the direct method for grouped data, $x_i$ is:",
+    "options": [
+      "the lower limit of each class",
+      "the frequency of each class",
+      "the upper limit of each class",
+      "the class mark of each class"
+    ],
+    "answer": 3,
+    "explain": "Grouped data mein har class ka representative uska mid-point (class mark) hota hai; wahi $x_i$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-005",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "grouped mean is approximate",
+    "type": "tf",
+    "prompt": "Mean of grouped data found with class marks is usually an approximate value.",
+    "answer": true,
+    "explain": "Hum maan lete hain ki class ki saari values class mark pe hain. Isliye NCERT mein exact mean 59.3 aur grouped se 62.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-006",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "mean with frequencies",
+    "type": "fill",
+    "prompt": "$x_i$: 2, 4, 6 with $f_i$: 3, 2, 5. Mean = ____",
+    "answer": "4.4",
+    "accept": [
+      "\\frac{22}{5}"
+    ],
+    "explain": "$\\sum f_i x_i = 6 + 8 + 30 = 44$, $\\sum f_i = 10$, mean $= \\frac{44}{10} = 4.4$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-007",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "missing frequency",
+    "type": "fill",
+    "prompt": "$x_i$: 10, 20, 30 with $f_i$: 3, p, 2. The mean is 19. Then p = ____",
+    "answer": "5",
+    "accept": [],
+    "explain": "$\\frac{30 + 20p + 60}{5 + p} = 19$, toh $90 + 20p = 95 + 19p$, isliye p = 5.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch13-meandirect-008",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "direct method",
+    "type": "mcq",
+    "prompt": "$\\sum f_i = 40$ and $\\sum f_i x_i = 1000$. The mean is:",
+    "options": [
+      "1040",
+      "25",
+      "960",
+      "0.04"
+    ],
+    "answer": 1,
+    "explain": "$\\bar{x} = \\frac{\\sum f_i x_i}{\\sum f_i} = \\frac{1000}{40} = 25$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-009",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "sum from mean",
+    "type": "fill",
+    "prompt": "Mean of a grouped data is 25 and $\\sum f_i = 40$. Then $\\sum f_i x_i$ = ____",
+    "answer": "1000",
+    "accept": [],
+    "explain": "$\\bar{x} = \\frac{\\sum f_i x_i}{\\sum f_i}$, toh $\\sum f_i x_i = 25 \\times 40 = 1000$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-meandirect-010",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "divide by total frequency",
+    "type": "tf",
+    "prompt": "In the direct method, the mean is found by dividing $\\sum f_i x_i$ by the number of classes.",
+    "answer": false,
+    "explain": "Divide total frequency $\\sum f_i$ (number of observations) se karte hain, number of classes se nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-011",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "f_i x_i for one class",
+    "type": "mcq",
+    "prompt": "For the class 20–30 with frequency 4, the value of $f_i x_i$ is:",
+    "options": [
+      "25",
+      "80",
+      "100",
+      "120"
+    ],
+    "answer": 2,
+    "explain": "$x_i$ = class mark 25, toh $f_i x_i = 4 \\times 25 = 100$. 80 ya 120 tab aata jab limits use karte.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-012",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "direct method",
+    "type": "order",
+    "prompt": "Arrange the steps of finding the mean of grouped data by the direct method.",
+    "steps": [
+      "Find the class mark $x_i$ of each class",
+      "Multiply to get $f_i x_i$ for each class",
+      "Add to get $\\sum f_i$ and $\\sum f_i x_i$",
+      "Mean $= \\frac{\\sum f_i x_i}{\\sum f_i}$"
+    ],
+    "explain": "Pehle $x_i$, phir $f_i x_i$, phir dono columns ka sum, last mein divide.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meandirect-013",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "class mark, not upper limit",
+    "type": "error",
+    "prompt": "Classes 0–10, 10–20, 20–30 have frequencies 2, 3, 5. Find the mean. Find the first wrong step.",
+    "steps": [
+      "Frequencies are 2, 3, 5",
+      "Take $x_i$ = 10, 20, 30 (upper limits)",
+      "$\\sum f_i x_i = 20 + 60 + 150 = 230$, $\\sum f_i = 10$",
+      "Mean $= \\frac{230}{10} = 23$"
+    ],
+    "wrongStep": 1,
+    "fix": "Take $x_i$ = class marks 5, 15, 25; then $\\sum f_i x_i = 180$ and mean = 18",
+    "explain": "$x_i$ hamesha class mark (mid-point) hota hai, upper limit nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-meandirect-014",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: direct method",
+    "concept": "divide by total frequency",
+    "type": "error",
+    "prompt": "Class marks 5, 15, 25 have frequencies 2, 3, 5. Find the mean. Find the first wrong step.",
+    "steps": [
+      "$x_i$ = 5, 15, 25 and $f_i$ = 2, 3, 5",
+      "$\\sum f_i x_i = 10 + 45 + 125 = 180$",
+      "There are 3 classes",
+      "Mean $= \\frac{180}{3} = 60$"
+    ],
+    "wrongStep": 3,
+    "fix": "Mean $= \\frac{\\sum f_i x_i}{\\sum f_i} = \\frac{180}{10} = 18$",
+    "explain": "Divide total frequency (number of observations) se karte hain, number of classes se nahi. 60 toh sabse badi class se bhi bahar hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-001",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "deviation",
+    "type": "mcq",
+    "prompt": "In the assumed mean method, the deviation $d_i$ is:",
+    "options": [
+      "$x_i + a$",
+      "$\\frac{x_i}{a}$",
+      "$a - x_i$",
+      "$x_i - a$"
+    ],
+    "answer": 3,
+    "explain": "Har class mark mein se assumed mean a subtract karo: $d_i = x_i - a$. Numbers chhote ho jaate hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-002",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "step deviation u_i",
+    "type": "mcq",
+    "prompt": "In the step-deviation method, $u_i$ is:",
+    "options": [
+      "$\\frac{h}{x_i - a}$",
+      "$\\frac{x_i + a}{h}$",
+      "$\\frac{x_i - a}{h}$",
+      "$(x_i - a)h$"
+    ],
+    "answer": 2,
+    "explain": "$d_i$ ko class size h se divide karo: $u_i = \\frac{x_i - a}{h}$. Numbers aur chhote, jaise −2, −1, 0, 1, 2.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-003",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "assumed mean formula",
+    "type": "mcq",
+    "prompt": "Mean by the assumed mean method is:",
+    "options": [
+      "$a + \\frac{\\sum f_i d_i}{\\sum f_i}$",
+      "$\\frac{\\sum f_i d_i}{\\sum f_i}$",
+      "$a + \\frac{\\sum d_i}{\\sum f_i}$",
+      "$a - \\frac{\\sum f_i d_i}{\\sum f_i}$"
+    ],
+    "answer": 0,
+    "explain": "$d_i$ banate waqt a subtract kiya tha, toh last mein a wapas add karo: $\\bar{x} = a + \\bar{d}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-004",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "step deviation formula",
+    "type": "mcq",
+    "prompt": "Mean by the step-deviation method is:",
+    "options": [
+      "$a + \\frac{\\sum f_i u_i}{h \\sum f_i}$",
+      "$a + \\frac{\\sum f_i u_i}{\\sum f_i} \\times h$",
+      "$h + \\frac{\\sum f_i u_i}{\\sum f_i} \\times a$",
+      "$a + \\frac{\\sum f_i u_i}{\\sum f_i}$"
+    ],
+    "answer": 1,
+    "explain": "$u_i$ banate waqt h se divide kiya tha, toh wapas h se multiply karo, phir a add karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-005",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "assumed mean method",
+    "type": "fill",
+    "prompt": "a = 47.5, $\\sum f_i d_i = 435$, $\\sum f_i = 30$. Mean = ____",
+    "answer": "62",
+    "accept": [],
+    "explain": "$47.5 + \\frac{435}{30} = 47.5 + 14.5 = 62$. NCERT Table 13.4.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-006",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "step deviation method",
+    "type": "fill",
+    "prompt": "a = 50, h = 10, $\\sum f_i u_i = -36$, $\\sum f_i = 35$. Mean = ____ (to 2 decimal places)",
+    "answer": "39.71",
+    "accept": [],
+    "explain": "$50 + \\frac{-36}{35} \\times 10 = 50 - 10.29 = 39.71$. NCERT Example 2.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-meanad-007",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "step deviation method",
+    "type": "fill",
+    "prompt": "a = 25, h = 10, $\\sum f_i u_i = 10$, $\\sum f_i = 50$. Mean = ____",
+    "answer": "27",
+    "accept": [],
+    "explain": "$25 + \\frac{10}{50} \\times 10 = 25 + 2 = 27$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-008",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "choice of a",
+    "type": "tf",
+    "prompt": "The mean found by the assumed mean method does not depend on which value is chosen as a.",
+    "answer": true,
+    "explain": "a sirf calculation chhoti karne ke liye hai; jo bhi a lo, mean same aayega. NCERT Activity 1.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-009",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "three methods agree",
+    "type": "tf",
+    "prompt": "The direct, assumed mean and step-deviation methods can give different values of the mean for the same data.",
+    "answer": false,
+    "explain": "Teeno ek hi formula ke roop hain, isliye mean same aata hai. Method numbers dekh kar chuno.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-010",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "when to use step deviation",
+    "type": "tf",
+    "prompt": "The step-deviation method is convenient when all the $d_i$ have a common factor.",
+    "answer": true,
+    "explain": "Common factor (class size h) se divide karke $u_i$ chhote ban jaate hain, multiply aasaan.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-011",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "finding u_i",
+    "type": "fill",
+    "prompt": "a = 45 and h = 10. For the class mark 65, $u_i$ = ____",
+    "answer": "2",
+    "accept": [],
+    "explain": "$u_i = \\frac{65 - 45}{10} = 2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-012",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "finding u_i",
+    "type": "fill",
+    "prompt": "a = 45 and h = 10. For the class mark 25, $u_i$ = ____",
+    "answer": "-2",
+    "accept": [
+      "−2"
+    ],
+    "explain": "$u_i = \\frac{25 - 45}{10} = -2$. a se chhota class mark, toh $u_i$ negative.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-013",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "choosing a",
+    "type": "mcq",
+    "prompt": "To make calculation easy, NCERT chooses the assumed mean a as:",
+    "options": [
+      "the class size h",
+      "the highest frequency",
+      "the total frequency n",
+      "a class mark near the centre of all the class marks"
+    ],
+    "answer": 3,
+    "explain": "Beech wala class mark lo toh $d_i$ chhote aur kuch negative, kuch positive aate hain; sum jaldi nikalta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-014",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "multiply by h",
+    "type": "error",
+    "prompt": "a = 50, h = 10, $\\sum f_i u_i = -36$, $\\sum f_i = 35$. Find the mean by the step-deviation method. Find the first wrong step.",
+    "steps": [
+      "a = 50, h = 10",
+      "$\\sum f_i u_i = -36$, $\\sum f_i = 35$",
+      "Mean $= 50 + \\frac{-36}{35}$",
+      "Mean $\\approx 50 - 1.03 = 48.97$"
+    ],
+    "wrongStep": 2,
+    "fix": "Mean $= 50 + \\frac{-36}{35} \\times 10 \\approx 39.71$",
+    "explain": "$u_i$ mein h se divide kiya tha, toh formula mein × h zaroori hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-meanad-015",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "sign of deviation",
+    "type": "error",
+    "prompt": "Class marks 20, 30, 40 have frequencies 2, 5, 3. Find the mean by the assumed mean method with a = 30. Find the first wrong step.",
+    "steps": [
+      "$x_i$ = 20, 30, 40, $f_i$ = 2, 5, 3, a = 30",
+      "$d_i = a - x_i$ = 10, 0, −10",
+      "$\\sum f_i d_i = 20 + 0 - 30 = -10$",
+      "Mean $= 30 + \\frac{-10}{10} = 29$"
+    ],
+    "wrongStep": 1,
+    "fix": "$d_i = x_i - a$ = −10, 0, 10, so $\\sum f_i d_i = 10$ and mean = 31",
+    "explain": "Deviation hamesha $x_i - a$. Ulta subtract karoge toh sign ulta, aur mean galat side chala jaata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-meanad-016",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "step deviation method",
+    "type": "order",
+    "prompt": "Arrange the steps of finding the mean by the step-deviation method.",
+    "steps": [
+      "Find the class marks $x_i$",
+      "Choose a (a middle class mark) and find $u_i = \\frac{x_i - a}{h}$",
+      "Find $f_i u_i$ and $\\sum f_i u_i$",
+      "Mean $= a + \\frac{\\sum f_i u_i}{\\sum f_i} \\times h$"
+    ],
+    "explain": "Class mark ke bina a aur $u_i$ ban hi nahi sakte; formula sabse last.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-017",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "assumed mean method",
+    "type": "order",
+    "prompt": "Arrange the steps to find the mean by the assumed mean method (NCERT Table 13.4 data).",
+    "steps": [
+      "a = 47.5, so $d_i = x_i - 47.5$",
+      "$\\sum f_i d_i = 435$, $\\sum f_i = 30$",
+      "Mean $= 47.5 + \\frac{435}{30}$",
+      "Mean = 47.5 + 14.5 = 62"
+    ],
+    "explain": "a chuno, deviations ka weighted sum nikalo, divide karke a mein add karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-meanad-018",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mean: assumed mean and step deviation",
+    "concept": "symbols in mean",
+    "type": "match",
+    "prompt": "Match each symbol used in the mean of grouped data with its meaning.",
+    "pairs": [
+      [
+        "$x_i$",
+        "Class mark"
+      ],
+      [
+        "$f_i$",
+        "Frequency"
+      ],
+      [
+        "a",
+        "Assumed mean"
+      ],
+      [
+        "$d_i$",
+        "$x_i - a$"
+      ],
+      [
+        "$u_i$",
+        "$\\frac{x_i - a}{h}$"
+      ]
+    ],
+    "explain": "Symbols ka matlab pakka ho toh teeno methods ke formula khud ban jaate hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-001",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode formula",
+    "type": "mcq",
+    "prompt": "Mode of grouped data is:",
+    "options": [
+      "$l + \\frac{\\frac{n}{2} - cf}{f} \\times h$",
+      "$l + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$",
+      "$l + \\frac{f_1 - f_2}{2f_1 - f_0 - f_2} \\times h$",
+      "$l + \\frac{f_1 - f_0}{f_1 - f_0 - f_2} \\times h$"
+    ],
+    "answer": 1,
+    "explain": "Numerator $f_1 - f_0$ (modal minus pehle wali), denominator $2f_1 - f_0 - f_2$. $\\frac{n}{2}$ aur cf wala formula median ka hai, mode ka nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-002",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "modal class",
+    "type": "mcq",
+    "prompt": "The modal class of a grouped frequency distribution is the class with:",
+    "options": [
+      "the highest class mark",
+      "the middle position in the table",
+      "the highest frequency",
+      "cf just greater than $\\frac{n}{2}$"
+    ],
+    "answer": 2,
+    "explain": "Mode = sabse zyada baar aane wala, toh modal class = sabse badi frequency wali class.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-003",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode formula",
+    "type": "fill",
+    "prompt": "Modal class 3–5 with $f_1 = 8$, $f_0 = 7$, $f_2 = 2$ and h = 2. Mode = ____ (to 3 decimal places)",
+    "answer": "3.286",
+    "accept": [],
+    "explain": "$3 + \\frac{8 - 7}{16 - 7 - 2} \\times 2 = 3 + \\frac{2}{7} \\approx 3.286$. NCERT Example 5.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-mode-004",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode formula",
+    "type": "fill",
+    "prompt": "l = 40, h = 15, $f_1 = 7$, $f_0 = 3$, $f_2 = 6$. Mode = ____",
+    "answer": "52",
+    "accept": [],
+    "explain": "$40 + \\frac{7 - 3}{14 - 3 - 6} \\times 15 = 40 + \\frac{4}{5} \\times 15 = 52$. NCERT Example 6.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-005",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode formula",
+    "type": "fill",
+    "prompt": "l = 20, h = 10, $f_1 = 12$, $f_0 = 8$, $f_2 = 6$. Mode = ____",
+    "answer": "24",
+    "accept": [],
+    "explain": "$20 + \\frac{12 - 8}{24 - 8 - 6} \\times 10 = 20 + \\frac{4}{10} \\times 10 = 24$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-006",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "find the modal class",
+    "type": "mcq",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40 have frequencies 5, 8, 12, 7. The modal class is:",
+    "options": [
+      "20–30",
+      "10–20",
+      "30–40",
+      "0–10"
+    ],
+    "answer": 0,
+    "explain": "Sabse badi frequency 12 hai, class 20–30. Wahi modal class.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-007",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "find f0",
+    "type": "mcq",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40 have frequencies 5, 8, 12, 7. For the mode, $f_0$ is:",
+    "options": [
+      "5",
+      "8",
+      "12",
+      "7"
+    ],
+    "answer": 1,
+    "explain": "Modal class 20–30. $f_0$ = usse just pehle wali class (10–20) ki frequency = 8. $f_2$ = 7.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-008",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode from a table",
+    "type": "fill",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40 have frequencies 5, 8, 12, 7. Mode = ____ (to 2 decimal places)",
+    "answer": "24.44",
+    "accept": [],
+    "explain": "l = 20, $f_1 = 12$, $f_0 = 8$, $f_2 = 7$, h = 10: $20 + \\frac{4}{24 - 15} \\times 10 = 20 + \\frac{40}{9} \\approx 24.44$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-mode-009",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode is not the class mark",
+    "type": "tf",
+    "prompt": "Mode of grouped data is always the class mark of the modal class.",
+    "answer": false,
+    "explain": "Mode formula se nikalta hai; woh modal class ke andar kahin bhi ho sakta hai, zaroori nahi mid-point pe.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-010",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode lies in the modal class",
+    "type": "tf",
+    "prompt": "Mode of grouped data is a value inside the modal class.",
+    "answer": true,
+    "explain": "NCERT: \"The mode is a value inside the modal class.\" Isliye answer check karo: modal class ke bahar aaye toh galti hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-011",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "f0 before, f2 after",
+    "type": "error",
+    "prompt": "Classes 10–25, 25–40, 40–55, 55–70 have frequencies 2, 3, 7, 6. Find the mode. Find the first wrong step.",
+    "steps": [
+      "Modal class 40–55: l = 40, h = 15",
+      "$f_1 = 7$, $f_0 = 6$, $f_2 = 3$",
+      "Mode $= 40 + \\frac{7 - 6}{14 - 6 - 3} \\times 15$",
+      "Mode = 40 + 3 = 43"
+    ],
+    "wrongStep": 1,
+    "fix": "$f_0$ is the class before (3) and $f_2$ the class after (6): Mode $= 40 + \\frac{7 - 3}{14 - 3 - 6} \\times 15 = 52$",
+    "explain": "$f_0$ = modal class se pehle wali, $f_2$ = baad wali. Ulta kiya toh answer galat.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-mode-012",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "denominator 2f1",
+    "type": "error",
+    "prompt": "l = 20, h = 10, $f_1 = 12$, $f_0 = 8$, $f_2 = 6$. Find the mode. Find the first wrong step.",
+    "steps": [
+      "l = 20, h = 10, $f_1 = 12$, $f_0 = 8$, $f_2 = 6$",
+      "Mode $= l + \\frac{f_1 - f_0}{f_1 - f_0 - f_2} \\times h$",
+      "$= 20 + \\frac{4}{-2} \\times 10$",
+      "= 0"
+    ],
+    "wrongStep": 1,
+    "fix": "Mode $= l + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h = 20 + \\frac{4}{10} \\times 10 = 24$",
+    "explain": "Denominator mein $2f_1$ hai. Mode 0 aaya jo modal class 20–30 ke bahar hai: yahi galti ka signal.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch13-mode-013",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "l is the lower limit",
+    "type": "error",
+    "prompt": "The modal class is 20–30 with $f_1 = 12$, $f_0 = 8$, $f_2 = 6$ and h = 10. Find the mode. Find the first wrong step.",
+    "steps": [
+      "Modal class is 20–30",
+      "l = 30",
+      "Mode $= 30 + \\frac{12 - 8}{24 - 8 - 6} \\times 10$",
+      "Mode = 34"
+    ],
+    "wrongStep": 1,
+    "fix": "l = 20 (lower limit of the modal class), so Mode = 24",
+    "explain": "l = lower limit. 34 toh modal class 20–30 ke bahar hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-014",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode method",
+    "type": "order",
+    "prompt": "Arrange the steps of finding the mode of grouped data.",
+    "steps": [
+      "Find the class with the highest frequency (modal class)",
+      "Note l, h, $f_1$ and the neighbours $f_0$, $f_2$",
+      "Put the values in Mode $= l + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$",
+      "Simplify and check the mode lies inside the modal class"
+    ],
+    "explain": "Modal class ke bina l aur $f_1$ pata hi nahi chalenge, isliye woh pehle.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-015",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "mode calculation",
+    "type": "order",
+    "prompt": "l = 20, h = 10, $f_1 = 12$, $f_0 = 8$, $f_2 = 6$. Arrange the steps to find the mode.",
+    "steps": [
+      "Mode $= l + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$",
+      "$= 20 + \\frac{12 - 8}{24 - 8 - 6} \\times 10$",
+      "$= 20 + \\frac{4}{10} \\times 10$",
+      "= 24"
+    ],
+    "explain": "Formula, values, numerator aur denominator alag-alag simplify, phir add karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-mode-016",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Mode of grouped data",
+    "concept": "symbols in mode",
+    "type": "match",
+    "prompt": "Match each symbol in the mode formula with its meaning.",
+    "pairs": [
+      [
+        "l",
+        "Lower limit of the modal class"
+      ],
+      [
+        "$f_1$",
+        "Frequency of the modal class"
+      ],
+      [
+        "$f_0$",
+        "Frequency of the class before the modal class"
+      ],
+      [
+        "$f_2$",
+        "Frequency of the class after the modal class"
+      ],
+      [
+        "h",
+        "Class size"
+      ]
+    ],
+    "explain": "$f_0$ = pehle wali (0 pehle aata hai), $f_2$ = baad wali.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-001",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median formula",
+    "type": "mcq",
+    "prompt": "Median of grouped data is:",
+    "options": [
+      "$l + \\frac{\\frac{n}{2} - cf}{f} \\times h$",
+      "$l + \\frac{n - cf}{f} \\times h$",
+      "$l + \\frac{\\frac{n}{2} + cf}{f} \\times h$",
+      "$l + \\frac{\\frac{n}{2} - f}{cf} \\times h$"
+    ],
+    "answer": 0,
+    "explain": "$\\frac{n}{2}$ mein se pichhli class ki cf subtract karo, median class ki f se divide karo, h se multiply, l mein add karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-002",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median class",
+    "type": "mcq",
+    "prompt": "The median class is the class whose cumulative frequency is:",
+    "options": [
+      "the highest frequency",
+      "the middle row of the table",
+      "less than $\\frac{n}{2}$",
+      "greater than and nearest to $\\frac{n}{2}$"
+    ],
+    "answer": 3,
+    "explain": "Median = beech wali observation, yaani $\\frac{n}{2}$ wali. Jis class ki cf pehli baar $\\frac{n}{2}$ se aage nikle, woh median class.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-003",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median formula",
+    "type": "fill",
+    "prompt": "l = 60, $\\frac{n}{2} = 26.5$, cf = 22, f = 7, h = 10. Median = ____ (to 2 decimal places)",
+    "answer": "66.43",
+    "accept": [],
+    "explain": "$60 + \\frac{26.5 - 22}{7} \\times 10 = 60 + \\frac{45}{7} \\approx 66.43$. NCERT Table 13.15.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-median-004",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median formula",
+    "type": "fill",
+    "prompt": "n = 40, l = 20, cf = 14, f = 12, h = 10. Median = ____",
+    "answer": "25",
+    "accept": [],
+    "explain": "$20 + \\frac{20 - 14}{12} \\times 10 = 20 + 5 = 25$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-005",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "find the median class",
+    "type": "mcq",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40, 40–50 have frequencies 5, 13, 10, 8, 4. The median class is:",
+    "options": [
+      "10–20",
+      "30–40",
+      "20–30",
+      "0–10"
+    ],
+    "answer": 2,
+    "explain": "n = 40, $\\frac{n}{2} = 20$. cf: 5, 18, 28... Pehli cf jo 20 se badi hai: 28, class 20–30. 10–20 modal class hai, median nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-median-006",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median from a table",
+    "type": "fill",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40, 40–50 have frequencies 5, 13, 10, 8, 4. Median = ____",
+    "answer": "22",
+    "accept": [],
+    "explain": "Median class 20–30: l = 20, cf = 18, f = 10, h = 10. $20 + \\frac{20 - 18}{10} \\times 10 = 22$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-median-007",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "cf of the class before",
+    "type": "tf",
+    "prompt": "In the median formula, cf is the cumulative frequency of the median class itself.",
+    "answer": false,
+    "explain": "cf = median class se pehle wali class ki cumulative frequency. Median class ki apni frequency f hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-008",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "what n means",
+    "type": "mcq",
+    "prompt": "In the median formula, n is:",
+    "options": [
+      "the highest frequency",
+      "the number of classes",
+      "the sum of all frequencies",
+      "the class size"
+    ],
+    "answer": 2,
+    "explain": "n = total observations = $\\sum f_i$ = last class ki cf.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-009",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "cf of the class before",
+    "type": "error",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40, 40–50 have frequencies 5, 13, 10, 8, 4. Find the median. Find the first wrong step.",
+    "steps": [
+      "n = 40, so $\\frac{n}{2} = 20$",
+      "Median class 20–30: l = 20, f = 10, h = 10",
+      "cf = 28",
+      "Median $= 20 + \\frac{20 - 28}{10} \\times 10 = 12$"
+    ],
+    "wrongStep": 2,
+    "fix": "cf = 18 (cumulative frequency of the class before the median class), so Median = 22",
+    "explain": "cf hamesha pichhli class tak ka total. 12 median class 20–30 ke bahar hai, yahi signal hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-median-010",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "n over 2",
+    "type": "error",
+    "prompt": "Median class 20–30 with l = 20, cf = 18, f = 10, h = 10 and n = 40. Find the median. Find the first wrong step.",
+    "steps": [
+      "n = 40, median class 20–30",
+      "l = 20, cf = 18, f = 10, h = 10",
+      "Median $= 20 + \\frac{40 - 18}{10} \\times 10$",
+      "Median = 42"
+    ],
+    "wrongStep": 2,
+    "fix": "Use $\\frac{n}{2} = 20$: Median $= 20 + \\frac{20 - 18}{10} \\times 10 = 22$",
+    "explain": "Median beech wali value hai, toh formula mein $\\frac{n}{2}$ jaata hai, n nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-median-011",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median class by cf",
+    "type": "error",
+    "prompt": "A student finds the median of this data: classes 0–10, 10–20, 20–30, 30–40, 40–50 with frequencies 5, 13, 10, 8, 4. Find the first wrong step.",
+    "steps": [
+      "n = 40, $\\frac{n}{2} = 20$",
+      "Median class = class with the highest frequency, 10–20",
+      "l = 10, cf = 5, f = 13, h = 10",
+      "Median $= 10 + \\frac{20 - 5}{13} \\times 10 \\approx 21.54$"
+    ],
+    "wrongStep": 1,
+    "fix": "Median class is the class whose cf (28) is just greater than $\\frac{n}{2} = 20$, i.e., 20–30; then Median = 22",
+    "explain": "Highest frequency se modal class milti hai. Median class cf aur $\\frac{n}{2}$ se milti hai.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch13-median-012",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median class vs modal class",
+    "type": "tf",
+    "prompt": "The median class and the modal class of a distribution are always the same class.",
+    "answer": false,
+    "explain": "Median class cf aur $\\frac{n}{2}$ se milti hai, modal class highest frequency se. Frequencies 5, 13, 10, 8, 4 mein modal class 10–20 hai, median class 20–30.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-median-013",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "n over 2 for grouped data",
+    "type": "mcq",
+    "prompt": "For a grouped frequency distribution with n = 50, the value used to locate the median class is:",
+    "options": [
+      "25",
+      "50",
+      "24.5",
+      "25.5"
+    ],
+    "answer": 0,
+    "explain": "$\\frac{n}{2} = \\frac{50}{2} = 25$. Grouped data mein seedha $\\frac{n}{2}$; $\\frac{n + 1}{2}$ wala rule raw data (odd n) ke liye hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-014",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median method",
+    "type": "order",
+    "prompt": "Arrange the steps of finding the median of grouped data.",
+    "steps": [
+      "Make the cumulative frequency column and find $\\frac{n}{2}$",
+      "Locate the median class: cf just greater than $\\frac{n}{2}$",
+      "Note l, f, h and cf of the class before it",
+      "Put the values in Median $= l + \\frac{\\frac{n}{2} - cf}{f} \\times h$"
+    ],
+    "explain": "cf column ke bina median class mil hi nahi sakti, isliye woh pehle.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-median-015",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "median calculation",
+    "type": "order",
+    "prompt": "Classes 0–10, 10–20, 20–30, 30–40, 40–50 have frequencies 5, 13, 10, 8, 4. Arrange the steps to find the median.",
+    "steps": [
+      "$\\frac{n}{2} = \\frac{40}{2} = 20$",
+      "Median class = 20–30 (its cf 28 is just greater than 20)",
+      "Median $= 20 + \\frac{20 - 18}{10} \\times 10$",
+      "Median = 22"
+    ],
+    "explain": "$\\frac{n}{2}$ se median class, phir formula.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-median-016",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Median of grouped data",
+    "concept": "symbols in median",
+    "type": "match",
+    "prompt": "Match each symbol in the median formula with its meaning.",
+    "pairs": [
+      [
+        "l",
+        "Lower limit of the median class"
+      ],
+      [
+        "n",
+        "Total frequency"
+      ],
+      [
+        "cf",
+        "Cumulative frequency of the class before the median class"
+      ],
+      [
+        "f",
+        "Frequency of the median class"
+      ],
+      [
+        "h",
+        "Class size"
+      ]
+    ],
+    "explain": "Sabse common galti: cf median class ki le lena. Yaad rakho, cf pichhli class ki.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-001",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "empirical relation",
+    "type": "mcq",
+    "prompt": "The empirical relation between mean, median and mode is:",
+    "options": [
+      "Mode = 3 Mean − 2 Median",
+      "3 Median = Mode + 2 Mean",
+      "3 Mean = Mode + 2 Median",
+      "2 Median = Mode + 3 Mean"
+    ],
+    "answer": 1,
+    "explain": "3 Median = Mode + 2 Mean. Empirical yaani data dekh kar mila hua relation, proof wala exact formula nahi. Yaad rakhne ka trick: \"3 Median\" left mein, right mein Mode + 2 Mean.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-002",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "empirical relation",
+    "type": "fill",
+    "prompt": "Mode = 24 and Mean = 30. Using the empirical relation, Median = ____",
+    "answer": "28",
+    "accept": [],
+    "explain": "3 Median = 24 + 2 × 30 = 84, toh Median = 28.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-003",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "empirical relation",
+    "type": "fill",
+    "prompt": "Median = 25 and Mean = 26. Using the empirical relation, Mode = ____",
+    "answer": "23",
+    "accept": [],
+    "explain": "Mode = 3 Median − 2 Mean = 75 − 52 = 23.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-004",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "empirical relation",
+    "type": "fill",
+    "prompt": "Mode = 12 and Median = 15. Using the empirical relation, Mean = ____",
+    "answer": "16.5",
+    "accept": [
+      "\\frac{33}{2}"
+    ],
+    "explain": "3 × 15 = 12 + 2 Mean, toh 2 Mean = 33, Mean = 16.5.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-relation-005",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "mode from relation",
+    "type": "mcq",
+    "prompt": "Using the empirical relation, Mode =",
+    "options": [
+      "3 Mean − 2 Median",
+      "2 Median − 3 Mean",
+      "Median + 2 Mean",
+      "3 Median − 2 Mean"
+    ],
+    "answer": 3,
+    "explain": "3 Median = Mode + 2 Mean ko Mode ke liye solve karo: Mode = 3 Median − 2 Mean.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-006",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "empirical relation",
+    "type": "error",
+    "prompt": "Mean = 30 and Mode = 24. Find the median. Find the first wrong step.",
+    "steps": [
+      "Given mean = 30 and mode = 24",
+      "Use 3 Median = 2 Mode + Mean",
+      "3 Median = 48 + 30 = 78",
+      "Median = 26"
+    ],
+    "wrongStep": 1,
+    "fix": "Use 3 Median = Mode + 2 Mean = 24 + 60 = 84, so Median = 28",
+    "explain": "Relation mein 2 Mean ke saath lagta hai, Mode ke saath nahi: 3 Median = Mode + 2 Mean.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-007",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "empirical relation",
+    "type": "order",
+    "prompt": "Mode = 24 and Mean = 30. Arrange the steps to find the median.",
+    "steps": [
+      "3 Median = Mode + 2 Mean",
+      "3 Median = 24 + 2 × 30",
+      "3 Median = 84",
+      "Median = 28"
+    ],
+    "explain": "Relation likho, values daalo, simplify, 3 se divide.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-008",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "mean of first n natural numbers",
+    "type": "mcq",
+    "prompt": "Mean of the first 10 natural numbers is:",
+    "options": [
+      "5",
+      "5.5",
+      "10",
+      "55"
+    ],
+    "answer": 1,
+    "explain": "Sum $= \\frac{10 \\times 11}{2} = 55$, mean $= \\frac{55}{10} = 5.5$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-009",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "adding a constant",
+    "type": "mcq",
+    "prompt": "Mean of some observations is 20. If 5 is added to every observation, the new mean is:",
+    "options": [
+      "25",
+      "100",
+      "4",
+      "20"
+    ],
+    "answer": 0,
+    "explain": "Har value 5 badhi, toh average bhi 5 badhega: 20 + 5 = 25.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-010",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "combined mean",
+    "type": "mcq",
+    "prompt": "10 students have mean marks 40 and 15 students have mean marks 50. Mean marks of all 25 students is:",
+    "options": [
+      "44",
+      "90",
+      "45",
+      "46"
+    ],
+    "answer": 3,
+    "explain": "Total = 400 + 750 = 1150, mean $= \\frac{1150}{25} = 46$. Seedha average 45 galat, kyunki dono groups ka size alag hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-relation-011",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "adding a constant",
+    "type": "tf",
+    "prompt": "If 5 is added to every observation, the mean also increases by 5.",
+    "answer": true,
+    "explain": "Sum mein n × 5 add hota hai, n se divide karo toh mean mein 5.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-012",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "extreme values",
+    "type": "tf",
+    "prompt": "The mean is affected by extreme values in the data.",
+    "answer": true,
+    "explain": "Ek bahut badi ya chhoti value sum ko kheench leti hai. Aise data mein median better hai. NCERT 13.4.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-013",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "which measure: most popular",
+    "type": "mcq",
+    "prompt": "To find the most popular shirt size sold in a shop, the best measure is:",
+    "options": [
+      "median",
+      "mean",
+      "mode",
+      "class mark"
+    ],
+    "answer": 2,
+    "explain": "Most popular = sabse zyada baar = mode.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-014",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "which measure: typical wage",
+    "type": "mcq",
+    "prompt": "To find the typical wage of workers when a few earn very high salaries, the best measure is:",
+    "options": [
+      "class size",
+      "mode",
+      "median",
+      "mean"
+    ],
+    "answer": 2,
+    "explain": "Kuch bahut bade salaries mean ko upar kheench dete hain. Median beech wali value hai, us par asar nahi. NCERT 13.4.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-relation-015",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "mean of first n natural numbers",
+    "type": "mcq",
+    "prompt": "Mean of the first n natural numbers is:",
+    "options": [
+      "$\\frac{n}{2}$",
+      "$\\frac{n + 1}{2}$",
+      "$\\frac{n(n + 1)}{2}$",
+      "$n + 1$"
+    ],
+    "answer": 1,
+    "explain": "Sum $= \\frac{n(n + 1)}{2}$, n se divide karo: $\\frac{n + 1}{2}$. Woh sum hai, yeh mean.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-relation-016",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "median of raw data",
+    "type": "fill",
+    "prompt": "Median of 3, 7, 9, 12, 15 is ____",
+    "answer": "9",
+    "accept": [],
+    "explain": "n = 5 (odd), median = $\\frac{n + 1}{2}$ = 3rd value = 9. Data pehle ascending order mein ho.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-017",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "median of raw data",
+    "type": "fill",
+    "prompt": "Median of 4, 6, 8, 10 is ____",
+    "answer": "7",
+    "accept": [],
+    "explain": "n = 4 (even): 2nd aur 3rd value ka average $= \\frac{6 + 8}{2} = 7$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-018",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "formula and measure",
+    "type": "match",
+    "prompt": "Match each formula with what it finds.",
+    "pairs": [
+      [
+        "$\\frac{\\sum f_i x_i}{\\sum f_i}$",
+        "Mean (direct method)"
+      ],
+      [
+        "$a + \\frac{\\sum f_i d_i}{\\sum f_i}$",
+        "Mean (assumed mean method)"
+      ],
+      [
+        "$a + \\frac{\\sum f_i u_i}{\\sum f_i} \\times h$",
+        "Mean (step-deviation method)"
+      ],
+      [
+        "$l + \\frac{\\frac{n}{2} - cf}{f} \\times h$",
+        "Median"
+      ],
+      [
+        "$l + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$",
+        "Mode"
+      ]
+    ],
+    "explain": "Jahan cf aur $\\frac{n}{2}$ wahan median; jahan $f_0, f_1, f_2$ wahan mode; jahan $\\sum$ wahan mean.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-relation-019",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "question and first step",
+    "type": "match",
+    "prompt": "Match each question with the key thing you must find before using its formula.",
+    "pairs": [
+      [
+        "Mode of grouped data",
+        "Modal class (highest frequency)"
+      ],
+      [
+        "Median of grouped data",
+        "Median class (cf just greater than $\\frac{n}{2}$)"
+      ],
+      [
+        "Mean by step deviation",
+        "$u_i = \\frac{x_i - a}{h}$ for each class"
+      ],
+      [
+        "Mean by assumed mean",
+        "$d_i = x_i - a$ for each class"
+      ],
+      [
+        "Mean by direct method",
+        "$f_i x_i$ for each class"
+      ]
+    ],
+    "explain": "Har measure ka apna pehla kadam hai; galat kadam se shuru kiya toh poora sawaal galat.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-020",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "raw data and value",
+    "type": "match",
+    "prompt": "Match each set of raw data with its value.",
+    "pairs": [
+      [
+        "Mean of 2, 4, 6, 8",
+        "5"
+      ],
+      [
+        "Median of 3, 7, 9, 12, 15",
+        "9"
+      ],
+      [
+        "Mode of 2, 4, 4, 6, 4, 7",
+        "4"
+      ],
+      [
+        "Mean of the first 5 natural numbers",
+        "3"
+      ],
+      [
+        "Median of 1, 2, 3, 4",
+        "2.5"
+      ]
+    ],
+    "explain": "Mean = sum upon count, median = beech wali value (order mein), mode = sabse zyada baar aane wali.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch13-relation-021",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "change and new mean",
+    "type": "match",
+    "prompt": "Mean of some data is 20. Match each change with the new mean.",
+    "pairs": [
+      [
+        "Add 5 to every observation",
+        "25"
+      ],
+      [
+        "Subtract 5 from every observation",
+        "15"
+      ],
+      [
+        "Multiply every observation by 2",
+        "40"
+      ],
+      [
+        "Multiply every observation by $\\frac{1}{4}$",
+        "5"
+      ],
+      [
+        "Multiply every observation by 3",
+        "60"
+      ]
+    ],
+    "explain": "Har value pe jo kaam karo (add, subtract, multiply), mean pe bhi wahi kaam ho jaata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch13-relation-022",
+    "chapter": 13,
+    "chapterName": "Statistics",
+    "unit": "Empirical relation and choosing a measure",
+    "concept": "empirical relation",
+    "type": "match",
+    "prompt": "Use 3 Median = Mode + 2 Mean. Match what is given with what you get.",
+    "pairs": [
+      [
+        "Mode 24, Mean 30",
+        "Median 28"
+      ],
+      [
+        "Median 25, Mean 26",
+        "Mode 23"
+      ],
+      [
+        "Mode 12, Median 15",
+        "Mean 16.5"
+      ],
+      [
+        "Mean 20, Median 22",
+        "Mode 26"
+      ],
+      [
+        "Median 10, Mode 10",
+        "Mean 10"
+      ]
+    ],
+    "explain": "Ek relation, 3 forms: Median $= \\frac{\\text{Mode} + 2\\,\\text{Mean}}{3}$, Mode = 3 Median − 2 Mean, Mean $= \\frac{3\\,\\text{Median} - \\text{Mode}}{2}$.",
+    "difficulty": 2
+  }
+]

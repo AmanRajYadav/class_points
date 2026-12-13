@@ -1,0 +1,1817 @@
+[
+  {
+    "id": "ch14-basics-001",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "definition",
+    "type": "mcq",
+    "prompt": "The theoretical probability of an event E is (favourable = outcomes favourable to E, total = all possible outcomes):",
+    "options": [
+      "$\\frac{\\text{total}}{\\text{favourable}}$",
+      "$\\frac{\\text{unfavourable}}{\\text{total}}$",
+      "$\\frac{\\text{favourable}}{\\text{unfavourable}}$",
+      "$\\frac{\\text{favourable}}{\\text{total}}$"
+    ],
+    "answer": 3,
+    "explain": "P(E) = favourable upon total, jab saare outcomes equally likely hon. Favourable yaani jo outcomes event E ko sach karte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-002",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "range of probability",
+    "type": "mcq",
+    "prompt": "Which of the following cannot be the probability of an event?",
+    "options": [
+      "−1.5",
+      "15%",
+      "$\\frac{2}{3}$",
+      "0.7"
+    ],
+    "answer": 0,
+    "explain": "Probability hamesha 0 se 1 ke beech. −1.5 negative hai, isliye nahi ho sakti. 15% = 0.15 chalega. NCERT Ex 14.1 Q4.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-003",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "complement",
+    "type": "mcq",
+    "prompt": "If P(E) = 0.05, then P(not E) is:",
+    "options": [
+      "0.05",
+      "0.5",
+      "0.95",
+      "1.05"
+    ],
+    "answer": 2,
+    "explain": "P(E) + P(not E) = 1, toh P(not E) = 1 − 0.05 = 0.95. NCERT Ex 14.1 Q5.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-004",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "complement",
+    "type": "fill",
+    "prompt": "P(E) + P(not E) = ____",
+    "answer": "1",
+    "accept": [],
+    "explain": "E hoga ya nahi hoga, teesra raasta nahi. Isliye dono ki probability ka sum 1. \"not E\" ko E ka complement kehte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-005",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "impossible event",
+    "type": "fill",
+    "prompt": "The probability of an impossible event is ____",
+    "answer": "0",
+    "accept": [],
+    "explain": "Impossible event ke favourable outcomes 0, toh P = $\\frac{0}{\\text{total}} = 0$. Jaise die pe 8 aana.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-006",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "sure event",
+    "type": "mcq",
+    "prompt": "Getting a number less than 7 in one throw of a die is:",
+    "options": [
+      "an elementary event",
+      "a sure event",
+      "an event with probability $\\frac{1}{6}$",
+      "an impossible event"
+    ],
+    "answer": 1,
+    "explain": "Die ka har number 7 se chhota hai, toh yeh hamesha hoga: sure event, P = 1.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-007",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "impossible event",
+    "type": "mcq",
+    "prompt": "Getting 8 in one throw of a die is:",
+    "options": [
+      "an elementary event",
+      "an event with probability $\\frac{1}{6}$",
+      "a sure event",
+      "an impossible event"
+    ],
+    "answer": 3,
+    "explain": "Die pe 8 likha hi nahi, toh favourable outcome 0: impossible event, P = 0.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-008",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "probability above 1",
+    "type": "tf",
+    "prompt": "The probability of an event can be 1.2.",
+    "answer": false,
+    "explain": "Favourable outcomes total se zyada nahi ho sakte, toh P(E) kabhi 1 se zyada nahi: $0 \\le P(E) \\le 1$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-009",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "elementary events",
+    "type": "tf",
+    "prompt": "The sum of the probabilities of all the elementary events of an experiment is 1.",
+    "answer": true,
+    "explain": "Elementary event = sirf ek outcome wala event. Saare outcomes milkar poora experiment, toh sum 1. Jaise P(H) + P(T) = 1.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-010",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "equally likely",
+    "type": "tf",
+    "prompt": "A bag has 4 red balls and 1 blue ball. The outcomes \"red ball\" and \"blue ball\" are equally likely.",
+    "answer": false,
+    "explain": "Red 4 hain, blue 1, toh red aane ka chance zyada. Equally likely yaani har outcome ka equal chance. NCERT 14.1.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-011",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "equally likely experiment",
+    "type": "mcq",
+    "prompt": "In which experiment are the outcomes equally likely?",
+    "options": [
+      "A car is started: it starts or does not start",
+      "A die is thrown: 1, 2, 3, 4, 5 or 6",
+      "A player shoots a basket: hits or misses",
+      "Tomorrow: it rains or it does not rain"
+    ],
+    "answer": 1,
+    "explain": "Fair die ke har face ka chance same hai. Baaki mein ek outcome ka chance doosre se zyada ho sakta hai. NCERT Ex 14.1 Q2.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-012",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "complement in a match",
+    "type": "fill",
+    "prompt": "The probability that Sangeeta wins a tennis match against Reshma is 0.62. The probability that Reshma wins is ____ (there is no draw).",
+    "answer": "0.38",
+    "accept": [
+      ".38"
+    ],
+    "explain": "Reshma tabhi jeetegi jab Sangeeta nahi jeetegi: complementary events. 1 − 0.62 = 0.38. NCERT Example 5.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-013",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "range of probability",
+    "type": "mcq",
+    "prompt": "For any event E:",
+    "options": [
+      "$-1 \\le P(E) \\le 1$",
+      "$0 < P(E) < 1$",
+      "$0 \\le P(E) \\le 1$",
+      "$P(E) \\ge 1$"
+    ],
+    "answer": 2,
+    "explain": "Impossible event pe 0, sure event pe 1. Baaki sab beech mein. Isliye 0 aur 1 bhi allowed hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-014",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "elementary event",
+    "type": "tf",
+    "prompt": "An event having only one outcome of the experiment is called an elementary event.",
+    "answer": true,
+    "explain": "NCERT ki definition. Jaise coin pe \"head\" ek elementary event hai; die pe \"even number\" nahi (usme 3 outcomes).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-015",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "words and meanings",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "pairs": [
+      [
+        "Sure event",
+        "Probability 1"
+      ],
+      [
+        "Impossible event",
+        "Probability 0"
+      ],
+      [
+        "Elementary event",
+        "An event with only one outcome"
+      ],
+      [
+        "Complement of E",
+        "\"not E\", probability $1 - P(E)$"
+      ],
+      [
+        "Equally likely outcomes",
+        "Each outcome has the same chance"
+      ]
+    ],
+    "explain": "Ye words board ke 1-mark MCQ mein seedha aate hain, isliye meaning pakka karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-016",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "complement subtracts",
+    "type": "error",
+    "prompt": "The probability that Sangeeta wins a match is 0.62. Find the probability that Reshma wins (no draw). Find the first wrong step.",
+    "steps": [
+      "P(Sangeeta wins) = 0.62",
+      "Reshma wins exactly when Sangeeta does not win (complement)",
+      "P(Reshma wins) = 1 + 0.62",
+      "P(Reshma wins) = 1.62"
+    ],
+    "wrongStep": 2,
+    "fix": "P(Reshma wins) = 1 − 0.62 = 0.38",
+    "explain": "Complement ke liye 1 mein se subtract karo. 1.62 aaya, jo 1 se zyada hai, yahi signal hai ki galti hui.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-basics-017",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Probability basics",
+    "concept": "complement",
+    "type": "order",
+    "prompt": "P(E) = 0.05. Arrange the steps to find P(not E).",
+    "steps": [
+      "P(E) + P(not E) = 1, as E and \"not E\" are complementary",
+      "P(not E) = 1 − P(E)",
+      "P(not E) = 1 − 0.05",
+      "P(not E) = 0.95"
+    ],
+    "explain": "Rule likho, P(not E) akela karo, value daalo, subtract karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-001",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "one coin",
+    "type": "mcq",
+    "prompt": "A coin is tossed once. The probability of getting a head is:",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{4}$",
+      "0",
+      "1"
+    ],
+    "answer": 0,
+    "explain": "2 outcomes H aur T, favourable 1. P(head) $= \\frac{1}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-002",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "two coins: outcomes",
+    "type": "fill",
+    "prompt": "Two coins are tossed together. The number of possible outcomes is ____",
+    "answer": "4",
+    "accept": [],
+    "explain": "HH, HT, TH, TT. HT aur TH alag hain, kyunki coins alag hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-003",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "two coins: at least one tail",
+    "type": "mcq",
+    "prompt": "Two coins are tossed together. The probability of getting at least one tail is:",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{3}{4}$",
+      "$\\frac{2}{3}$"
+    ],
+    "answer": 2,
+    "explain": "At least one tail yaani 1 ya 2 tails: HT, TH, TT = 3 out of 4. $\\frac{2}{3}$ tab aata jab HT aur TH ko 1 count kar lete.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-coins-004",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "two coins: exactly one head",
+    "type": "mcq",
+    "prompt": "Two coins are tossed together. The probability of getting exactly one head is:",
+    "options": [
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{4}$",
+      "$\\frac{1}{3}$"
+    ],
+    "answer": 1,
+    "explain": "Exactly one head: HT, TH = 2 out of 4 = $\\frac{1}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-005",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "two coins: no head",
+    "type": "mcq",
+    "prompt": "Two coins are tossed together. The probability of getting no head is:",
+    "options": [
+      "$\\frac{1}{4}$",
+      "0",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{4}$"
+    ],
+    "answer": 0,
+    "explain": "No head yaani dono tail: sirf TT. $\\frac{1}{4}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-006",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "three coins: outcomes",
+    "type": "fill",
+    "prompt": "Three coins are tossed together. The number of possible outcomes is ____",
+    "answer": "8",
+    "accept": [],
+    "explain": "Har coin ke 2 outcomes: $2 \\times 2 \\times 2 = 8$ (HHH, HHT, HTH, THH, HTT, THT, TTH, TTT).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-007",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "three coins: exactly two heads",
+    "type": "mcq",
+    "prompt": "Three coins are tossed together. The probability of getting exactly two heads is:",
+    "options": [
+      "$\\frac{1}{4}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{8}$"
+    ],
+    "answer": 3,
+    "explain": "Exactly two heads: HHT, HTH, THH = 3 out of 8. Board mein baar baar aata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-coins-008",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "three coins: at least one head",
+    "type": "mcq",
+    "prompt": "Three coins are tossed together. The probability of getting at least one head is:",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{8}$",
+      "$\\frac{3}{8}$",
+      "$\\frac{7}{8}$"
+    ],
+    "answer": 3,
+    "explain": "Sirf TTT mein head nahi. Toh $1 - \\frac{1}{8} = \\frac{7}{8}$. \"At least one\" mein complement se jaldi hota hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-coins-009",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "three coins: at most one head",
+    "type": "mcq",
+    "prompt": "Three coins are tossed together. The probability of getting at most one head is:",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{8}$",
+      "$\\frac{7}{8}$",
+      "$\\frac{1}{8}$"
+    ],
+    "answer": 0,
+    "explain": "At most one = 0 ya 1 head: TTT, HTT, THT, TTH = 4 out of 8 = $\\frac{1}{2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-coins-010",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "two coins: not equally likely",
+    "type": "tf",
+    "prompt": "When two coins are tossed, the events \"one head and one tail\" and \"two heads\" are equally likely.",
+    "answer": false,
+    "explain": "One head one tail: HT, TH (2 outcomes, $\\frac{1}{2}$). Two heads: sirf HH ($\\frac{1}{4}$). Equal nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-coins-011",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "three coins: exactly two heads",
+    "type": "order",
+    "prompt": "Three coins are tossed. Arrange the steps to find P(exactly two heads).",
+    "steps": [
+      "List all 8 outcomes: HHH, HHT, HTH, THH, HTT, THT, TTH, TTT",
+      "Pick the favourable ones: HHT, HTH, THH",
+      "Count: 3 favourable out of 8",
+      "P(exactly two heads) $= \\frac{3}{8}$"
+    ],
+    "explain": "Probability ka algorithm: saare outcomes likho, favourable chuno, count karo, favourable upon total.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-012",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "two coins: at least one tail",
+    "type": "order",
+    "prompt": "Two coins are tossed. Arrange the steps to find P(at least one tail).",
+    "steps": [
+      "Outcomes: HH, HT, TH, TT (total 4)",
+      "At least one tail: HT, TH, TT",
+      "Favourable outcomes = 3",
+      "P $= \\frac{3}{4}$"
+    ],
+    "explain": "\"At least one tail\" = ek ya zyada tail. 3 outcomes mein tail hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-013",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "HT and TH are different",
+    "type": "error",
+    "prompt": "Two coins are tossed. Find the probability of at least one tail. Find the first wrong step.",
+    "steps": [
+      "Two coins are tossed",
+      "Outcomes: two heads, one head and one tail, two tails, so total = 3",
+      "At least one tail: 2 of these outcomes",
+      "P $= \\frac{2}{3}$"
+    ],
+    "wrongStep": 1,
+    "fix": "Outcomes are HH, HT, TH, TT (total 4); at least one tail in 3, so P $= \\frac{3}{4}$",
+    "explain": "HT aur TH alag outcomes hain (pehle coin pe H ya T). Unhe 1 count karoge toh outcomes equally likely nahi rahenge.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-coins-014",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "two coins",
+    "type": "match",
+    "prompt": "Two coins are tossed together. Match each event with its probability.",
+    "pairs": [
+      [
+        "Two heads",
+        "$\\frac{1}{4}$"
+      ],
+      [
+        "Exactly one head",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "At least one head",
+        "$\\frac{3}{4}$"
+      ],
+      [
+        "At most two heads",
+        "1"
+      ],
+      [
+        "Three heads",
+        "0"
+      ]
+    ],
+    "explain": "Total 4 outcomes. 2 coins pe 3 heads ho hi nahi sakte (0), aur at most two hamesha hoga (1).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-coins-015",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Coins",
+    "concept": "three coins",
+    "type": "match",
+    "prompt": "Three coins are tossed together. Match each event with its probability.",
+    "pairs": [
+      [
+        "All heads",
+        "$\\frac{1}{8}$"
+      ],
+      [
+        "Exactly two heads",
+        "$\\frac{3}{8}$"
+      ],
+      [
+        "At most one head",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "At least one head",
+        "$\\frac{7}{8}$"
+      ],
+      [
+        "At most three heads",
+        "1"
+      ]
+    ],
+    "explain": "Total 8 outcomes. Har event ke favourable count karo aur 8 se divide karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-001",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "one die: prime",
+    "type": "mcq",
+    "prompt": "A die is thrown once. The probability of getting a prime number is:",
+    "options": [
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{6}$"
+    ],
+    "answer": 1,
+    "explain": "Primes: 2, 3, 5 = 3 out of 6 = $\\frac{1}{2}$. 1 prime nahi hota.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-002",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "one die: between 2 and 6",
+    "type": "mcq",
+    "prompt": "A die is thrown once. The probability of getting a number lying between 2 and 6 is:",
+    "options": [
+      "$\\frac{5}{6}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{3}$"
+    ],
+    "answer": 2,
+    "explain": "2 aur 6 ke beech: 3, 4, 5 (2 aur 6 khud nahi). $\\frac{3}{6} = \\frac{1}{2}$. NCERT Ex 14.1 Q13.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-003",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "one die: greater than 4",
+    "type": "mcq",
+    "prompt": "A die is thrown once. The probability of getting a number greater than 4 is:",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{2}{3}$"
+    ],
+    "answer": 2,
+    "explain": "Greater than 4: 5 aur 6. $\\frac{2}{6} = \\frac{1}{3}$. NCERT Example 3.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-004",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "one die: not 5",
+    "type": "mcq",
+    "prompt": "A die is thrown once. The probability of not getting 5 is:",
+    "options": [
+      "1",
+      "$\\frac{5}{6}$",
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": 1,
+    "explain": "P(5) $= \\frac{1}{6}$, toh P(not 5) $= 1 - \\frac{1}{6} = \\frac{5}{6}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-005",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: outcomes",
+    "type": "fill",
+    "prompt": "Two dice are thrown together. The number of possible outcomes is ____",
+    "answer": "36",
+    "accept": [],
+    "explain": "Pehle die ke 6, doosre ke 6: $6 \\times 6 = 36$ pairs, jaise (1, 1), (1, 2), ..., (6, 6).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-006",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: doublets",
+    "type": "fill",
+    "prompt": "Two dice are thrown together. The number of doublets (same number on both) is ____",
+    "answer": "6",
+    "accept": [],
+    "explain": "(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6) = 6. Doublet yaani dono dice pe same number.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-007",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: sum 7",
+    "type": "mcq",
+    "prompt": "Two dice are thrown together. The probability that the sum is 7 is:",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{12}$",
+      "$\\frac{1}{36}$",
+      "$\\frac{7}{36}$"
+    ],
+    "answer": 0,
+    "explain": "Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6. $\\frac{6}{36} = \\frac{1}{6}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-008",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: doublet",
+    "type": "mcq",
+    "prompt": "Two dice are thrown together. The probability of getting a doublet is:",
+    "options": [
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{36}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{6}$"
+    ],
+    "answer": 3,
+    "explain": "6 doublets out of 36: $\\frac{6}{36} = \\frac{1}{6}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-009",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: sum 8",
+    "type": "mcq",
+    "prompt": "Two dice are thrown together. The probability that the sum is 8 is:",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{5}{36}$",
+      "$\\frac{1}{12}$",
+      "$\\frac{2}{9}$"
+    ],
+    "answer": 1,
+    "explain": "Sum 8: (2,6), (6,2), (3,5), (5,3), (4,4) = 5. $\\frac{5}{36}$. (4,4) ek hi baar aata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-010",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: sum 13",
+    "type": "mcq",
+    "prompt": "Two dice are thrown together. The probability that the sum is 13 is:",
+    "options": [
+      "1",
+      "$\\frac{1}{36}$",
+      "0",
+      "$\\frac{13}{36}$"
+    ],
+    "answer": 2,
+    "explain": "Sabse bada sum 6 + 6 = 12. Sum 13 impossible, toh P = 0.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-011",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: product 6",
+    "type": "mcq",
+    "prompt": "Two dice are thrown together. The probability that the product of the numbers is 6 is:",
+    "options": [
+      "$\\frac{1}{18}$",
+      "$\\frac{1}{12}$",
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{9}$"
+    ],
+    "answer": 3,
+    "explain": "Product 6: (1,6), (6,1), (2,3), (3,2) = 4. $\\frac{4}{36} = \\frac{1}{9}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-012",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "sums not equally likely",
+    "type": "tf",
+    "prompt": "When two dice are thrown, the sums 2, 3, 4, ..., 12 are equally likely, each with probability $\\frac{1}{11}$.",
+    "answer": false,
+    "explain": "Sum 2 sirf (1,1) se ($\\frac{1}{36}$), sum 7 six tareeke se ($\\frac{6}{36}$). 11 sums equally likely nahi. NCERT Ex 14.1 Q22.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-013",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: sum 10",
+    "type": "fill",
+    "prompt": "Two dice are thrown together. The number of outcomes with sum 10 is ____",
+    "answer": "3",
+    "accept": [],
+    "explain": "(4, 6), (5, 5), (6, 4) = 3.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-014",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "sum and number of outcomes",
+    "type": "match",
+    "prompt": "Two dice are thrown. Match each sum with the number of outcomes that give it.",
+    "pairs": [
+      [
+        "Sum 2",
+        "1"
+      ],
+      [
+        "Sum 3",
+        "2"
+      ],
+      [
+        "Sum 5",
+        "4"
+      ],
+      [
+        "Sum 7",
+        "6"
+      ],
+      [
+        "Sum 10",
+        "3"
+      ]
+    ],
+    "explain": "Sum 7 tak outcomes increase hote hain (1, 2, 3, 4, 5, 6), phir decrease (5, 4, 3, 2, 1).",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-015",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "sum and probability",
+    "type": "match",
+    "prompt": "Two dice are thrown. Match each sum with its probability.",
+    "pairs": [
+      [
+        "Sum 2",
+        "$\\frac{1}{36}$"
+      ],
+      [
+        "Sum 4",
+        "$\\frac{1}{12}$"
+      ],
+      [
+        "Sum 6",
+        "$\\frac{5}{36}$"
+      ],
+      [
+        "Sum 7",
+        "$\\frac{1}{6}$"
+      ],
+      [
+        "Sum 9",
+        "$\\frac{1}{9}$"
+      ]
+    ],
+    "explain": "Outcomes count karo aur 36 se divide karo: sum 4 ke 3 ($\\frac{3}{36} = \\frac{1}{12}$), sum 9 ke 4 ($\\frac{4}{36} = \\frac{1}{9}$).",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-016",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "one die",
+    "type": "match",
+    "prompt": "A die is thrown once. Match each event with its probability.",
+    "pairs": [
+      [
+        "Getting 6",
+        "$\\frac{1}{6}$"
+      ],
+      [
+        "A number greater than 4",
+        "$\\frac{1}{3}$"
+      ],
+      [
+        "An even number",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "A number less than 6",
+        "$\\frac{5}{6}$"
+      ],
+      [
+        "A number greater than 6",
+        "0"
+      ]
+    ],
+    "explain": "Total 6 outcomes. Favourable count karo: 1, 2, 3, 5, 0.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-017",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "order matters in pairs",
+    "type": "error",
+    "prompt": "Two dice are thrown. Find the probability that the sum is 8. Find the first wrong step.",
+    "steps": [
+      "Total outcomes = 36",
+      "Sum 8: (2,6), (3,5), (4,4)",
+      "Favourable outcomes = 3",
+      "P $= \\frac{3}{36} = \\frac{1}{12}$"
+    ],
+    "wrongStep": 1,
+    "fix": "Sum 8: (2,6), (6,2), (3,5), (5,3), (4,4), so 5 favourable and P $= \\frac{5}{36}$",
+    "explain": "(2,6) aur (6,2) alag outcomes hain: pehle die pe 2 ya 6. Sirf (4,4) ek baar aata hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-018",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "6 × 6 outcomes",
+    "type": "error",
+    "prompt": "Two dice are thrown. Find the probability of a doublet. Find the first wrong step.",
+    "steps": [
+      "Two dice are thrown",
+      "Total outcomes = 6 + 6 = 12",
+      "Doublets: (1,1), (2,2), ..., (6,6) = 6",
+      "P(doublet) $= \\frac{6}{12} = \\frac{1}{2}$"
+    ],
+    "wrongStep": 1,
+    "fix": "Total outcomes = 6 × 6 = 36, so P(doublet) $= \\frac{6}{36} = \\frac{1}{6}$",
+    "explain": "Pehle die ke har outcome ke saath doosre ke 6 outcomes: multiply, add nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-dice-019",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "1 is not prime",
+    "type": "error",
+    "prompt": "A die is thrown once. Find the probability of a prime number. Find the first wrong step.",
+    "steps": [
+      "Outcomes: 1, 2, 3, 4, 5, 6",
+      "Prime numbers: 1, 2, 3, 5",
+      "Favourable outcomes = 4",
+      "P(prime) $= \\frac{4}{6} = \\frac{2}{3}$"
+    ],
+    "wrongStep": 1,
+    "fix": "1 is not a prime number; primes are 2, 3, 5, so P $= \\frac{3}{6} = \\frac{1}{2}$",
+    "explain": "Prime ke exactly do factors hote hain. 1 ka sirf ek factor, isliye 1 prime nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-dice-020",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Dice",
+    "concept": "two dice: sum 9",
+    "type": "order",
+    "prompt": "Two dice are thrown. Arrange the steps to find P(sum is 9).",
+    "steps": [
+      "Pairs with sum 9: (3,6), (4,5), (5,4), (6,3)",
+      "So there are 4 favourable outcomes out of 36",
+      "P $= \\frac{4}{36}$",
+      "P $= \\frac{1}{9}$"
+    ],
+    "explain": "Pairs likho (order ke saath), count karo, 36 se divide, simplify.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-001",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "face cards",
+    "type": "fill",
+    "prompt": "A deck of 52 playing cards has ____ face cards.",
+    "answer": "12",
+    "accept": [],
+    "explain": "Face cards = king, queen, jack. Har suit mein 3, 4 suits: $3 \\times 4 = 12$. Ace face card nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-002",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "red face cards",
+    "type": "fill",
+    "prompt": "A deck of 52 playing cards has ____ red face cards.",
+    "answer": "6",
+    "accept": [],
+    "explain": "Red suits: hearts aur diamonds. Har ek mein K, Q, J: $2 \\times 3 = 6$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-003",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "red queen",
+    "type": "mcq",
+    "prompt": "One card is drawn from a well-shuffled deck of 52 cards. The probability that it is a red queen is:",
+    "options": [
+      "$\\frac{1}{26}$",
+      "$\\frac{1}{52}$",
+      "$\\frac{1}{13}$",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": 0,
+    "explain": "Red queens: queen of hearts, queen of diamonds = 2. $\\frac{2}{52} = \\frac{1}{26}$. Board mein sabse zyada poocha gaya.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-004",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "face card",
+    "type": "mcq",
+    "prompt": "One card is drawn from a well-shuffled deck of 52 cards. The probability that it is a face card is:",
+    "options": [
+      "$\\frac{3}{13}$",
+      "$\\frac{3}{26}$",
+      "$\\frac{1}{13}$",
+      "$\\frac{4}{13}$"
+    ],
+    "answer": 0,
+    "explain": "12 face cards: $\\frac{12}{52} = \\frac{3}{13}$. $\\frac{4}{13}$ tab aata jab aces bhi count kar lete.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-005",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "not an ace",
+    "type": "mcq",
+    "prompt": "One card is drawn from a well-shuffled deck of 52 cards. The probability that it is not an ace is:",
+    "options": [
+      "$\\frac{1}{13}$",
+      "$\\frac{12}{13}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{9}{13}$"
+    ],
+    "answer": 1,
+    "explain": "P(ace) $= \\frac{4}{52} = \\frac{1}{13}$, toh P(not ace) $= 1 - \\frac{1}{13} = \\frac{12}{13}$. NCERT Example 4.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-006",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "one particular card",
+    "type": "mcq",
+    "prompt": "One card is drawn from a well-shuffled deck of 52 cards. The probability that it is the jack of hearts is:",
+    "options": [
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{26}$",
+      "$\\frac{1}{52}$",
+      "$\\frac{1}{13}$"
+    ],
+    "answer": 2,
+    "explain": "Jack of hearts sirf ek card hai: $\\frac{1}{52}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-007",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "a suit",
+    "type": "mcq",
+    "prompt": "One card is drawn from a well-shuffled deck of 52 cards. The probability that it is a spade is:",
+    "options": [
+      "$\\frac{1}{13}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{52}$",
+      "$\\frac{1}{4}$"
+    ],
+    "answer": 3,
+    "explain": "13 spades: $\\frac{13}{52} = \\frac{1}{4}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-008",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "red face card",
+    "type": "mcq",
+    "prompt": "One card is drawn from a well-shuffled deck of 52 cards. The probability that it is a red face card is:",
+    "options": [
+      "$\\frac{6}{13}$",
+      "$\\frac{3}{26}$",
+      "$\\frac{3}{13}$",
+      "$\\frac{1}{26}$"
+    ],
+    "answer": 1,
+    "explain": "6 red face cards: $\\frac{6}{52} = \\frac{3}{26}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-cards-009",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "ace is not a face card",
+    "type": "tf",
+    "prompt": "An ace is a face card.",
+    "answer": false,
+    "explain": "NCERT: kings, queens aur jacks face cards hain. Ace face card nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-010",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "red cards",
+    "type": "tf",
+    "prompt": "A deck has 26 red cards: the hearts and the diamonds.",
+    "answer": true,
+    "explain": "Hearts 13 + diamonds 13 = 26 red. Spades aur clubs black.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-011",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "cards removed",
+    "type": "mcq",
+    "prompt": "All the red face cards are removed from a deck of 52 cards. One card is drawn from the rest. The probability that it is a king is:",
+    "options": [
+      "$\\frac{1}{26}$",
+      "$\\frac{1}{13}$",
+      "$\\frac{2}{23}$",
+      "$\\frac{1}{23}$"
+    ],
+    "answer": 3,
+    "explain": "Bache cards 52 − 6 = 46. Kings bache sirf black wale 2. $\\frac{2}{46} = \\frac{1}{23}$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch14-cards-012",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "five cards",
+    "type": "mcq",
+    "prompt": "The five cards 10, jack, queen, king and ace of diamonds are shuffled face down. One card is picked. The probability that it is the queen is:",
+    "options": [
+      "$\\frac{1}{5}$",
+      "$\\frac{1}{13}$",
+      "$\\frac{1}{52}$",
+      "$\\frac{1}{4}$"
+    ],
+    "answer": 0,
+    "explain": "Total sirf 5 cards, queen 1: $\\frac{1}{5}$. Yahan 52 nahi. NCERT Ex 14.1 Q15.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-013",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "four cards",
+    "type": "mcq",
+    "prompt": "The cards 10, jack, king and ace of diamonds (the queen has been put aside) are shuffled face down. One card is picked. The probability that it is the ace is:",
+    "options": [
+      "$\\frac{1}{5}$",
+      "0",
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{52}$"
+    ],
+    "answer": 2,
+    "explain": "Ab sirf 4 cards bache, ace 1: $\\frac{1}{4}$. Total badla toh probability badli.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-014",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "cards and counts",
+    "type": "match",
+    "prompt": "In a deck of 52 cards, match each type with how many cards there are.",
+    "pairs": [
+      [
+        "Face cards",
+        "12"
+      ],
+      [
+        "Red cards",
+        "26"
+      ],
+      [
+        "Aces",
+        "4"
+      ],
+      [
+        "Cards in one suit",
+        "13"
+      ],
+      [
+        "Red face cards",
+        "6"
+      ]
+    ],
+    "explain": "52 = 4 suits × 13. Face = K, Q, J. Red = hearts + diamonds.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-015",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "cards and probability",
+    "type": "match",
+    "prompt": "One card is drawn from a deck of 52 cards. Match each event with its probability.",
+    "pairs": [
+      [
+        "An ace",
+        "$\\frac{1}{13}$"
+      ],
+      [
+        "A face card",
+        "$\\frac{3}{13}$"
+      ],
+      [
+        "A red card",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "A spade",
+        "$\\frac{1}{4}$"
+      ],
+      [
+        "The queen of hearts",
+        "$\\frac{1}{52}$"
+      ]
+    ],
+    "explain": "Count karo aur 52 se divide: 4, 12, 26, 13, 1.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-cards-016",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "aces are not face cards",
+    "type": "error",
+    "prompt": "One card is drawn from a deck of 52 cards. Find the probability of a face card. Find the first wrong step.",
+    "steps": [
+      "Total cards = 52",
+      "Face cards: kings, queens, jacks and aces = 16",
+      "P(face card) $= \\frac{16}{52}$",
+      "$= \\frac{4}{13}$"
+    ],
+    "wrongStep": 1,
+    "fix": "Face cards are only kings, queens and jacks: 12, so P $= \\frac{12}{52} = \\frac{3}{13}$",
+    "explain": "Ace face card nahi hai. Face card pe chehra (king, queen, jack) hota hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-cards-017",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "two red queens",
+    "type": "error",
+    "prompt": "One card is drawn from a deck of 52 cards. Find the probability of a red queen. Find the first wrong step.",
+    "steps": [
+      "Total cards = 52",
+      "Number of queens = 4",
+      "Number of red queens = 4",
+      "P $= \\frac{4}{52} = \\frac{1}{13}$"
+    ],
+    "wrongStep": 2,
+    "fix": "Red queens are the queen of hearts and the queen of diamonds: 2, so P $= \\frac{1}{26}$",
+    "explain": "4 queens mein se half red (hearts, diamonds), half black (spades, clubs).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-cards-018",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "total changes after removing",
+    "type": "error",
+    "prompt": "All red face cards are removed from a deck of 52 cards. One card is drawn. Find the probability of a king. Find the first wrong step.",
+    "steps": [
+      "Red face cards removed: 6 cards",
+      "Cards left = 52",
+      "Kings left = 2 (black kings)",
+      "P(king) $= \\frac{2}{52} = \\frac{1}{26}$"
+    ],
+    "wrongStep": 1,
+    "fix": "Cards left = 52 − 6 = 46, so P(king) $= \\frac{2}{46} = \\frac{1}{23}$",
+    "explain": "Cards nikaal diye toh total bhi kam hoga. Favourable aur total dono update karo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch14-cards-019",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Playing cards",
+    "concept": "red face card",
+    "type": "order",
+    "prompt": "One card is drawn from a deck of 52 cards. Arrange the steps to find P(red face card).",
+    "steps": [
+      "Red face cards are K, Q, J of hearts and of diamonds",
+      "Count = 2 × 3 = 6",
+      "P $= \\frac{6}{52}$",
+      "P $= \\frac{3}{26}$"
+    ],
+    "explain": "Pehchano kaun se cards, count karo, 52 se divide, simplify.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-001",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "bag of marbles",
+    "type": "mcq",
+    "prompt": "A box has 3 blue, 2 white and 4 red marbles. One marble is drawn at random. The probability that it is red is:",
+    "options": [
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{4}{9}$",
+      "$\\frac{4}{5}$"
+    ],
+    "answer": 2,
+    "explain": "Total 3 + 2 + 4 = 9, red 4: $\\frac{4}{9}$. NCERT Example 8.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-002",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "bag of marbles",
+    "type": "mcq",
+    "prompt": "A box has 3 blue, 2 white and 4 red marbles. One marble is drawn at random. The probability that it is not blue is:",
+    "options": [
+      "$\\frac{5}{9}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{2}{9}$",
+      "$\\frac{2}{3}$"
+    ],
+    "answer": 3,
+    "explain": "Not blue = white + red = 6 out of 9 $= \\frac{2}{3}$. Ya $1 - \\frac{3}{9}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-003",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "unknown number of balls",
+    "type": "fill",
+    "prompt": "A box has 5 red marbles and some blue marbles. The probability of drawing a red marble is $\\frac{1}{4}$. Number of blue marbles is ____",
+    "answer": "15",
+    "accept": [],
+    "explain": "$\\frac{5}{\\text{total}} = \\frac{1}{4}$, toh total = 20. Blue = 20 − 5 = 15.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-004",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "white balls added",
+    "type": "fill",
+    "prompt": "A bag has 12 balls, x of them white. If 6 more white balls are added, the probability of drawing a white ball becomes double of the earlier one. Then x = ____",
+    "answer": "3",
+    "accept": [],
+    "explain": "$\\frac{x + 6}{18} = 2 \\times \\frac{x}{12}$, toh $6(x + 6) = 18x$, isliye x = 3.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch14-bags-005",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "defective items",
+    "type": "mcq",
+    "prompt": "Out of 144 pens, 20 are defective. One pen is taken at random. The probability that it is good is:",
+    "options": [
+      "$\\frac{31}{36}$",
+      "$\\frac{1}{124}$",
+      "$\\frac{5}{36}$",
+      "$\\frac{5}{31}$"
+    ],
+    "answer": 0,
+    "explain": "Good = 144 − 20 = 124. P $= \\frac{124}{144} = \\frac{31}{36}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-006",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "good shirts",
+    "type": "mcq",
+    "prompt": "A carton has 100 shirts: 88 good, 8 with minor defects and 4 with major defects. A trader accepts only good shirts. The probability that a shirt drawn is acceptable to him is:",
+    "options": [
+      "0.96",
+      "0.88",
+      "0.08",
+      "0.92"
+    ],
+    "answer": 1,
+    "explain": "Sirf good shirts favourable: $\\frac{88}{100} = 0.88$. 0.96 us trader ke liye jo sirf major defect reject kare. NCERT Example 12.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-007",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "numbers 1 to 20: prime",
+    "type": "mcq",
+    "prompt": "A card is drawn from cards numbered 1 to 20. The probability that the number is prime is:",
+    "options": [
+      "$\\frac{1}{2}$",
+      "$\\frac{7}{20}$",
+      "$\\frac{9}{20}$",
+      "$\\frac{2}{5}$"
+    ],
+    "answer": 3,
+    "explain": "Primes: 2, 3, 5, 7, 11, 13, 17, 19 = 8. $\\frac{8}{20} = \\frac{2}{5}$. 1 prime nahi hota.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-008",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "numbers 1 to 100: perfect square",
+    "type": "mcq",
+    "prompt": "A number is chosen from 1 to 100. The probability that it is a perfect square is:",
+    "options": [
+      "$\\frac{9}{100}$",
+      "$\\frac{1}{10}$",
+      "$\\frac{1}{5}$",
+      "$\\frac{1}{100}$"
+    ],
+    "answer": 1,
+    "explain": "Perfect squares: 1, 4, 9, ..., 100 = 10. $\\frac{10}{100} = \\frac{1}{10}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-009",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "discs 1 to 90: two-digit",
+    "type": "mcq",
+    "prompt": "A box has discs numbered 1 to 90. One disc is drawn. The probability that it bears a two-digit number is:",
+    "options": [
+      "$\\frac{9}{10}$",
+      "$\\frac{8}{9}$",
+      "$\\frac{1}{9}$",
+      "$\\frac{89}{90}$"
+    ],
+    "answer": 0,
+    "explain": "Two-digit: 10 se 90 tak = 90 − 10 + 1 = 81. $\\frac{81}{90} = \\frac{9}{10}$. NCERT Ex 14.1 Q18.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-010",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "numbers 1 to 50: multiple of 5",
+    "type": "mcq",
+    "prompt": "A number is chosen from 1 to 50. The probability that it is a multiple of 5 is:",
+    "options": [
+      "$\\frac{1}{10}$",
+      "$\\frac{1}{50}$",
+      "$\\frac{1}{5}$",
+      "$\\frac{1}{4}$"
+    ],
+    "answer": 2,
+    "explain": "5, 10, ..., 50 = 10 numbers. $\\frac{10}{50} = \\frac{1}{5}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-011",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "only red balls",
+    "type": "tf",
+    "prompt": "A bag has only red balls. The probability of drawing a red ball is 1.",
+    "answer": true,
+    "explain": "Har outcome favourable hai, toh yeh sure event: P = 1. Aur blue ball ki probability 0.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-012",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "numbers 1 to 20",
+    "type": "match",
+    "prompt": "A card is drawn from cards numbered 1 to 20. Match each event with the number of favourable outcomes.",
+    "pairs": [
+      [
+        "Prime number",
+        "8"
+      ],
+      [
+        "Even number",
+        "10"
+      ],
+      [
+        "Multiple of 3",
+        "6"
+      ],
+      [
+        "Perfect square",
+        "4"
+      ],
+      [
+        "Multiple of 7",
+        "2"
+      ]
+    ],
+    "explain": "Primes 2, 3, 5, 7, 11, 13, 17, 19; squares 1, 4, 9, 16; multiples of 7: 7, 14.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-013",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "bag of marbles",
+    "type": "match",
+    "prompt": "A box has 3 blue, 2 white and 4 red marbles. One marble is drawn. Match each event with its probability.",
+    "pairs": [
+      [
+        "Blue",
+        "$\\frac{1}{3}$"
+      ],
+      [
+        "White",
+        "$\\frac{2}{9}$"
+      ],
+      [
+        "Red",
+        "$\\frac{4}{9}$"
+      ],
+      [
+        "Not blue",
+        "$\\frac{2}{3}$"
+      ],
+      [
+        "Green",
+        "0"
+      ]
+    ],
+    "explain": "Total 9. Green box mein hai hi nahi, toh impossible event: 0.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-014",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "count both ends",
+    "type": "error",
+    "prompt": "A box has discs numbered 1 to 90. Find the probability of a two-digit number. Find the first wrong step.",
+    "steps": [
+      "Total discs = 90",
+      "Two-digit numbers are 10 to 90",
+      "Count = 90 − 10 = 80",
+      "P $= \\frac{80}{90} = \\frac{8}{9}$"
+    ],
+    "wrongStep": 2,
+    "fix": "Count = 90 − 10 + 1 = 81, so P $= \\frac{81}{90} = \\frac{9}{10}$",
+    "explain": "10 se 90 tak count mein dono end aate hain: last − first + 1.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-015",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "1 is not prime",
+    "type": "error",
+    "prompt": "A card is drawn from cards numbered 1 to 20. Find the probability of a prime number. Find the first wrong step.",
+    "steps": [
+      "Total cards = 20",
+      "Primes: 1, 2, 3, 5, 7, 11, 13, 17, 19",
+      "Count = 9",
+      "P $= \\frac{9}{20}$"
+    ],
+    "wrongStep": 1,
+    "fix": "1 is not prime: primes are 2, 3, 5, 7, 11, 13, 17, 19 (8), so P $= \\frac{8}{20} = \\frac{2}{5}$",
+    "explain": "Prime ke exactly do factors: 1 aur woh khud. 1 ka ek hi factor hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-bags-016",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "total includes the unknown",
+    "type": "error",
+    "prompt": "A bag has 5 red balls and x blue balls. P(blue) $= \\frac{3}{4}$. Find x. Find the first wrong step.",
+    "steps": [
+      "Total balls = 5 + x",
+      "P(blue) $= \\frac{x}{5}$",
+      "$\\frac{x}{5} = \\frac{3}{4}$",
+      "x = 3.75"
+    ],
+    "wrongStep": 1,
+    "fix": "P(blue) $= \\frac{x}{5 + x}$, so 4x = 15 + 3x and x = 15",
+    "explain": "Denominator mein total balls (5 + x) aate hain, sirf red nahi. Aur balls 3.75 ho hi nahi sakti.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-017",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "unknown number of balls",
+    "type": "order",
+    "prompt": "A bag has 5 red balls and x blue balls. P(blue) $= \\frac{3}{4}$. Arrange the steps to find x.",
+    "steps": [
+      "P(blue) $= \\frac{x}{5 + x} = \\frac{3}{4}$",
+      "Cross multiply: 4x = 3(5 + x)",
+      "4x = 15 + 3x",
+      "x = 15"
+    ],
+    "explain": "Favourable upon total likho, cross multiply, x ko ek side lao.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-bags-018",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "white balls added",
+    "type": "order",
+    "prompt": "A bag has 12 balls, x white. With 6 more white balls the probability of white doubles. Arrange the steps to find x.",
+    "steps": [
+      "$\\frac{x + 6}{18} = 2 \\times \\frac{x}{12}$",
+      "$\\frac{x + 6}{18} = \\frac{x}{6}$",
+      "6(x + 6) = 18x",
+      "6x + 36 = 18x, so x = 3"
+    ],
+    "explain": "6 balls add karne pe total bhi 18 ho gaya. Phir equation simplify karo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch14-bags-019",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Balls, numbers and tickets",
+    "concept": "discs 1 to 90",
+    "type": "order",
+    "prompt": "A box has discs numbered 1 to 90. Arrange the steps to find P(two-digit number).",
+    "steps": [
+      "Two-digit numbers on the discs: 10 to 90",
+      "Count = 90 − 10 + 1 = 81",
+      "P $= \\frac{81}{90}$",
+      "P $= \\frac{9}{10}$"
+    ],
+    "explain": "Range pehchano, dono end count karo, total 90 se divide, simplify.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-everyday-001",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "leap year Sundays",
+    "type": "mcq",
+    "prompt": "The probability that a leap year, selected at random, has 53 Sundays is:",
+    "options": [
+      "$\\frac{53}{366}$",
+      "$\\frac{2}{7}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{7}$"
+    ],
+    "answer": 1,
+    "explain": "366 = 52 weeks + 2 days. 2 extra days ke 7 pairs: (Sun, Mon), ..., (Sat, Sun). Sunday wale 2. $\\frac{2}{7}$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch14-everyday-002",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "non-leap year",
+    "type": "tf",
+    "prompt": "The probability that a non-leap year has 53 Mondays is $\\frac{1}{7}$.",
+    "answer": true,
+    "explain": "365 = 52 weeks + 1 day. Woh 1 extra day 7 mein se koi bhi ho sakta hai; Monday hone ka chance $\\frac{1}{7}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-everyday-003",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "same birthday",
+    "type": "mcq",
+    "prompt": "Two friends were born in the same (non-leap) year. The probability that they have the same birthday is:",
+    "options": [
+      "$\\frac{2}{365}$",
+      "$\\frac{364}{365}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{365}$"
+    ],
+    "answer": 3,
+    "explain": "Pehle dost ka birthday kuch bhi; doosre ka usi din hona: 365 mein se 1. NCERT Example 6.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-everyday-004",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "letters of a word",
+    "type": "mcq",
+    "prompt": "A letter is chosen at random from the word MATHEMATICS. The probability that it is a vowel is:",
+    "options": [
+      "$\\frac{5}{11}$",
+      "$\\frac{2}{13}$",
+      "$\\frac{4}{11}$",
+      "$\\frac{3}{11}$"
+    ],
+    "answer": 2,
+    "explain": "MATHEMATICS mein 11 letters; vowels A, E, A, I = 4. Repeat wale A dono count hote hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch14-everyday-005",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "letters of the alphabet",
+    "type": "mcq",
+    "prompt": "A letter of the English alphabet is chosen at random. The probability that it is a vowel is:",
+    "options": [
+      "$\\frac{5}{26}$",
+      "$\\frac{21}{26}$",
+      "$\\frac{1}{5}$",
+      "$\\frac{5}{21}$"
+    ],
+    "answer": 0,
+    "explain": "26 letters, vowels a, e, i, o, u = 5. $\\frac{5}{26}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-everyday-006",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "birthday complement",
+    "type": "fill",
+    "prompt": "In a group of 3 students, the probability that 2 students do not have the same birthday is 0.992. The probability that 2 students have the same birthday is ____",
+    "answer": "0.008",
+    "accept": [
+      ".008",
+      "\\frac{1}{125}"
+    ],
+    "explain": "Complementary events: 1 − 0.992 = 0.008. NCERT Ex 14.1 Q7.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-everyday-007",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "choosing a student",
+    "type": "mcq",
+    "prompt": "A class has 40 students: 25 girls and 15 boys. One student is chosen at random. The probability that it is a girl is:",
+    "options": [
+      "$\\frac{3}{8}$",
+      "$\\frac{1}{25}$",
+      "$\\frac{5}{8}$",
+      "$\\frac{5}{3}$"
+    ],
+    "answer": 2,
+    "explain": "$\\frac{25}{40} = \\frac{5}{8}$. Total 40 se divide, boys se nahi. NCERT Example 7.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch14-everyday-008",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "two Sunday pairs",
+    "type": "error",
+    "prompt": "Find the probability that a leap year has 53 Sundays. Find the first wrong step.",
+    "steps": [
+      "A leap year has 366 days = 52 weeks + 2 days",
+      "The 2 extra days can be (Sun, Mon), (Mon, Tue), ..., (Sat, Sun): 7 cases",
+      "Cases with a Sunday: only (Sun, Mon) = 1",
+      "P $= \\frac{1}{7}$"
+    ],
+    "wrongStep": 2,
+    "fix": "Cases with a Sunday: (Sat, Sun) and (Sun, Mon) = 2, so P $= \\frac{2}{7}$",
+    "explain": "(Sat, Sun) mein bhi Sunday hai. Dono pairs count karo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch14-everyday-009",
+    "chapter": 14,
+    "chapterName": "Probability",
+    "unit": "Everyday events",
+    "concept": "leap year Sundays",
+    "type": "order",
+    "prompt": "Arrange the steps to find the probability that a leap year has 53 Sundays.",
+    "steps": [
+      "366 days = 52 weeks + 2 extra days",
+      "The 2 extra days form 7 possible pairs: (Sun, Mon), ..., (Sat, Sun)",
+      "Pairs with a Sunday: (Sat, Sun) and (Sun, Mon) = 2",
+      "P $= \\frac{2}{7}$"
+    ],
+    "explain": "52 weeks mein 52 Sundays pakke; 53rd Sunday sirf 2 extra days se aa sakta hai.",
+    "difficulty": 3
+  }
+]

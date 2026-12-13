@@ -1,0 +1,1756 @@
+[
+  {
+    "id": "ch1-primes-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "smallest prime",
+    "type": "mcq",
+    "prompt": "The smallest prime number is",
+    "explain": "Prime ke exactly 2 factors hote hain. 1 ka sirf ek factor hai. 2 smallest aur only even prime hai.",
+    "difficulty": 1,
+    "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-primes-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "composite test",
+    "type": "mcq",
+    "prompt": "Which of these is a composite number?",
+    "explain": "$91 = 7 \\times 13$, isliye composite. Composite yaani 1 aur khud ke alawa bhi factor ho.",
+    "difficulty": 2,
+    "options": [
+      "97",
+      "91",
+      "89",
+      "83"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-primes-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "coprime pair",
+    "type": "mcq",
+    "prompt": "Which pair of numbers is coprime?",
+    "explain": "Coprime yaani HCF 1. $8 = 2^3$ aur $15 = 3 \\times 5$, koi common prime nahi.",
+    "difficulty": 1,
+    "options": [
+      "12 and 18",
+      "14 and 21",
+      "8 and 15",
+      "9 and 27"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-primes-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "smallest composite",
+    "type": "mcq",
+    "prompt": "The smallest composite number is",
+    "explain": "$4 = 2 \\times 2$: pehla number jiska 1 aur khud ke alawa bhi factor hai.",
+    "difficulty": 1,
+    "options": [
+      "1",
+      "2",
+      "9",
+      "4"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-primes-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "1 is not prime",
+    "type": "tf",
+    "prompt": "1 is a prime number.",
+    "explain": "Prime ke exactly 2 factors chahiye (1 aur khud). 1 na prime hai, na composite.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch1-primes-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "two primes are coprime",
+    "type": "tf",
+    "prompt": "Two different prime numbers are always coprime.",
+    "explain": "Two different primes ka common factor sirf 1 hota hai, toh HCF = 1.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch1-primes-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "even does not mean composite",
+    "type": "tf",
+    "prompt": "Every even number is composite.",
+    "explain": "2 even hai par prime hai. Isliye \"every\" galat hai.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch1-primes-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "only even prime",
+    "type": "fill",
+    "prompt": "The only even prime number is ____.",
+    "explain": "Baaki saare even numbers 2 se divide hote hain, isliye composite.",
+    "difficulty": 1,
+    "answer": "2",
+    "accept": [
+      "two",
+      "Two"
+    ]
+  },
+  {
+    "id": "ch1-primes-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "count primes",
+    "type": "fill",
+    "prompt": "The number of prime numbers between 1 and 20 is ____.",
+    "explain": "2, 3, 5, 7, 11, 13, 17, 19: total 8.",
+    "difficulty": 2,
+    "answer": "8",
+    "accept": [
+      "eight",
+      "Eight"
+    ]
+  },
+  {
+    "id": "ch1-primes-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "number words",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "explain": "In words ka meaning pakka ho, tabhi FTA aur proofs samajh aayenge.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "Prime number",
+        "exactly two factors: 1 and itself"
+      ],
+      [
+        "Composite number",
+        "more than two factors"
+      ],
+      [
+        "Coprime numbers",
+        "their HCF is 1"
+      ],
+      [
+        "The number 1",
+        "neither prime nor composite"
+      ],
+      [
+        "Factor",
+        "divides the number exactly, remainder 0"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-primes-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Primes and composites",
+    "concept": "prime check",
+    "type": "error",
+    "prompt": "Is 51 a prime number? Find the first wrong step.",
+    "explain": "Digits ke sum wale check mein hi 3 factor mil gaya tha. $51 = 3 \\times 17$, composite.",
+    "difficulty": 2,
+    "steps": [
+      "51 is odd, so 2 is not a factor",
+      "Sum of digits = 5 + 1 = 6",
+      "6 is divisible by 3, so 3 divides 51",
+      "51 has no factor other than 1 and 51, so 51 is prime"
+    ],
+    "wrongStep": 3,
+    "fix": "$51 = 3 \\times 17$, so 51 is composite"
+  },
+  {
+    "id": "ch1-factorise-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "factorise 140",
+    "type": "mcq",
+    "prompt": "The prime factorisation of 140 is",
+    "explain": "$140 = 2 \\times 2 \\times 35 = 2^2 \\times 5 \\times 7$. Har factor prime hona chahiye; 10 aur 35 prime nahi.",
+    "difficulty": 1,
+    "options": [
+      "$2^2 \\times 5 \\times 7$",
+      "$2 \\times 7 \\times 10$",
+      "$2^2 \\times 35$",
+      "$2^3 \\times 5 \\times 7$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-factorise-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "factorise 3825",
+    "type": "mcq",
+    "prompt": "The prime factorisation of 3825 is",
+    "explain": "$3825 = 5 \\times 5 \\times 153 = 5^2 \\times 9 \\times 17 = 3^2 \\times 5^2 \\times 17$.",
+    "difficulty": 2,
+    "options": [
+      "$3 \\times 5^2 \\times 51$",
+      "$3^2 \\times 5 \\times 85$",
+      "$3^2 \\times 5^2 \\times 19$",
+      "$3^2 \\times 5^2 \\times 17$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-factorise-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "statement of FTA",
+    "type": "mcq",
+    "prompt": "Fundamental Theorem of Arithmetic: every composite number can be written as a product of primes, and this factorisation is",
+    "explain": "FTA ka matlab: prime factorisation ka ek hi tarika hai, sirf order badal sakta hai.",
+    "difficulty": 1,
+    "options": [
+      "different every time",
+      "unique only for even numbers",
+      "unique, apart from the order of the factors",
+      "possible only for numbers below 100"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-factorise-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "exponent of a prime",
+    "type": "mcq",
+    "prompt": "If $n = 2^3 \\times 3^2 \\times 5$, the exponent of 2 in $n$ is",
+    "explain": "Exponent yaani power. $2^3$ mein 2 ki power 3 hai.",
+    "difficulty": 1,
+    "options": [
+      "2",
+      "3",
+      "8",
+      "1"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-factorise-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "factorise 5005",
+    "type": "mcq",
+    "prompt": "The prime factorisation of 5005 is",
+    "explain": "143 = $11 \\times 13$ aur 91 = $7 \\times 13$ prime nahi. Poora factorise karo: $5 \\times 7 \\times 11 \\times 13$.",
+    "difficulty": 2,
+    "options": [
+      "$5 \\times 7 \\times 11 \\times 13$",
+      "$5 \\times 7 \\times 143$",
+      "$5 \\times 11 \\times 91$",
+      "$5 \\times 7 \\times 11 \\times 17$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-factorise-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "missing prime",
+    "type": "fill",
+    "prompt": "$156 = 2^2 \\times 3 \\times$ ____",
+    "explain": "$2^2 \\times 3 = 12$ aur $\\frac{156}{12} = 13$.",
+    "difficulty": 1,
+    "answer": "13",
+    "accept": []
+  },
+  {
+    "id": "ch1-factorise-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "missing prime",
+    "type": "fill",
+    "prompt": "$7429 = 17 \\times 19 \\times$ ____",
+    "explain": "$17 \\times 19 = 323$ aur $\\frac{7429}{323} = 23$.",
+    "difficulty": 2,
+    "answer": "23",
+    "accept": []
+  },
+  {
+    "id": "ch1-factorise-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "read an exponent",
+    "type": "fill",
+    "prompt": "In $32760 = 2^3 \\times 3^2 \\times 5 \\times 7 \\times 13$, the exponent of 3 is ____.",
+    "explain": "$3^2$ likha hai, toh 3 ki power 2.",
+    "difficulty": 1,
+    "answer": "2",
+    "accept": [
+      "two",
+      "Two"
+    ]
+  },
+  {
+    "id": "ch1-factorise-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "order does not matter",
+    "type": "tf",
+    "prompt": "$2 \\times 3 \\times 5 \\times 7$ and $7 \\times 5 \\times 3 \\times 2$ are two different prime factorisations of 210.",
+    "explain": "Order badalne se factorisation nahi badalta. FTA mein \"unique\" ka yahi matlab hai.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch1-factorise-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "factorisations",
+    "type": "match",
+    "prompt": "Match each number with its prime factorisation.",
+    "explain": "Check by multiplying back: $2^2 \\times 3 \\times 7 = 4 \\times 21 = 84$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "72",
+        "$2^3 \\times 3^2$"
+      ],
+      [
+        "120",
+        "$2^3 \\times 3 \\times 5$"
+      ],
+      [
+        "90",
+        "$2 \\times 3^2 \\times 5$"
+      ],
+      [
+        "84",
+        "$2^2 \\times 3 \\times 7$"
+      ],
+      [
+        "98",
+        "$2 \\times 7^2$"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-factorise-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "factorise 360",
+    "type": "error",
+    "prompt": "Find the prime factorisation of 360. Find the first wrong step.",
+    "explain": "3 two times aaya (45 aur 15 mein), toh $3^2$ likhna hai.",
+    "difficulty": 1,
+    "steps": [
+      "$360 = 2 \\times 180$",
+      "$180 = 2 \\times 90$",
+      "$90 = 2 \\times 45$",
+      "$45 = 3 \\times 15$",
+      "$15 = 3 \\times 5$",
+      "$360 = 2^3 \\times 3 \\times 5$"
+    ],
+    "wrongStep": 5,
+    "fix": "$360 = 2^3 \\times 3^2 \\times 5$"
+  },
+  {
+    "id": "ch1-factorise-012",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Prime factorisation (FTA)",
+    "concept": "factorise 252",
+    "type": "order",
+    "prompt": "Find the prime factorisation of 252. Arrange the steps.",
+    "explain": "Smallest prime se divide karte jao, phir powers mein likho.",
+    "difficulty": 1,
+    "steps": [
+      "$252 = 2 \\times 126$",
+      "$126 = 2 \\times 63$",
+      "$63 = 3 \\times 21$",
+      "$21 = 3 \\times 7$",
+      "$252 = 2^2 \\times 3^2 \\times 7$"
+    ]
+  },
+  {
+    "id": "ch1-hcflcm-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF of two numbers",
+    "type": "mcq",
+    "prompt": "HCF of 26 and 91 is",
+    "explain": "$26 = 2 \\times 13$, $91 = 7 \\times 13$. Common prime sirf 13.",
+    "difficulty": 1,
+    "options": [
+      "7",
+      "26",
+      "182",
+      "13"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-hcflcm-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "LCM of three numbers",
+    "type": "mcq",
+    "prompt": "LCM of 12, 15 and 21 is",
+    "explain": "$12 = 2^2 \\times 3$, $15 = 3 \\times 5$, $21 = 3 \\times 7$. Har prime ki greatest power: $2^2 \\times 3 \\times 5 \\times 7 = 420$.",
+    "difficulty": 2,
+    "options": [
+      "3780",
+      "1260",
+      "420",
+      "60"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-hcflcm-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF of algebraic terms",
+    "type": "mcq",
+    "prompt": "If $a = x^3y^2$ and $b = xy^3$, then HCF(a, b) is",
+    "explain": "HCF = har common factor ki smallest power: $x^1$ aur $y^2$, toh $xy^2$.",
+    "difficulty": 2,
+    "options": [
+      "$x^3y^3$",
+      "$xy^2$",
+      "$xy$",
+      "$x^2y$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-hcflcm-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "LCM of algebraic terms",
+    "type": "mcq",
+    "prompt": "If $a = x^3y^2$ and $b = xy^3$, then LCM(a, b) is",
+    "explain": "LCM = har factor ki greatest power: $x^3$ aur $y^3$.",
+    "difficulty": 2,
+    "options": [
+      "$x^4y^5$",
+      "$x^3y^3$",
+      "$xy^2$",
+      "$x^3y^2$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-hcflcm-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF of coprime numbers",
+    "type": "mcq",
+    "prompt": "HCF of 8, 9 and 25 is",
+    "explain": "$2^3$, $3^2$, $5^2$: koi common prime nahi, toh HCF = 1.",
+    "difficulty": 1,
+    "options": [
+      "8",
+      "25",
+      "1",
+      "1800"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-hcflcm-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "LCM of primes",
+    "type": "mcq",
+    "prompt": "LCM of 17, 23 and 29 is",
+    "explain": "All three prime hain, toh LCM = product = $17 \\times 23 \\times 29 = 11339$.",
+    "difficulty": 2,
+    "options": [
+      "1",
+      "69",
+      "667",
+      "11339"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-hcflcm-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF of 6 and 20",
+    "type": "fill",
+    "prompt": "HCF(6, 20) = ____",
+    "explain": "$6 = 2 \\times 3$, $20 = 2^2 \\times 5$. Common prime 2, smallest power $2^1$.",
+    "difficulty": 1,
+    "answer": "2",
+    "accept": []
+  },
+  {
+    "id": "ch1-hcflcm-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "LCM of 6 and 20",
+    "type": "fill",
+    "prompt": "LCM(6, 20) = ____",
+    "explain": "Greatest powers: $2^2 \\times 3 \\times 5 = 60$.",
+    "difficulty": 1,
+    "answer": "60",
+    "accept": []
+  },
+  {
+    "id": "ch1-hcflcm-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF of 96 and 404",
+    "type": "fill",
+    "prompt": "HCF(96, 404) = ____",
+    "explain": "$96 = 2^5 \\times 3$, $404 = 2^2 \\times 101$. HCF $= 2^2 = 4$.",
+    "difficulty": 2,
+    "answer": "4",
+    "accept": []
+  },
+  {
+    "id": "ch1-hcflcm-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "LCM uses greatest power",
+    "type": "tf",
+    "prompt": "To find the LCM, we take the smallest power of each prime factor.",
+    "explain": "Smallest power HCF ke liye. LCM mein har prime ki greatest power.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch1-hcflcm-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF divides LCM",
+    "type": "tf",
+    "prompt": "The HCF of two numbers is always a factor of their LCM.",
+    "explain": "HCF dono numbers ko divide karta hai aur LCM dono ka multiple hai, isliye HCF LCM ko bhi divide karta hai.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch1-hcflcm-012",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF pairs",
+    "type": "match",
+    "prompt": "Match each pair with its HCF.",
+    "explain": "Common primes ki smallest power: $24 = 2^3 \\times 3$, $36 = 2^2 \\times 3^2$, HCF $= 2^2 \\times 3 = 12$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "12 and 18",
+        "6"
+      ],
+      [
+        "15 and 25",
+        "5"
+      ],
+      [
+        "24 and 36",
+        "12"
+      ],
+      [
+        "14 and 35",
+        "7"
+      ],
+      [
+        "16 and 40",
+        "8"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-hcflcm-013",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "LCM pairs",
+    "type": "match",
+    "prompt": "Match each pair with its LCM.",
+    "explain": "Har prime ki greatest power: $8 = 2^3$, $14 = 2 \\times 7$, LCM $= 2^3 \\times 7 = 56$.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "4 and 6",
+        "12"
+      ],
+      [
+        "6 and 8",
+        "24"
+      ],
+      [
+        "9 and 12",
+        "36"
+      ],
+      [
+        "10 and 15",
+        "30"
+      ],
+      [
+        "8 and 14",
+        "56"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-hcflcm-014",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "HCF of three numbers",
+    "type": "error",
+    "prompt": "Find the HCF and LCM of 6, 72 and 120. Find the first wrong step.",
+    "explain": "HCF mein smallest power: 6 mein sirf $2^1$ hai, toh HCF $= 2 \\times 3 = 6$.",
+    "difficulty": 2,
+    "steps": [
+      "$6 = 2 \\times 3$",
+      "$72 = 2^3 \\times 3^2$",
+      "$120 = 2^3 \\times 3 \\times 5$",
+      "HCF $= 2^3 \\times 3 = 24$",
+      "LCM $= 2^3 \\times 3^2 \\times 5 = 360$"
+    ],
+    "wrongStep": 3,
+    "fix": "HCF $= 2 \\times 3 = 6$"
+  },
+  {
+    "id": "ch1-hcflcm-015",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM",
+    "concept": "LCM by prime factorisation",
+    "type": "order",
+    "prompt": "Find the LCM of 18 and 24 by prime factorisation. Arrange the steps.",
+    "explain": "Factorise, greatest power lo, multiply karo.",
+    "difficulty": 1,
+    "steps": [
+      "$18 = 2 \\times 3^2$ and $24 = 2^3 \\times 3$",
+      "Take the greatest power of each prime: $2^3$ and $3^2$",
+      "LCM $= 2^3 \\times 3^2$",
+      "LCM $= 72$"
+    ]
+  },
+  {
+    "id": "ch1-product-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "LCM from HCF",
+    "type": "mcq",
+    "prompt": "HCF(306, 657) = 9. Then LCM(306, 657) is",
+    "explain": "LCM $= \\frac{306 \\times 657}{9} = 34 \\times 657 = 22338$.",
+    "difficulty": 2,
+    "options": [
+      "22338",
+      "201042",
+      "2754",
+      "5913"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-product-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "missing number",
+    "type": "mcq",
+    "prompt": "Two numbers have HCF 4 and LCM 9696. One number is 96. The other number is",
+    "explain": "Other number $= \\frac{4 \\times 9696}{96} = 404$.",
+    "difficulty": 2,
+    "options": [
+      "101",
+      "2424",
+      "404",
+      "384"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-product-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "when the rule works",
+    "type": "mcq",
+    "prompt": "\"HCF × LCM = product of the numbers\" is true for",
+    "explain": "Ye rule sirf two numbers ke liye hai. Three numbers par generally kaam nahi karta.",
+    "difficulty": 1,
+    "options": [
+      "any two positive integers",
+      "any three positive integers",
+      "prime numbers only",
+      "even numbers only"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-product-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "LCM from product",
+    "type": "mcq",
+    "prompt": "The product of two numbers is 1080 and their HCF is 6. Their LCM is",
+    "explain": "LCM $= \\frac{1080}{6} = 180$ (example: 30 and 36).",
+    "difficulty": 1,
+    "options": [
+      "6480",
+      "1074",
+      "90",
+      "180"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-product-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "find the other number",
+    "type": "fill",
+    "prompt": "HCF(a, b) = 12, LCM(a, b) = 180 and a = 36. So b = ____.",
+    "explain": "$b = \\frac{12 \\times 180}{36} = 60$.",
+    "difficulty": 1,
+    "answer": "60",
+    "accept": []
+  },
+  {
+    "id": "ch1-product-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "LCM from product",
+    "type": "fill",
+    "prompt": "The HCF of two numbers is 9 and their product is 1620. Their LCM is ____.",
+    "explain": "LCM $= \\frac{1620}{9} = 180$.",
+    "difficulty": 1,
+    "answer": "180",
+    "accept": []
+  },
+  {
+    "id": "ch1-product-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "three numbers trap",
+    "type": "tf",
+    "prompt": "For 6, 72 and 120: HCF × LCM = 6 × 72 × 120.",
+    "explain": "HCF = 6, LCM = 360, toh $6 \\times 360 = 2160$, par $6 \\times 72 \\times 120 = 51840$. Rule sirf two numbers ke liye.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch1-product-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "HCF must divide LCM",
+    "type": "tf",
+    "prompt": "Two numbers can have HCF 16 and LCM 380.",
+    "explain": "HCF hamesha LCM ko divide karta hai. $\\frac{380}{16}$ integer nahi, isliye ye possible nahi.",
+    "difficulty": 3,
+    "answer": false
+  },
+  {
+    "id": "ch1-product-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "find the other number",
+    "type": "match",
+    "prompt": "Each line gives HCF, LCM and one number. Match it with the other number.",
+    "explain": "Other number $= \\frac{\\text{HCF} \\times \\text{LCM}}{\\text{given number}}$.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "HCF 6, LCM 72, one number 18",
+        "24"
+      ],
+      [
+        "HCF 5, LCM 60, one number 15",
+        "20"
+      ],
+      [
+        "HCF 4, LCM 48, one number 12",
+        "16"
+      ],
+      [
+        "HCF 7, LCM 84, one number 21",
+        "28"
+      ],
+      [
+        "HCF 3, LCM 90, one number 18",
+        "15"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-product-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "LCM from HCF",
+    "type": "error",
+    "prompt": "HCF(26, 91) = 13. Find their LCM. Find the first wrong step.",
+    "explain": "Division check karo: $13 \\times 182 = 2366$.",
+    "difficulty": 2,
+    "steps": [
+      "Use HCF $\\times$ LCM = product of the two numbers",
+      "$13 \\times \\text{LCM} = 26 \\times 91$",
+      "$26 \\times 91 = 2366$",
+      "LCM $= \\frac{2366}{13} = 172$"
+    ],
+    "wrongStep": 3,
+    "fix": "LCM $= \\frac{2366}{13} = 182$"
+  },
+  {
+    "id": "ch1-product-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "rule used for three numbers",
+    "type": "error",
+    "prompt": "Find the LCM of 4, 6 and 8. Find the first wrong step.",
+    "explain": "Three numbers par HCF $\\times$ LCM = product nahi chalta. Prime factorisation se LCM = 24.",
+    "difficulty": 3,
+    "steps": [
+      "HCF(4, 6, 8) = 2",
+      "Product $= 4 \\times 6 \\times 8 = 192$",
+      "LCM $= \\frac{192}{2} = 96$",
+      "So LCM = 96"
+    ],
+    "wrongStep": 2,
+    "fix": "The product rule works only for two numbers; by prime factorisation LCM $= 2^3 \\times 3 = 24$"
+  },
+  {
+    "id": "ch1-product-012",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF and LCM product rule",
+    "concept": "LCM from HCF",
+    "type": "order",
+    "prompt": "HCF(306, 657) = 9. Find their LCM. Arrange the steps.",
+    "explain": "Rule likho, values daalo, LCM ko alag karo, simplify karo.",
+    "difficulty": 1,
+    "steps": [
+      "Write HCF $\\times$ LCM = product of the two numbers",
+      "$9 \\times \\text{LCM} = 306 \\times 657$",
+      "LCM $= \\frac{306 \\times 657}{9}$",
+      "LCM $= 34 \\times 657 = 22338$"
+    ]
+  },
+  {
+    "id": "ch1-wordprob-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "meeting again: LCM",
+    "type": "mcq",
+    "prompt": "Sonia takes 18 minutes and Ravi takes 12 minutes to go once round a circular path. They start together from the same point in the same direction. They meet again at the start after",
+    "explain": "Dono ke multiples ka pehla common number = LCM(18, 12) = 36.",
+    "difficulty": 1,
+    "options": [
+      "6 minutes",
+      "36 minutes",
+      "30 minutes",
+      "216 minutes"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-wordprob-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "which tool: HCF",
+    "type": "mcq",
+    "prompt": "Which situation needs the HCF?",
+    "explain": "Largest, greatest ya maximum jo exactly divide kare = HCF. \"Again together\" ya \"smallest multiple\" = LCM.",
+    "difficulty": 1,
+    "options": [
+      "The largest square tile that exactly covers a floor",
+      "When three bells ring together again",
+      "When two runners meet again at the start",
+      "The smallest number that 6 and 8 both divide"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-wordprob-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "bells: LCM",
+    "type": "mcq",
+    "prompt": "Three bells ring every 6, 8 and 12 minutes. They ring together at 9:00 am. They next ring together at",
+    "explain": "LCM(6, 8, 12) = 24 minutes, toh 9:24 am.",
+    "difficulty": 2,
+    "options": [
+      "9:12 am",
+      "9:48 am",
+      "9:02 am",
+      "9:24 am"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-wordprob-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "equal pieces: HCF",
+    "type": "mcq",
+    "prompt": "Two ropes are 84 m and 126 m long. They are cut into pieces of equal length, as long as possible. The length of each piece is",
+    "explain": "Greatest length jo dono ko exactly divide kare = HCF(84, 126) = 42 m.",
+    "difficulty": 2,
+    "options": [
+      "21 m",
+      "252 m",
+      "42 m",
+      "6 m"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-wordprob-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "remainders: HCF",
+    "type": "mcq",
+    "prompt": "The greatest number that divides 245 and 1029 leaving remainder 5 in each case is",
+    "explain": "Pehle remainder hatao: 240 aur 1024. HCF(240, 1024) = 16.",
+    "difficulty": 3,
+    "options": [
+      "49",
+      "16",
+      "8",
+      "32"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-wordprob-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "track: LCM",
+    "type": "fill",
+    "prompt": "A takes 15 minutes and B takes 20 minutes for one round of a track. Starting together, they meet at the start again after ____ minutes.",
+    "explain": "LCM(15, 20) = 60.",
+    "difficulty": 1,
+    "answer": "60",
+    "accept": []
+  },
+  {
+    "id": "ch1-wordprob-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "sharing equally: HCF",
+    "type": "fill",
+    "prompt": "60 pens and 84 pencils are shared equally among some students, with nothing left over. The largest possible number of students is ____.",
+    "explain": "Largest number jo 60 aur 84 dono ko divide kare = HCF = 12.",
+    "difficulty": 2,
+    "answer": "12",
+    "accept": []
+  },
+  {
+    "id": "ch1-wordprob-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "smallest common multiple",
+    "type": "tf",
+    "prompt": "\"The smallest number divisible by both 12 and 18\" is found using the HCF.",
+    "explain": "Smallest common multiple = LCM(12, 18) = 36.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch1-wordprob-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "columns: HCF",
+    "type": "tf",
+    "prompt": "616 soldiers and a band of 32 members march in the same number of columns. The maximum number of columns is HCF(616, 32) = 8.",
+    "explain": "Maximum columns jo dono ko divide kare = HCF. $616 = 2^3 \\times 7 \\times 11$, $32 = 2^5$, HCF = 8.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch1-wordprob-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "word problems",
+    "type": "match",
+    "prompt": "Match each question with its answer.",
+    "explain": "\"Again together\" ya \"smallest\" = LCM. \"Greatest\" ya \"largest jo divide kare\" = HCF.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "Bells ringing every 4 and 6 minutes ring together again after",
+        "12 minutes"
+      ],
+      [
+        "The greatest length that measures 12 m and 18 m exactly",
+        "6 m"
+      ],
+      [
+        "The smallest number divisible by both 8 and 10",
+        "40"
+      ],
+      [
+        "The largest number that divides both 16 and 24",
+        "8"
+      ],
+      [
+        "Lights blinking every 9 s and 15 s blink together again after",
+        "45 s"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-wordprob-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "bells: LCM",
+    "type": "error",
+    "prompt": "Two bells ring every 9 minutes and 12 minutes. They ring together at 8:00 am. When do they next ring together? Find the first wrong step.",
+    "explain": "LCM mein greatest power: 3 ki $3^2$ leni thi. LCM = 36.",
+    "difficulty": 2,
+    "steps": [
+      "We need the first common multiple, so we use the LCM",
+      "$9 = 3^2$ and $12 = 2^2 \\times 3$",
+      "LCM $= 2^2 \\times 3 = 12$",
+      "They ring together again at 8:12 am"
+    ],
+    "wrongStep": 2,
+    "fix": "LCM $= 2^2 \\times 3^2 = 36$, so at 8:36 am"
+  },
+  {
+    "id": "ch1-wordprob-012",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "HCF or LCM word problems",
+    "concept": "remainders: HCF",
+    "type": "order",
+    "prompt": "Find the greatest number that divides 70 and 125 leaving remainders 5 and 8. Arrange the steps.",
+    "explain": "Remainder hatane ke baad number exactly divide karta hai, isliye HCF.",
+    "difficulty": 3,
+    "steps": [
+      "Subtract the remainders: $70 - 5 = 65$ and $125 - 8 = 117$",
+      "$65 = 5 \\times 13$ and $117 = 3^2 \\times 13$",
+      "HCF(65, 117) = 13",
+      "The required number is 13"
+    ]
+  },
+  {
+    "id": "ch1-digits-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "4^n and digit 0",
+    "type": "mcq",
+    "prompt": "For which natural number $n$ does $4^n$ end with the digit 0?",
+    "explain": "0 pe end hone ke liye 2 aur 5 dono factor chahiye. $4^n = 2^{2n}$ mein 5 hai hi nahi (FTA ki uniqueness).",
+    "difficulty": 2,
+    "options": [
+      "$n = 5$",
+      "No such $n$",
+      "$n = 10$",
+      "Every even $n$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-digits-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "ending in 0",
+    "type": "mcq",
+    "prompt": "A natural number ends with the digit 0 only if its prime factorisation has",
+    "explain": "0 pe end = 10 se divisible = $2 \\times 5$.",
+    "difficulty": 1,
+    "options": [
+      "only 2",
+      "only 5",
+      "both 2 and 5",
+      "3 and 5"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-digits-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "composite by common factor",
+    "type": "mcq",
+    "prompt": "Why is $7 \\times 11 \\times 13 + 13$ a composite number?",
+    "explain": "13 common nikalo: $13 \\times 78$. Two factors mil gaye, isliye composite.",
+    "difficulty": 2,
+    "options": [
+      "$13$ is a common factor: it equals $13 \\times (7 \\times 11 + 1)$",
+      "It is a multiple of 7",
+      "It is a multiple of 11",
+      "Every number above 1000 is composite"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-digits-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "6^n and digit 0",
+    "type": "tf",
+    "prompt": "$6^n$ can end with the digit 0 for some natural number $n$.",
+    "explain": "$6^n = 2^n \\times 3^n$. 5 factor nahi hai, toh 0 pe end nahi ho sakta.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch1-digits-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "composite by common factor",
+    "type": "tf",
+    "prompt": "$7 \\times 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 + 5$ is a composite number.",
+    "explain": "5 common: $5 \\times (7 \\times 6 \\times 4 \\times 3 \\times 2 \\times 1 + 1) = 5 \\times 1009$.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch1-digits-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "12^n and digit 5",
+    "type": "tf",
+    "prompt": "$12^n$ can end with the digit 5 for some natural number $n$.",
+    "explain": "$12^n = 2^{2n} \\times 3^n$ hamesha even hai aur 5 factor nahi, toh 5 pe end nahi hoga.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch1-digits-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "take out the common factor",
+    "type": "fill",
+    "prompt": "$5 \\times 7 \\times 11 + 7 = 7 \\times$ ____",
+    "explain": "7 common nikalo: $7 \\times (5 \\times 11 + 1) = 7 \\times 56$.",
+    "difficulty": 2,
+    "answer": "56",
+    "accept": []
+  },
+  {
+    "id": "ch1-digits-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "ending in 0",
+    "type": "fill",
+    "prompt": "For a number to end with 0, its prime factors must include 2 and ____.",
+    "explain": "0 pe end = 10 se divisible, aur $10 = 2 \\times 5$.",
+    "difficulty": 1,
+    "answer": "5",
+    "accept": [
+      "five",
+      "Five"
+    ]
+  },
+  {
+    "id": "ch1-digits-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "powers and their primes",
+    "type": "match",
+    "prompt": "Match each number with the fact about it ($n$ is a natural number).",
+    "explain": "Base ko primes mein factorise karo: $15 = 3 \\times 5$, toh $15^n = 3^n \\times 5^n$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$4^n$",
+        "only prime factor is 2"
+      ],
+      [
+        "$9^n$",
+        "only prime factor is 3"
+      ],
+      [
+        "$6^n$",
+        "prime factors are 2 and 3"
+      ],
+      [
+        "$15^n$",
+        "prime factors are 3 and 5"
+      ],
+      [
+        "$10^n$",
+        "always ends with the digit 0"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-digits-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "4^n and digit 0",
+    "type": "error",
+    "prompt": "Check whether $4^n$ can end with the digit 0. Find the first wrong step.",
+    "explain": "Sirf 2 hona kaafi nahi, 5 bhi chahiye. 5 nahi hai, isliye 0 pe end nahi hoga.",
+    "difficulty": 2,
+    "steps": [
+      "If $4^n$ ends with 0, it is divisible by 10",
+      "So its prime factorisation must have 2 and 5",
+      "$4^n = 2^{2n}$",
+      "$2^{2n}$ has 2 as a factor, so $4^n$ can end with 0"
+    ],
+    "wrongStep": 3,
+    "fix": "$2^{2n}$ has no factor 5, so $4^n$ can never end with 0"
+  },
+  {
+    "id": "ch1-digits-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Ending digit and composite reasoning",
+    "concept": "6^n and digit 0",
+    "type": "order",
+    "prompt": "Show that $6^n$ cannot end with the digit 0. Arrange the steps.",
+    "explain": "Maan lo, phir dikhao ki 5 factor chahiye, par hai nahi.",
+    "difficulty": 2,
+    "steps": [
+      "Suppose $6^n$ ends with 0",
+      "Then $6^n$ is divisible by 2 and by 5",
+      "But $6^n = 2^n \\times 3^n$ has no prime 5",
+      "By the uniqueness in FTA no other prime can appear, so $6^n$ cannot end with 0"
+    ]
+  },
+  {
+    "id": "ch1-irrational-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "pick the irrational",
+    "type": "mcq",
+    "prompt": "Which of these is irrational?",
+    "explain": "$\\sqrt{16} = 4$, $\\frac{22}{7}$ aur $0.\\overline{3} = 0.333... = \\frac{1}{3}$ rational hain. Irrational yaani $\\frac{p}{q}$ form ($p$, $q$ integers, $q \\neq 0$) mein nahi likh sakte.",
+    "difficulty": 1,
+    "options": [
+      "$\\sqrt{16}$",
+      "$\\frac{22}{7}$",
+      "$0.\\overline{3}$",
+      "$\\sqrt{5}$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-irrational-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "surd product",
+    "type": "mcq",
+    "prompt": "Which of these is rational?",
+    "explain": "$(a + b)(a - b) = a^2 - b^2 = 4 - 3 = 1$, rational.",
+    "difficulty": 3,
+    "options": [
+      "$2 + \\sqrt{3}$",
+      "$\\sqrt{3} \\times \\sqrt{2}$",
+      "$(2 + \\sqrt{3})(2 - \\sqrt{3})$",
+      "$\\frac{\\sqrt{3}}{2}$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-irrational-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "pi",
+    "type": "mcq",
+    "prompt": "$\\pi$ is",
+    "explain": "$\\frac{22}{7}$ aur 3.14 sirf approximate values hain. $\\pi$ irrational hai.",
+    "difficulty": 1,
+    "options": [
+      "irrational",
+      "rational, equal to $\\frac{22}{7}$",
+      "an integer",
+      "rational, equal to 3.14"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch1-irrational-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "rational plus irrational",
+    "type": "mcq",
+    "prompt": "A rational number plus an irrational number is always",
+    "explain": "Example: $2 + \\sqrt{3}$ irrational hai.",
+    "difficulty": 1,
+    "options": [
+      "rational",
+      "irrational",
+      "an integer",
+      "zero"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-irrational-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "root of a prime",
+    "type": "mcq",
+    "prompt": "If $p$ is a prime number, then $\\sqrt{p}$ is",
+    "explain": "NCERT: $\\sqrt{p}$ irrational hai jab $p$ prime ho, jaise $\\sqrt{2}$, $\\sqrt{3}$, $\\sqrt{5}$.",
+    "difficulty": 1,
+    "options": [
+      "rational",
+      "an integer",
+      "a prime",
+      "irrational"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-irrational-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "definition of rational",
+    "type": "fill",
+    "prompt": "A number is rational if it can be written as $\\frac{p}{q}$, where $p$ and $q$ are integers and $q \\neq$ ____.",
+    "explain": "Denominator 0 nahi ho sakta, kyunki 0 se divide defined nahi.",
+    "difficulty": 1,
+    "answer": "0",
+    "accept": [
+      "zero",
+      "Zero"
+    ]
+  },
+  {
+    "id": "ch1-irrational-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "irrational times irrational",
+    "type": "fill",
+    "prompt": "$\\sqrt{2} \\times \\sqrt{8} =$ ____",
+    "explain": "$\\sqrt{16} = 4$. Two irrationals ka product rational bhi ho sakta hai.",
+    "difficulty": 2,
+    "answer": "4",
+    "accept": []
+  },
+  {
+    "id": "ch1-irrational-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "product of irrationals",
+    "type": "tf",
+    "prompt": "The product of two irrational numbers is always irrational.",
+    "explain": "$\\sqrt{2} \\times \\sqrt{2} = 2$, jo rational hai.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch1-irrational-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "rational minus irrational",
+    "type": "tf",
+    "prompt": "$5 - \\sqrt{3}$ is irrational.",
+    "explain": "Rational − irrational = irrational.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch1-irrational-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "root of a perfect square",
+    "type": "tf",
+    "prompt": "$\\sqrt{9}$ is irrational.",
+    "explain": "$\\sqrt{9} = 3 = \\frac{3}{1}$, rational.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch1-irrational-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "simplify surds",
+    "type": "match",
+    "prompt": "Match each expression with its simplest form.",
+    "explain": "$\\frac{\\sqrt{12}}{\\sqrt{3}} = \\sqrt{4} = 2$; $\\sqrt{2} + \\sqrt{2}$ like terms ki tarah add hota hai.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$\\sqrt{25}$",
+        "$5$"
+      ],
+      [
+        "$\\frac{\\sqrt{12}}{\\sqrt{3}}$",
+        "$2$"
+      ],
+      [
+        "$(\\sqrt{3})^2$",
+        "$3$"
+      ],
+      [
+        "$\\sqrt{2} + \\sqrt{2}$",
+        "$2\\sqrt{2}$"
+      ],
+      [
+        "$\\sqrt{2} \\times \\sqrt{3}$",
+        "$\\sqrt{6}$"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-irrational-012",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "number words",
+    "type": "match",
+    "prompt": "Number types: match each word with its meaning.",
+    "explain": "Real numbers = rational + irrational. Integers mein negative aur 0 bhi aate hain.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "Rational number",
+        "can be written as $\\frac{p}{q}$, with $p$, $q$ integers and $q \\neq 0$"
+      ],
+      [
+        "Irrational number",
+        "cannot be written as $\\frac{p}{q}$ with $p$, $q$ integers"
+      ],
+      [
+        "Real numbers",
+        "all rational and irrational numbers together"
+      ],
+      [
+        "Integers",
+        "..., −2, −1, 0, 1, 2, ..."
+      ],
+      [
+        "Natural numbers",
+        "1, 2, 3, ..."
+      ]
+    ]
+  },
+  {
+    "id": "ch1-irrational-013",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Rational and irrational numbers",
+    "concept": "classify a number",
+    "type": "error",
+    "prompt": "Is $3 + \\sqrt{16}$ rational or irrational? Find the first wrong step.",
+    "explain": "Root sign dekh ke irrational mat bolo. Pehle simplify: $\\sqrt{16} = 4$.",
+    "difficulty": 2,
+    "steps": [
+      "$\\sqrt{16}$ has a root sign",
+      "So $\\sqrt{16}$ is irrational",
+      "Rational + irrational = irrational",
+      "So $3 + \\sqrt{16}$ is irrational"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\sqrt{16} = 4$ is rational, so $3 + \\sqrt{16} = 7$ is rational"
+  },
+  {
+    "id": "ch1-proofs-001",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "first step of the proof",
+    "type": "mcq",
+    "prompt": "In the proof that $\\sqrt{3}$ is irrational, we first assume that",
+    "explain": "Proof by contradiction: ulta maan lo (rational hai), phir contradiction dikhao.",
+    "difficulty": 1,
+    "options": [
+      "$\\sqrt{3}$ is irrational",
+      "$\\sqrt{3} = \\frac{a}{b}$, with $a$, $b$ coprime integers and $b \\neq 0$",
+      "$\\sqrt{3} = 1.732$",
+      "$a$ and $b$ are both even"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch1-proofs-002",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "theorem used",
+    "type": "mcq",
+    "prompt": "The proof that $\\sqrt{2}$ is irrational uses this theorem: if a prime $p$ divides $a^2$, then",
+    "explain": "NCERT Theorem 1.2: prime $p$ divides $a^2$ toh $p$ divides $a$.",
+    "difficulty": 1,
+    "options": [
+      "$p^2$ divides $a$",
+      "$a$ divides $p$",
+      "$p$ divides $a$",
+      "$p$ divides $a + 1$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch1-proofs-003",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "proof by contradiction",
+    "type": "mcq",
+    "prompt": "\"Proof by contradiction\" means",
+    "explain": "Contradiction yaani aisi baat jo pehle maani hui baat ko kaat de.",
+    "difficulty": 1,
+    "options": [
+      "check the answer with a calculator",
+      "verify it for a few examples",
+      "draw a figure and measure",
+      "assume the opposite, reach something impossible, so the opposite is false"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch1-proofs-004",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "substitute a = 5c",
+    "type": "fill",
+    "prompt": "In the proof for $\\sqrt{5}$: from $5b^2 = a^2$, 5 divides $a$. Putting $a = 5c$ gives $b^2 =$ ____ $c^2$.",
+    "explain": "$5b^2 = 25c^2$, dono taraf 5 se divide: $b^2 = 5c^2$.",
+    "difficulty": 2,
+    "answer": "5",
+    "accept": []
+  },
+  {
+    "id": "ch1-proofs-005",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "theorem is for primes only",
+    "type": "tf",
+    "prompt": "If 4 divides $a^2$, then 4 divides $a$.",
+    "explain": "Theorem sirf prime ke liye hai. $a = 2$: 4 divides $a^2 = 4$, par 4 does not divide 2.",
+    "difficulty": 3,
+    "answer": false
+  },
+  {
+    "id": "ch1-proofs-006",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "reason for each step",
+    "type": "match",
+    "prompt": "Proof that $\\sqrt{2}$ is irrational: match each step with its reason.",
+    "explain": "Har step ka reason likhna board mein marks deta hai.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$\\sqrt{2} = \\frac{a}{b}$, $a$ and $b$ coprime",
+        "assumption, to the contrary"
+      ],
+      [
+        "$2b^2 = a^2$",
+        "squaring both sides"
+      ],
+      [
+        "2 divides $a^2$, so 2 divides $a$",
+        "theorem: a prime that divides $a^2$ divides $a$"
+      ],
+      [
+        "2 divides both $a$ and $b$",
+        "contradicts that $a$ and $b$ are coprime"
+      ],
+      [
+        "So $\\sqrt{2}$ is irrational",
+        "conclusion"
+      ]
+    ]
+  },
+  {
+    "id": "ch1-proofs-007",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "proof for root 3",
+    "type": "error",
+    "prompt": "Proof that $\\sqrt{3}$ is irrational. Find the first wrong step.",
+    "explain": "Dono taraf 3 se divide karna tha: $b^2 = 3c^2$.",
+    "difficulty": 2,
+    "steps": [
+      "Let $\\sqrt{3} = \\frac{a}{b}$, with $a$, $b$ coprime and $b \\neq 0$",
+      "Squaring: $3b^2 = a^2$",
+      "So 3 divides $a^2$, hence 3 divides $a$; let $a = 3c$",
+      "Then $3b^2 = 9c^2$, so $b^2 = 9c^2$",
+      "So 3 divides $b$"
+    ],
+    "wrongStep": 3,
+    "fix": "$3b^2 = 9c^2$ gives $b^2 = 3c^2$"
+  },
+  {
+    "id": "ch1-proofs-008",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "proof for 3 root 2",
+    "type": "error",
+    "prompt": "Show that $3\\sqrt{2}$ is irrational. Find the first wrong step.",
+    "explain": "3 se divide karna hai, multiply nahi: $\\sqrt{2} = \\frac{a}{3b}$.",
+    "difficulty": 2,
+    "steps": [
+      "Assume $3\\sqrt{2} = \\frac{a}{b}$, with $a$, $b$ coprime and $b \\neq 0$",
+      "Then $\\sqrt{2} = \\frac{3a}{b}$",
+      "$\\frac{3a}{b}$ is rational, so $\\sqrt{2}$ is rational",
+      "This contradicts that $\\sqrt{2}$ is irrational, so $3\\sqrt{2}$ is irrational"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\sqrt{2} = \\frac{a}{3b}$"
+  },
+  {
+    "id": "ch1-proofs-009",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "proof for 3 + 2 root 5",
+    "type": "error",
+    "prompt": "Show that $3 + 2\\sqrt{5}$ is irrational. Find the first wrong step.",
+    "explain": "$2\\sqrt{5}$ ka matlab 2 multiply hai, toh 2 se divide karo, subtract nahi.",
+    "difficulty": 2,
+    "steps": [
+      "Assume $3 + 2\\sqrt{5} = \\frac{a}{b}$, with $a$, $b$ coprime and $b \\neq 0$",
+      "$2\\sqrt{5} = \\frac{a}{b} - 3 = \\frac{a - 3b}{b}$",
+      "$\\sqrt{5} = \\frac{a - 3b}{b} - 2$",
+      "The right side is rational, so $\\sqrt{5}$ is rational: contradiction"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\sqrt{5} = \\frac{a - 3b}{2b}$"
+  },
+  {
+    "id": "ch1-proofs-010",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "proof for root 2",
+    "type": "order",
+    "prompt": "Prove that $\\sqrt{2}$ is irrational. Arrange the steps.",
+    "explain": "Assume, square, $a$ ke baare mein, $b$ ke baare mein, contradiction, conclusion.",
+    "difficulty": 2,
+    "steps": [
+      "Assume, to the contrary, $\\sqrt{2} = \\frac{a}{b}$, with $a$, $b$ coprime and $b \\neq 0$",
+      "Squaring: $2b^2 = a^2$, so 2 divides $a^2$, hence 2 divides $a$",
+      "Write $a = 2c$: $2b^2 = 4c^2$, so $b^2 = 2c^2$",
+      "So 2 divides $b^2$, hence 2 divides $b$",
+      "2 is a common factor of $a$ and $b$, which contradicts that they are coprime",
+      "So $\\sqrt{2}$ is irrational"
+    ]
+  },
+  {
+    "id": "ch1-proofs-011",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "proof for root 5",
+    "type": "order",
+    "prompt": "Prove that $\\sqrt{5}$ is irrational. Arrange the steps.",
+    "explain": "NCERT Exercise 1.2 ka Q1 yahi hai. Steps isi order mein likho.",
+    "difficulty": 2,
+    "steps": [
+      "Let $\\sqrt{5} = \\frac{a}{b}$, where $a$, $b$ are coprime integers and $b \\neq 0$",
+      "Then $5b^2 = a^2$, so 5 divides $a$",
+      "Put $a = 5c$: $5b^2 = 25c^2$, so $b^2 = 5c^2$",
+      "So 5 divides $b$ also",
+      "5 divides both $a$ and $b$, a contradiction; so $\\sqrt{5}$ is irrational"
+    ]
+  },
+  {
+    "id": "ch1-proofs-012",
+    "chapter": 1,
+    "chapterName": "Real Numbers",
+    "unit": "Irrationality proofs",
+    "concept": "proof for 3 + 2 root 5",
+    "type": "order",
+    "prompt": "Prove that $3 + 2\\sqrt{5}$ is irrational, given that $\\sqrt{5}$ is irrational. Arrange the steps.",
+    "explain": "$\\sqrt{5}$ ko akela karo; right side rational nikla, toh contradiction.",
+    "difficulty": 2,
+    "steps": [
+      "Assume $3 + 2\\sqrt{5} = \\frac{a}{b}$, with $a$, $b$ coprime integers and $b \\neq 0$",
+      "Then $2\\sqrt{5} = \\frac{a}{b} - 3$",
+      "So $\\sqrt{5} = \\frac{a - 3b}{2b}$",
+      "$\\frac{a - 3b}{2b}$ is rational, so $\\sqrt{5}$ would be rational",
+      "This contradicts that $\\sqrt{5}$ is irrational, so $3 + 2\\sqrt{5}$ is irrational"
+    ]
+  }
+]

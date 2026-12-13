@@ -1,0 +1,1833 @@
+[
+  {
+    "id": "ch3-basics-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "linear in two variables",
+    "type": "mcq",
+    "prompt": "Which of these is a linear equation in two variables?",
+    "explain": "Linear yaani har variable ki power 1, aur $x$, $y$ multiply nahi hote.",
+    "difficulty": 1,
+    "options": [
+      "$x^2 + y = 4$",
+      "$xy = 6$",
+      "$2x + 3y = 8$",
+      "$x + \\frac{1}{y} = 2$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-basics-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "check a solution",
+    "type": "mcq",
+    "prompt": "Is $(2, 1)$ a solution of $x + 2y = 4$?",
+    "explain": "$x = 2$, $y = 1$ rakho: $2 + 2 = 4$. Equation satisfy hua, toh solution hai.",
+    "difficulty": 1,
+    "options": [
+      "No, because $2 + 1 \\neq 4$",
+      "Yes, because $2 \\times 1 = 2$",
+      "No, a point cannot be a solution",
+      "Yes, because $2 + 2 \\times 1 = 4$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-basics-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "x = a and y = b",
+    "type": "mcq",
+    "prompt": "The lines $x = a$ and $y = b$ are",
+    "explain": "$x = a$ vertical line, $y = b$ horizontal line. Dono $(a, b)$ par milti hain.",
+    "difficulty": 2,
+    "options": [
+      "parallel",
+      "intersecting at $(a, b)$",
+      "coincident",
+      "intersecting at $(b, a)$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-basics-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "point on a line",
+    "type": "mcq",
+    "prompt": "For what value of $k$ does $(1, k)$ lie on $3x + 2y = 7$?",
+    "explain": "$3(1) + 2k = 7$, so $2k = 4$, $k = 2$. Point line par hai matlab equation satisfy kare.",
+    "difficulty": 1,
+    "options": [
+      "2",
+      "4",
+      "5",
+      "−2"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-basics-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "point on a line",
+    "type": "fill",
+    "prompt": "If $(3, k)$ satisfies $2x - y = 4$, then $k =$ ____.",
+    "explain": "$6 - k = 4$, so $k = 2$.",
+    "difficulty": 1,
+    "answer": "2",
+    "accept": []
+  },
+  {
+    "id": "ch3-basics-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "general form",
+    "type": "fill",
+    "prompt": "The general form of a linear equation in two variables is $ax + by + c =$ ____.",
+    "explain": "Sab terms ek taraf, doosri taraf 0. $a$ aur $b$ dono zero nahi.",
+    "difficulty": 1,
+    "answer": "0",
+    "accept": [
+      "zero",
+      "Zero"
+    ]
+  },
+  {
+    "id": "ch3-basics-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "one equation, many solutions",
+    "type": "tf",
+    "prompt": "A linear equation in two variables has exactly one solution.",
+    "explain": "Ek equation ki line par har point solution hai: infinitely many solutions. Unique solution ke liye pair chahiye.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch3-basics-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "y = 3",
+    "type": "tf",
+    "prompt": "The graph of $y = 3$ is a line parallel to the x-axis.",
+    "explain": "Har point par $y = 3$, $x$ kuch bhi: horizontal line.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch3-basics-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "pair words",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "explain": "Consistent = solution hai (unique ya infinitely many). Inconsistent = koi solution nahi.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "Unique solution",
+        "lines intersect at one point"
+      ],
+      [
+        "Inconsistent pair",
+        "lines are parallel, no solution"
+      ],
+      [
+        "Dependent pair",
+        "lines coincide, infinitely many solutions"
+      ],
+      [
+        "Solution of a pair",
+        "values of $x$ and $y$ that satisfy both equations"
+      ],
+      [
+        "Linear equation in two variables",
+        "like $ax + by + c = 0$, with $a$ and $b$ not both zero"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-basics-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Linear equations and solutions",
+    "concept": "check both equations",
+    "type": "error",
+    "prompt": "Check whether $(4, -1)$ is a solution of $x + y = 3$ and $2x - y = 7$. Find the first wrong step.",
+    "explain": "Minus of minus = plus: $-(-1) = +1$.",
+    "difficulty": 2,
+    "steps": [
+      "First equation: $4 + (-1) = 3$, satisfied",
+      "Second equation: $2(4) - (-1) = 8 - 1 = 7$, satisfied",
+      "Both equations are satisfied",
+      "So $(4, -1)$ is a solution"
+    ],
+    "wrongStep": 1,
+    "fix": "$2(4) - (-1) = 8 + 1 = 9 \\neq 7$, so $(4, -1)$ is not a solution"
+  },
+  {
+    "id": "ch3-graphical-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "parallel lines",
+    "type": "mcq",
+    "prompt": "If the two lines of a pair are parallel, the pair has",
+    "explain": "Parallel lines kabhi nahi milti, toh koi common point (solution) nahi.",
+    "difficulty": 1,
+    "options": [
+      "a unique solution",
+      "infinitely many solutions",
+      "no solution",
+      "exactly two solutions"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-graphical-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "coincident lines",
+    "type": "mcq",
+    "prompt": "If the two lines of a pair coincide, the pair is",
+    "explain": "Coincide yaani ek ke upar ek: har point common, infinitely many solutions.",
+    "difficulty": 1,
+    "options": [
+      "inconsistent",
+      "consistent with a unique solution",
+      "not linear",
+      "dependent (consistent)"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-graphical-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "unique solution",
+    "type": "mcq",
+    "prompt": "A pair of linear equations with a unique solution is shown by two lines that",
+    "explain": "Unique yaani sirf ek: lines ek hi point par cross karti hain.",
+    "difficulty": 1,
+    "options": [
+      "are parallel",
+      "intersect at exactly one point",
+      "coincide",
+      "never meet"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-graphical-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "read the meeting point",
+    "type": "mcq",
+    "prompt": "The lines $x + 3y = 6$ and $2x - 3y = 12$ meet at",
+    "explain": "$(6, 0)$ dono mein satisfy: $6 + 0 = 6$ aur $12 - 0 = 12$. Baaki points sirf ek line par hain.",
+    "difficulty": 2,
+    "options": [
+      "$(6, 0)$",
+      "$(0, 2)$",
+      "$(3, -2)$",
+      "$(0, -4)$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-graphical-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "one meeting point",
+    "type": "fill",
+    "prompt": "Two lines that intersect at exactly one point give a ____ solution.",
+    "explain": "NCERT word: \"unique solution\".",
+    "difficulty": 1,
+    "answer": "unique",
+    "accept": [
+      "one",
+      "single",
+      "Unique",
+      "One",
+      "Single"
+    ]
+  },
+  {
+    "id": "ch3-graphical-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "no solution word",
+    "type": "fill",
+    "prompt": "A pair of linear equations which has no solution is called ____.",
+    "explain": "No solution = inconsistent. Solution hai = consistent.",
+    "difficulty": 1,
+    "answer": "inconsistent",
+    "accept": [
+      "an inconsistent pair",
+      "Inconsistent",
+      "An inconsistent pair"
+    ]
+  },
+  {
+    "id": "ch3-graphical-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "dependent is consistent",
+    "type": "tf",
+    "prompt": "A dependent pair of linear equations is always consistent.",
+    "explain": "Dependent mein infinitely many solutions hain, aur solution hai toh consistent.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch3-graphical-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "lines to solutions",
+    "type": "match",
+    "prompt": "Match each case of the two lines with what it tells about the solutions.",
+    "explain": "Graph dekh ke turant bolo: cross = unique, parallel = no, same line = infinitely many.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "intersecting lines",
+        "unique solution"
+      ],
+      [
+        "parallel lines",
+        "no solution"
+      ],
+      [
+        "coincident lines",
+        "infinitely many solutions"
+      ],
+      [
+        "a point common to both lines",
+        "a solution of the pair"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-graphical-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "reading a line",
+    "type": "match",
+    "prompt": "Match each line with its description.",
+    "explain": "$x = 3$ par har point ka x-coordinate 3, toh vertical line. $x = 0$ khud y-axis hai.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$x = 3$",
+        "parallel to the y-axis, through $(3, 0)$"
+      ],
+      [
+        "$y = 3$",
+        "parallel to the x-axis, through $(0, 3)$"
+      ],
+      [
+        "$y = x$",
+        "passes through $(1, 1)$ and $(2, 2)$"
+      ],
+      [
+        "$x + y = 3$",
+        "meets the axes at $(3, 0)$ and $(0, 3)$"
+      ],
+      [
+        "$x = 0$",
+        "the y-axis itself"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-graphical-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "coincident lines",
+    "type": "error",
+    "prompt": "Pair: $x + y = 5$ and $2x + 2y = 10$. Find the first wrong step.",
+    "explain": "Same line par har point common hai, toh infinitely many solutions.",
+    "difficulty": 1,
+    "steps": [
+      "The second equation is 2 times the first equation",
+      "So both equations give the same line",
+      "The lines coincide",
+      "So the pair has no solution"
+    ],
+    "wrongStep": 3,
+    "fix": "Coincident lines have infinitely many solutions (dependent, consistent)"
+  },
+  {
+    "id": "ch3-graphical-011",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphical meaning",
+    "concept": "solve graphically",
+    "type": "order",
+    "prompt": "Solve $x + y = 5$ and $x - y = 1$ graphically. Arrange the steps.",
+    "explain": "Table, plot, intersection padho, check karo.",
+    "difficulty": 1,
+    "steps": [
+      "Make a table of two solutions for each equation",
+      "Plot the points and draw both lines",
+      "Read the point where the lines intersect: $(3, 2)$",
+      "Check: $3 + 2 = 5$ and $3 - 2 = 1$, so $x = 3$, $y = 2$"
+    ]
+  },
+  {
+    "id": "ch3-ratios-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "parallel condition",
+    "type": "mcq",
+    "prompt": "For $a_1x + b_1y + c_1 = 0$ and $a_2x + b_2y + c_2 = 0$, the lines are parallel if",
+    "explain": "Parallel: $x$ aur $y$ ke ratios same, constant ka ratio alag.",
+    "difficulty": 1,
+    "options": [
+      "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$",
+      "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$",
+      "$\\frac{a_1}{a_2} = \\frac{c_1}{c_2} \\neq \\frac{b_1}{b_2}$",
+      "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-ratios-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "ratio test",
+    "type": "mcq",
+    "prompt": "$5x - 4y + 8 = 0$ and $7x + 6y - 9 = 0$ represent",
+    "explain": "$\\frac{5}{7} \\neq \\frac{-4}{6}$, toh lines intersect karti hain.",
+    "difficulty": 1,
+    "options": [
+      "parallel lines",
+      "intersecting lines",
+      "coincident lines",
+      "cannot be decided from the ratios"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-ratios-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "ratio test",
+    "type": "mcq",
+    "prompt": "$9x + 3y + 12 = 0$ and $18x + 6y + 24 = 0$ represent",
+    "explain": "$\\frac{9}{18} = \\frac{3}{6} = \\frac{12}{24} = \\frac{1}{2}$: all three ratios equal, toh coincident.",
+    "difficulty": 1,
+    "options": [
+      "parallel lines",
+      "intersecting lines",
+      "coincident lines",
+      "cannot be decided from the ratios"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-ratios-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "ratio test",
+    "type": "mcq",
+    "prompt": "$6x - 3y + 10 = 0$ and $2x - y + 9 = 0$ represent",
+    "explain": "$\\frac{6}{2} = \\frac{-3}{-1} = 3$, par $\\frac{10}{9} \\neq 3$. Toh parallel.",
+    "difficulty": 1,
+    "options": [
+      "parallel lines",
+      "intersecting lines",
+      "coincident lines",
+      "cannot be decided from the ratios"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-ratios-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "consistent or not",
+    "type": "mcq",
+    "prompt": "The pair $2x - 3y = 8$ and $4x - 6y = 9$ is",
+    "explain": "$\\frac{2}{4} = \\frac{-3}{-6} = \\frac{1}{2}$, par $\\frac{8}{9} \\neq \\frac{1}{2}$. Parallel lines, no solution.",
+    "difficulty": 2,
+    "options": [
+      "consistent, with a unique solution",
+      "dependent (consistent)",
+      "consistent, with exactly two solutions",
+      "inconsistent"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-ratios-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "fraction coefficients",
+    "type": "mcq",
+    "prompt": "The pair $\\frac{3}{2}x + \\frac{5}{3}y = 7$ and $9x - 10y = 14$ is",
+    "explain": "$\\frac{a_1}{a_2} = \\frac{\\frac{3}{2}}{9} = \\frac{1}{6}$ aur $\\frac{b_1}{b_2} = \\frac{\\frac{5}{3}}{-10} = -\\frac{1}{6}$. Equal nahi, toh unique solution.",
+    "difficulty": 3,
+    "options": [
+      "consistent, with a unique solution",
+      "inconsistent, with no solution",
+      "dependent, with infinitely many solutions",
+      "cannot be decided from the ratios"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-ratios-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "unequal ratios",
+    "type": "fill",
+    "prompt": "If $\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$, the pair has a ____ solution.",
+    "explain": "Ratios alag = lines intersect = unique solution.",
+    "difficulty": 1,
+    "answer": "unique",
+    "accept": [
+      "one",
+      "single",
+      "Unique",
+      "One",
+      "Single"
+    ]
+  },
+  {
+    "id": "ch3-ratios-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "coincident",
+    "type": "fill",
+    "prompt": "If $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$, the pair has ____ many solutions.",
+    "explain": "All three ratios equal = same line = infinitely many solutions.",
+    "difficulty": 1,
+    "answer": "infinitely",
+    "accept": [
+      "infinite",
+      "Infinitely",
+      "Infinite"
+    ]
+  },
+  {
+    "id": "ch3-ratios-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "all ratios equal",
+    "type": "tf",
+    "prompt": "If $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$, the lines are parallel.",
+    "explain": "All three equal = coincident. Parallel mein $\\frac{c_1}{c_2}$ alag hota hai.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch3-ratios-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "pair to solutions",
+    "type": "match",
+    "prompt": "Match each pair of equations with its solutions.",
+    "explain": "Pehle ratios dekho; agar unique hai toh solve karke point nikalo.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$x + 2y = 3$ and $2x + 4y = 6$",
+        "infinitely many solutions"
+      ],
+      [
+        "$x + 2y = 3$ and $2x + 4y = 7$",
+        "no solution"
+      ],
+      [
+        "$x + y = 2$ and $x - y = 0$",
+        "unique solution $(1, 1)$"
+      ],
+      [
+        "$x + y = 4$ and $x - y = 2$",
+        "unique solution $(3, 1)$"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-ratios-011",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "ratio conditions",
+    "type": "match",
+    "prompt": "Match each ratio or condition with its meaning.",
+    "explain": "$a$ = coefficient of $x$, $b$ = coefficient of $y$, $c$ = constant term. Ye table yaad rakho: bina solve kiye pata chal jaata hai ki lines intersect, parallel ya coincident hain.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$",
+        "intersecting lines, exactly one solution"
+      ],
+      [
+        "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$",
+        "parallel lines, no solution"
+      ],
+      [
+        "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$",
+        "coincident lines, infinitely many solutions"
+      ],
+      [
+        "$\\frac{b_1}{b_2}$ alone",
+        "compares the coefficients of $y$"
+      ],
+      [
+        "$\\frac{c_1}{c_2}$ alone",
+        "compares the constant terms"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-ratios-012",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "parallel, not coincident",
+    "type": "error",
+    "prompt": "Decide the type of $2x - 3y = 8$ and $4x - 6y = 9$. Find the first wrong step.",
+    "explain": "$\\neq$ wala case parallel hai. Coincident ke liye all three equal chahiye.",
+    "difficulty": 2,
+    "steps": [
+      "$\\frac{a_1}{a_2} = \\frac{2}{4} = \\frac{1}{2}$",
+      "$\\frac{b_1}{b_2} = \\frac{-3}{-6} = \\frac{1}{2}$",
+      "$\\frac{c_1}{c_2} = \\frac{8}{9}$",
+      "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$, so the lines coincide"
+    ],
+    "wrongStep": 3,
+    "fix": "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$, so the lines are parallel: no solution (inconsistent)"
+  },
+  {
+    "id": "ch3-ratios-013",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "sign in the ratio",
+    "type": "error",
+    "prompt": "Decide the type of $x - 2y = 0$ and $3x + 4y - 20 = 0$. Find the first wrong step.",
+    "explain": "Coefficient ka sign saath mein likho: $b_1 = -2$.",
+    "difficulty": 2,
+    "steps": [
+      "$\\frac{a_1}{a_2} = \\frac{1}{3}$",
+      "$\\frac{b_1}{b_2} = \\frac{-2}{4} = \\frac{1}{2}$",
+      "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$",
+      "So the lines intersect"
+    ],
+    "wrongStep": 1,
+    "fix": "$\\frac{b_1}{b_2} = \\frac{-2}{4} = -\\frac{1}{2}$"
+  },
+  {
+    "id": "ch3-ratios-014",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Ratio test",
+    "concept": "ratio test",
+    "type": "order",
+    "prompt": "Decide the type of $2x + 3y - 9 = 0$ and $4x + 6y - 18 = 0$. Arrange the steps.",
+    "explain": "Coefficients, ratios, compare, conclusion.",
+    "difficulty": 1,
+    "steps": [
+      "Write $a_1 = 2$, $b_1 = 3$, $c_1 = -9$ and $a_2 = 4$, $b_2 = 6$, $c_2 = -18$",
+      "Find the ratios: $\\frac{a_1}{a_2} = \\frac{1}{2}$, $\\frac{b_1}{b_2} = \\frac{1}{2}$, $\\frac{c_1}{c_2} = \\frac{1}{2}$",
+      "All three ratios are equal",
+      "So the lines coincide: infinitely many solutions"
+    ]
+  },
+  {
+    "id": "ch3-findk-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "no solution, check c",
+    "type": "mcq",
+    "prompt": "For which value of $k$ do $kx + 3y = k - 3$ and $12x + ky = k$ have no solution?",
+    "explain": "$\\frac{k}{12} = \\frac{3}{k}$ gives $k = \\pm 6$. Par $k = 6$ par all three ratios equal (coincident). Toh sirf $k = -6$.",
+    "difficulty": 3,
+    "options": [
+      "$6$",
+      "$-6$",
+      "$\\pm 6$",
+      "$3$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-findk-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "unique solution",
+    "type": "mcq",
+    "prompt": "$x + 2y = 3$ and $5x + ky + 7 = 0$ have a unique solution when",
+    "explain": "Unique: $\\frac{1}{5} \\neq \\frac{2}{k}$, so $k \\neq 10$. Sirf $k = 10$ par lines parallel hoti hain; baaki har $k$ par unique solution.",
+    "difficulty": 2,
+    "options": [
+      "$k = 10$",
+      "$k \\neq 5$",
+      "$k \\neq 10$",
+      "$k \\neq -10$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-findk-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "infinitely many",
+    "type": "mcq",
+    "prompt": "$2x + 3y = 7$ and $(k - 1)x + (k + 2)y = 3k$ have infinitely many solutions when $k$ is",
+    "explain": "$\\frac{2}{k - 1} = \\frac{3}{k + 2}$ gives $2k + 4 = 3k - 3$, $k = 7$. Check: $\\frac{7}{21} = \\frac{1}{3}$ bhi equal.",
+    "difficulty": 3,
+    "options": [
+      "7",
+      "1",
+      "5",
+      "−7"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-findk-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "no solution",
+    "type": "mcq",
+    "prompt": "$3x + y = 1$ and $(2k - 1)x + (k - 1)y = 2k + 1$ have no solution when $k$ is",
+    "explain": "$\\frac{3}{2k - 1} = \\frac{1}{k - 1}$ gives $3k - 3 = 2k - 1$, $k = 2$. Check: $\\frac{1}{5} \\neq 1$, toh no solution pakka.",
+    "difficulty": 3,
+    "options": [
+      "1",
+      "2",
+      "3",
+      "−2"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-findk-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "no solution",
+    "type": "mcq",
+    "prompt": "$2x + ky = 3$ and $4x + 6y = 5$ have no solution when $k$ is",
+    "explain": "$\\frac{2}{4} = \\frac{k}{6}$ gives $k = 3$. Aur $\\frac{3}{5} \\neq \\frac{1}{2}$, toh parallel.",
+    "difficulty": 2,
+    "options": [
+      "12",
+      "$\\frac{1}{3}$",
+      "6",
+      "3"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-findk-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "infinitely many",
+    "type": "fill",
+    "prompt": "$x + 2y = 5$ and $3x + ky = 15$ have infinitely many solutions when $k =$ ____.",
+    "explain": "$\\frac{1}{3} = \\frac{2}{k} = \\frac{5}{15}$, toh $k = 6$.",
+    "difficulty": 1,
+    "answer": "6",
+    "accept": []
+  },
+  {
+    "id": "ch3-findk-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "no solution",
+    "type": "fill",
+    "prompt": "$2x + 3y = 5$ and $4x + ky = 7$ have no solution when $k =$ ____.",
+    "explain": "$\\frac{2}{4} = \\frac{3}{k}$ gives $k = 6$; aur $\\frac{5}{7} \\neq \\frac{1}{2}$.",
+    "difficulty": 1,
+    "answer": "6",
+    "accept": []
+  },
+  {
+    "id": "ch3-findk-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "infinitely many",
+    "type": "fill",
+    "prompt": "$3x - 4y = 2$ and $9x + py = 6$ have infinitely many solutions when $p =$ ____.",
+    "explain": "$\\frac{3}{9} = \\frac{-4}{p} = \\frac{2}{6}$, toh $p = -12$.",
+    "difficulty": 2,
+    "answer": "-12",
+    "accept": [
+      "−12"
+    ]
+  },
+  {
+    "id": "ch3-findk-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "infinitely many",
+    "type": "tf",
+    "prompt": "$x + y = 2$ and $2x + 2y = k$ have infinitely many solutions only when $k = 4$.",
+    "explain": "$\\frac{1}{2} = \\frac{1}{2} = \\frac{2}{k}$ ke liye $k = 4$. Baaki $k$ par parallel lines.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch3-findk-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "find k",
+    "type": "match",
+    "prompt": "Match each condition with the value of $k$.",
+    "explain": "Coincide: all three ratios equal. No solution: first two equal, third alag.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "$x + 2y = 3$ and $2x + ky = 6$ coincide",
+        "$k = 4$"
+      ],
+      [
+        "$x + y = 3$ and $3x + ky = 5$ have no solution",
+        "$k = 3$"
+      ],
+      [
+        "$2x + 5y = 1$ and $4x + ky = 2$ coincide",
+        "$k = 10$"
+      ],
+      [
+        "$x - y = 1$ and $2x + ky = 7$ have no solution",
+        "$k = -2$"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-findk-011",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "unique solution",
+    "type": "error",
+    "prompt": "Find $k$ for which $kx + 2y = 5$ and $3x + y = 1$ have a unique solution. Find the first wrong step.",
+    "explain": "Cross multiply: $k \\neq 2 \\times 3 = 6$.",
+    "difficulty": 2,
+    "steps": [
+      "A unique solution needs $\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$",
+      "$\\frac{k}{3} \\neq \\frac{2}{1}$",
+      "$k \\neq \\frac{2}{3}$",
+      "So there is a unique solution for every $k \\neq \\frac{2}{3}$"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\frac{k}{3} \\neq 2$ gives $k \\neq 6$"
+  },
+  {
+    "id": "ch3-findk-012",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "no solution, check c",
+    "type": "error",
+    "prompt": "Find $k$ so that $kx + 3y = k - 3$ and $12x + ky = k$ have no solution. Find the first wrong step.",
+    "explain": "Third condition ne $k = 6$ hata diya. Answer $k = -6$.",
+    "difficulty": 3,
+    "steps": [
+      "No solution: $\\frac{k}{12} = \\frac{3}{k} \\neq \\frac{k - 3}{k}$",
+      "$\\frac{k}{12} = \\frac{3}{k}$ gives $k^2 = 36$, so $k = \\pm 6$",
+      "$\\frac{3}{k} \\neq \\frac{k - 3}{k}$ needs $k \\neq 6$",
+      "So $k = 6$"
+    ],
+    "wrongStep": 3,
+    "fix": "$k = 6$ makes the lines coincide, so $k = -6$"
+  },
+  {
+    "id": "ch3-findk-013",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Find k for the type of solution",
+    "concept": "infinitely many",
+    "type": "order",
+    "prompt": "Find $k$ for which $2x + 3y = 7$ and $(k - 1)x + (k + 2)y = 3k$ have infinitely many solutions. Arrange the steps.",
+    "explain": "Condition likho, two ratios se $k$ nikalo, third se check karo.",
+    "difficulty": 3,
+    "steps": [
+      "Infinitely many solutions: $\\frac{2}{k - 1} = \\frac{3}{k + 2} = \\frac{7}{3k}$",
+      "From $\\frac{2}{k - 1} = \\frac{3}{k + 2}$: $2k + 4 = 3k - 3$",
+      "So $k = 7$",
+      "Check: $\\frac{3}{k + 2} = \\frac{3}{9} = \\frac{1}{3}$ and $\\frac{7}{3k} = \\frac{7}{21} = \\frac{1}{3}$, equal, so $k = 7$"
+    ]
+  },
+  {
+    "id": "ch3-substitution-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "solve a pair",
+    "type": "mcq",
+    "prompt": "The solution of $x + y = 14$ and $x - y = 4$ is",
+    "explain": "$x = 4 + y$; $4 + 2y = 14$, $y = 5$, $x = 9$. Dono equations mein check karo.",
+    "difficulty": 1,
+    "options": [
+      "$x = 5$, $y = 9$",
+      "$x = 10$, $y = 4$",
+      "$x = 9$, $y = 5$",
+      "$x = 9$, $y = -5$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-substitution-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "first step",
+    "type": "mcq",
+    "prompt": "In the substitution method, the first step is to",
+    "explain": "Substitute karne ke liye pehle ek variable ko dusre ke terms mein likho.",
+    "difficulty": 1,
+    "options": [
+      "add the two equations",
+      "draw both lines",
+      "express one variable in terms of the other from one equation",
+      "multiply both equations by the same number"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-substitution-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "make x the subject",
+    "type": "mcq",
+    "prompt": "From $x + 2y = 3$, we get $x =$",
+    "explain": "$2y$ ko doosri taraf le jao: sign badal jaata hai.",
+    "difficulty": 1,
+    "options": [
+      "$3 - 2y$",
+      "$3 + 2y$",
+      "$\\frac{3}{2y}$",
+      "$2y - 3$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-substitution-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "fraction answer",
+    "type": "mcq",
+    "prompt": "The solution of $7x - 15y = 2$ and $x + 2y = 3$ is",
+    "explain": "$x = 3 - 2y$; $21 - 14y - 15y = 2$, so $y = \\frac{19}{29}$ aur $x = \\frac{49}{29}$.",
+    "difficulty": 3,
+    "options": [
+      "$x = \\frac{19}{29}$, $y = \\frac{49}{29}$",
+      "$x = 1$, $y = 1$",
+      "$x = \\frac{49}{29}$, $y = -\\frac{19}{29}$",
+      "$x = \\frac{49}{29}$, $y = \\frac{19}{29}$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-substitution-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "substitute y",
+    "type": "fill",
+    "prompt": "Solve $x + y = 10$ and $y = x + 4$. Then $x =$ ____.",
+    "explain": "$x + x + 4 = 10$, $2x = 6$, $x = 3$ (aur $y = 7$).",
+    "difficulty": 1,
+    "answer": "3",
+    "accept": []
+  },
+  {
+    "id": "ch3-substitution-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "substitute y",
+    "type": "fill",
+    "prompt": "If $y = 2x - 1$ and $3x + y = 9$, then $x =$ ____.",
+    "explain": "$3x + 2x - 1 = 9$, $5x = 10$, $x = 2$.",
+    "difficulty": 1,
+    "answer": "2",
+    "accept": []
+  },
+  {
+    "id": "ch3-substitution-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "true statement means infinitely many",
+    "type": "tf",
+    "prompt": "While solving a pair, if we get a true statement with no variable, like $18 = 18$, the pair has infinitely many solutions.",
+    "explain": "Variable gayab aur statement sahi = dono equations same line. Infinitely many solutions.",
+    "difficulty": 2,
+    "answer": true
+  },
+  {
+    "id": "ch3-substitution-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "false statement means no solution",
+    "type": "tf",
+    "prompt": "While solving a pair, if we get $-4 = 0$, the pair has a unique solution.",
+    "explain": "Galat statement = no solution (inconsistent), jaise parallel rails kabhi nahi milti.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch3-substitution-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "pair to solution",
+    "type": "match",
+    "prompt": "Match each pair of equations with its solution $(x, y)$.",
+    "explain": "Har answer ko dono equations mein daal ke check karo.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$x + y = 5$, $x - y = 1$",
+        "$(3, 2)$"
+      ],
+      [
+        "$x + y = 7$, $x - y = 3$",
+        "$(5, 2)$"
+      ],
+      [
+        "$x + 2y = 7$, $x = 1$",
+        "$(1, 3)$"
+      ],
+      [
+        "$y = 2x$, $x + y = 9$",
+        "$(3, 6)$"
+      ],
+      [
+        "$2x + y = 10$, $y = 2$",
+        "$(4, 2)$"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-substitution-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "sign when moving a term",
+    "type": "error",
+    "prompt": "Solve $2x + 3y = 11$ and $2x - 4y = -24$ by substitution. Find the first wrong step.",
+    "explain": "11 ko right side le jaane par $-11$ banta hai. $y = 5$, $x = -2$.",
+    "difficulty": 2,
+    "steps": [
+      "From the first equation: $2x = 11 - 3y$",
+      "Put this in the second: $(11 - 3y) - 4y = -24$",
+      "$11 - 7y = -24$",
+      "$-7y = -24 + 11 = -13$",
+      "$y = \\frac{13}{7}$"
+    ],
+    "wrongStep": 3,
+    "fix": "$-7y = -24 - 11 = -35$, so $y = 5$"
+  },
+  {
+    "id": "ch3-substitution-011",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "ages by substitution",
+    "type": "error",
+    "prompt": "Solve $s - 7t + 42 = 0$ and $s - 3t = 6$. Find the first wrong step.",
+    "explain": "$-4t + 48 = 0$ gives $4t = 48$, toh $t = 12$ aur $s = 3(12) + 6 = 42$. Check: $42 - 84 + 42 = 0$.",
+    "difficulty": 2,
+    "steps": [
+      "From the second: $s = 3t + 6$",
+      "Put in the first: $3t + 6 - 7t + 42 = 0$",
+      "$-4t + 48 = 0$",
+      "$t = -12$",
+      "$s = 3(-12) + 6 = -30$"
+    ],
+    "wrongStep": 3,
+    "fix": "$-4t = -48$, so $t = 12$ and $s = 42$"
+  },
+  {
+    "id": "ch3-substitution-012",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Substitution method",
+    "concept": "substitution steps",
+    "type": "order",
+    "prompt": "Solve $x + 2y = 3$ and $7x - 15y = 2$ by substitution. Arrange the steps.",
+    "explain": "Ek variable alag karo, doosri equation mein daalo, solve karo, wapas daalo.",
+    "difficulty": 2,
+    "steps": [
+      "From the first equation: $x = 3 - 2y$",
+      "Put this in the second: $7(3 - 2y) - 15y = 2$",
+      "$21 - 29y = 2$, so $y = \\frac{19}{29}$",
+      "$x = 3 - 2 \\times \\frac{19}{29} = \\frac{49}{29}$"
+    ]
+  },
+  {
+    "id": "ch3-elimination-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "make coefficients equal",
+    "type": "mcq",
+    "prompt": "To eliminate $y$ from $9x - 4y = 2000$ and $7x - 3y = 2000$, multiply",
+    "explain": "$-4y \\times 3 = -12y$ aur $-3y \\times 4 = -12y$. Ab subtract karke $y$ hat jaata hai.",
+    "difficulty": 2,
+    "options": [
+      "the first equation by 4 and the second by 3",
+      "the first equation by 3 and the second by 4",
+      "both equations by 7",
+      "the first equation by 7 and the second by 9"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-elimination-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "solve by elimination",
+    "type": "mcq",
+    "prompt": "The solution of $x + y = 5$ and $2x - 3y = 4$ is",
+    "explain": "Pehli ko 3 se multiply: $3x + 3y = 15$. Add: $5x = 19$. $y = 5 - \\frac{19}{5} = \\frac{6}{5}$.",
+    "difficulty": 2,
+    "options": [
+      "$x = \\frac{19}{5}$, $y = \\frac{6}{5}$",
+      "$x = \\frac{6}{5}$, $y = \\frac{19}{5}$",
+      "$x = 3$, $y = 2$",
+      "$x = \\frac{19}{5}$, $y = -\\frac{6}{5}$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-elimination-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "solve by elimination",
+    "type": "mcq",
+    "prompt": "The solution of $3x + 4y = 10$ and $2x - 2y = 2$ is",
+    "explain": "Doosri ko 2 se multiply: $4x - 4y = 4$. Add: $7x = 14$, $x = 2$, $y = 1$.",
+    "difficulty": 1,
+    "options": [
+      "$x = 1$, $y = 2$",
+      "$x = 2$, $y = 1$",
+      "$x = 2$, $y = -1$",
+      "$x = 3$, $y = \\frac{1}{4}$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-elimination-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "false statement",
+    "type": "mcq",
+    "prompt": "While eliminating, you get $0 = 9$. The pair has",
+    "explain": "Galat statement aaya, toh inconsistent: no solution.",
+    "difficulty": 1,
+    "options": [
+      "a unique solution",
+      "infinitely many solutions",
+      "no solution",
+      "the solution $x = 0$, $y = 9$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-elimination-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "add to eliminate",
+    "type": "fill",
+    "prompt": "Adding $x + y = 7$ and $x - y = 3$ gives $2x = 10$, so $x =$ ____.",
+    "explain": "$+y$ aur $-y$ cancel. $x = 5$, phir $y = 2$.",
+    "difficulty": 1,
+    "answer": "5",
+    "accept": []
+  },
+  {
+    "id": "ch3-elimination-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "subtract to eliminate",
+    "type": "fill",
+    "prompt": "Solve $3x + 2y = 12$ and $3x - 2y = 0$. Then $y =$ ____.",
+    "explain": "Subtract: $4y = 12$, $y = 3$ (aur $x = 2$).",
+    "difficulty": 1,
+    "answer": "3",
+    "accept": []
+  },
+  {
+    "id": "ch3-elimination-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "first step of elimination",
+    "type": "tf",
+    "prompt": "In the elimination method, we first make the coefficients of one variable numerically equal.",
+    "explain": "Coefficients equal honge tabhi add ya subtract karke variable hatega.",
+    "difficulty": 1,
+    "answer": true
+  },
+  {
+    "id": "ch3-elimination-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "0 = 9 is inconsistent",
+    "type": "tf",
+    "prompt": "Subtracting $4x + 6y = 7$ from $4x + 6y = 16$ gives $0 = 9$, so the pair is consistent.",
+    "explain": "$0 = 9$ galat statement hai: no solution, yaani inconsistent.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch3-elimination-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "eliminate and find x",
+    "type": "match",
+    "prompt": "Match each pair of equations with the value of $x$.",
+    "explain": "$y$ ke coefficients dekho: opposite signs toh add, same sign toh subtract.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$x + y = 7$, $x - y = 3$",
+        "$x = 5$"
+      ],
+      [
+        "$2x + y = 7$, $x - y = 2$",
+        "$x = 3$"
+      ],
+      [
+        "$3x + y = 9$, $x + y = 5$",
+        "$x = 2$"
+      ],
+      [
+        "$x + 2y = 9$, $x - 2y = -1$",
+        "$x = 4$"
+      ],
+      [
+        "$5x - y = 6$, $2x + y = 1$",
+        "$x = 1$"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-elimination-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "substitute back",
+    "type": "error",
+    "prompt": "Solve $9x - 4y = 2000$ and $7x - 3y = 2000$. Find the first wrong step.",
+    "explain": "$18000 - 2000 = 16000$, add nahi karna. $y = 4000$.",
+    "difficulty": 2,
+    "steps": [
+      "Multiply the first by 3: $27x - 12y = 6000$",
+      "Multiply the second by 4: $28x - 12y = 8000$",
+      "Subtract: $28x - 27x = 8000 - 6000$, so $x = 2000$",
+      "Put in the first: $18000 - 4y = 2000$, so $4y = 20000$",
+      "$y = 5000$"
+    ],
+    "wrongStep": 3,
+    "fix": "$4y = 18000 - 2000 = 16000$, so $y = 4000$"
+  },
+  {
+    "id": "ch3-elimination-011",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "substitute back",
+    "type": "error",
+    "prompt": "Solve $3x + 4y = 10$ and $2x - 2y = 2$. Find the first wrong step.",
+    "explain": "$-2y = 2 - 4 = -2$, toh $y = 1$. Check: $6 + 4 = 10$.",
+    "difficulty": 1,
+    "steps": [
+      "Multiply the second by 2: $4x - 4y = 4$",
+      "Add to the first: $7x = 14$",
+      "$x = 2$",
+      "Put in the second: $4 - 2y = 2$, so $y = -1$"
+    ],
+    "wrongStep": 3,
+    "fix": "$4 - 2y = 2$ gives $2y = 2$, so $y = 1$"
+  },
+  {
+    "id": "ch3-elimination-012",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "elimination steps",
+    "type": "order",
+    "prompt": "Elimination method: arrange the steps.",
+    "explain": "Equal karo, hatao, solve karo, wapas daalo.",
+    "difficulty": 1,
+    "steps": [
+      "Multiply the equations to make the coefficients of one variable numerically equal",
+      "Add or subtract the equations to eliminate that variable",
+      "Solve the equation in one variable",
+      "Substitute this value in either equation to find the other variable"
+    ]
+  },
+  {
+    "id": "ch3-elimination-013",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Elimination method",
+    "concept": "elimination example",
+    "type": "order",
+    "prompt": "Solve $x + y = 5$ and $2x - 3y = 4$ by elimination. Arrange the steps.",
+    "explain": "$y$ ke coefficients $+3$ aur $-3$ bane, isliye add kiya.",
+    "difficulty": 2,
+    "steps": [
+      "Multiply the first equation by 3: $3x + 3y = 15$",
+      "Add it to the second: $5x = 19$",
+      "$x = \\frac{19}{5}$",
+      "$y = 5 - \\frac{19}{5} = \\frac{6}{5}$"
+    ]
+  },
+  {
+    "id": "ch3-axes-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "meets the x-axis",
+    "type": "mcq",
+    "prompt": "The line $2x + 3y = 12$ meets the x-axis at",
+    "explain": "x-axis par $y = 0$: $2x = 12$, $x = 6$.",
+    "difficulty": 1,
+    "options": [
+      "$(0, 4)$",
+      "$(4, 0)$",
+      "$(0, 6)$",
+      "$(6, 0)$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-axes-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "meets the y-axis",
+    "type": "mcq",
+    "prompt": "The line $3x - y = 6$ meets the y-axis at",
+    "explain": "y-axis par $x = 0$: $-y = 6$, $y = -6$.",
+    "difficulty": 1,
+    "options": [
+      "$(0, -6)$",
+      "$(0, 6)$",
+      "$(2, 0)$",
+      "$(-6, 0)$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-axes-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "triangle with the x-axis",
+    "type": "mcq",
+    "prompt": "The vertices of the triangle formed by $x - y + 1 = 0$, $3x + 2y - 12 = 0$ and the x-axis are",
+    "explain": "Dono lines mein $y = 0$ rakho: $(-1, 0)$ aur $(4, 0)$. Dono ko saath solve: $(2, 3)$.",
+    "difficulty": 3,
+    "options": [
+      "$(0, 1)$, $(0, 6)$, $(2, 3)$",
+      "$(-1, 0)$, $(4, 0)$, $(2, 3)$",
+      "$(1, 0)$, $(4, 0)$, $(2, 3)$",
+      "$(-1, 0)$, $(4, 0)$, $(3, 2)$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-axes-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "triangle with both axes",
+    "type": "mcq",
+    "prompt": "The area of the triangle formed by $x + y = 4$ and the two axes is",
+    "explain": "Vertices $(0, 0)$, $(4, 0)$, $(0, 4)$. Area $= \\frac{1}{2} \\times 4 \\times 4 = 8$.",
+    "difficulty": 2,
+    "options": [
+      "16 square units",
+      "4 square units",
+      "12 square units",
+      "8 square units"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-axes-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "meets the y-axis",
+    "type": "fill",
+    "prompt": "The line $x + 2y = 8$ meets the y-axis at $(0,$ ____$)$.",
+    "explain": "$x = 0$: $2y = 8$, $y = 4$.",
+    "difficulty": 1,
+    "answer": "4",
+    "accept": []
+  },
+  {
+    "id": "ch3-axes-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "meets the x-axis",
+    "type": "fill",
+    "prompt": "The line $5x - 2y = 10$ meets the x-axis at $x =$ ____.",
+    "explain": "$y = 0$: $5x = 10$, $x = 2$.",
+    "difficulty": 1,
+    "answer": "2",
+    "accept": []
+  },
+  {
+    "id": "ch3-axes-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "line through the origin",
+    "type": "tf",
+    "prompt": "The line $x + y = 0$ does not pass through the origin.",
+    "explain": "$(0, 0)$ rakho: $0 + 0 = 0$, satisfy hua. Toh origin se guzarti hai.",
+    "difficulty": 1,
+    "answer": false
+  },
+  {
+    "id": "ch3-axes-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "x-axis points",
+    "type": "match",
+    "prompt": "Match each line with the point where it meets the x-axis.",
+    "explain": "x-axis par hamesha $y = 0$ rakho.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "$x + y = 3$",
+        "$(3, 0)$"
+      ],
+      [
+        "$2x + y = 4$",
+        "$(2, 0)$"
+      ],
+      [
+        "$x - 2y = 5$",
+        "$(5, 0)$"
+      ],
+      [
+        "$3x + y = -3$",
+        "$(-1, 0)$"
+      ],
+      [
+        "$4x - y = 16$",
+        "$(4, 0)$"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-axes-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "which coordinate is 0",
+    "type": "error",
+    "prompt": "Find where $2x + 3y = 12$ meets the y-axis. Find the first wrong step.",
+    "explain": "y-axis par $x = 0$ hota hai, $y$ nahi.",
+    "difficulty": 1,
+    "steps": [
+      "On the y-axis, $y = 0$",
+      "$2x = 12$",
+      "$x = 6$",
+      "The point is $(6, 0)$"
+    ],
+    "wrongStep": 0,
+    "fix": "On the y-axis $x = 0$: $3y = 12$, $y = 4$, point $(0, 4)$"
+  },
+  {
+    "id": "ch3-axes-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "area needs one half",
+    "type": "error",
+    "prompt": "Find the area of the triangle formed by $x + y = 4$ and the two axes. Find the first wrong step.",
+    "explain": "Triangle ka area $= \\frac{1}{2} \\times \\text{base} \\times \\text{height}$.",
+    "difficulty": 1,
+    "steps": [
+      "It meets the x-axis at $(4, 0)$ and the y-axis at $(0, 4)$",
+      "Base $= 4$ and height $= 4$",
+      "Area $= 4 \\times 4 = 16$ square units",
+      "So the area is 16 square units"
+    ],
+    "wrongStep": 2,
+    "fix": "Area $= \\frac{1}{2} \\times 4 \\times 4 = 8$ square units"
+  },
+  {
+    "id": "ch3-axes-011",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Graphs and axes",
+    "concept": "area with the axes",
+    "type": "order",
+    "prompt": "Find the area of the triangle formed by $x + y = 4$ and the two axes. Arrange the steps.",
+    "explain": "Axes wale points, vertices, base-height, area.",
+    "difficulty": 2,
+    "steps": [
+      "Put $y = 0$ to get $(4, 0)$ and $x = 0$ to get $(0, 4)$",
+      "The vertices are $(0, 0)$, $(4, 0)$ and $(0, 4)$",
+      "Base $= 4$ and height $= 4$",
+      "Area $= \\frac{1}{2} \\times 4 \\times 4 = 8$ square units"
+    ]
+  },
+  {
+    "id": "ch3-wordprob-001",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "quiz problem",
+    "type": "mcq",
+    "prompt": "10 students took part in a quiz, and there were 4 more girls than boys. With $x$ girls and $y$ boys, the equations are",
+    "explain": "Total 10: $x + y = 10$. Girls 4 zyada: $x - y = 4$.",
+    "difficulty": 1,
+    "options": [
+      "$x + y = 4$ and $x - y = 10$",
+      "$x + y = 10$ and $y - x = 4$",
+      "$x + y = 10$ and $x - y = 4$",
+      "$x - y = 10$ and $x + y = 4$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-wordprob-002",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "two-digit number",
+    "type": "mcq",
+    "prompt": "A two-digit number has tens digit $x$ and units digit $y$. The number is",
+    "explain": "56 = $10 \\times 5 + 6$. Tens digit ko 10 se multiply.",
+    "difficulty": 1,
+    "options": [
+      "$10x + y$",
+      "$10y + x$",
+      "$x + y$",
+      "$xy$"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "ch3-wordprob-003",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "fixed charge",
+    "type": "mcq",
+    "prompt": "A taxi has a fixed charge $x$ and a charge $y$ per km. 10 km costs ₹105 and 15 km costs ₹155. The equations are",
+    "explain": "Fixed charge ek baar, per km charge km se multiply.",
+    "difficulty": 2,
+    "options": [
+      "$10x + y = 105$ and $15x + y = 155$",
+      "$x + y = 105$ and $x + y = 155$",
+      "$10x + 15y = 260$ and $x - y = 50$",
+      "$x + 10y = 105$ and $x + 15y = 155$"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "ch3-wordprob-004",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "ages",
+    "type": "mcq",
+    "prompt": "Five years ago, Nuri (age $x$ now) was thrice as old as Sonu (age $y$ now). The equation is",
+    "explain": "Five years ago: dono ki age se 5 subtract karo. Thrice Sonu ki age ka, toh 3 Sonu wali side.",
+    "difficulty": 2,
+    "options": [
+      "$x - 5 = 3y$",
+      "$3(x - 5) = y - 5$",
+      "$x - 5 = 3(y - 5)$",
+      "$x + 5 = 3(y + 5)$"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "ch3-wordprob-005",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "fraction",
+    "type": "mcq",
+    "prompt": "A fraction $\\frac{x}{y}$ becomes $\\frac{9}{11}$ if 2 is added to both its numerator and denominator. The equation is",
+    "explain": "\"Both\" yaani numerator mein bhi 2 add, denominator mein bhi 2 add.",
+    "difficulty": 1,
+    "options": [
+      "$\\frac{x}{y} + 2 = \\frac{9}{11}$",
+      "$\\frac{x + 2}{y + 2} = \\frac{9}{11}$",
+      "$\\frac{x + 2}{y} = \\frac{9}{11}$",
+      "$\\frac{x}{y + 2} = \\frac{9}{11}$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-wordprob-006",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "supplementary angles",
+    "type": "mcq",
+    "prompt": "The larger of two supplementary angles is $18^\\circ$ more than the smaller. The angles are",
+    "explain": "Supplementary yaani sum $180^\\circ$. $x + y = 180$, $x - y = 18$, toh $x = 99$, $y = 81$.",
+    "difficulty": 2,
+    "options": [
+      "$54^\\circ$ and $36^\\circ$",
+      "$99^\\circ$ and $81^\\circ$",
+      "$100^\\circ$ and $80^\\circ$",
+      "$108^\\circ$ and $72^\\circ$"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "ch3-wordprob-007",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "notes",
+    "type": "fill",
+    "prompt": "Meena got 25 notes of ₹50 and ₹100, worth ₹2000 in all. The number of ₹100 notes is ____.",
+    "explain": "Maan lo ₹50 ke $x$ notes aur ₹100 ke $y$ notes: $x + y = 25$, $50x + 100y = 2000$. Solve: $y = 15$, $x = 10$.",
+    "difficulty": 2,
+    "answer": "15",
+    "accept": []
+  },
+  {
+    "id": "ch3-wordprob-008",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "digits",
+    "type": "fill",
+    "prompt": "The sum of a two-digit number and the number with its digits reversed is 66. The sum of its digits is ____.",
+    "explain": "Digits $x$ (tens) aur $y$ (units): $(10x + y) + (10y + x) = 11(x + y) = 66$, toh $x + y = 6$.",
+    "difficulty": 2,
+    "answer": "6",
+    "accept": []
+  },
+  {
+    "id": "ch3-wordprob-009",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "pencils and pens",
+    "type": "fill",
+    "prompt": "5 pencils and 7 pens cost ₹50; 7 pencils and 5 pens cost ₹46. The cost of one pen is ₹____.",
+    "explain": "Maan lo ek pencil ₹$x$ aur ek pen ₹$y$: $5x + 7y = 50$, $7x + 5y = 46$. Add: $12(x + y) = 96$, $x + y = 8$. Subtract: $y - x = 2$. Pen ₹5, pencil ₹3.",
+    "difficulty": 2,
+    "answer": "5",
+    "accept": [
+      "₹5",
+      "Rs 5",
+      "Rs. 5"
+    ]
+  },
+  {
+    "id": "ch3-wordprob-010",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "ages later",
+    "type": "tf",
+    "prompt": "\"Ten years later, Nuri ($x$) will be twice as old as Sonu ($y$)\" gives $x + 10 = 2y + 10$.",
+    "explain": "Ten years baad Sonu ki age bhi $y + 10$ hogi: $x + 10 = 2(y + 10)$.",
+    "difficulty": 2,
+    "answer": false
+  },
+  {
+    "id": "ch3-wordprob-011",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "sentence to equation",
+    "type": "match",
+    "prompt": "Match each sentence with its equation (the numbers are $x$ and $y$).",
+    "explain": "Sum = add, difference = subtract, times = multiply, half = $\\frac{1}{2}$.",
+    "difficulty": 1,
+    "pairs": [
+      [
+        "The sum of the two numbers is 26",
+        "$x + y = 26$"
+      ],
+      [
+        "One number is three times the other",
+        "$x = 3y$"
+      ],
+      [
+        "The difference of the two numbers is 26",
+        "$x - y = 26$"
+      ],
+      [
+        "Twice the first number plus the second is 26",
+        "$2x + y = 26$"
+      ],
+      [
+        "Half of the first number is the second",
+        "$\\frac{x}{2} = y$"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-wordprob-012",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "library charges",
+    "type": "match",
+    "prompt": "A library charges $x$ for the first three days and $y$ for each extra day. Match the days kept with the charge.",
+    "explain": "Extra days = total days − 3.",
+    "difficulty": 2,
+    "pairs": [
+      [
+        "3 days",
+        "$x$"
+      ],
+      [
+        "5 days",
+        "$x + 2y$"
+      ],
+      [
+        "7 days",
+        "$x + 4y$"
+      ],
+      [
+        "10 days",
+        "$x + 7y$"
+      ]
+    ]
+  },
+  {
+    "id": "ch3-wordprob-013",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "ages",
+    "type": "error",
+    "prompt": "Five years hence, Jacob ($x$) will be three times as old as his son ($y$). Five years ago, Jacob was seven times as old as his son. Find the first wrong step.",
+    "explain": "$-35 + 5 = -30$. Phir solve: $y = 10$, $x = 40$.",
+    "difficulty": 2,
+    "steps": [
+      "Five years hence: $x + 5 = 3(y + 5)$",
+      "So $x - 3y = 10$",
+      "Five years ago: $x - 5 = 7(y - 5)$",
+      "So $x - 7y = 30$"
+    ],
+    "wrongStep": 3,
+    "fix": "$x - 5 = 7y - 35$ gives $x - 7y = -30$"
+  },
+  {
+    "id": "ch3-wordprob-014",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "digits",
+    "type": "error",
+    "prompt": "The sum of the digits of a two-digit number is 9, and nine times the number is twice the number with its digits reversed. Find the first wrong step.",
+    "explain": "$x$ tens digit hai: number 18. Check: $9 \\times 18 = 162 = 2 \\times 81$.",
+    "difficulty": 3,
+    "steps": [
+      "Number $= 10x + y$, reversed $= 10y + x$",
+      "$x + y = 9$",
+      "$9(10x + y) = 2(10y + x)$",
+      "$90x + 9y = 20y + 2x$, so $88x = 11y$",
+      "$y = 8x$ and $x + y = 9$ give $x = 1$, $y = 8$, so the number is 81"
+    ],
+    "wrongStep": 4,
+    "fix": "The number is $10x + y = 10(1) + 8 = 18$"
+  },
+  {
+    "id": "ch3-wordprob-015",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "fixed charge",
+    "type": "order",
+    "prompt": "10 km of taxi travel costs ₹105 and 15 km costs ₹155. Find the fixed charge. Arrange the steps.",
+    "explain": "Variables, equations, eliminate, wapas daalo.",
+    "difficulty": 2,
+    "steps": [
+      "Let the fixed charge be $x$ and the charge per km be $y$",
+      "$x + 10y = 105$ and $x + 15y = 155$",
+      "Subtract: $5y = 50$, so $y = 10$",
+      "$x = 105 - 100 = 5$, so the fixed charge is ₹5"
+    ]
+  },
+  {
+    "id": "ch3-wordprob-016",
+    "chapter": 3,
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "unit": "Forming equations",
+    "concept": "word problem method",
+    "type": "order",
+    "prompt": "Solving a word problem with a pair of equations: arrange the steps.",
+    "explain": "NCERT bhi kehta hai: answer ko original condition mein verify karo.",
+    "difficulty": 1,
+    "steps": [
+      "Choose variables for the two unknowns",
+      "Write two equations from the two conditions",
+      "Solve the pair of equations",
+      "Check the answer with the original conditions"
+    ]
+  }
+]

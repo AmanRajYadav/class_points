@@ -5,10 +5,17 @@ number in the file name decides which chapter the file is downloaded for; each
 file is its own small download, fetched the first time its chapter is opened.
 Every item's `chapter` must match its file's number (the validator checks).
 
-`ch0.json` and `ch8.json` here are a small seed (34 items) so the game works.
-The full bank uses the same names, so copying it in replaces the seed. Do not
-add a second file for a chapter (`ch08.json` beside `ch8.json`): both would be
-loaded, and their lessons would sit side by side.
+These files are the full bank (13 Dec 2026): 1,390 items, Basics and all 14
+chapters, copied as they are from `F:/fluence-practice-content/bank` after
+every item was solved again by hand (reports `verify_ch*.md` there). To update
+them, copy that folder's `ch*.json` over these and run the check below. Do not
+run the bank's generators again (`_src/gen_ch*.mjs`, `_gen_ch*/`): they hold
+the text from before the checks and would undo the fixes. Do not add a second
+file for a chapter (`ch08.json` beside `ch8.json`): both would be loaded, and
+their lessons would sit side by side.
+
+A chapter appears on the practice path as soon as its file is here; a chapter
+without a file shows "Jald aa raha hai".
 
 A file is a JSON list of items (or `{ "items": [...] }`) in the shared contract
 (`src/lib/practice/types.ts`, the same one the live quiz Worker uses):

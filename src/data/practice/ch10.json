@@ -1,0 +1,1580 @@
+[
+  {
+    "id": "ch10-lineandcircle-001",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "secant",
+    "type": "mcq",
+    "prompt": "A line that intersects a circle in two distinct points is called a",
+    "options": [
+      "secant",
+      "chord",
+      "radius",
+      "tangent"
+    ],
+    "answer": 0,
+    "explain": "Secant circle ko two points pe intersect karti hai. Chord sirf circle ke inside wala line segment hai, poori line nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-002",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "tangent",
+    "type": "mcq",
+    "prompt": "A line that has exactly one point in common with a circle is called a",
+    "options": [
+      "tangent",
+      "secant",
+      "diameter",
+      "non-intersecting line"
+    ],
+    "answer": 0,
+    "explain": "Tangent Latin word \"tangere\" se aaya, matlab touch karna. Circle ko sirf one point pe touch karti hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-003",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "how many tangents",
+    "type": "mcq",
+    "prompt": "How many tangents can a circle have?",
+    "options": [
+      "four",
+      "two",
+      "infinitely many",
+      "one"
+    ],
+    "answer": 2,
+    "explain": "Circle ke har point pe one tangent, aur circle pe points infinitely many. Toh tangents bhi infinitely many.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-004",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "point inside",
+    "type": "mcq",
+    "prompt": "How many tangents can be drawn to a circle from a point lying inside it?",
+    "options": [
+      "$1$",
+      "$2$",
+      "infinitely many",
+      "$0$"
+    ],
+    "answer": 3,
+    "explain": "Inside wale point se har line circle ko two points pe intersect karegi, yaani secant banegi. Tangent zero.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-005",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "point outside",
+    "type": "mcq",
+    "prompt": "How many tangents can be drawn to a circle from a point lying outside it?",
+    "options": [
+      "infinitely many",
+      "$0$",
+      "$1$",
+      "$2$"
+    ],
+    "answer": 3,
+    "explain": "Outside wale point se exactly two tangents, dono sides pe one-one. Aur dono ki length equal hoti hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-006",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "tangent meets in one point",
+    "type": "fill",
+    "prompt": "A tangent to a circle intersects it in ____ point(s).",
+    "answer": "one",
+    "accept": [
+      "1",
+      "exactly one",
+      "only one",
+      "one point"
+    ],
+    "explain": "Tangent ka matlab hi hai one point pe touch. Two points pe intersect kare toh secant ho jaati hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-007",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "point of contact",
+    "type": "fill",
+    "prompt": "The common point of a tangent to a circle and the circle is called the point of ____.",
+    "answer": "contact",
+    "accept": [
+      "contact point"
+    ],
+    "explain": "Jahan tangent circle ko touch karti hai, woh point of contact. Proofs mein radius isi point tak kheenchte hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-008",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "parallel tangents",
+    "type": "fill",
+    "prompt": "A circle can have at most ____ tangents parallel to a given secant.",
+    "answer": "2",
+    "accept": [
+      "two"
+    ],
+    "explain": "Given secant ke parallel lines kheencho: chord ki length decrease hote-hote dono sides pe zero ho jaati hai. Toh at most 2 tangents.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-009",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "tangent as a limit of secant",
+    "type": "tf",
+    "prompt": "A tangent to a circle is a special case of a secant, when the two end points of its chord coincide.",
+    "answer": true,
+    "explain": "Secant ko rotate karo toh dono intersection points closer aate hain. Jab dono coincide karein, secant tangent ban jaati hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-lineandcircle-010",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "point on the circle",
+    "type": "tf",
+    "prompt": "Through a point on a circle, exactly two tangents can be drawn.",
+    "answer": false,
+    "explain": "Point circle pe ho toh sirf one tangent. Two tangents outside wale point se bante hain.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-011",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "words and meanings",
+    "type": "match",
+    "prompt": "Match each term with its meaning.",
+    "pairs": [
+      [
+        "Secant",
+        "a line meeting the circle at two points"
+      ],
+      [
+        "Tangent",
+        "a line meeting the circle at exactly one point"
+      ],
+      [
+        "Non-intersecting line",
+        "a line with no point common with the circle"
+      ],
+      [
+        "Point of contact",
+        "the common point of a tangent and the circle"
+      ],
+      [
+        "Normal",
+        "the line containing the radius through the point of contact"
+      ]
+    ],
+    "explain": "Line aur circle ke three hi cases: 0 point (non-intersecting), 1 point (tangent), 2 points (secant).",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-lineandcircle-012",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Line and circle",
+    "concept": "number of tangents",
+    "type": "match",
+    "prompt": "Match where the point is with the number of tangents to the circle through it.",
+    "pairs": [
+      [
+        "Point inside the circle",
+        "no tangent"
+      ],
+      [
+        "Point on the circle",
+        "exactly one tangent"
+      ],
+      [
+        "Point outside the circle",
+        "exactly two tangents"
+      ],
+      [
+        "All points of the circle taken together",
+        "infinitely many tangents"
+      ]
+    ],
+    "explain": "Inside: 0, on the circle: 1, outside: 2. Board MCQ mein yeh baar baar aata hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentradius-001",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "tangent ⊥ radius",
+    "type": "mcq",
+    "prompt": "The angle between a tangent to a circle and the radius through the point of contact is",
+    "options": [
+      "$45^\\circ$",
+      "$180^\\circ$",
+      "$90^\\circ$",
+      "$60^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "Theorem 10.1: tangent radius pe perpendicular hoti hai. Isiliye har tangent sawaal mein right triangle milta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentradius-002",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "tangent ⊥ radius",
+    "type": "fill",
+    "prompt": "The tangent at any point of a circle is ____ to the radius through the point of contact.",
+    "answer": "perpendicular",
+    "accept": [
+      "perpendicular (90°)",
+      "at right angles",
+      "at 90°",
+      "90°",
+      "90 degrees",
+      "at right angle"
+    ],
+    "explain": "Perpendicular matlab 90° pe. Wheel ground pe chalta hai, toh spoke aur ground ke between 90° dikhta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentradius-003",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "normal",
+    "type": "mcq",
+    "prompt": "The line containing the radius through the point of contact of a tangent is called the",
+    "options": [
+      "tangent",
+      "normal",
+      "chord",
+      "secant"
+    ],
+    "answer": 1,
+    "explain": "Normal matlab perpendicular line. Yeh tangent pe 90° pe hai aur centre se jaati hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentradius-004",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "why OP is the shortest",
+    "type": "mcq",
+    "prompt": "XY is the tangent at P to a circle with centre O. Why is OP the shortest distance from O to the line XY?",
+    "options": [
+      "OP is a diameter",
+      "OP is parallel to XY",
+      "XY passes through O",
+      "Every other point Q of XY lies outside the circle, so OQ > OP"
+    ],
+    "answer": 3,
+    "explain": "Tangent ka har other point circle ke outside hai, toh centre se uski distance radius se greater hai. Shortest distance = perpendicular.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentradius-005",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "tangent with trigonometry",
+    "type": "mcq",
+    "prompt": "PT is the tangent at P to a circle with centre O and radius 5 cm. If $\\angle POT = 60^\\circ$, find OT.",
+    "options": [
+      "$5\\sqrt{2}$ cm",
+      "$5\\sqrt{3}$ cm",
+      "2.5 cm",
+      "10 cm"
+    ],
+    "answer": 3,
+    "explain": "$\\angle OPT = 90^\\circ$, toh right triangle. $\\cos 60^\\circ = \\frac{OP}{OT}$, yaani $\\frac{1}{2} = \\frac{5}{OT}$, OT = 10 cm.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentradius-006",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "perpendicular passes through centre",
+    "type": "tf",
+    "prompt": "The perpendicular at the point of contact to the tangent to a circle passes through the centre.",
+    "answer": true,
+    "explain": "Radius tangent pe perpendicular hai, aur one point pe only one perpendicular. Toh woh radius wali line hai, centre se jaati hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentradius-007",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "tangents at ends of a diameter",
+    "type": "tf",
+    "prompt": "The tangents drawn at the ends of a diameter of a circle are parallel.",
+    "answer": true,
+    "explain": "Dono tangents diameter pe 90° pe hain. Alternate angles dono 90°, toh lines parallel.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentradius-008",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "tangent facts",
+    "type": "match",
+    "prompt": "Match each line with the fact about it.",
+    "pairs": [
+      [
+        "Line through the point of contact, perpendicular to the tangent",
+        "passes through the centre"
+      ],
+      [
+        "Tangents at the two ends of a diameter",
+        "parallel to each other"
+      ],
+      [
+        "Angle between a tangent and the radius at the point of contact",
+        "$90^\\circ$"
+      ],
+      [
+        "Distance from the centre to a tangent",
+        "equal to the radius"
+      ]
+    ],
+    "explain": "Sab same theorem se nikalte hain: tangent is perpendicular to the radius at the point of contact.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentradius-009",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "Theorem 10.1 proof",
+    "type": "order",
+    "prompt": "Put the steps in order to prove that the tangent XY at a point P of a circle with centre O is perpendicular to OP.",
+    "steps": [
+      "Take a point Q on XY other than P, and join OQ",
+      "Q lies outside the circle, because otherwise XY would be a secant",
+      "So OQ is longer than the radius OP",
+      "This is true for every point of XY except P, so OP is the shortest distance from O to XY",
+      "The shortest distance is the perpendicular, so $OP \\perp XY$"
+    ],
+    "explain": "Idea: tangent ka har other point outside hai, toh OP shortest. Aur shortest distance hamesha perpendicular hoti hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentradius-010",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent and radius",
+    "concept": "every tangent is ⊥ to its radius",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Prove that the tangents PQ at A and RS at B, the ends of a diameter AB, are parallel. (P and S are on opposite sides of AB.)",
+    "steps": [
+      "The tangent at A is perpendicular to the radius OA, so $\\angle PAB = 90^\\circ$",
+      "B is the other end of the diameter, so $\\angle ABS = 45^\\circ$",
+      "$\\angle PAB$ and $\\angle ABS$ are alternate angles",
+      "They are not equal, so PQ and RS are not parallel"
+    ],
+    "wrongStep": 1,
+    "fix": "The tangent at B is perpendicular to the radius OB, so $\\angle ABS = 90^\\circ$",
+    "explain": "Tangent har point pe radius ke perpendicular hai, B pe bhi. Dono alternate angles 90°, toh $PQ \\parallel RS$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-equaltangents-001",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "tangents from a point are equal",
+    "type": "mcq",
+    "prompt": "PA and PB are tangents from an external point P to a circle. If PA = 8 cm, then PB =",
+    "options": [
+      "8 cm",
+      "4 cm",
+      "cannot be found",
+      "16 cm"
+    ],
+    "answer": 0,
+    "explain": "Theorem 10.2: external point se dono tangents ki length equal. Toh PB = 8 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-equaltangents-002",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "tangents from a point are equal",
+    "type": "fill",
+    "prompt": "The lengths of tangents drawn from an external point to a circle are ____.",
+    "answer": "equal",
+    "accept": [
+      "same",
+      "equal in length"
+    ],
+    "explain": "Yeh Theorem 10.2 hai. Proof RHS congruence se hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-equaltangents-003",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "congruence rule in Theorem 10.2",
+    "type": "mcq",
+    "prompt": "PQ and PR are tangents from P to a circle with centre O. In the proof that PQ = PR, $\\triangle OQP \\cong \\triangle ORP$ by",
+    "options": [
+      "SAS",
+      "SSS",
+      "ASA",
+      "RHS"
+    ],
+    "answer": 3,
+    "explain": "$\\angle OQP = \\angle ORP = 90^\\circ$, hypotenuse OP common, aur OQ = OR (radii). Right angle + Hypotenuse + Side = RHS.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-equaltangents-004",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "OP bisects the angle",
+    "type": "tf",
+    "prompt": "If PA and PB are tangents from P to a circle with centre O, then OP bisects $\\angle APB$.",
+    "answer": true,
+    "explain": "$\\triangle OAP \\cong \\triangle OBP$ (RHS), toh CPCT (corresponding parts of congruent triangles) se $\\angle OPA = \\angle OPB$. Bisect matlab two equal parts mein divide karna.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-equaltangents-005",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "isosceles triangle",
+    "type": "tf",
+    "prompt": "If PA and PB are tangents from P to a circle, then $\\triangle PAB$ is isosceles.",
+    "answer": true,
+    "explain": "PA = PB (equal tangents), toh triangle ki two sides equal: isosceles. Base angles bhi equal honge.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-equaltangents-006",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "result and reason",
+    "type": "match",
+    "prompt": "TP and TQ are tangents from T to a circle with centre O. Match each result with its reason.",
+    "pairs": [
+      [
+        "$\\angle OPT = 90^\\circ$",
+        "tangent is perpendicular to the radius"
+      ],
+      [
+        "OT = OT",
+        "common side"
+      ],
+      [
+        "$\\triangle OPT \\cong \\triangle OQT$",
+        "RHS congruence"
+      ],
+      [
+        "$\\angle PTO = \\angle QTO$",
+        "CPCT"
+      ],
+      [
+        "OP = OQ",
+        "radii of the same circle"
+      ]
+    ],
+    "explain": "Board mein har step ke saath reason likhna zaroori hai. Yahi five reasons milkar tangent proofs banate hain: 90°, radii, common side, phir RHS, aur last mein CPCT. CPCT = corresponding parts of congruent triangles.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-equaltangents-007",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "Theorem 10.2 proof",
+    "type": "order",
+    "prompt": "Put the steps in order to prove that the tangents PQ and PR from an external point P to a circle with centre O are equal.",
+    "steps": [
+      "Join OP, OQ and OR",
+      "$\\angle OQP = \\angle ORP = 90^\\circ$ (tangent is perpendicular to the radius)",
+      "In right triangles OQP and ORP: OQ = OR (radii) and OP = OP (common)",
+      "So $\\triangle OQP \\cong \\triangle ORP$ (RHS)",
+      "So PQ = PR (CPCT)"
+    ],
+    "explain": "Join karo, right angles likho, phir RHS ke three parts, congruence, aur last mein CPCT.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-equaltangents-008",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Equal tangents",
+    "concept": "RHS, not SAS",
+    "type": "error",
+    "prompt": "Find the first wrong step. Prove that the tangents PQ and PR from P to a circle with centre O are equal.",
+    "steps": [
+      "Join OP, OQ and OR",
+      "OQ = OR (radii of the same circle) and OP = OP (common)",
+      "$\\angle OQP = \\angle ORP = 90^\\circ$ (tangent is perpendicular to the radius)",
+      "So $\\triangle OQP \\cong \\triangle ORP$ by SAS",
+      "So PQ = PR (CPCT)"
+    ],
+    "wrongStep": 3,
+    "fix": "So $\\triangle OQP \\cong \\triangle ORP$ by RHS",
+    "explain": "SAS ke liye angle dono sides ke between hona chahiye (included angle); yahan 90° included angle nahi hai. Right angle, hypotenuse OP aur side OQ: RHS.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentlength-001",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "radius from tangent length",
+    "type": "mcq",
+    "prompt": "From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. The radius of the circle is",
+    "options": [
+      "12 cm",
+      "24.5 cm",
+      "15 cm",
+      "7 cm"
+    ],
+    "answer": 3,
+    "explain": "Radius ⊥ tangent, toh $r^2 = 25^2 - 24^2 = 625 - 576 = 49$. r = 7 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-002",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "tangent length",
+    "type": "mcq",
+    "prompt": "A tangent PQ at a point P of a circle of radius 5 cm meets a line through the centre O at Q, so that OQ = 12 cm. The length PQ is",
+    "options": [
+      "8.5 cm",
+      "12 cm",
+      "13 cm",
+      "$\\sqrt{119}$ cm"
+    ],
+    "answer": 3,
+    "explain": "$\\angle OPQ = 90^\\circ$ aur hypotenuse OQ. $PQ^2 = 144 - 25 = 119$, toh $PQ = \\sqrt{119}$ cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-003",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "radius from tangent length",
+    "type": "mcq",
+    "prompt": "A point P is 17 cm from the centre of a circle, and the tangent from P has length 15 cm. The radius of the circle is",
+    "options": [
+      "$\\sqrt{514}$ cm",
+      "8 cm",
+      "32 cm",
+      "2 cm"
+    ],
+    "answer": 1,
+    "explain": "$r^2 = 17^2 - 15^2 = 289 - 225 = 64$, toh r = 8 cm. Distance hypotenuse hai, toh subtract.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-004",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "distance from tangent length",
+    "type": "mcq",
+    "prompt": "TP is a tangent from T to a circle with centre O and radius 5 cm. If TP = 12 cm, then OT =",
+    "options": [
+      "17 cm",
+      "7 cm",
+      "13 cm",
+      "$\\sqrt{119}$ cm"
+    ],
+    "answer": 2,
+    "explain": "OT hypotenuse hai: $OT^2 = 12^2 + 5^2 = 169$, OT = 13 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-005",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "tangents at the ends of a chord",
+    "type": "mcq",
+    "prompt": "PQ is a chord of length 8 cm of a circle of radius 5 cm. The tangents at P and Q meet at T. Find TP.",
+    "options": [
+      "5 cm",
+      "$\\frac{25}{4}$ cm",
+      "$\\frac{20}{3}$ cm",
+      "$\\frac{16}{3}$ cm"
+    ],
+    "answer": 2,
+    "explain": "OT, PQ ko R pe perpendicular bisect karti hai: PR = 4, OR = 3. TR = x: $(x + 3)^2 = x^2 + 16 + 25$, toh $x = \\frac{16}{3}$. $TP^2 = x^2 + 16 = \\frac{400}{9}$, $TP = \\frac{20}{3}$ cm.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-tangentlength-006",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "radius from tangent length",
+    "type": "fill",
+    "prompt": "The length of a tangent from a point A at distance 5 cm from the centre of a circle is 4 cm. The radius of the circle is ____ cm.",
+    "answer": "3",
+    "accept": [
+      "3 cm",
+      "3cm"
+    ],
+    "explain": "$r^2 = 5^2 - 4^2 = 9$, toh r = 3 cm. 3, 4, 5 wala triangle.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-007",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "concentric circles chord",
+    "type": "fill",
+    "prompt": "Two concentric circles have radii 5 cm and 3 cm. The length of the chord of the larger circle which touches the smaller circle is ____ cm.",
+    "answer": "8",
+    "accept": [
+      "8 cm",
+      "8cm"
+    ],
+    "explain": "Concentric matlab same centre. Chord touch karti hai toh $OP \\perp$ chord, aur P midpoint. Half chord $= \\sqrt{25 - 9} = 4$, poora chord 8 cm.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentlength-008",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "tangent length",
+    "type": "fill",
+    "prompt": "A point P is 10 cm from the centre of a circle of radius 6 cm. The length of the tangent from P is ____ cm.",
+    "answer": "8",
+    "accept": [
+      "8 cm",
+      "8cm"
+    ],
+    "explain": "$\\sqrt{10^2 - 6^2} = \\sqrt{64} = 8$ cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-009",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "tangent shorter than distance",
+    "type": "tf",
+    "prompt": "If O is the centre of a circle and PT is a tangent from an external point P, then PT is always less than OP.",
+    "answer": true,
+    "explain": "Right triangle OTP mein OP hypotenuse hai, aur hypotenuse longest side hoti hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentlength-010",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "distance, radius, tangent",
+    "type": "match",
+    "prompt": "A point is d cm from the centre of a circle of radius r cm. Match each case with the length of the tangent from the point.",
+    "pairs": [
+      [
+        "d = 5, r = 3",
+        "4 cm"
+      ],
+      [
+        "d = 13, r = 5",
+        "12 cm"
+      ],
+      [
+        "d = 10, r = 6",
+        "8 cm"
+      ],
+      [
+        "d = 17, r = 8",
+        "15 cm"
+      ],
+      [
+        "d = 25, r = 7",
+        "24 cm"
+      ]
+    ],
+    "explain": "Tangent $= \\sqrt{d^2 - r^2}$. Yeh sab Pythagorean triplets hain: 3-4-5, 5-12-13, 6-8-10, 8-15-17, 7-24-25.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-011",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "concentric chords",
+    "type": "match",
+    "prompt": "Two concentric circles have the radii given. Match each pair with the length of the chord of the larger circle that touches the smaller circle.",
+    "pairs": [
+      [
+        "5 cm and 3 cm",
+        "8 cm"
+      ],
+      [
+        "13 cm and 5 cm",
+        "24 cm"
+      ],
+      [
+        "10 cm and 6 cm",
+        "16 cm"
+      ],
+      [
+        "17 cm and 8 cm",
+        "30 cm"
+      ]
+    ],
+    "explain": "Half chord $= \\sqrt{R^2 - r^2}$, phir double karo. Point of contact chord ka midpoint hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentlength-012",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "hypotenuse is the distance",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: From Q, the tangent QP to a circle is 24 cm long and Q is 25 cm from the centre O. Find the radius OP.",
+    "steps": [
+      "$\\angle OPQ = 90^\\circ$, so $OP^2 = OQ^2 + PQ^2$",
+      "$OP^2 = 625 + 576 = 1201$",
+      "$OP = \\sqrt{1201}$ cm",
+      "So the radius is about 34.7 cm"
+    ],
+    "wrongStep": 0,
+    "fix": "$\\angle OPQ = 90^\\circ$, so OQ is the hypotenuse and $OP^2 = OQ^2 - PQ^2$",
+    "explain": "Right angle P pe hai, toh hypotenuse OQ. Radius nikalne ke liye subtract: OP = 7 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-013",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "square root of a difference",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: P is 10 cm from the centre O of a circle of radius 6 cm. Find the length of the tangent PT.",
+    "steps": [
+      "$\\angle OTP = 90^\\circ$",
+      "$PT^2 = OP^2 - OT^2$",
+      "$PT = \\sqrt{10^2 - 6^2} = 10 - 6$",
+      "PT = 4 cm"
+    ],
+    "wrongStep": 2,
+    "fix": "$PT = \\sqrt{100 - 36} = \\sqrt{64}$",
+    "explain": "Square root ko todkar 10 − 6 nahi likh sakte. $\\sqrt{64} = 8$ cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-014",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "double the half chord",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Two concentric circles have radii 5 cm and 3 cm. Find the length of the chord AB of the larger circle which touches the smaller circle at P.",
+    "steps": [
+      "Join OP and OA, where O is the common centre",
+      "$OP \\perp AB$, so P is the midpoint of AB",
+      "$AP = \\sqrt{5^2 - 3^2} = 4$ cm",
+      "AB = AP = 4 cm"
+    ],
+    "wrongStep": 3,
+    "fix": "AB = 2AP = 8 cm",
+    "explain": "P chord ka midpoint hai, toh poora chord AP ka double. Sahi: AB = 8 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-015",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "tangent length method",
+    "type": "order",
+    "prompt": "A point P is 13 cm from the centre O of a circle of radius 5 cm. Put the steps in order to find the tangent length PT.",
+    "steps": [
+      "Join the centre O to the point of contact T",
+      "$\\angle OTP = 90^\\circ$ (tangent is perpendicular to the radius)",
+      "By Pythagoras theorem, $PT^2 = OP^2 - OT^2$",
+      "$PT = \\sqrt{13^2 - 5^2} = 12$ cm"
+    ],
+    "explain": "Har tangent length sawaal: radius join karo, 90° likho, Pythagoras lagao.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentlength-016",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent length numbers",
+    "concept": "concentric chord method",
+    "type": "order",
+    "prompt": "Two concentric circles have radii 5 cm and 3 cm. Put the steps in order to find the length of the chord AB of the larger circle which touches the smaller circle.",
+    "steps": [
+      "Let AB touch the smaller circle at P",
+      "Join OP; OP is a radius of the smaller circle, so $OP \\perp AB$",
+      "In right $\\triangle OPA$, $AP = \\sqrt{OA^2 - OP^2} = \\sqrt{25 - 9} = 4$ cm",
+      "The perpendicular from the centre bisects the chord, so AB = 2AP = 8 cm"
+    ],
+    "explain": "Pehle 90° (tangent ⊥ radius), phir Pythagoras se half chord, phir double.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-001",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "∠PTQ + ∠POQ = 180°",
+    "type": "mcq",
+    "prompt": "TP and TQ are tangents to a circle with centre O such that $\\angle POQ = 110^\\circ$. Then $\\angle PTQ$ =",
+    "options": [
+      "$60^\\circ$",
+      "$90^\\circ$",
+      "$80^\\circ$",
+      "$70^\\circ$"
+    ],
+    "answer": 3,
+    "explain": "Quadrilateral OPTQ mein P aur Q pe 90°. Toh $\\angle PTQ = 360^\\circ - 90^\\circ - 90^\\circ - 110^\\circ = 70^\\circ$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentangles-002",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "OP bisects the angles",
+    "type": "mcq",
+    "prompt": "Tangents PA and PB from P to a circle with centre O are inclined to each other at 80°. Then $\\angle POA$ =",
+    "options": [
+      "$50^\\circ$",
+      "$80^\\circ$",
+      "$70^\\circ$",
+      "$60^\\circ$"
+    ],
+    "answer": 0,
+    "explain": "OP bisects $\\angle APB$, toh $\\angle APO = 40^\\circ$. $\\triangle OAP$ mein $\\angle POA = 180^\\circ - 90^\\circ - 40^\\circ = 50^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-003",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "angle between chord and radius",
+    "type": "mcq",
+    "prompt": "PA and PB are tangents to a circle with centre O, and $\\angle APB = 50^\\circ$. Then $\\angle OAB$ =",
+    "options": [
+      "$25^\\circ$",
+      "$65^\\circ$",
+      "$50^\\circ$",
+      "$40^\\circ$"
+    ],
+    "answer": 0,
+    "explain": "PA = PB, toh $\\angle PAB = \\frac{180^\\circ - 50^\\circ}{2} = 65^\\circ$. $\\angle OAB = 90^\\circ - 65^\\circ = 25^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-004",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "parallel tangents",
+    "type": "mcq",
+    "prompt": "XY and X'Y' are two parallel tangents to a circle with centre O. Another tangent AB, touching the circle at C, meets XY at A and X'Y' at B. Then $\\angle AOB$ =",
+    "options": [
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$",
+      "$180^\\circ$"
+    ],
+    "answer": 2,
+    "explain": "A aur B ke angles co-interior hain (parallel lines ke between, transversal ke same side wale), toh unka sum 180°. OA aur OB unhe bisect karte hain, toh half sum 90°, aur $\\angle AOB = 90^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-005",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "tangent length with trigonometry",
+    "type": "mcq",
+    "prompt": "PA and PB are tangents from P to a circle with centre O. If $\\angle APB = 60^\\circ$ and OP = 10 cm, then PA =",
+    "options": [
+      "$5\\sqrt{3}$ cm",
+      "$10\\sqrt{3}$ cm",
+      "5 cm",
+      "20 cm"
+    ],
+    "answer": 0,
+    "explain": "OP bisects $\\angle APB$: $\\angle APO = 30^\\circ$. $\\cos 30^\\circ = \\frac{PA}{OP}$, toh $PA = 10 \\times \\frac{\\sqrt{3}}{2} = 5\\sqrt{3}$ cm.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-tangentangles-006",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "∠APB + ∠AOB = 180°",
+    "type": "fill",
+    "prompt": "Tangents PA and PB from P to a circle with centre O make $\\angle APB = 60^\\circ$. Then $\\angle AOB$ = ____°",
+    "answer": "120",
+    "accept": [
+      "120°",
+      "120 degrees",
+      "120 degree"
+    ],
+    "explain": "$\\angle APB + \\angle AOB = 180^\\circ$, kyunki A aur B pe two right angles hain. 180° − 60° = 120°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentangles-007",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "∠PTQ = 2∠OPQ",
+    "type": "fill",
+    "prompt": "TP and TQ are tangents from T to a circle with centre O. If $\\angle PTQ = 70^\\circ$, then $\\angle OPQ$ = ____°",
+    "answer": "35",
+    "accept": [
+      "35°",
+      "35 degrees",
+      "35 degree"
+    ],
+    "explain": "Result: $\\angle PTQ = 2\\angle OPQ$. Toh $\\angle OPQ = \\frac{70^\\circ}{2} = 35^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-008",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "equilateral triangle",
+    "type": "tf",
+    "prompt": "If PA and PB are tangents from P to a circle and $\\angle APB = 60^\\circ$, then $\\triangle PAB$ is equilateral.",
+    "answer": true,
+    "explain": "PA = PB, toh base angles equal: $\\frac{180^\\circ - 60^\\circ}{2} = 60^\\circ$. Teeno angles 60°, toh equilateral.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-009",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "supplementary angles",
+    "type": "tf",
+    "prompt": "The angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended at the centre by the line segment joining the points of contact.",
+    "answer": true,
+    "explain": "Supplementary matlab sum 180°. Quadrilateral OAPB mein two angles 90° ke, toh baaki two angles ka sum 180°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentangles-010",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "∠APB to ∠AOB",
+    "type": "match",
+    "prompt": "PA and PB are tangents from P to a circle with centre O. Match $\\angle APB$ with $\\angle AOB$.",
+    "pairs": [
+      [
+        "$50^\\circ$",
+        "$130^\\circ$"
+      ],
+      [
+        "$80^\\circ$",
+        "$100^\\circ$"
+      ],
+      [
+        "$60^\\circ$",
+        "$120^\\circ$"
+      ],
+      [
+        "$90^\\circ$",
+        "$90^\\circ$"
+      ],
+      [
+        "$110^\\circ$",
+        "$70^\\circ$"
+      ]
+    ],
+    "explain": "Hamesha $\\angle APB + \\angle AOB = 180^\\circ$. Bas 180° mein se subtract karo.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentangles-011",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "∠APB to ∠PAB",
+    "type": "match",
+    "prompt": "PA and PB are tangents from P to a circle. Match $\\angle APB$ with $\\angle PAB$.",
+    "pairs": [
+      [
+        "$40^\\circ$",
+        "$70^\\circ$"
+      ],
+      [
+        "$60^\\circ$",
+        "$60^\\circ$"
+      ],
+      [
+        "$80^\\circ$",
+        "$50^\\circ$"
+      ],
+      [
+        "$120^\\circ$",
+        "$30^\\circ$"
+      ]
+    ],
+    "explain": "PA = PB, toh $\\angle PAB = \\frac{180^\\circ - \\angle APB}{2}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-012",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "bisect means half",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: Tangents PA and PB from P to a circle with centre O are inclined to each other at 80°. Find $\\angle POA$.",
+    "steps": [
+      "$\\angle OAP = 90^\\circ$ (tangent is perpendicular to the radius)",
+      "OP bisects $\\angle APB$, so $\\angle APO = 80^\\circ$",
+      "In $\\triangle OAP$, $\\angle POA = 180^\\circ - 90^\\circ - 80^\\circ$",
+      "$\\angle POA = 10^\\circ$"
+    ],
+    "wrongStep": 1,
+    "fix": "OP bisects $\\angle APB$, so $\\angle APO = 40^\\circ$",
+    "explain": "Bisect matlab two equal parts: 80° ka half 40°. Sahi: $\\angle POA = 180^\\circ - 90^\\circ - 40^\\circ = 50^\\circ$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentangles-013",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "subtract inside the right angle",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: PA and PB are tangents to a circle with centre O, and $\\angle APB = 50^\\circ$. Find $\\angle OAB$.",
+    "steps": [
+      "PA = PB (tangents from P are equal)",
+      "So $\\angle PAB = \\angle PBA = \\frac{180^\\circ - 50^\\circ}{2} = 65^\\circ$",
+      "$\\angle OAP = 90^\\circ$",
+      "$\\angle OAB = \\angle OAP + \\angle PAB = 155^\\circ$"
+    ],
+    "wrongStep": 3,
+    "fix": "$\\angle OAB = \\angle OAP - \\angle PAB = 90^\\circ - 65^\\circ = 25^\\circ$",
+    "explain": "Chord AB circle ke inside jaati hai, toh $\\angle OAB$, 90° wale angle ka part hai. Subtract karo, add nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentangles-014",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "two right angles in OPTQ",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: TP and TQ are tangents to a circle with centre O and $\\angle POQ = 110^\\circ$. Find $\\angle PTQ$.",
+    "steps": [
+      "$\\angle OPT = \\angle OQT = 90^\\circ$ (tangent is perpendicular to the radius)",
+      "The angles of quadrilateral OPTQ add up to 360°",
+      "$\\angle PTQ = 360^\\circ - 90^\\circ - 110^\\circ$",
+      "$\\angle PTQ = 160^\\circ$"
+    ],
+    "wrongStep": 2,
+    "fix": "$\\angle PTQ = 360^\\circ - 90^\\circ - 90^\\circ - 110^\\circ = 70^\\circ$",
+    "explain": "Right angles two hain, P aur Q dono pe. Dono subtract karo: 70°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentangles-015",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "∠APB + ∠AOB = 180°: proof",
+    "type": "order",
+    "prompt": "PA and PB are tangents from P to a circle with centre O. Put the steps in order to show that $\\angle APB + \\angle AOB = 180^\\circ$.",
+    "steps": [
+      "Join OA and OB",
+      "In quadrilateral OAPB, $\\angle OAP = \\angle OBP = 90^\\circ$ (tangent is perpendicular to the radius)",
+      "The four angles add up to 360°, so $\\angle APB + \\angle AOB + 180^\\circ = 360^\\circ$",
+      "So $\\angle APB + \\angle AOB = 180^\\circ$"
+    ],
+    "explain": "Two right angles = 180°. Quadrilateral ka total 360°, toh baaki two angles ka sum 180°.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-tangentangles-016",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Angles with tangents",
+    "concept": "∠PTQ = 2∠OPQ: proof",
+    "type": "order",
+    "prompt": "TP and TQ are tangents from T to a circle with centre O. Put the steps in order to prove $\\angle PTQ = 2\\angle OPQ$.",
+    "steps": [
+      "Let $\\angle PTQ = \\theta$",
+      "TP = TQ, so $\\angle TPQ = \\angle TQP = \\frac{180^\\circ - \\theta}{2} = 90^\\circ - \\frac{\\theta}{2}$",
+      "Since $\\angle OPT = 90^\\circ$, $\\angle OPQ = 90^\\circ - \\left(90^\\circ - \\frac{\\theta}{2}\\right) = \\frac{\\theta}{2}$",
+      "So $\\angle PTQ = 2\\angle OPQ$"
+    ],
+    "explain": "Isosceles triangle TPQ se base angle, phir 90° mein se subtract. Board ka favourite 3-mark proof.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-circumscribe-001",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "circumscribing quadrilateral",
+    "type": "mcq",
+    "prompt": "A quadrilateral ABCD is drawn to circumscribe a circle. Which of these is always true?",
+    "options": [
+      "AB + BC = CD + DA",
+      "AC = BD",
+      "AB = CD",
+      "AB + CD = AD + BC"
+    ],
+    "answer": 3,
+    "explain": "Circumscribe matlab quadrilateral circle ke outside, har side circle ko touch kare. Tangents ke pairs se opposite sides ka sum equal.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-circumscribe-002",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "find the fourth side",
+    "type": "fill",
+    "prompt": "ABCD circumscribes a circle, with AB = 6 cm, BC = 7 cm and CD = 4 cm. Then AD = ____ cm.",
+    "answer": "3",
+    "accept": [
+      "3 cm",
+      "3cm"
+    ],
+    "explain": "AB + CD = AD + BC: 6 + 4 = AD + 7, toh AD = 3 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-circumscribe-003",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "parallelogram circumscribing a circle",
+    "type": "mcq",
+    "prompt": "A parallelogram that circumscribes a circle is always a",
+    "options": [
+      "trapezium",
+      "rectangle",
+      "rhombus",
+      "none of these"
+    ],
+    "answer": 2,
+    "explain": "AB + CD = AD + BC aur parallelogram mein AB = CD, AD = BC. Toh AB = BC: saari sides equal, rhombus.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-circumscribe-004",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "triangle around a circle",
+    "type": "mcq",
+    "prompt": "A triangle ABC is drawn to circumscribe a circle of radius 4 cm. The point of contact D divides BC into BD = 8 cm and DC = 6 cm. Find AB and AC.",
+    "options": [
+      "AB = 14 cm, AC = 12 cm",
+      "AB = 13 cm, AC = 15 cm",
+      "AB = 16 cm, AC = 14 cm",
+      "AB = 15 cm, AC = 13 cm"
+    ],
+    "answer": 3,
+    "explain": "AF = AE = x, toh AB = x + 8, AC = x + 6, s = x + 14. Heron ka area = $r \\times s$: $\\sqrt{48x(x + 14)} = 4(x + 14)$, toh x = 7.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-circumscribe-005",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "circle touching sides produced",
+    "type": "mcq",
+    "prompt": "A circle touches the side BC of $\\triangle ABC$ at P, and touches AB and AC produced (extended beyond B and C) at Q and R. Then AQ is equal to",
+    "options": [
+      "AB + BC",
+      "half the perimeter of $\\triangle ABC$",
+      "the perimeter of $\\triangle ABC$",
+      "BC"
+    ],
+    "answer": 1,
+    "explain": "Tangents from a point are equal: AQ = AR, BQ = BP, CR = CP. $AQ + AR = AB + BP + AC + CP$ = perimeter. AQ = AR, toh AQ = half perimeter.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-circumscribe-006",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "incircle tangent lengths",
+    "type": "fill",
+    "prompt": "A circle is inscribed in $\\triangle ABC$, touching AB, BC and CA at P, Q and R. If AP = 4 cm, BQ = 5 cm and CR = 6 cm, the perimeter of $\\triangle ABC$ is ____ cm.",
+    "answer": "30",
+    "accept": [
+      "30 cm",
+      "30cm"
+    ],
+    "explain": "Har vertex se two equal tangents: 4, 4, 5, 5, 6, 6. Sum = 2(4 + 5 + 6) = 30 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-circumscribe-007",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "AB + CD = AD + BC",
+    "type": "tf",
+    "prompt": "If a circle is inscribed in a quadrilateral ABCD, then AB + CD = AD + BC.",
+    "answer": true,
+    "explain": "Inscribed circle matlab quadrilateral circle ko circumscribe karta hai. Opposite sides ka sum equal.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-circumscribe-008",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "rectangle around a circle",
+    "type": "tf",
+    "prompt": "A rectangle can circumscribe a circle only if it is a square.",
+    "answer": true,
+    "explain": "Rectangle mein AB = CD, AD = BC. Circumscribe kare toh AB + CD = AD + BC, yaani AB = BC. Saari sides equal: square.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-circumscribe-009",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "find the fourth side",
+    "type": "match",
+    "prompt": "ABCD circumscribes a circle. Match the three given sides (in cm) with the fourth side AD.",
+    "pairs": [
+      [
+        "AB = 6, BC = 7, CD = 4",
+        "AD = 3 cm"
+      ],
+      [
+        "AB = 5, BC = 6, CD = 8",
+        "AD = 7 cm"
+      ],
+      [
+        "AB = 9, BC = 10, CD = 6",
+        "AD = 5 cm"
+      ],
+      [
+        "AB = 12, BC = 9, CD = 7",
+        "AD = 10 cm"
+      ]
+    ],
+    "explain": "AD = AB + CD − BC, kyunki AB + CD = AD + BC.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-circumscribe-010",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "opposite sides, not adjacent",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: ABCD circumscribes a circle, with AB = 6 cm, BC = 7 cm and CD = 4 cm. Find AD.",
+    "steps": [
+      "AB + BC = CD + AD, because the two tangents from each vertex are equal",
+      "6 + 7 = 4 + AD",
+      "13 = 4 + AD",
+      "AD = 9 cm"
+    ],
+    "wrongStep": 0,
+    "fix": "AB + CD = AD + BC, because the two tangents from each vertex are equal",
+    "explain": "Opposite sides ka sum equal hota hai: AB + CD = AD + BC. Sahi: 6 + 4 = AD + 7, AD = 3 cm.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch10-circumscribe-011",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "tangent lengths from each vertex",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: $\\triangle ABC$ circumscribes a circle touching BC at D, CA at E and AB at F, with BD = 8 cm and DC = 6 cm. Let AF = x. Write AB and AC.",
+    "steps": [
+      "BF = BD = 8 cm (tangents from B)",
+      "CE = CD = 6 cm (tangents from C)",
+      "AE = AF = x (tangents from A)",
+      "AB = AF + FB = x + 6",
+      "AC = AE + EC = x + 6"
+    ],
+    "wrongStep": 3,
+    "fix": "AB = AF + FB = x + 8",
+    "explain": "B se dono tangents 8 cm ke hain, toh FB = 8. Sahi: AB = x + 8 aur AC = x + 6.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-circumscribe-012",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "AB + CD = AD + BC: proof",
+    "type": "order",
+    "prompt": "ABCD circumscribes a circle. Put the steps in order to prove AB + CD = AD + BC.",
+    "steps": [
+      "Let the circle touch AB, BC, CD and DA at P, Q, R and S",
+      "AP = AS, BP = BQ, CR = CQ and DR = DS (tangents from a point are equal)",
+      "Add: AP + BP + CR + DR = AS + BQ + CQ + DS",
+      "Group: (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ)",
+      "So AB + CD = AD + BC"
+    ],
+    "explain": "Har vertex se two equal tangents. Sab add karo aur sides ke hisaab se group karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-circumscribe-013",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "parallelogram is a rhombus: proof",
+    "type": "order",
+    "prompt": "ABCD is a parallelogram circumscribing a circle. Put the steps in order to prove that ABCD is a rhombus.",
+    "steps": [
+      "ABCD circumscribes the circle, so AB + CD = AD + BC",
+      "Opposite sides of a parallelogram are equal, so put CD = AB and AD = BC: 2AB = 2BC",
+      "So AB = BC",
+      "With AB = CD and AD = BC as well, all four sides are equal, so ABCD is a rhombus"
+    ],
+    "explain": "Circumscribing wali property + parallelogram ki property. Adjacent sides equal ho gayi, toh saari sides equal.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-circumscribe-014",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Circle inside a polygon",
+    "concept": "triangle around a circle: method",
+    "type": "order",
+    "prompt": "$\\triangle ABC$ circumscribes a circle of radius 4 cm, touching BC at D, CA at E and AB at F, with BD = 8 cm and DC = 6 cm. Put the steps in order to find AB and AC.",
+    "steps": [
+      "Tangent lengths: BF = BD = 8 cm, CE = CD = 6 cm, AF = AE = x",
+      "So AB = x + 8, AC = x + 6, BC = 14 cm, and the semi-perimeter s = x + 14",
+      "Area by Heron's formula $= \\sqrt{(x + 14) \\times x \\times 6 \\times 8}$, and area $= r \\times s = 4(x + 14)$",
+      "Equate and square: $48x(x + 14) = 16(x + 14)^2$, so 3x = x + 14 and x = 7",
+      "AB = 15 cm and AC = 13 cm"
+    ],
+    "explain": "Area two ways se: Heron's formula se, aur radius × semi-perimeter se. Dono equal karo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-tangentproofs-001",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "key idea: diameter tangents",
+    "type": "mcq",
+    "prompt": "To prove that the tangents at the ends of a diameter are parallel, we show that",
+    "options": [
+      "the tangents meet at the centre",
+      "the two tangents are equal in length",
+      "a pair of alternate angles are both 90°",
+      "the diameter bisects both tangents"
+    ],
+    "answer": 2,
+    "explain": "Dono tangents diameter pe perpendicular hain. Alternate angles equal (90° = 90°), toh lines parallel.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentproofs-002",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "key idea: rhombus",
+    "type": "mcq",
+    "prompt": "In the proof that a parallelogram circumscribing a circle is a rhombus, which fact is used along with AB + CD = AD + BC?",
+    "options": [
+      "adjacent angles of a parallelogram are supplementary",
+      "opposite sides of a parallelogram are equal",
+      "a tangent is perpendicular to the radius",
+      "diagonals of a parallelogram bisect each other"
+    ],
+    "answer": 1,
+    "explain": "AB + CD = AD + BC mein CD = AB aur AD = BC daalo, toh 2AB = 2BC.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentproofs-003",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "concentric circles: chord bisected",
+    "type": "mcq",
+    "prompt": "In two concentric circles, the chord of the larger circle which touches the smaller circle is",
+    "options": [
+      "a diameter of the larger circle",
+      "bisected at the point of contact",
+      "equal to the radius of the larger circle",
+      "parallel to the radius at the point of contact"
+    ],
+    "answer": 1,
+    "explain": "Radius OP chord pe perpendicular hai, aur centre se chord pe perpendicular chord ko bisect karta hai. Toh P midpoint.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentproofs-004",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "supplementary angles at the centre",
+    "type": "tf",
+    "prompt": "Opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre of the circle.",
+    "answer": true,
+    "explain": "Supplementary matlab sum 180°. Centre pe 8 angles four equal pairs mein hain, total 360°, toh opposite sides ke angles ka sum 180°.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentproofs-005",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "proof and key idea",
+    "type": "match",
+    "prompt": "Match each result with the key idea of its proof.",
+    "pairs": [
+      [
+        "Tangents at the ends of a diameter are parallel",
+        "alternate angles are both 90°"
+      ],
+      [
+        "A parallelogram circumscribing a circle is a rhombus",
+        "AB + CD = AD + BC with AB = CD and AD = BC"
+      ],
+      [
+        "Tangents from an external point are equal",
+        "RHS congruence of the two right triangles"
+      ],
+      [
+        "$\\angle AOB = 90^\\circ$ between two parallel tangents",
+        "co-interior angles add to 180° and OA, OB bisect them"
+      ],
+      [
+        "Opposite sides of a circumscribing quadrilateral subtend supplementary angles",
+        "eight angles at the centre in four equal pairs add to 360°"
+      ]
+    ],
+    "explain": "Har proof ka one main idea yaad rakho, baaki steps usi se nikalte hain. Co-interior angles = parallel lines ke between, transversal ke same side wale angles; inka sum 180°.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-tangentproofs-006",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "bisected angles: take half",
+    "type": "error",
+    "prompt": "Find the first wrong step. Question: XY and X'Y' are parallel tangents to a circle with centre O. Tangent AB touches the circle at C and meets XY at A and X'Y' at B; P and Q are the points of contact on XY and X'Y'. Prove $\\angle AOB = 90^\\circ$.",
+    "steps": [
+      "$\\angle OAP = \\angle OAC$ and $\\angle OBQ = \\angle OBC$ (congruent triangles, RHS)",
+      "$\\angle PAB + \\angle QBA = 180^\\circ$ (co-interior angles, $XY \\parallel X'Y'$)",
+      "So $\\angle OAB + \\angle OBA = 180^\\circ$",
+      "In $\\triangle AOB$, $\\angle AOB = 180^\\circ - 180^\\circ = 0^\\circ$"
+    ],
+    "wrongStep": 2,
+    "fix": "So $2\\angle OAB + 2\\angle OBA = 180^\\circ$, that is $\\angle OAB + \\angle OBA = 90^\\circ$",
+    "explain": "Co-interior angles (parallel lines ke between, transversal ke same side wale) ka sum 180°, aur OA, OB unhe bisect karte hain, toh half lo: 90°. Sahi: $\\angle AOB = 180^\\circ - 90^\\circ = 90^\\circ$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentproofs-007",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "equal sides means rhombus",
+    "type": "error",
+    "prompt": "Find the first wrong step. Prove that a parallelogram ABCD circumscribing a circle is a rhombus.",
+    "steps": [
+      "AB + CD = AD + BC (ABCD circumscribes the circle)",
+      "Opposite sides of a parallelogram are equal: CD = AB and AD = BC",
+      "So 2AB = 2BC, that is AB = BC",
+      "Equal adjacent sides make ABCD a rectangle"
+    ],
+    "wrongStep": 3,
+    "fix": "With equal opposite sides too, all four sides are equal, so ABCD is a rhombus",
+    "explain": "Rectangle ki pehchaan 90° angles hain, sides nahi. Saari sides equal = rhombus.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch10-tangentproofs-008",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "∠AOB = 90°: proof",
+    "type": "order",
+    "prompt": "XY and X'Y' are parallel tangents to a circle with centre O, touching it at P and Q. Tangent AB touches the circle at C and meets XY at A and X'Y' at B. Put the steps in order to prove $\\angle AOB = 90^\\circ$.",
+    "steps": [
+      "Join OP, OQ and OC",
+      "$\\triangle OPA \\cong \\triangle OCA$ (RHS), so $\\angle OAP = \\angle OAC$",
+      "Similarly $\\triangle OQB \\cong \\triangle OCB$, so $\\angle OBQ = \\angle OBC$",
+      "$\\angle PAB + \\angle QBA = 180^\\circ$ (co-interior angles), so $2\\angle OAB + 2\\angle OBA = 180^\\circ$, that is $\\angle OAB + \\angle OBA = 90^\\circ$",
+      "In $\\triangle AOB$, $\\angle AOB = 180^\\circ - 90^\\circ = 90^\\circ$"
+    ],
+    "explain": "Congruence se angles bisect hote hain. Co-interior angles (parallel lines ke between, transversal ke same side wale) ka sum 180°, half karo 90°, aur triangle mein baaki 90°.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch10-tangentproofs-009",
+    "chapter": 10,
+    "chapterName": "Circles",
+    "unit": "Tangent proofs",
+    "concept": "supplementary angles: proof",
+    "type": "order",
+    "prompt": "Quadrilateral ABCD circumscribes a circle with centre O, touching AB, BC, CD, DA at P, Q, R, S. Put the steps in order to prove $\\angle AOB + \\angle COD = 180^\\circ$.",
+    "steps": [
+      "Join O to A, B, C, D and to P, Q, R, S",
+      "By RHS congruence, $\\angle AOP = \\angle AOS$, $\\angle BOP = \\angle BOQ$, $\\angle COQ = \\angle COR$ and $\\angle DOR = \\angle DOS$",
+      "The eight angles at O add up to 360°, so $2(\\angle AOP + \\angle BOP + \\angle COR + \\angle DOR) = 360^\\circ$",
+      "So $\\angle AOB + \\angle COD = 180^\\circ$"
+    ],
+    "explain": "Har vertex pe two congruent right triangles. Centre ke 8 angles 4 equal pairs, total 360°, toh half 180°.",
+    "difficulty": 3
+  }
+]

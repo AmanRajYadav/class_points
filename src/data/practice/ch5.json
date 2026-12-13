@@ -1,0 +1,1585 @@
+[
+  {
+    "id": "ch5-ap-basics-001",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "meaning of AP",
+    "type": "mcq",
+    "prompt": "An arithmetic progression is a list of numbers in which each term (except the first) is obtained by:",
+    "options": [
+      "multiplying the preceding term by a fixed number",
+      "adding the two preceding terms",
+      "adding a fixed number to the preceding term",
+      "squaring the preceding term"
+    ],
+    "answer": 2,
+    "explain": "AP mein har term pichhle term mein a fixed number add karke milta hai. Yeh fixed number common difference $d$ hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-ap-basics-002",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "key words",
+    "type": "match",
+    "prompt": "Match each word with its meaning.",
+    "pairs": [
+      [
+        "term",
+        "each number in the list"
+      ],
+      [
+        "common difference",
+        "the fixed number $d$ added each time"
+      ],
+      [
+        "finite AP",
+        "an AP that has a last term"
+      ],
+      [
+        "infinite AP",
+        "an AP that has no last term"
+      ],
+      [
+        "arithmetic mean of $a$ and $c$",
+        "$\\frac{a + c}{2}$"
+      ]
+    ],
+    "explain": "Finite AP ka last term hota hai (jaise roll numbers $1$ to $40$). Infinite AP kabhi khatam nahi hoti.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-ap-basics-003",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "identify an AP",
+    "type": "mcq",
+    "prompt": "Which of these is an AP?",
+    "options": [
+      "$1, 2, 4, 8, \\ldots$",
+      "$1, 1, 2, 3, 5, \\ldots$",
+      "$1, 4, 9, 16, \\ldots$",
+      "$2, 5, 8, 11, \\ldots$"
+    ],
+    "answer": 3,
+    "explain": "$5 - 2 = 8 - 5 = 11 - 8 = 3$. Difference har baar same, so AP. Baaki mein difference badal raha hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-ap-basics-004",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "common difference",
+    "type": "fill",
+    "prompt": "The common difference of the AP $10, 7, 4, 1, \\ldots$ is ____.",
+    "answer": "-3",
+    "accept": [
+      "−3"
+    ],
+    "explain": "$d = a_2 - a_1 = 7 - 10 = -3$. Hamesha agla term minus pichhla term.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-ap-basics-005",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "d can be zero",
+    "type": "tf",
+    "prompt": "The common difference of an AP can be zero.",
+    "answer": true,
+    "explain": "$3, 3, 3, \\ldots$ bhi AP hai with $d = 0$. $d$ positive, negative ya zero kuch bhi ho sakta hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-ap-basics-006",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "identify an AP",
+    "type": "tf",
+    "prompt": "$-2, 2, -2, 2, \\ldots$ is an AP.",
+    "answer": false,
+    "explain": "$a_2 - a_1 = 4$ par $a_3 - a_2 = -4$. Difference same nahi, isliye AP nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-ap-basics-007",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "writing an AP",
+    "type": "mcq",
+    "prompt": "The first term is $a = 6$ and the common difference is $d = -3$. The AP is:",
+    "options": [
+      "$6, 3, 0, -3, \\ldots$",
+      "$6, 9, 12, 15, \\ldots$",
+      "$-3, 3, 9, 15, \\ldots$",
+      "$6, -18, 54, \\ldots$"
+    ],
+    "answer": 0,
+    "explain": "General form $a, a + d, a + 2d, \\ldots$: $6, 6 - 3, 6 - 6, \\ldots$ yaani $6, 3, 0, -3$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-ap-basics-008",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "next term",
+    "type": "mcq",
+    "prompt": "The next term of the AP $\\sqrt{2}, \\sqrt{8}, \\sqrt{18}, \\ldots$ is:",
+    "options": [
+      "$\\sqrt{24}$",
+      "$\\sqrt{32}$",
+      "$\\sqrt{28}$",
+      "$\\sqrt{36}$"
+    ],
+    "answer": 1,
+    "explain": "$\\sqrt{2}, 2\\sqrt{2}, 3\\sqrt{2}$, so $d = \\sqrt{2}$. Next term $4\\sqrt{2} = \\sqrt{32}$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-ap-basics-009",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "common difference",
+    "type": "match",
+    "prompt": "Match each AP with its common difference.",
+    "pairs": [
+      [
+        "$3, 7, 11, 15, \\ldots$",
+        "$4$"
+      ],
+      [
+        "$20, 15, 10, 5, \\ldots$",
+        "$-5$"
+      ],
+      [
+        "$\\frac{1}{2}, 1, \\frac{3}{2}, 2, \\ldots$",
+        "$\\frac{1}{2}$"
+      ],
+      [
+        "$-1.0, -1.5, -2.0, \\ldots$",
+        "$-0.5$"
+      ],
+      [
+        "$4, 4, 4, \\ldots$",
+        "$0$"
+      ]
+    ],
+    "explain": "Har baar $d = a_2 - a_1$ nikalo. Decreasing AP mein $d$ negative hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-ap-basics-010",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "common difference",
+    "type": "error",
+    "prompt": "Find $d$ for the AP $6, 3, 0, -3, \\ldots$ Tap the first wrong step.",
+    "steps": [
+      "The terms are $6, 3, 0, -3, \\ldots$",
+      "$d = a_1 - a_2$",
+      "$d = 6 - 3 = 3$",
+      "So the next term is $-3 + 3 = 0$"
+    ],
+    "wrongStep": 1,
+    "fix": "$d = a_2 - a_1$",
+    "explain": "Hamesha $(k + 1)$th term minus $k$th term, chahe woh chhota ho. $d = 3 - 6 = -3$, next term $-6$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-ap-basics-011",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "arithmetic mean",
+    "type": "tf",
+    "prompt": "If $a, b, c$ are in AP, then $b = \\frac{a + c}{2}$.",
+    "answer": true,
+    "explain": "$b - a = c - b$ deta hai $2b = a + c$. $b$ ko $a$ aur $c$ ka arithmetic mean kehte hain.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-ap-basics-012",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "three terms in AP",
+    "type": "fill",
+    "prompt": "If $2x$, $x + 10$, $3x + 2$ are in AP, then $x =$ ____.",
+    "answer": "6",
+    "accept": [],
+    "explain": "Middle term ka double $=$ baaki dono ka sum: $2(x + 10) = 2x + 3x + 2$, so $3x = 18$, $x = 6$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-ap-basics-013",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "AP in real life",
+    "type": "mcq",
+    "prompt": "Which situation gives a list of numbers in AP?",
+    "options": [
+      "Air left in a cylinder when a pump removes $\\frac{1}{4}$ of the air each time",
+      "Money in a bank at $8\\%$ compound interest each year",
+      "Number of unit squares in squares of side $1, 2, 3, \\ldots$",
+      "Taxi fare: ₹ $15$ for the first km and ₹ $8$ for each additional km"
+    ],
+    "answer": 3,
+    "explain": "Fare: $15, 23, 31, \\ldots$ har km pe $8$ add, so AP. Baaki mein multiply ho raha hai ya square.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-ap-basics-014",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Is it an AP",
+    "concept": "checking an AP",
+    "type": "order",
+    "prompt": "Arrange the steps to check whether $4, 10, 16, 22, \\ldots$ is an AP and find the next term.",
+    "steps": [
+      "Write the terms: $a_1 = 4,\\ a_2 = 10,\\ a_3 = 16,\\ a_4 = 22$",
+      "Find the differences: $10 - 4$, $16 - 10$, $22 - 16$, all equal to $6$",
+      "Since $a_{k+1} - a_k$ is the same, it is an AP with $d = 6$",
+      "Next term $= 22 + 6 = 28$"
+    ],
+    "explain": "AP check: consecutive differences same hone chahiye. Phir next term $=$ last term $+ d$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-nth-term-001",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "nth term formula",
+    "type": "mcq",
+    "prompt": "The $n$th term of an AP with first term $a$ and common difference $d$ is:",
+    "options": [
+      "$a_n = a + (n - 1)d$",
+      "$a_n = a + nd$",
+      "$a_n = a + (n + 1)d$",
+      "$a_n = (a + n - 1)d$"
+    ],
+    "answer": 0,
+    "explain": "First term $a$, second $a + d$, third $a + 2d$. $n$th term tak $(n - 1)$ baar $d$ add hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-nth-term-002",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "complete the formula",
+    "type": "fill",
+    "prompt": "Complete the formula: $a_n = a + ($ ____ $)d$",
+    "answer": "n-1",
+    "accept": [
+      "n - 1",
+      "(n-1)",
+      "(n - 1)",
+      "n − 1",
+      "n−1"
+    ],
+    "explain": "$n$th term mein $d$ sirf $(n - 1)$ baar add hota hai, kyunki first term mein koi $d$ nahi.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-nth-term-003",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "meaning of symbols",
+    "type": "match",
+    "prompt": "In $a_n = a + (n - 1)d$, match each symbol with its meaning.",
+    "pairs": [
+      [
+        "$a$",
+        "first term"
+      ],
+      [
+        "$d$",
+        "common difference"
+      ],
+      [
+        "$n$",
+        "position of the term"
+      ],
+      [
+        "$a_n$",
+        "the $n$th term (general term)"
+      ]
+    ],
+    "explain": "$n$ position hai (kaunsa term), $a_n$ us position pe value hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-nth-term-004",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "d from consecutive terms",
+    "type": "tf",
+    "prompt": "In an AP, $a_n - a_{n-1} = d$ for every $n \\geq 2$.",
+    "answer": true,
+    "explain": "Kisi bhi two consecutive terms ka difference common difference hi hota hai.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-nth-term-005",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "finding a term",
+    "type": "mcq",
+    "prompt": "The 30th term of the AP $10, 7, 4, \\ldots$ is:",
+    "options": [
+      "$77$",
+      "$97$",
+      "$-77$",
+      "$-87$"
+    ],
+    "answer": 2,
+    "explain": "$a = 10$, $d = -3$. $a_{30} = 10 + 29(-3) = 10 - 87 = -77$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-nth-term-006",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "finding a term",
+    "type": "mcq",
+    "prompt": "The 11th term of the AP $-3, -\\frac{1}{2}, 2, \\ldots$ is:",
+    "options": [
+      "$28$",
+      "$22$",
+      "$-38$",
+      "$-48\\frac{1}{2}$"
+    ],
+    "answer": 1,
+    "explain": "$d = -\\frac{1}{2} - (-3) = \\frac{5}{2}$. $a_{11} = -3 + 10 \\times \\frac{5}{2} = -3 + 25 = 22$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-007",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "which term",
+    "type": "fill",
+    "prompt": "$78$ is term number ____ of the AP $3, 8, 13, 18, \\ldots$",
+    "answer": "16",
+    "accept": [],
+    "explain": "$3 + (n - 1)5 = 78$ deta hai $n - 1 = 15$, $n = 16$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-008",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "number of terms",
+    "type": "mcq",
+    "prompt": "The number of terms in the AP $7, 13, 19, \\ldots, 205$ is:",
+    "options": [
+      "$33$",
+      "$34$",
+      "$35$",
+      "$198$"
+    ],
+    "answer": 1,
+    "explain": "Last term ko $a_n$ rakho: $205 = 7 + (n - 1)6$, so $n - 1 = 33$, $n = 34$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-009",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "is it a term",
+    "type": "tf",
+    "prompt": "$-150$ is a term of the AP $11, 8, 5, 2, \\ldots$",
+    "answer": false,
+    "explain": "$-150 = 11 - 3(n - 1)$ deta hai $n - 1 = \\frac{161}{3}$. $n$ natural number nahi aaya, isliye $-150$ term nahi hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-010",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "d from a formula",
+    "type": "mcq",
+    "prompt": "If $a_n = 3 + 4n$, the common difference is:",
+    "options": [
+      "$3$",
+      "$7$",
+      "$4$",
+      "$-4$"
+    ],
+    "answer": 2,
+    "explain": "$a_1 = 7$, $a_2 = 11$, so $d = 4$. $a_n = pn + q$ form mein $d = p$, yaani coefficient of $n$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-011",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "n minus 1",
+    "type": "error",
+    "prompt": "Find the 10th term of $2, 7, 12, \\ldots$ Tap the first wrong step.",
+    "steps": [
+      "$a = 2,\\ d = 7 - 2 = 5$",
+      "$a_{10} = a + 10d$",
+      "$a_{10} = 2 + 50$",
+      "$a_{10} = 52$"
+    ],
+    "wrongStep": 1,
+    "fix": "$a_{10} = a + 9d$",
+    "explain": "$n$th term mein $(n - 1)d$: $a_{10} = 2 + 9 \\times 5 = 47$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-012",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "counting terms",
+    "type": "error",
+    "prompt": "How many three-digit numbers are divisible by $7$? Tap the first wrong step.",
+    "steps": [
+      "First three-digit multiple of $7$ is $105$, last is $994$",
+      "AP: $105, 112, 119, \\ldots, 994$ with $d = 7$",
+      "$994 = 105 + (n - 1)7$",
+      "$(n - 1)7 = 889$, so $n - 1 = 127$",
+      "$n = 127$"
+    ],
+    "wrongStep": 4,
+    "fix": "$n = 128$",
+    "explain": "$n - 1 = 127$ hai, toh $n = 128$. Last step mein $1$ add karna mat bhoolo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-013",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "which term",
+    "type": "order",
+    "prompt": "Arrange the steps to find which term of $21, 18, 15, \\ldots$ is $-81$.",
+    "steps": [
+      "Here $a = 21$ and $d = 18 - 21 = -3$",
+      "Put $a_n = -81$: $21 + (n - 1)(-3) = -81$",
+      "$(n - 1)(-3) = -102$",
+      "$n - 1 = 34$",
+      "$n = 35$, so $-81$ is the 35th term"
+    ],
+    "explain": "$a$ aur $d$ nikalo, $a_n$ ki jagah given value rakho, aur $n$ solve karo. $n$ natural number aana chahiye.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-014",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "finding a term",
+    "type": "match",
+    "prompt": "Match each AP with its 10th term.",
+    "pairs": [
+      [
+        "$1, 2, 3, \\ldots$",
+        "$10$"
+      ],
+      [
+        "$5, 10, 15, \\ldots$",
+        "$50$"
+      ],
+      [
+        "$2, 5, 8, \\ldots$",
+        "$29$"
+      ],
+      [
+        "$20, 18, 16, \\ldots$",
+        "$2$"
+      ],
+      [
+        "$-4, -1, 2, \\ldots$",
+        "$23$"
+      ]
+    ],
+    "explain": "Har AP pe $a_{10} = a + 9d$ lagao.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-015",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "AP word problem",
+    "type": "mcq",
+    "prompt": "Subba Rao's salary was ₹ $5000$ in 1995 with an increment of ₹ $200$ every year. In which year did his salary reach ₹ $7000$?",
+    "options": [
+      "2004",
+      "2006",
+      "2010",
+      "2005"
+    ],
+    "answer": 3,
+    "explain": "$7000 = 5000 + (n - 1)200$ deta hai $n = 11$. 1995 first year hai, toh 11th year 2005.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-016",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "AP word problem",
+    "type": "fill",
+    "prompt": "Ramkali saved ₹ $5$ in the first week and increased her weekly savings by ₹ $1.75$ every week. In the $n$th week she saved ₹ $20.75$. So $n =$ ____.",
+    "answer": "10",
+    "accept": [],
+    "explain": "$5 + (n - 1)(1.75) = 20.75$ deta hai $n - 1 = 9$, $n = 10$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-nth-term-017",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "nth term",
+    "concept": "counting multiples",
+    "type": "mcq",
+    "prompt": "How many multiples of $4$ lie between $10$ and $250$?",
+    "options": [
+      "$60$",
+      "$59$",
+      "$61$",
+      "$62$"
+    ],
+    "answer": 0,
+    "explain": "First multiple $12$, last $248$. $248 = 12 + (n - 1)4$ deta hai $n = 60$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-two-terms-001",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "gap between terms",
+    "type": "mcq",
+    "prompt": "For an AP, $a_m - a_n$ equals:",
+    "options": [
+      "$(m - n)d$",
+      "$(m + n)d$",
+      "$(m - n - 1)d$",
+      "$m - n$"
+    ],
+    "answer": 0,
+    "explain": "$a + (m - 1)d - a - (n - 1)d = (m - n)d$. Two terms ka difference $=$ positions ka gap $\\times d$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-002",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "finding d",
+    "type": "mcq",
+    "prompt": "The 11th term of an AP is $38$ and the 16th term is $73$. The common difference is:",
+    "options": [
+      "$5$",
+      "$7$",
+      "$35$",
+      "$-7$"
+    ],
+    "answer": 1,
+    "explain": "$a_{16} - a_{11} = 5d$, so $5d = 73 - 38 = 35$, $d = 7$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-003",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "finding another term",
+    "type": "fill",
+    "prompt": "The 11th term of an AP is $38$ and the 16th term is $73$. Its 31st term is ____.",
+    "answer": "178",
+    "accept": [],
+    "explain": "$d = 7$, $a = 38 - 10 \\times 7 = -32$. $a_{31} = -32 + 30 \\times 7 = 178$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-004",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "finding d",
+    "type": "tf",
+    "prompt": "If the 17th term of an AP exceeds its 10th term by $7$, then $d = 1$.",
+    "answer": true,
+    "explain": "$a_{17} - a_{10} = 7d = 7$, so $d = 1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-005",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "which term is zero",
+    "type": "mcq",
+    "prompt": "The 3rd and 9th terms of an AP are $4$ and $-8$. Which term is zero?",
+    "options": [
+      "4th term",
+      "6th term",
+      "8th term",
+      "5th term"
+    ],
+    "answer": 3,
+    "explain": "$6d = -8 - 4 = -12$, $d = -2$, $a = 4 + 4 = 8$. $8 - 2(n - 1) = 0$ deta hai $n = 5$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-two-terms-006",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "finding d",
+    "type": "match",
+    "prompt": "Match each pair of terms with the common difference.",
+    "pairs": [
+      [
+        "$a_3 = 10,\\ a_5 = 18$",
+        "$4$"
+      ],
+      [
+        "$a_2 = 7,\\ a_6 = 3$",
+        "$-1$"
+      ],
+      [
+        "$a_1 = 5,\\ a_4 = 14$",
+        "$3$"
+      ],
+      [
+        "$a_5 = 12,\\ a_{10} = 2$",
+        "$-2$"
+      ],
+      [
+        "$a_4 = 9,\\ a_7 = 24$",
+        "$5$"
+      ]
+    ],
+    "explain": "$a_m - a_n = (m - n)d$. Terms ka difference positions ke gap se divide karo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-007",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "same d",
+    "type": "tf",
+    "prompt": "Two APs have the same common difference. If the difference between their 100th terms is $100$, then the difference between their 1000th terms is also $100$.",
+    "answer": true,
+    "explain": "$(a + (n - 1)d) - (b + (n - 1)d) = a - b$. $d$ cancel ho jaata hai, toh difference har term pe same rehta hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-008",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "writing a term",
+    "type": "error",
+    "prompt": "Find the AP whose 3rd term is $16$ and whose 7th term exceeds the 5th term by $12$. Tap the first wrong step.",
+    "steps": [
+      "$a_7 - a_5 = 12$ gives $2d = 12$, so $d = 6$",
+      "$a_3 = a + 3d = 16$",
+      "$a = 16 - 18 = -2$",
+      "AP: $-2, 4, 10, 16, \\ldots$"
+    ],
+    "wrongStep": 1,
+    "fix": "$a_3 = a + 2d = 16$",
+    "explain": "3rd term $= a + 2d$. So $a = 16 - 12 = 4$ aur AP $4, 10, 16, \\ldots$",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-009",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "two terms given",
+    "type": "order",
+    "prompt": "The 4th term of an AP is $11$ and the 8th term is $23$. Arrange the steps to find the AP.",
+    "steps": [
+      "Write $a + 3d = 11$ and $a + 7d = 23$",
+      "Subtract: $4d = 12$",
+      "So $d = 3$",
+      "Put back: $a = 11 - 9 = 2$",
+      "AP: $2, 5, 8, 11, \\ldots$"
+    ],
+    "explain": "Two terms se two equations banti hain. Subtract karke $d$, phir $a$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-two-terms-010",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "sums of terms",
+    "type": "mcq",
+    "prompt": "The sum of the 4th and 8th terms of an AP is $24$ and the sum of the 6th and 10th terms is $44$. The first term is:",
+    "options": [
+      "$13$",
+      "$-8$",
+      "$-13$",
+      "$5$"
+    ],
+    "answer": 2,
+    "explain": "$2a + 10d = 24$ aur $2a + 14d = 44$. Subtract: $4d = 20$, $d = 5$, phir $2a = -26$, $a = -13$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-two-terms-011",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Two terms given",
+    "concept": "n minus 1",
+    "type": "error",
+    "prompt": "An AP has $50$ terms; its 3rd term is $12$ and its last term is $106$. Find the 29th term. Tap the first wrong step.",
+    "steps": [
+      "$a + 2d = 12$ and $a + 49d = 106$",
+      "Subtract: $47d = 94$, so $d = 2$",
+      "$a = 12 - 4 = 8$",
+      "$a_{29} = 8 + 29 \\times 2$",
+      "$a_{29} = 66$"
+    ],
+    "wrongStep": 3,
+    "fix": "$a_{29} = 8 + 28 \\times 2 = 64$",
+    "explain": "29th term mein $28d$ aata hai, $29d$ nahi. $a_{29} = 64$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-from-end-001",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "term from the end",
+    "type": "mcq",
+    "prompt": "In a finite AP with last term $l$ and common difference $d$, the $n$th term from the end is:",
+    "options": [
+      "$l + (n - 1)d$",
+      "$l - nd$",
+      "$l - (n - 1)d$",
+      "$a + (n - 1)d$"
+    ],
+    "answer": 2,
+    "explain": "End se ulta chalo toh AP ban jaati hai $l, l - d, l - 2d, \\ldots$ Isliye $n$th term from the end $= l - (n - 1)d$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-from-end-002",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "term from the end",
+    "type": "fill",
+    "prompt": "The 20th term from the last term of the AP $3, 8, 13, \\ldots, 253$ is ____.",
+    "answer": "158",
+    "accept": [],
+    "explain": "$l = 253$, $d = 5$. 20th from end $= 253 - 19 \\times 5 = 253 - 95 = 158$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-from-end-003",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "term from the end",
+    "type": "error",
+    "prompt": "Find the 10th term from the end of the AP $4, 9, 14, \\ldots, 254$. Tap the first wrong step.",
+    "steps": [
+      "Last term $l = 254$ and $d = 5$",
+      "$n$th term from the end $= l - (n - 1)d$",
+      "10th term from the end $= 254 + 9 \\times 5$",
+      "$= 299$"
+    ],
+    "wrongStep": 2,
+    "fix": "10th term from the end $= 254 - 9 \\times 5 = 209$",
+    "explain": "End se aate waqt $d$ subtract hota hai: $254 - 45 = 209$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-from-end-004",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "term from the end",
+    "type": "order",
+    "prompt": "Arrange the steps to find the 12th term from the end of the AP $3, 5, 7, \\ldots, 201$.",
+    "steps": [
+      "Identify the last term $l = 201$ and $d = 5 - 3 = 2$",
+      "12th term from the end $= l - (12 - 1)d = 201 - 11 \\times 2$",
+      "$= 201 - 22$",
+      "$= 179$"
+    ],
+    "explain": "$n$th term from the end $= l - (n - 1)d$. Last term se start karo aur $d$ subtract karte jao: $201 - 22 = 179$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-from-end-005",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "term from the end",
+    "type": "tf",
+    "prompt": "In the AP $a_1, a_2, \\ldots, a_{20}$, the 5th term from the end is $a_{16}$.",
+    "answer": true,
+    "explain": "$m$ terms wali AP mein end se $n$th term $=$ start se $(m - n + 1)$th term: $20 - 5 + 1 = 16$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-from-end-006",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "middle term",
+    "type": "mcq",
+    "prompt": "If an AP has $n$ terms and $n$ is odd, its middle term is the:",
+    "options": [
+      "$\\left(\\frac{n + 1}{2}\\right)$th term",
+      "$\\frac{n}{2}$th term",
+      "$\\left(\\frac{n}{2} + 1\\right)$th term",
+      "$(n - 1)$th term"
+    ],
+    "answer": 0,
+    "explain": "Jaise $7$ terms mein middle 4th hai: $\\frac{7 + 1}{2} = 4$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-from-end-007",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "middle term",
+    "type": "mcq",
+    "prompt": "The middle term of the AP $6, 13, 20, \\ldots, 216$ is:",
+    "options": [
+      "$104$",
+      "$111$",
+      "$118$",
+      "$105$"
+    ],
+    "answer": 1,
+    "explain": "$216 = 6 + (n - 1)7$ deta hai $n = 31$ (odd). Middle term $= \\left(\\frac{31 + 1}{2}\\right)$th term, yaani 16th term $= 6 + 15 \\times 7 = 111$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-from-end-008",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "middle term",
+    "type": "tf",
+    "prompt": "An AP with $30$ terms has exactly one middle term.",
+    "answer": false,
+    "explain": "Terms even hain, toh two middle terms: 15th aur 16th. Exactly one middle term sirf odd number of terms mein.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-from-end-009",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Term from the end and middle term",
+    "concept": "term from the end",
+    "type": "match",
+    "prompt": "The AP $2, 6, 10, \\ldots, 98$ has $25$ terms. Match each term with its value.",
+    "pairs": [
+      [
+        "1st term from the end",
+        "$98$"
+      ],
+      [
+        "3rd term from the end",
+        "$90$"
+      ],
+      [
+        "middle term",
+        "$50$"
+      ],
+      [
+        "10th term from the start",
+        "$38$"
+      ],
+      [
+        "10th term from the end",
+        "$62$"
+      ]
+    ],
+    "explain": "Start se $a + (n - 1)d$, end se $l - (n - 1)d$. 25 terms hain, toh middle 13th term $= 2 + 12 \\times 4 = 50$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-001",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sum formula",
+    "type": "mcq",
+    "prompt": "The sum of the first $n$ terms of an AP is:",
+    "options": [
+      "$S_n = \\frac{n}{2}[a + (n - 1)d]$",
+      "$S_n = n[2a + (n - 1)d]$",
+      "$S_n = \\frac{n}{2}[2a + nd]$",
+      "$S_n = \\frac{n}{2}[2a + (n - 1)d]$"
+    ],
+    "answer": 3,
+    "explain": "Gauss wala idea: first term $+$ last term har pair mein same aata hai. $S_n = \\frac{n}{2}[2a + (n - 1)d]$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-sum-002",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sum with last term",
+    "type": "mcq",
+    "prompt": "If the first term $a$ and the last term $l$ of an AP with $n$ terms are known, then $S_n$ is:",
+    "options": [
+      "$\\frac{n}{2}(a - l)$",
+      "$n(a + l)$",
+      "$\\frac{n}{2}(a + l)$",
+      "$\\frac{a + l}{2n}$"
+    ],
+    "answer": 2,
+    "explain": "$n$ terms ka average $\\frac{a + l}{2}$ hai, toh sum $= n \\times \\frac{a + l}{2}$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-sum-003",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "which formula",
+    "type": "match",
+    "prompt": "Match each formula with what it gives.",
+    "pairs": [
+      [
+        "$a + (n - 1)d$",
+        "$n$th term using $a$ and $d$"
+      ],
+      [
+        "$\\frac{n}{2}[2a + (n - 1)d]$",
+        "sum of the first $n$ terms using $a$ and $d$"
+      ],
+      [
+        "$\\frac{n}{2}(a + l)$",
+        "sum of the first $n$ terms using $a$ and $l$"
+      ],
+      [
+        "$l - (n - 1)d$",
+        "$n$th term from the end"
+      ],
+      [
+        "$S_n - S_{n-1}$",
+        "$n$th term using the sums"
+      ]
+    ],
+    "explain": "AP ke five tools. Sawaal padhkar socho: term chahiye ya sum? Start se ya end se?",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-004",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sum of natural numbers",
+    "type": "fill",
+    "prompt": "The sum of the first $100$ natural numbers is ____.",
+    "answer": "5050",
+    "accept": [],
+    "explain": "$S_{100} = \\frac{100}{2}(1 + 100) = 50 \\times 101 = 5050$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-sum-005",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sum of odd numbers",
+    "type": "tf",
+    "prompt": "For the AP $1, 3, 5, \\ldots$, the sum of the first $n$ terms is $n^2$.",
+    "answer": true,
+    "explain": "$S_n = \\frac{n}{2}[2 + (n - 1)2] = \\frac{n}{2} \\times 2n = n^2$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-sum-006",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "term from sums",
+    "type": "tf",
+    "prompt": "For any AP, $S_n - S_{n-1} = a_n$ (for $n \\geq 2$).",
+    "answer": true,
+    "explain": "First $n$ terms ka sum minus first $(n - 1)$ terms ka sum $=$ sirf $n$th term.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-007",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "finding a sum",
+    "type": "mcq",
+    "prompt": "The sum of $2, 7, 12, \\ldots$ to $10$ terms is:",
+    "options": [
+      "$490$",
+      "$245$",
+      "$225$",
+      "$250$"
+    ],
+    "answer": 1,
+    "explain": "$S_{10} = \\frac{10}{2}[2(2) + 9(5)] = 5 \\times 49 = 245$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-008",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "finding a sum",
+    "type": "mcq",
+    "prompt": "$34 + 32 + 30 + \\ldots + 10 =$",
+    "options": [
+      "$286$",
+      "$264$",
+      "$308$",
+      "$572$"
+    ],
+    "answer": 0,
+    "explain": "$10 = 34 - 2(n - 1)$ deta hai $n = 13$. $S = \\frac{13}{2}(34 + 10) = 13 \\times 22 = 286$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-009",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sign in the sum",
+    "type": "error",
+    "prompt": "Find the sum of $-37, -33, -29, \\ldots$ to $12$ terms. Tap the first wrong step.",
+    "steps": [
+      "$a = -37,\\ d = -33 - (-37) = 4,\\ n = 12$",
+      "$S_{12} = \\frac{12}{2}[2(-37) + 11 \\times 4]$",
+      "$= 6[-74 + 44]$",
+      "$= 6 \\times 30$",
+      "$= 180$"
+    ],
+    "wrongStep": 3,
+    "fix": "$= 6 \\times (-30)$",
+    "explain": "$-74 + 44 = -30$, negative. $S_{12} = -180$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-010",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "the half in the formula",
+    "type": "error",
+    "prompt": "Given $a = 5$, $d = 3$, $a_n = 50$, find $n$ and $S_n$. Tap the first wrong step.",
+    "steps": [
+      "$50 = 5 + (n - 1)3$",
+      "$(n - 1)3 = 45$, so $n = 16$",
+      "$S_{16} = \\frac{16}{2}(5 + 50)$",
+      "$= 16 \\times 55$",
+      "$= 880$"
+    ],
+    "wrongStep": 3,
+    "fix": "$= 8 \\times 55 = 440$",
+    "explain": "$\\frac{n}{2}$ wala half mat bhoolo: $\\frac{16}{2} = 8$. $S_{16} = 440$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-011",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "finding a sum",
+    "type": "match",
+    "prompt": "Match the given data with $S_n$.",
+    "pairs": [
+      [
+        "$a = 1,\\ d = 1,\\ n = 10$",
+        "$55$"
+      ],
+      [
+        "$a = 2,\\ d = 2,\\ n = 10$",
+        "$110$"
+      ],
+      [
+        "$a = 1,\\ d = 2,\\ n = 10$",
+        "$100$"
+      ],
+      [
+        "$a = 10,\\ d = -2,\\ n = 6$",
+        "$30$"
+      ],
+      [
+        "$a = 5,\\ l = 45,\\ n = 10$",
+        "$250$"
+      ]
+    ],
+    "explain": "$S_n = \\frac{n}{2}[2a + (n - 1)d]$ ya $\\frac{n}{2}(a + l)$. First $n$ odd numbers ka sum $n^2$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-012",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "number of terms",
+    "type": "fill",
+    "prompt": "The first and last terms of an AP are $17$ and $350$, and $d = 9$. The number of terms is ____.",
+    "answer": "38",
+    "accept": [],
+    "explain": "$350 = 17 + (n - 1)9$ deta hai $n - 1 = 37$, $n = 38$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-013",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sum with last term",
+    "type": "mcq",
+    "prompt": "The first and last terms of an AP are $17$ and $350$, and there are $38$ terms. Their sum is:",
+    "options": [
+      "$6606$",
+      "$13946$",
+      "$7340$",
+      "$6973$"
+    ],
+    "answer": 3,
+    "explain": "$S = \\frac{38}{2}(17 + 350) = 19 \\times 367 = 6973$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sum-014",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sum given, find n",
+    "type": "order",
+    "prompt": "How many terms of the AP $9, 17, 25, \\ldots$ must be taken to give a sum of $636$? Arrange the steps.",
+    "steps": [
+      "$a = 9,\\ d = 8,\\ S_n = 636$",
+      "$\\frac{n}{2}[18 + (n - 1)8] = 636$",
+      "$n(4n + 5) = 636$",
+      "$4n^2 + 5n - 636 = 0$",
+      "$(n - 12)(4n + 53) = 0$, so $n = 12$"
+    ],
+    "explain": "Sum given ho toh $S_n$ formula se quadratic in $n$ banti hai. $n$ natural number hi lo.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-sum-015",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "sum with last term",
+    "type": "mcq",
+    "prompt": "In an AP, $a = 7$ and $a_{13} = 35$. Then $S_{13}$ is:",
+    "options": [
+      "$546$",
+      "$252$",
+      "$294$",
+      "$273$"
+    ],
+    "answer": 3,
+    "explain": "$S_{13} = \\frac{13}{2}(7 + 35) = 13 \\times 21 = 273$. Last term pata hai toh $d$ ki zaroorat nahi.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-sum-016",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "number of terms",
+    "type": "fill",
+    "prompt": "The first term of an AP is $5$, the last term is $45$ and the sum is $400$. The number of terms is ____.",
+    "answer": "16",
+    "accept": [],
+    "explain": "$\\frac{n}{2}(5 + 45) = 400$ deta hai $25n = 400$, $n = 16$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-sum-017",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sum of n terms",
+    "concept": "finding Sn",
+    "type": "mcq",
+    "prompt": "The sum of the first $7$ terms of an AP is $49$ and the sum of the first $17$ terms is $289$. Then $S_n$ is:",
+    "options": [
+      "$2n^2$",
+      "$n^2 + n$",
+      "$n^2$",
+      "$\\frac{n(n + 1)}{2}$"
+    ],
+    "answer": 2,
+    "explain": "$a + 3d = 7$ aur $a + 8d = 17$ deta hai $d = 2$, $a = 1$. $S_n = \\frac{n}{2}[2 + 2(n - 1)] = n^2$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-sn-to-an-001",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sn given, find the AP",
+    "concept": "first term from Sn",
+    "type": "mcq",
+    "prompt": "If $S_n = 4n - n^2$, the first term is:",
+    "options": [
+      "$4$",
+      "$3$",
+      "$-1$",
+      "$2$"
+    ],
+    "answer": 1,
+    "explain": "$a_1 = S_1 = 4(1) - 1^2 = 3$. First term tak ka sum first term hi hai.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sn-to-an-002",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sn given, find the AP",
+    "concept": "term from Sn",
+    "type": "fill",
+    "prompt": "If $S_n = 4n - n^2$, then $a_2 =$ ____.",
+    "answer": "1",
+    "accept": [],
+    "explain": "$S_2 = 8 - 4 = 4$, $S_1 = 3$. $a_2 = S_2 - S_1 = 1$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sn-to-an-003",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sn given, find the AP",
+    "concept": "first term from Sn",
+    "type": "tf",
+    "prompt": "If $S_n = n^2 + 2n$, then $a_1 = 3$.",
+    "answer": true,
+    "explain": "$a_1 = S_1 = 1 + 2 = 3$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sn-to-an-004",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sn given, find the AP",
+    "concept": "nth term from Sn",
+    "type": "mcq",
+    "prompt": "If $S_n = 4n - n^2$, then $a_n$ is:",
+    "options": [
+      "$5 - 2n$",
+      "$4 - 2n$",
+      "$2n - 5$",
+      "$3 - 2n$"
+    ],
+    "answer": 0,
+    "explain": "$a_n = S_n - S_{n-1} = 5 - 2n$. Check: $a_1 = 3$ aur $a_2 = 1$, dono sahi.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-sn-to-an-005",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sn given, find the AP",
+    "concept": "term from Sn",
+    "type": "error",
+    "prompt": "If $S_n = 3n^2 + 5n$, find $a_2$. Tap the first wrong step.",
+    "steps": [
+      "$S_1 = 3 + 5 = 8$",
+      "$S_2 = 3(4) + 5(2) = 22$",
+      "$a_2 = S_2$",
+      "So $a_2 = 22$"
+    ],
+    "wrongStep": 2,
+    "fix": "$a_2 = S_2 - S_1$",
+    "explain": "$S_2$ toh first two terms ka sum hai. $a_2 = 22 - 8 = 14$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-sn-to-an-006",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sn given, find the AP",
+    "concept": "d from Sn",
+    "type": "order",
+    "prompt": "Given $S_n = 3n^2 + 5n$, arrange the steps to find $d$.",
+    "steps": [
+      "First, $a_1 = S_1 = 8$",
+      "Next, $S_2 = 22$, which is $a_1 + a_2$",
+      "So $a_2 = S_2 - S_1 = 14$",
+      "Finally, $d = a_2 - a_1 = 6$"
+    ],
+    "explain": "$S_1$ se $a_1$, $S_2 - S_1$ se $a_2$, aur unka difference $d$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-sn-to-an-007",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Sn given, find the AP",
+    "concept": "nth term from Sn",
+    "type": "match",
+    "prompt": "Match each $S_n$ with its $a_n$.",
+    "pairs": [
+      [
+        "$S_n = n^2$",
+        "$a_n = 2n - 1$"
+      ],
+      [
+        "$S_n = n^2 + n$",
+        "$a_n = 2n$"
+      ],
+      [
+        "$S_n = 2n^2 + n$",
+        "$a_n = 4n - 1$"
+      ],
+      [
+        "$S_n = 4n - n^2$",
+        "$a_n = 5 - 2n$"
+      ],
+      [
+        "$S_n = 3n^2 - n$",
+        "$a_n = 6n - 4$"
+      ]
+    ],
+    "explain": "$a_n = S_n - S_{n-1}$. Shortcut check: $S_n = pn^2 + qn$ ho toh $d = 2p$ aur $a_1 = p + q$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-applications-001",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "sum of odd numbers",
+    "type": "mcq",
+    "prompt": "The sum of the odd numbers between $0$ and $50$ is:",
+    "options": [
+      "$600$",
+      "$625$",
+      "$650$",
+      "$1225$"
+    ],
+    "answer": 1,
+    "explain": "$1, 3, \\ldots, 49$: $25$ terms. $S = \\frac{25}{2}(1 + 49) = 625$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-002",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "sum of multiples",
+    "type": "fill",
+    "prompt": "The sum of the first $15$ multiples of $8$ is ____.",
+    "answer": "960",
+    "accept": [],
+    "explain": "$8 + 16 + \\ldots + 120 = \\frac{15}{2}(8 + 120) = 15 \\times 64 = 960$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-003",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "sum of multiples",
+    "type": "mcq",
+    "prompt": "The sum of the first $40$ positive integers divisible by $6$ is:",
+    "options": [
+      "$4920$",
+      "$4800$",
+      "$9840$",
+      "$4680$"
+    ],
+    "answer": 0,
+    "explain": "$6, 12, \\ldots, 240$: $S = \\frac{40}{2}(6 + 240) = 20 \\times 246 = 4920$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-004",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "counting special numbers",
+    "type": "match",
+    "prompt": "Match each list with the number of terms in it.",
+    "pairs": [
+      [
+        "Three-digit numbers divisible by $7$",
+        "$128$"
+      ],
+      [
+        "Multiples of $4$ between $10$ and $250$",
+        "$60$"
+      ],
+      [
+        "Two-digit numbers divisible by $3$",
+        "$30$"
+      ],
+      [
+        "Odd numbers between $0$ and $50$",
+        "$25$"
+      ],
+      [
+        "All two-digit numbers",
+        "$90$"
+      ]
+    ],
+    "explain": "First aur last term pakdo, phir $l = a + (n - 1)d$ se $n$ nikalo.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-005",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "counting special numbers",
+    "type": "order",
+    "prompt": "Arrange the steps to find how many two-digit numbers are divisible by $3$.",
+    "steps": [
+      "Smallest two-digit multiple of $3$ is $12$; largest is $99$",
+      "AP: $12, 15, 18, \\ldots, 99$ with $d = 3$",
+      "$99 = 12 + (n - 1)3$",
+      "$n - 1 = 29$",
+      "$n = 30$"
+    ],
+    "explain": "Special numbers ko AP mein likho, phir last term se $n$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-006",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "AP in real life",
+    "type": "tf",
+    "prompt": "The cash prizes ₹ $200, 250, 300, \\ldots, 750$ form an AP.",
+    "answer": true,
+    "explain": "Har prize pichhle se ₹ $50$ zyada, so AP with $d = 50$.",
+    "difficulty": 1
+  },
+  {
+    "id": "ch5-applications-007",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "not an AP",
+    "type": "tf",
+    "prompt": "In a scheme where money becomes $\\frac{5}{4}$ times itself every 3 years, the amounts form an AP.",
+    "answer": false,
+    "explain": "Amount multiply ho raha hai ($\\times \\frac{5}{4}$), fixed number add nahi ho raha. Isliye AP nahi.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-008",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "2a in the formula",
+    "type": "error",
+    "prompt": "Penalty for delay: ₹ $200$ on the first day, ₹ $250$ on the second, rising by ₹ $50$ each day. Find the total for $30$ days. Tap the first wrong step.",
+    "steps": [
+      "$a = 200,\\ d = 50,\\ n = 30$",
+      "$S_{30} = \\frac{30}{2}[200 + 29(50)]$",
+      "$= 15 \\times 1650$",
+      "$= 24750$"
+    ],
+    "wrongStep": 1,
+    "fix": "$S_{30} = \\frac{30}{2}[2(200) + 29(50)] = 27750$",
+    "explain": "Formula mein $2a$ hai, sirf $a$ nahi. Sahi total ₹ $27750$.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-applications-009",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "prizes problem",
+    "type": "mcq",
+    "prompt": "₹ $700$ is given as $7$ cash prizes, each prize ₹ $20$ less than the one before it. The first prize is:",
+    "options": [
+      "₹ $100$",
+      "₹ $40$",
+      "₹ $160$",
+      "₹ $140$"
+    ],
+    "answer": 2,
+    "explain": "$\\frac{7}{2}[2a + 6(-20)] = 700$ deta hai $2a - 120 = 200$, $a = 160$. Prizes: $160, 140, \\ldots, 40$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-010",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "trees problem",
+    "type": "mcq",
+    "prompt": "Each section of Class I plants $1$ tree, Class II plants $2$, and so on up to Class XII. There are $3$ sections of each class. The total number of trees planted is:",
+    "options": [
+      "$78$",
+      "$156$",
+      "$468$",
+      "$234$"
+    ],
+    "answer": 3,
+    "explain": "$1 + 2 + \\ldots + 12 = 78$, one section per class ke liye. Three sections: $3 \\times 78 = 234$.",
+    "difficulty": 2
+  },
+  {
+    "id": "ch5-applications-011",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "logs problem",
+    "type": "order",
+    "prompt": "$200$ logs are stacked: $20$ in the bottom row, $19$ in the next, $18$ in the next, and so on. Arrange the steps.",
+    "steps": [
+      "AP: $20, 19, 18, \\ldots$ with $a = 20,\\ d = -1$",
+      "$\\frac{n}{2}[40 + (n - 1)(-1)] = 200$",
+      "$n^2 - 41n + 400 = 0$",
+      "$(n - 16)(n - 25) = 0$",
+      "$n = 25$ gives a negative top row, so $n = 16$ rows",
+      "Top row: $a_{16} = 20 - 15 = 5$ logs"
+    ],
+    "explain": "$n = 25$ pe $a_{25} = -4$ aata hai, logs negative nahi ho sakte. Isliye 16 rows aur top row mein 5 logs.",
+    "difficulty": 3
+  },
+  {
+    "id": "ch5-applications-012",
+    "chapter": 5,
+    "chapterName": "Arithmetic Progressions",
+    "unit": "Special numbers and real life",
+    "concept": "potato race",
+    "type": "fill",
+    "prompt": "Potato race: a bucket is $5$ m from the first potato, and $10$ potatoes are placed $3$ m apart in a line. A competitor brings each potato back to the bucket one by one. The total distance run (in m) is ____.",
+    "answer": "370",
+    "accept": [],
+    "explain": "Har potato ke liye jaana aur aana: $10, 16, 22, \\ldots$ ($d = 6$). $S_{10} = \\frac{10}{2}[20 + 54] = 370$ m.",
+    "difficulty": 3
+  }
+]
