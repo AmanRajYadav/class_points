@@ -1,0 +1,159 @@
+{
+ "date": "2026-12-12",
+ "centre": "all",
+ "source": "revision",
+ "title": "Trig table: revision",
+ "taught": "Values of $\\sin$, $\\cos$ and $\\tan$ at $0^\\circ$, $30^\\circ$, $45^\\circ$, $60^\\circ$ and $90^\\circ$",
+ "items": [
+  {
+   "id": "daily-sample-01",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "sin values",
+   "type": "mcq",
+   "prompt": "$\\sin 60^\\circ = ?$",
+   "options": [
+    "$\\frac{1}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$1$",
+    "$\\frac{1}{\\sqrt{2}}$"
+   ],
+   "answer": 1,
+   "explain": "$\\sin$: $0, \\frac{1}{2}, \\frac{1}{\\sqrt{2}}, \\frac{\\sqrt{3}}{2}, 1$. $60^\\circ$ pe $\\frac{\\sqrt{3}}{2}$.",
+   "difficulty": 1
+  },
+  {
+   "id": "daily-sample-02",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "cos values",
+   "type": "tf",
+   "prompt": "$\\cos 0^\\circ = 1$",
+   "answer": true,
+   "explain": "$\\cos$ ki table $1$ se shuru hoti hai: $\\cos 0^\\circ = 1$.",
+   "difficulty": 1
+  },
+  {
+   "id": "daily-sample-03",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "tan values",
+   "type": "mcq",
+   "prompt": "$\\tan 30^\\circ = ?$",
+   "options": [
+    "$\\sqrt{3}$",
+    "$1$",
+    "$\\frac{1}{\\sqrt{3}}$",
+    "$\\frac{1}{2}$"
+   ],
+   "answer": 2,
+   "explain": "$\\tan 30^\\circ = \\frac{\\sin 30^\\circ}{\\cos 30^\\circ} = \\frac{1}{2} \\times \\frac{2}{\\sqrt{3}} = \\frac{1}{\\sqrt{3}}$.",
+   "difficulty": 2
+  },
+  {
+   "id": "daily-sample-04",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "sin values",
+   "type": "tf",
+   "prompt": "$\\sin 90^\\circ = 0$",
+   "answer": false,
+   "explain": "$\\sin 90^\\circ = 1$ hota hai. $0$ to $\\cos 90^\\circ$ hai.",
+   "difficulty": 1
+  },
+  {
+   "id": "daily-sample-05",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "cos values",
+   "type": "mcq",
+   "prompt": "$\\cos 45^\\circ = ?$",
+   "options": [
+    "$\\frac{1}{\\sqrt{2}}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$0$",
+    "$\\frac{1}{2}$"
+   ],
+   "answer": 0,
+   "explain": "$45^\\circ$ pe $\\sin$ aur $\\cos$ barabar hain: dono $\\frac{1}{\\sqrt{2}}$.",
+   "difficulty": 1
+  },
+  {
+   "id": "daily-sample-06",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "table values",
+   "type": "tf",
+   "prompt": "$\\sin 30^\\circ = \\cos 60^\\circ$",
+   "answer": true,
+   "explain": "Table dekho: dono ki value $\\frac{1}{2}$ hai. Isliye sahi hai.",
+   "difficulty": 1
+  },
+  {
+   "id": "daily-sample-07",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "identity",
+   "type": "mcq",
+   "prompt": "$\\sin^2 30^\\circ + \\cos^2 30^\\circ = ?$",
+   "options": [
+    "$1$",
+    "$\\frac{1}{2}$",
+    "$\\frac{3}{2}$",
+    "$0$"
+   ],
+   "answer": 0,
+   "explain": "$\\frac{1}{4} + \\frac{3}{4} = 1$. Identity $\\sin^2 A + \\cos^2 A = 1$ har angle pe chalti hai.",
+   "difficulty": 2
+  },
+  {
+   "id": "daily-sample-08",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "tan values",
+   "type": "tf",
+   "prompt": "$\\tan 60^\\circ = \\frac{1}{\\sqrt{3}}$",
+   "answer": false,
+   "explain": "$\\tan 60^\\circ = \\sqrt{3}$ hota hai. $\\frac{1}{\\sqrt{3}}$ to $\\tan 30^\\circ$ hai.",
+   "difficulty": 2
+  },
+  {
+   "id": "daily-sample-09",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "evaluate",
+   "type": "mcq",
+   "prompt": "$2 \\sin 30^\\circ = ?$",
+   "options": [
+    "$1$",
+    "$2$",
+    "$\\frac{1}{2}$",
+    "$\\sqrt{3}$"
+   ],
+   "answer": 0,
+   "explain": "$\\sin 30^\\circ = \\frac{1}{2}$, to $2 \\times \\frac{1}{2} = 1$.",
+   "difficulty": 1
+  },
+  {
+   "id": "daily-sample-10",
+   "chapter": 8,
+   "chapterName": "Introduction to Trigonometry",
+   "unit": "Trig table",
+   "concept": "cos values",
+   "type": "tf",
+   "prompt": "$\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$",
+   "answer": true,
+   "explain": "$\\cos$: $1, \\frac{\\sqrt{3}}{2}, \\frac{1}{\\sqrt{2}}, \\frac{1}{2}, 0$. $30^\\circ$ pe $\\frac{\\sqrt{3}}{2}$. Sahi hai.",
+   "difficulty": 1
+  }
+ ]
+}

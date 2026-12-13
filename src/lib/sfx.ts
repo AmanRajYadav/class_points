@@ -177,6 +177,16 @@ export const sfx = {
     tone({ freq: 1200, duration: 0.04, type: "square", gain: 0.05 });
   },
 
+  /** A light tap: a card picked, a step placed. Quiet enough for every touch. */
+  tap() {
+    tone({ freq: 700, duration: 0.05, type: "sine", gain: 0.06 });
+  },
+
+  /** A pair matched: one soft rising note, lighter than `correct`. */
+  pop() {
+    tone({ freq: E5, glideTo: G5, duration: 0.09, type: "triangle", gain: 0.1 });
+  },
+
   /** Card released without committing. */
   swipeBack() {
     tone({ freq: 380, glideTo: 300, duration: 0.07, type: "sine", gain: 0.05 });

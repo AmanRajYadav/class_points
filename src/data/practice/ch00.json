@@ -1,0 +1,291 @@
+[
+ {
+  "id": "ch0-tables-001",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "13 ka table",
+  "type": "mcq",
+  "prompt": "$13 \\times 7 = ?$",
+  "options": [
+   "81",
+   "91",
+   "93",
+   "97"
+  ],
+  "answer": 1,
+  "explain": "$13 \\times 7$ ko todo: $10 \\times 7 = 70$ aur $3 \\times 7 = 21$. Total $70 + 21 = 91$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-tables-002",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "17 ka table",
+  "type": "tf",
+  "prompt": "$17 \\times 6 = 102$",
+  "answer": true,
+  "explain": "$17 \\times 6 = 10 \\times 6 + 7 \\times 6 = 60 + 42 = 102$. Statement sahi hai.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-tables-003",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "14 ka table",
+  "type": "fill",
+  "prompt": "$14 \\times 8 =$ ____",
+  "answer": "112",
+  "accept": [],
+  "explain": "$14 \\times 8 = 10 \\times 8 + 4 \\times 8 = 80 + 32 = 112$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-tables-004",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "tables 12 to 19",
+  "type": "match",
+  "prompt": "Har multiplication ko uske answer se jodo.",
+  "pairs": [
+   [
+    "$12 \\times 12$",
+    "144"
+   ],
+   [
+    "$15 \\times 7$",
+    "105"
+   ],
+   [
+    "$16 \\times 4$",
+    "64"
+   ],
+   [
+    "$19 \\times 3$",
+    "57"
+   ]
+  ],
+  "explain": "Har number ko $10$ aur baaki hisse mein todo, dono ko multiply karo, phir add karo. Jaise $15 \\times 7 = 70 + 35 = 105$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-tables-005",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "19 ka table, shortcut",
+  "type": "error",
+  "prompt": "$19 \\times 6$ nikalne mein kaunsa step galat hai?",
+  "steps": [
+   "$19 \\times 6 = (20 - 1) \\times 6$",
+   "$= 20 \\times 6 - 1 \\times 6$",
+   "$= 120 - 6$",
+   "$= 116$"
+  ],
+  "wrongStep": 3,
+  "fix": "$= 114$",
+  "explain": "$120 - 6 = 114$ hota hai. Pehle ke steps sahi the: $19 = 20 - 1$ lena ek shortcut hai.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch0-tables-006",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "18 ka table, todke",
+  "type": "order",
+  "prompt": "$18 \\times 7$ ke steps ko sahi order mein lagao.",
+  "steps": [
+   "$18 \\times 7 = (10 + 8) \\times 7$",
+   "$= 10 \\times 7 + 8 \\times 7$",
+   "$= 70 + 56$",
+   "$= 126$"
+  ],
+  "explain": "Pehle $18$ ko $10 + 8$ mein todo, phir dono ko $7$ se multiply karo, aur end mein add karo.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch0-tables-007",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "16 ka table",
+  "type": "mcq",
+  "prompt": "$16 \\times 9 = ?$",
+  "options": [
+   "134",
+   "136",
+   "144",
+   "154"
+  ],
+  "answer": 2,
+  "explain": "$16 \\times 9 = 16 \\times 10 - 16 = 160 - 16 = 144$.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch0-tables-008",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "13 ka square",
+  "type": "tf",
+  "prompt": "$13 \\times 13 = 159$",
+  "answer": false,
+  "explain": "$13 \\times 13 = 169$, $159$ nahi. Yaad rakho: $13^2 = 169$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-tables-009",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Tables",
+  "concept": "17 ka table",
+  "type": "fill",
+  "prompt": "$17 \\times 8 =$ ____",
+  "answer": "136",
+  "accept": [],
+  "explain": "$17 \\times 8 = 10 \\times 8 + 7 \\times 8 = 80 + 56 = 136$.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch0-squares-001",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "square root",
+  "type": "mcq",
+  "prompt": "$\\sqrt{196} = ?$",
+  "options": [
+   "12",
+   "13",
+   "14",
+   "16"
+  ],
+  "answer": 2,
+  "explain": "Square root matlab: kaunsa number khud se multiply hokar yeh number banata hai. $14 \\times 14 = 196$, isliye $\\sqrt{196} = 14$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-squares-002",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "square",
+  "type": "tf",
+  "prompt": "$15^2 = 225$",
+  "answer": true,
+  "explain": "$15^2$ matlab $15 \\times 15 = 225$. Statement sahi hai.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-squares-003",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "square",
+  "type": "fill",
+  "prompt": "$18^2 =$ ____",
+  "answer": "324",
+  "accept": [],
+  "explain": "$18^2 = 18 \\times 18 = 18 \\times 10 + 18 \\times 8 = 180 + 144 = 324$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-squares-004",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "squares 11 to 19",
+  "type": "match",
+  "prompt": "Har square ko uski value se jodo.",
+  "pairs": [
+   [
+    "$11^2$",
+    "121"
+   ],
+   [
+    "$13^2$",
+    "169"
+   ],
+   [
+    "$17^2$",
+    "289"
+   ],
+   [
+    "$19^2$",
+    "361"
+   ]
+  ],
+  "explain": "Square matlab number ko khud se multiply karna: $17^2 = 17 \\times 17 = 289$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-squares-005",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "(a + b)^2 se square",
+  "type": "error",
+  "prompt": "$21^2$ nikalne mein kaunsa step galat hai?",
+  "steps": [
+   "$21^2 = (20 + 1)^2$",
+   "$= 20^2 + 2 \\times 20 \\times 1 + 1^2$",
+   "$= 400 + 40 + 1$",
+   "$= 431$"
+  ],
+  "wrongStep": 3,
+  "fix": "$= 441$",
+  "explain": "$400 + 40 + 1 = 441$. Identity $(a + b)^2 = a^2 + 2ab + b^2$ sahi lagi thi, galti sirf addition mein hai.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch0-squares-006",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "(a + b)^2 se square",
+  "type": "order",
+  "prompt": "$32^2$ ke steps ko sahi order mein lagao.",
+  "steps": [
+   "$32^2 = (30 + 2)^2$",
+   "$= 30^2 + 2 \\times 30 \\times 2 + 2^2$",
+   "$= 900 + 120 + 4$",
+   "$= 1024$"
+  ],
+  "explain": "Identity $(a + b)^2 = a^2 + 2ab + b^2$ lagao, $a = 30$ aur $b = 2$ lekar.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch0-squares-007",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "square root",
+  "type": "tf",
+  "prompt": "$\\sqrt{256} = 14$",
+  "answer": false,
+  "explain": "$16 \\times 16 = 256$, isliye $\\sqrt{256} = 16$. $14^2$ to $196$ hota hai.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch0-squares-008",
+  "chapter": 0,
+  "chapterName": "Basics",
+  "unit": "Squares and square roots",
+  "concept": "5 pe khatam number ka square",
+  "type": "mcq",
+  "prompt": "$25^2 = ?$",
+  "options": [
+   "525",
+   "625",
+   "645",
+   "675"
+  ],
+  "answer": 1,
+  "explain": "$25^2 = 25 \\times 25 = 625$. Shortcut: $5$ pe khatam number ka square $25$ pe khatam hota hai, aur aage $2 \\times 3 = 6$ aata hai.",
+  "difficulty": 2
+ }
+]

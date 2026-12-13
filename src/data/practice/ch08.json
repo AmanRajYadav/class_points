@@ -1,0 +1,302 @@
+[
+ {
+  "id": "ch8-trigtable-001",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "sin values 0-90",
+  "type": "mcq",
+  "prompt": "$\\sin 30^\\circ = ?$",
+  "options": [
+   "$\\frac{1}{2}$",
+   "$\\frac{\\sqrt{3}}{2}$",
+   "$\\frac{1}{\\sqrt{2}}$",
+   "$1$"
+  ],
+  "answer": 0,
+  "explain": "Trig table: $\\sin$ ki values $0^\\circ$ se $90^\\circ$ tak $0, \\frac{1}{2}, \\frac{1}{\\sqrt{2}}, \\frac{\\sqrt{3}}{2}, 1$ hoti hain. $30^\\circ$ pe $\\frac{1}{2}$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch8-trigtable-002",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "tan values 0-90",
+  "type": "tf",
+  "prompt": "$\\tan 45^\\circ = 1$",
+  "answer": true,
+  "explain": "$45^\\circ$ pe $\\sin$ aur $\\cos$ dono $\\frac{1}{\\sqrt{2}}$ hain, aur $\\tan = \\frac{\\sin}{\\cos}$. Isliye $\\tan 45^\\circ = 1$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch8-trigtable-003",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "cos values 0-90",
+  "type": "fill",
+  "prompt": "$\\cos 60^\\circ =$ ____",
+  "answer": "\\frac{1}{2}",
+  "accept": [
+   "1/2",
+   "0.5",
+   ".5"
+  ],
+  "explain": "$\\cos$ ki values $\\sin$ ki ulti order mein chalti hain: $1, \\frac{\\sqrt{3}}{2}, \\frac{1}{\\sqrt{2}}, \\frac{1}{2}, 0$. $60^\\circ$ pe $\\frac{1}{2}$.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch8-trigtable-004",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "trig table mix",
+  "type": "match",
+  "prompt": "Har ratio ko uski value se jodo.",
+  "pairs": [
+   [
+    "$\\sin 0^\\circ$",
+    "$0$"
+   ],
+   [
+    "$\\cos 0^\\circ$",
+    "$1$"
+   ],
+   [
+    "$\\tan 60^\\circ$",
+    "$\\sqrt{3}$"
+   ],
+   [
+    "$\\sin 45^\\circ$",
+    "$\\frac{1}{\\sqrt{2}}$"
+   ]
+  ],
+  "explain": "$\\tan 60^\\circ = \\frac{\\sin 60^\\circ}{\\cos 60^\\circ} = \\frac{\\sqrt{3}}{2} \\times \\frac{2}{1} = \\sqrt{3}$. Baaki seedhe table se.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch8-trigtable-005",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "evaluate with table values",
+  "type": "error",
+  "prompt": "Evaluate: $\\sin 60^\\circ \\cos 30^\\circ + \\sin 30^\\circ \\cos 60^\\circ$ (NCERT Exercise 8.2, Q1). Kaunsa step galat hai?",
+  "steps": [
+   "$\\sin 60^\\circ \\cos 30^\\circ + \\sin 30^\\circ \\cos 60^\\circ$",
+   "$= \\frac{\\sqrt{3}}{2} \\times \\frac{1}{2} + \\frac{1}{2} \\times \\frac{1}{2}$",
+   "$= \\frac{\\sqrt{3}}{4} + \\frac{1}{4}$",
+   "$= \\frac{\\sqrt{3} + 1}{4}$"
+  ],
+  "wrongStep": 1,
+  "fix": "$= \\frac{\\sqrt{3}}{2} \\times \\frac{\\sqrt{3}}{2} + \\frac{1}{2} \\times \\frac{1}{2} = \\frac{3}{4} + \\frac{1}{4} = 1$",
+  "explain": "$\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$ hota hai, $\\frac{1}{2}$ nahi. Sahi value se: $\\frac{3}{4} + \\frac{1}{4} = 1$.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-trigtable-006",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "evaluate with table values",
+  "type": "order",
+  "prompt": "Evaluate: $2\\tan^2 45^\\circ + \\cos^2 30^\\circ - \\sin^2 60^\\circ$ (NCERT Exercise 8.2, Q1). Steps ko sahi order mein lagao.",
+  "steps": [
+   "$2\\tan^2 45^\\circ + \\cos^2 30^\\circ - \\sin^2 60^\\circ$",
+   "$= 2(1)^2 + \\left(\\frac{\\sqrt{3}}{2}\\right)^2 - \\left(\\frac{\\sqrt{3}}{2}\\right)^2$",
+   "$= 2 + \\frac{3}{4} - \\frac{3}{4}$",
+   "$= 2$"
+  ],
+  "explain": "Pehle har ratio ki value table se rakho, phir square karo, phir simplify karo.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-trigtable-007",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "cos values 0-90",
+  "type": "mcq",
+  "prompt": "$\\cos 90^\\circ = ?$",
+  "options": [
+   "$0$",
+   "$1$",
+   "$\\frac{1}{2}$",
+   "not defined"
+  ],
+  "answer": 0,
+  "explain": "$\\cos$ ki value $0^\\circ$ pe $1$ se ghat-te ghat-te $90^\\circ$ pe $0$ ho jaati hai.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch8-trigtable-008",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "tan 90 not defined",
+  "type": "tf",
+  "prompt": "$\\tan 90^\\circ = 0$",
+  "answer": false,
+  "explain": "$\\tan 90^\\circ = \\frac{\\sin 90^\\circ}{\\cos 90^\\circ} = \\frac{1}{0}$, aur $0$ se divide nahi kar sakte. Isliye $\\tan 90^\\circ$ not defined hai.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-trigtable-009",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig table",
+  "concept": "square of a ratio",
+  "type": "fill",
+  "prompt": "$\\sin^2 45^\\circ =$ ____",
+  "answer": "\\frac{1}{2}",
+  "accept": [
+   "1/2",
+   "0.5",
+   ".5"
+  ],
+  "explain": "$\\sin^2 45^\\circ$ matlab $(\\sin 45^\\circ)^2 = \\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2}$.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-ratios-001",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "sin as sides",
+  "type": "mcq",
+  "prompt": "In right $\\triangle ABC$, right-angled at $B$, $\\sin A = ?$",
+  "options": [
+   "$\\frac{BC}{AC}$",
+   "$\\frac{AB}{AC}$",
+   "$\\frac{BC}{AB}$",
+   "$\\frac{AC}{BC}$"
+  ],
+  "answer": 0,
+  "explain": "$\\sin A = \\frac{\\text{opposite side}}{\\text{hypotenuse}}$. $\\angle A$ ke saamne $BC$ hai, aur hypotenuse (right angle ke saamne wali, sabse lambi side) $AC$ hai.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch8-ratios-002",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "reciprocal ratios",
+  "type": "tf",
+  "prompt": "$\\operatorname{cosec} A = \\frac{1}{\\sin A}$",
+  "answer": true,
+  "explain": "cosec A, $\\sin A$ ka reciprocal hai. Reciprocal matlab ulta: $\\frac{1}{\\text{value}}$. Isliye sahi hai.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch8-ratios-003",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "tan = sin over cos",
+  "type": "fill",
+  "prompt": "If $\\sin A = \\frac{3}{5}$ and $\\cos A = \\frac{4}{5}$, then $\\tan A =$ ____",
+  "answer": "\\frac{3}{4}",
+  "accept": [
+   "3/4",
+   "0.75"
+  ],
+  "explain": "$\\tan A = \\frac{\\sin A}{\\cos A} = \\frac{3}{5} \\times \\frac{5}{4} = \\frac{3}{4}$.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-ratios-004",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "ratios as sides",
+  "type": "match",
+  "prompt": "$\\triangle ABC$ is right-angled at $B$. $\\angle A$ ke har ratio ko sides se jodo.",
+  "pairs": [
+   [
+    "$\\sin A$",
+    "$\\frac{BC}{AC}$"
+   ],
+   [
+    "$\\cos A$",
+    "$\\frac{AB}{AC}$"
+   ],
+   [
+    "$\\tan A$",
+    "$\\frac{BC}{AB}$"
+   ],
+   [
+    "$\\sec A$",
+    "$\\frac{AC}{AB}$"
+   ]
+  ],
+  "explain": "$\\angle A$ ke liye: opposite side $BC$, adjacent side $AB$, hypotenuse $AC$. $\\sec A$, $\\cos A$ ka reciprocal hai.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-ratios-005",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "one ratio given, find another",
+  "type": "error",
+  "prompt": "$\\sin A = \\frac{3}{5}$ diya hai, $\\tan A$ nikalna hai. Kaunsa step galat hai?",
+  "steps": [
+   "$\\sin A = \\frac{BC}{AC} = \\frac{3}{5}$, so $BC = 3k$ and $AC = 5k$",
+   "$AB^2 = AC^2 - BC^2 = 25k^2 - 9k^2 = 16k^2$ (Pythagoras theorem)",
+   "$AB = 4k$",
+   "$\\tan A = \\frac{AB}{BC} = \\frac{4}{3}$"
+  ],
+  "wrongStep": 3,
+  "fix": "$\\tan A = \\frac{BC}{AB} = \\frac{3k}{4k} = \\frac{3}{4}$",
+  "explain": "$\\tan A = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{BC}{AB}$. Last step mein ratio ulta likh diya tha.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-ratios-006",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "identity proof",
+  "type": "order",
+  "prompt": "Prove: $\\sin^2 A + \\cos^2 A = 1$. Steps ko sahi order mein lagao.",
+  "steps": [
+   "In right $\\triangle ABC$ (right angle at $B$): $AB^2 + BC^2 = AC^2$ (Pythagoras theorem)",
+   "Divide each term by $AC^2$: $\\frac{AB^2}{AC^2} + \\frac{BC^2}{AC^2} = \\frac{AC^2}{AC^2}$",
+   "$\\left(\\frac{AB}{AC}\\right)^2 + \\left(\\frac{BC}{AC}\\right)^2 = 1$",
+   "$\\cos^2 A + \\sin^2 A = 1$"
+  ],
+  "explain": "Pythagoras theorem se shuru karo, har term ko $AC^2$ se divide karo, phir $\\frac{AB}{AC} = \\cos A$ aur $\\frac{BC}{AC} = \\sin A$ pehchano.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch8-ratios-007",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "sin is at most 1",
+  "type": "tf",
+  "prompt": "For some acute angle $A$, $\\sin A$ can be greater than $1$.",
+  "answer": false,
+  "explain": "Acute angle matlab $90^\\circ$ se chhota. $\\sin A = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, aur hypotenuse sabse lambi side hai, isliye $\\sin A$ kabhi $1$ se zyada nahi hota.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-ratios-008",
+  "chapter": 8,
+  "chapterName": "Introduction to Trigonometry",
+  "unit": "Trig ratios",
+  "concept": "reciprocal ratios",
+  "type": "mcq",
+  "prompt": "If $\\cos A = \\frac{4}{5}$, then $\\sec A = ?$",
+  "options": [
+   "$\\frac{5}{4}$",
+   "$\\frac{4}{5}$",
+   "$\\frac{3}{5}$",
+   "$\\frac{5}{3}$"
+  ],
+  "answer": 0,
+  "explain": "$\\sec A = \\frac{1}{\\cos A}$, yaani $\\cos A$ ka reciprocal: $\\frac{5}{4}$.",
+  "difficulty": 1
+ }
+]
