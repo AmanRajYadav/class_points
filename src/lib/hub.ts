@@ -419,6 +419,133 @@ export async function recordGameSession(input: GameSessionInput): Promise<void> 
   }
 }
 
+// ---------------------------------------------------------------------------
+// Roz ka Practice and the daily quiz
+//
+// Same function, same XP sum as Swipe Maths (record_game_session, computed in
+// the database), so the existing leaderboard counts practice with no change
+// to the schema. Only `game` tells them apart: "practice_path" for a lesson,
+// "daily_quiz" for the day's quiz.
+// ---------------------------------------------------------------------------
+
+export type PracticeGame = "practice_path" | "daily_quiz";
+
+export interface PracticeSessionInput {
+  studentId: string | null;
+  game: PracticeGame;
+  /** Average item difficulty, 1 to 3. */
+  difficulty: number;
+  /** e.g. ["Ch 8/Trig table"]. */
+  topics: string[];
+  score: number;
+  total: number;
+  bestStreak: number;
+  durationSeconds: number;
+}
+
+/**
+ * Difficulty as one of the levels the database multiplies by: only "hard"
+ * (×2) and "legend" (×3) change the sum, so an average of 2.5 or more is hard.
+ */
+export const practiceLevel = (difficulty: number): "easy" | "medium" | "hard" =>
+  difficulty >= 2.5 ? "hard" : difficulty >= 1.5 ? "medium" : "easy";
+
+const practiceArgs = (input: PracticeSessionInput) => ({
+  p_student_id: input.studentId,
+  p_game: input.game,
+  p_mode: "practice",
+  p_level: practiceLevel(input.difficulty),
+  p_topics: input.topics,
+  p_score: Math.max(0, Math.round(input.score)),
+  p_total: Math.max(0, Math.round(input.total)),
+  p_best_streak: Math.max(0, Math.round(input.bestStreak)),
+  p_duration_seconds: Math.max(0, Math.round(input.durationSeconds)),
+});
+
+const OUTBOX_KEY = "fluence_practice_outbox_v1";
+type Pending = { studentId: string; args: ReturnType<typeof practiceArgs>; at: number };
+
+const readOutbox = (): Pending[] => {
+  try {
+    const list = JSON.parse(localStorage.getItem(OUTBOX_KEY) ?? "[]");
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+};
+const writeOutbox = (list: Pending[]) => {
+  try {
+    if (list.length) localStorage.setItem(OUTBOX_KEY, JSON.stringify(list.slice(-20)));
+    else localStorage.removeItem(OUTBOX_KEY);
+  } catch {
+    /* ignore */
+  }
+};
+
+/** One try, as the signed-in student. Resolves to the XP the database gave. */
+async function sendPractice(args: ReturnType<typeof practiceArgs>): Promise<number | null> {
+  // Over weak internet the sign-in may not be renewed yet, and the call would
+  // then go out as a visitor and count for nobody.
+  await requireSignIn();
+  const { data, error } = await supabase.rpc("record_game_session", args);
+  if (error) throw error;
+  return typeof data === "number" ? data : data == null ? null : Number(data) || null;
+}
+
+/**
+ * Records a finished lesson or daily quiz.
+ *
+ * A student's round is tried a few times; if the internet is gone it waits in
+ * this phone's outbox and is sent the next time the same student opens
+ * practice (flushPracticeOutbox). A visitor's round is recorded once, as
+ * anonymous practice, and earns nobody anything.
+ */
+export async function recordPracticeSession(
+  input: PracticeSessionInput
+): Promise<{ xp: number | null; queued: boolean }> {
+  const args = practiceArgs(input);
+  if (!input.studentId) {
+    try {
+      await supabase.rpc("record_game_session", args);
+    } catch {
+      /* anonymous practice is not worth an error */
+    }
+    return { xp: null, queued: false };
+  }
+  try {
+    const xp = await withRetries(() => sendPractice(args));
+    return { xp, queued: false };
+  } catch {
+    writeOutbox([...readOutbox(), { studentId: input.studentId, args, at: Date.now() }]);
+    return { xp: null, queued: true };
+  }
+}
+
+/** Sends rounds saved while offline, for this student only. Returns how many went. */
+export async function flushPracticeOutbox(studentId: string | null): Promise<number> {
+  if (!studentId) return 0;
+  const week = 7 * 86_400_000;
+  const all = readOutbox().filter((p) => Date.now() - p.at < week);
+  const mine = all.filter((p) => p.studentId === studentId);
+  if (mine.length === 0) {
+    writeOutbox(all);
+    return 0;
+  }
+  const left = all.filter((p) => p.studentId !== studentId);
+  let sent = 0;
+  for (let i = 0; i < mine.length; i++) {
+    try {
+      await sendPractice(mine[i].args);
+      sent++;
+    } catch {
+      left.push(...mine.slice(i));
+      break;
+    }
+  }
+  writeOutbox(left);
+  return sent;
+}
+
 export interface ActivityDay {
   studentId: string;
   date: string;
@@ -429,6 +556,8 @@ export interface ActivityDay {
 export interface GameSessionRow {
   id: string;
   studentId: string | null;
+  /** "swipe_maths", "practice_path" or "daily_quiz". */
+  game: string;
   mode: string | null;
   level: string | null;
   topics: string[] | null;
@@ -465,6 +594,7 @@ export async function fetchGameSessions(from: string, limit = 300): Promise<Game
   return ((data ?? []) as any[]).map((r) => ({
     id: r.id,
     studentId: r.student_id,
+    game: r.game ?? "swipe_maths",
     mode: r.mode,
     level: r.level,
     topics: r.topics,

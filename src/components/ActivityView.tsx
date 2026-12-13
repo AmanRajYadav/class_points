@@ -6,6 +6,13 @@ import { friendlyError, untilDone } from "../lib/retry";
 import { addDays, formatDateString, startOfToday } from "../lib/storage";
 import { StudentAvatar } from "./StudentAvatar";
 
+/** game_sessions.game, as the teacher reads it. */
+const GAME_NAMES: Record<string, string> = {
+  swipe_maths: "Swipe Maths",
+  practice_path: "Roz ka Practice",
+  daily_quiz: "Daily Quiz",
+};
+
 const WINDOWS = [
   { days: 7, label: "7 days" },
   { days: 30, label: "30 days" },
@@ -327,8 +334,8 @@ export const ActivityView = ({ students, editorMode, onUnlockRequest }: Props) =
                     <span className="block text-xs font-extrabold text-slate-700 truncate">
                       {who?.name ?? "Unidentified device"}
                     </span>
-                    <span className="text-[10px] font-bold text-slate-400 capitalize">
-                      {s.mode ?? "?"} · {s.level ?? "?"} · {relative(s.finishedAt)}
+                    <span className="text-[10px] font-bold text-slate-400">
+                      {GAME_NAMES[s.game] ?? s.game} · <span className="capitalize">{s.mode ?? "?"} · {s.level ?? "?"}</span> · {relative(s.finishedAt)}
                     </span>
                   </div>
 
