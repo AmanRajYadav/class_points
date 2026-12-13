@@ -93,6 +93,12 @@ export const Leaderboard = ({ studentId }: Props) => {
           </div>
         </div>
 
+        {/* One number for every game: the leaderboard function sums game_sessions.xp
+            whatever the game, so practice needs no change to the database. */}
+        <p className="mt-3 text-[11px] font-semibold text-slate-500 leading-snug" data-xp-sources>
+          XP from Roz ka Practice, the daily quiz and Swipe Maths, all added up.
+        </p>
+
         {/* The weekly reset is the point of the weekly table: everyone starts
             level again, so being behind is never permanent. */}
         {scope === "week" && (
@@ -127,7 +133,7 @@ export const Leaderboard = ({ studentId }: Props) => {
             No XP {scope === "week" ? "this week" : "yet"}.
           </p>
           <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
-            Play a round of Swipe Maths to get on the board.
+            Finish a Roz ka Practice lesson, the daily quiz or a round of Swipe Maths to get on the board.
           </p>
         </div>
       )}

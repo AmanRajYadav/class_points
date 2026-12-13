@@ -83,6 +83,10 @@ import { AttendanceView } from "./components/AttendanceView";
 const SwipeMaths = lazy(() =>
   import("./components/SwipeMaths").then((m) => ({ default: m.SwipeMaths }))
 );
+/** Roz ka Practice: the lesson path, the daily quiz and KaTeX, all in their own download. */
+const PracticeGame = lazy(() =>
+  import("./components/practice/PracticeGame").then((m) => ({ default: m.PracticeGame }))
+);
 import { ActivityView } from "./components/ActivityView";
 import { HomeworkView } from "./components/HomeworkView";
 import { ExamChecker } from "./components/ExamChecker";
@@ -270,6 +274,42 @@ function TabButton({
 }
 
 /**
+ * Roz ka Practice inside the Games list, above Swipe Maths: the daily quiz and
+ * the chapter path of short lessons. The card is plain markup so it adds
+ * nothing to the first download; the game itself is a lazy chunk.
+ */
+function PracticeCard({ onOpen }: { onOpen: () => void }) {
+  return (
+    <motion.button
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileTap={{ scale: 0.98 }}
+      onClick={onOpen}
+      data-open="practice"
+      className="w-full text-left bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-4 sm:p-5 shadow-lg shadow-emerald-500/20 cursor-pointer group"
+    >
+      <div className="flex items-center gap-4">
+        <div className="w-12 h-12 shrink-0 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-white">
+          <Calendar className="w-6 h-6" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <h3 className="font-black text-white text-base leading-tight">Roz ka Practice</h3>
+            <span className="text-[9px] font-black uppercase tracking-widest text-white/80 bg-white/15 px-2 py-0.5 rounded-full">
+              New
+            </span>
+          </div>
+          <p className="text-xs font-semibold text-white/80 leading-snug mt-0.5">
+            Aaj ka quiz + chapter lessons: match, fill, MCQ, galti pakdo. XP kamao.
+          </p>
+        </div>
+        <ChevronRight className="w-5 h-5 text-white/60 group-hover:translate-x-0.5 transition-transform shrink-0" />
+      </div>
+    </motion.button>
+  );
+}
+
+/**
  * Swipe Maths inside the Games list.
  *
  * It used to be its own tile on the master menu, which put a built-in game and
@@ -347,6 +387,8 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
   const { route, navigate, back } = useRoute();
   const hub = useHub();
   useVisitLog(studentId);
+  /** The signed-in student's own row: Roz ka Practice picks the centre's daily quiz from it. */
+  const myStudent = studentId ? state.students.find((s) => s.id === studentId) ?? null : null;
 
   // The four original screens still key off `activeTab`; it is now derived from
   // the route rather than held in state. Anything outside Points/Config leaves
@@ -933,7 +975,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
           {teachMode && (
             <DeskNavItem icon={GraduationCap} label="Exams" active={route.view === "exams"} onClick={() => navigate({ view: "exams" })} />
           )}
-          <DeskNavItem icon={Gamepad2}   label="Games"      active={route.view === "games" || route.view === "swipemaths"} onClick={() => navigate({ view: "games" })} />
+          <DeskNavItem icon={Gamepad2}   label="Games"      active={route.view === "games" || route.view === "swipemaths" || route.view === "practice"} onClick={() => navigate({ view: "games" })} />
           {editorMode && (
             <DeskNavItem icon={Activity} label="Activity" active={route.view === "activity"} onClick={() => navigate({ view: "activity" })} />
           )}
@@ -1038,7 +1080,12 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               kinds={["game"]}
               editorMode={editorMode}
               emptyHint="No links added yet. Swipe Maths above ships with the app and always works."
-              featured={<SwipeMathsCard onOpen={() => navigate({ view: "swipemaths" })} />}
+              featured={
+                <>
+                  <PracticeCard onOpen={() => navigate({ view: "practice" })} />
+                  <SwipeMathsCard onOpen={() => navigate({ view: "swipemaths" })} />
+                </>
+              }
             />
           )}
 
@@ -1051,6 +1098,25 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               }
             >
               <SwipeMaths onExit={() => navigate({ view: "games" })} studentId={studentId} />
+            </Suspense>
+          )}
+
+          {route.view === "practice" && (
+            <Suspense
+              fallback={
+                <div className="flex justify-center py-16">
+                  <Loader2 className="w-6 h-6 text-indigo-400 animate-spin" />
+                </div>
+              }
+            >
+              <PracticeGame
+                onExit={() => navigate({ view: "games" })}
+                onLeaderboard={() => navigate({ view: "leaderboard" })}
+                onSignIn={() => setIsLoginOpen(true)}
+                studentId={studentId}
+                student={myStudent ? { name: myStudent.name, branch: myStudent.branch } : null}
+                signedIn={signedIn}
+              />
             </Suspense>
           )}
 
@@ -2072,7 +2138,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
         <TabButton
           icon={Gamepad2}
           label="Games"
-          active={route.view === "games" || route.view === "swipemaths"}
+          active={route.view === "games" || route.view === "swipemaths" || route.view === "practice"}
           onClick={() => navigate({ view: "games" })}
         />
         <TabButton

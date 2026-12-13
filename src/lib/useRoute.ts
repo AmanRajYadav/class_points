@@ -19,6 +19,7 @@ export type View =
   | "attendance"
   | "games"
   | "swipemaths"
+  | "practice"
   | "leaderboard"
   | "activity"
   | "config";
@@ -41,6 +42,7 @@ const VIEWS = new Set<string>([
   "attendance",
   "games",
   "swipemaths",
+  "practice",
   "leaderboard",
   "activity",
   "config",
