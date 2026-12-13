@@ -463,12 +463,12 @@ const practiceArgs = (input: PracticeSessionInput) => ({
 });
 
 const OUTBOX_KEY = "fluence_practice_outbox_v1";
-type Pending = { studentId: string; args: ReturnType<typeof practiceArgs>; at: number };
+type Pending = { id: string; studentId: string; args: ReturnType<typeof practiceArgs>; at: number };
 
 const readOutbox = (): Pending[] => {
   try {
     const list = JSON.parse(localStorage.getItem(OUTBOX_KEY) ?? "[]");
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? list.filter((p) => p && typeof p.id === "string" && typeof p.studentId === "string" && p.args) : [];
   } catch {
     return [];
   }
@@ -480,6 +480,14 @@ const writeOutbox = (list: Pending[]) => {
   } catch {
     /* ignore */
   }
+};
+
+/** Could not be sent (no internet, sign-in not renewed yet), as against refused by the server. */
+const notSent = (error: unknown): boolean => {
+  const e = error as { code?: unknown; message?: unknown } | null;
+  const code = typeof e?.code === "string" ? e.code : "";
+  const text = typeof e?.message === "string" ? e.message : String(error ?? "");
+  return !code || /failed to fetch|load failed|network|abort|timed? ?out|sign-in|connection/i.test(text);
 };
 
 /** One try, as the signed-in student. Resolves to the XP the database gave. */
@@ -495,14 +503,16 @@ async function sendPractice(args: ReturnType<typeof practiceArgs>): Promise<numb
 /**
  * Records a finished lesson or daily quiz.
  *
- * A student's round is tried a few times; if the internet is gone it waits in
- * this phone's outbox and is sent the next time the same student opens
- * practice (flushPracticeOutbox). A visitor's round is recorded once, as
- * anonymous practice, and earns nobody anything.
+ * Sent once and never retried on the spot: record_game_session inserts a row,
+ * and an answer lost on the way back would otherwise count one lesson several
+ * times. A student's round that could not go out waits in this phone's outbox
+ * and is sent the next time the same student opens practice
+ * (flushPracticeOutbox). A visitor's round is recorded once, as anonymous
+ * practice, and earns nobody anything.
  */
 export async function recordPracticeSession(
   input: PracticeSessionInput
-): Promise<{ xp: number | null; queued: boolean }> {
+): Promise<{ xp: number | null; queued: boolean; refused: boolean }> {
   const args = practiceArgs(input);
   if (!input.studentId) {
     try {
@@ -510,39 +520,45 @@ export async function recordPracticeSession(
     } catch {
       /* anonymous practice is not worth an error */
     }
-    return { xp: null, queued: false };
+    return { xp: null, queued: false, refused: false };
   }
   try {
-    const xp = await withRetries(() => sendPractice(args));
-    return { xp, queued: false };
-  } catch {
-    writeOutbox([...readOutbox(), { studentId: input.studentId, args, at: Date.now() }]);
-    return { xp: null, queued: true };
+    const xp = await sendPractice(args);
+    return { xp, queued: false, refused: false };
+  } catch (error) {
+    if (!notSent(error)) return { xp: null, queued: false, refused: true };
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    writeOutbox([...readOutbox(), { id, studentId: input.studentId, args, at: Date.now() }]);
+    return { xp: null, queued: true, refused: false };
   }
 }
 
+let flushing = false;
+
 /** Sends rounds saved while offline, for this student only. Returns how many went. */
 export async function flushPracticeOutbox(studentId: string | null): Promise<number> {
-  if (!studentId) return 0;
-  const week = 7 * 86_400_000;
-  const all = readOutbox().filter((p) => Date.now() - p.at < week);
-  const mine = all.filter((p) => p.studentId === studentId);
-  if (mine.length === 0) {
-    writeOutbox(all);
-    return 0;
-  }
-  const left = all.filter((p) => p.studentId !== studentId);
+  if (!studentId || flushing) return 0;
+  flushing = true;
   let sent = 0;
-  for (let i = 0; i < mine.length; i++) {
-    try {
-      await sendPractice(mine[i].args);
-      sent++;
-    } catch {
-      left.push(...mine.slice(i));
-      break;
+  try {
+    const week = 7 * 86_400_000;
+    writeOutbox(readOutbox().filter((p) => Date.now() - p.at < week));
+    for (;;) {
+      // Read afresh each time: a round finished meanwhile is added, not overwritten.
+      const next = readOutbox().find((p) => p.studentId === studentId);
+      if (!next) break;
+      try {
+        await sendPractice(next.args);
+        sent++;
+      } catch (error) {
+        if (notSent(error)) break; // still offline: try again next visit
+        // Refused by the server: it would be refused every time, so it goes.
+      }
+      writeOutbox(readOutbox().filter((p) => p.id !== next.id));
     }
+  } finally {
+    flushing = false;
   }
-  writeOutbox(left);
   return sent;
 }
 

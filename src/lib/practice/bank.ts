@@ -107,8 +107,27 @@ export interface Unit {
   lessons: Lesson[];
 }
 
-/** Lessons of 8 to 10 items where the unit is big enough. */
-const LESSON_MAX = 10;
+/**
+ * How many lessons a unit of `n` items becomes: as close to 8-10 items each as
+ * whole lessons allow. 11 or 12 stay one lesson (cut in two they would be 6s),
+ * 14 becomes 7 + 7, 24 becomes 8 + 8 + 8. On a tie, the shorter lessons.
+ */
+export function lessonCount(n: number): number {
+  let best = 1;
+  let bestCost = Infinity;
+  for (let k = 1; k <= Math.max(1, Math.ceil(n / 7)); k++) {
+    let cost = 0;
+    for (let i = 0; i < k; i++) {
+      const size = Math.floor(n / k) + (i < n % k ? 1 : 0);
+      cost += Math.max(0, 8 - size) + Math.max(0, size - 10);
+    }
+    if (cost <= bestCost) {
+      best = k;
+      bestCost = cost;
+    }
+  }
+  return best;
+}
 
 const slug = (s: string) =>
   s
@@ -156,7 +175,7 @@ export function buildUnits(chapter: number, items: PracticeItem[]): Unit[] {
     const list = byUnit.get(name)!;
     // Stable: equal difficulty keeps the bank's own order.
     const ramp = list.map((it, i) => ({ it, i })).sort((a, b) => (a.it.difficulty ?? 2) - (b.it.difficulty ?? 2) || a.i - b.i).map((x) => x.it);
-    const count = Math.max(1, Math.ceil(ramp.length / LESSON_MAX));
+    const count = lessonCount(ramp.length);
     const lessons: Lesson[] = [];
     let start = 0;
     for (let n = 0; n < count; n++) {

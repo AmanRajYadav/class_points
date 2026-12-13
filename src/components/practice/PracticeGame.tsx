@@ -49,7 +49,7 @@ type Screen =
   | { name: "done"; kind: "daily"; result: LessonResult; first: boolean };
 
 interface XpState {
-  status: "saving" | "saved" | "queued" | "guest" | "none";
+  status: "saving" | "saved" | "queued" | "refused" | "guest" | "none";
   xp: number;
 }
 
@@ -80,7 +80,7 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
       return "all";
     }
   });
-  const centre: Centre = ownCentre ?? picked;
+  const centre: Centre = ownCentre ?? (picked === "Aarna" && !signedIn ? "all" : picked);
   const [daily, setDaily] = useState<DailyResult | null | undefined>(undefined);
 
   useEffect(() => {
@@ -131,8 +131,12 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
         total: r.total,
         bestStreak: r.bestStreak,
         durationSeconds: r.durationSeconds,
-      }).then(({ xp: got, queued }) => {
+      }).then(({ xp: got, queued, refused }) => {
         if (!studentId) return;
+        if (refused) {
+          setXp({ status: "refused", xp: 0 });
+          return;
+        }
         const earned = got ?? estimate;
         addXp(earned);
         setXp({ status: queued ? "queued" : "saved", xp: earned });
@@ -152,7 +156,7 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
 
   const finishDaily = (r: LessonResult) => {
     if (!daily) return;
-    const first = saveDaily(dailyKey(centre, daily.quiz.date), r.score, r.total);
+    const first = saveDaily(dailyKey(studentId, centre, daily.quiz.date), r.score, r.total);
     if (first) record("daily_quiz", daily.quiz.items, [`daily/${centre}/${daily.quiz.date}`], r);
     else setXp({ status: "none", xp: 0 });
     if (r.total > 0 && r.score / r.total >= 0.75) sfx.fanfare();
@@ -258,7 +262,9 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
       <DailyCard
         daily={daily}
         centre={centre}
+        who={studentId}
         canPick={ownCentre === null}
+        staff={signedIn && !studentId}
         onPick={(c) => {
           setPicked(c);
           try {
@@ -322,21 +328,26 @@ function Header({
 function DailyCard({
   daily,
   centre,
+  who,
   canPick,
+  staff,
   onPick,
   tick,
   onStart,
 }: {
   daily: DailyResult | null | undefined;
   centre: Centre;
+  who: string | null;
   canPick: boolean;
+  /** Staff see every centre; a visitor is not shown the one-to-one classes. */
+  staff: boolean;
   onPick: (c: Centre) => void;
   tick: number;
   onStart: () => void;
 }) {
   const played = useMemo(
-    () => (daily ? readProgress().daily[dailyKey(centre, daily.quiz.date)] : undefined),
-    [daily, centre, tick]
+    () => (daily ? readProgress().daily[dailyKey(who, centre, daily.quiz.date)] : undefined),
+    [daily, who, centre, tick]
   );
 
   return (
@@ -418,7 +429,7 @@ function DailyCard({
       {canPick && (
         <div className="flex items-center gap-1.5 flex-wrap px-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mr-1">Centre</span>
-          {CENTRES.map((c) => (
+          {CENTRES.filter((c) => staff || c.id !== "Aarna").map((c) => (
             <button
               key={c.id}
               data-centre={c.id}
@@ -745,6 +756,7 @@ function EndScreen({
             </span>
           )}
           {xp.status === "queued" && "Internet nahi mila. XP phone mein rakha hai, agli baar practice kholte hi jud jayega."}
+          {xp.status === "refused" && "Server ne yeh round save nahi kiya. Sign out karke dobara sign in karo."}
           {xp.status === "guest" &&
             (signedIn ? "Staff account: yeh XP kisi student ke naam nahi juda." : "Yeh XP tabhi judega jab tum apne account se sign in karoge.")}
           {xp.status === "none" && screen.kind === "daily" && !screen.first && "Daily quiz ka XP sirf pehli baar milta hai. Yeh round practice tha."}

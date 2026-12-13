@@ -1079,7 +1079,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               subtitle="Practice games & quizzes"
               kinds={["game"]}
               editorMode={editorMode}
-              emptyHint="No links added yet. Swipe Maths above ships with the app and always works."
+              emptyHint="No links added yet. Roz ka Practice and Swipe Maths above ship with the app and always work."
               featured={
                 <>
                   <PracticeCard onOpen={() => navigate({ view: "practice" })} />

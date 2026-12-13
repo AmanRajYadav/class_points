@@ -14,7 +14,8 @@ import { fileURLToPath } from "node:url";
 import katex from "katex";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const dir = path.join(root, "src/data/practice");
+// PRACTICE_DIR checks a bank before it is copied in, e.g. PRACTICE_DIR=F:/fluence-practice-content/bank
+const dir = process.env.PRACTICE_DIR ? path.resolve(process.env.PRACTICE_DIR) : path.join(root, "src/data/practice");
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => path.join(dir, f)) : [];
 const sample = path.join(root, "src/data/practice_daily_sample.json");
 const extra = process.argv.slice(2).map((f) => path.resolve(f));

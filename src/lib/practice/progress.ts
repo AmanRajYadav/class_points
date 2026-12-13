@@ -21,7 +21,7 @@ interface Store {
   lessons: Record<string, LessonRecord>;
   /** Lessons finished / lessons in the chapter, saved when the chapter is opened. */
   chapters: Record<string, { done: number; total: number }>;
-  /** "<centre>:<date>" of a daily quiz -> its first score. */
+  /** "<student or guest>:<centre>:<date>" of a daily quiz -> its first score. */
   daily: Record<string, { score: number; total: number; at: string }>;
   /** XP earned on this phone, newest last. */
   xp: { at: string; xp: number }[];
@@ -65,8 +65,9 @@ export function saveChapterCount(chapter: number, done: number, total: number) {
   write(s);
 }
 
-export function dailyKey(centre: string, date: string) {
-  return `${centre}:${date}`;
+/** Per student: a visitor who then signs in, or a sibling on the same phone, still gets the day's XP. */
+export function dailyKey(who: string | null, centre: string, date: string) {
+  return `${who ?? "guest"}:${centre}:${date}`;
 }
 
 /** Records the first play of a daily quiz. Returns false if it was played before. */
