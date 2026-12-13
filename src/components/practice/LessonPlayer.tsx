@@ -44,6 +44,9 @@ export function LessonPlayer({ title, subtitle, items, muted, onToggleMute, onFi
   const best = useRef(0);
   const startedAt = useRef(Date.now());
   const finished = useRef(false);
+  // A fast double tap must not check one card twice or skip the next one.
+  const checkedAt = useRef(-1);
+  const leftAt = useRef(-1);
 
   // A lesson is only on this screen: a new version of the app waits until it is over.
   useEffect(() => holdReload(), []);
@@ -53,7 +56,8 @@ export function LessonPlayer({ title, subtitle, items, muted, onToggleMute, onFi
 
   const check = useCallback(
     (given: Answer | null) => {
-      if (!play || checked !== null) return;
+      if (!play || checked !== null || checkedAt.current === pos) return;
+      checkedAt.current = pos;
       const ok = grade(play, given);
       setChecked(ok);
       if (!play.retry) {
@@ -69,11 +73,12 @@ export function LessonPlayer({ title, subtitle, items, muted, onToggleMute, onFi
       else sfx.wrong();
       if (navigator.vibrate) navigator.vibrate(ok ? 15 : [30, 40, 30]);
     },
-    [play, checked, streak]
+    [play, checked, streak, pos]
   );
 
   const next = useCallback(() => {
-    if (checked === null) return;
+    if (checked === null || leftAt.current === pos) return;
+    leftAt.current = pos;
     if (pos + 1 >= queue.length) {
       if (finished.current) return;
       finished.current = true;
