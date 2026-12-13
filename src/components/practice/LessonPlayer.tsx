@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Flame, RotateCcw, Sparkles, Volume2, VolumeX, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Answer, deal, grade, isComplete, ItemView, PlayItem, RightAnswer } from "./ItemViews";
@@ -25,6 +25,12 @@ interface Props {
   onToggleMute: () => void;
   onFinish: (result: LessonResult) => void;
   onQuit: () => void;
+  /**
+   * Filled in by the player for the phone's Back button: leaves at once
+   * before anything is answered, otherwise asks (and Back again closes the
+   * question). Returns true if the lesson stays on screen.
+   */
+  backRef?: React.MutableRefObject<(() => boolean) | null>;
 }
 
 /**
@@ -33,7 +39,7 @@ interface Props {
  * back once at the end, unscored, so the lesson ends on a right answer.
  * Nothing blocks: no hearts to run out of, no timer.
  */
-export function LessonPlayer({ title, subtitle, items, muted, onToggleMute, onFinish, onQuit }: Props) {
+export function LessonPlayer({ title, subtitle, items, muted, onToggleMute, onFinish, onQuit, backRef }: Props) {
   const [queue, setQueue] = useState<PlayItem[]>(() => items.map((it) => deal(it)));
   const [pos, setPos] = useState(0);
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -124,6 +130,30 @@ export function LessonPlayer({ title, subtitle, items, muted, onToggleMute, onFi
     },
     [check]
   );
+
+  // Read at the moment Back is pressed, so it always sees this render's state.
+  const askToLeave = (): boolean => {
+    if (confirmQuit) {
+      setConfirmQuit(false);
+      return true;
+    }
+    if (pos === 0 && !locked) {
+      onQuit();
+      return false;
+    }
+    setConfirmQuit(true);
+    return true;
+  };
+  const askRef = useRef(askToLeave);
+  askRef.current = askToLeave;
+  const ask = useCallback(() => askRef.current(), []);
+  useEffect(() => {
+    if (!backRef) return;
+    backRef.current = ask;
+    return () => {
+      if (backRef.current === ask) backRef.current = null;
+    };
+  }, [backRef, ask]);
 
   const done = pos + (locked ? 1 : 0);
   const progress = queue.length === 0 ? 0 : done / queue.length;

@@ -2,7 +2,7 @@ import { isPlayable, PracticeItem } from "./types";
 
 /**
  * The question bank: src/data/practice/*.json, one file per chapter
- * (ch00.json for Basics, ch01.json ... ch14.json). A file is a list of items
+ * (ch0.json for Basics, ch1.json ... ch14.json). A file is a list of items
  * in the shared contract, or { "items": [...] }.
  *
  * Each file is its own small download, fetched the first time its chapter is
@@ -10,9 +10,21 @@ import { isPlayable, PracticeItem } from "./types";
  * file belongs to is read from its name; a file without a number in its name
  * is opened whenever any chapter is, and its items are sorted by their own
  * `chapter` field.
+ *
+ * The files are fetched as plain JSON (their URLs come from the build), not
+ * imported as scripts: the browser remembers a script that failed to arrive
+ * for as long as the page is open, so after a chapter was opened without
+ * internet, "Dobara try karo" could never work until the app was closed.
+ * A fetch is asked afresh each time.
  */
 
-const FILES = import.meta.glob<unknown>("../../data/practice/*.json", { import: "default" });
+const FILES = import.meta.glob<string>("../../data/practice/*.json", { query: "?url", import: "default", eager: true });
+
+async function fetchFile(url: string): Promise<unknown> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Chapter file: ${res.status}`);
+  return res.json();
+}
 
 const chapterOfFile = (path: string): number | null => {
   const m = /ch(?:apter)?[\s_-]*(\d{1,2})[^/]*\.json$/i.exec(path);
@@ -71,7 +83,7 @@ export function loadChapter(chapter: number): Promise<PracticeItem[]> {
     const ch = chapterOfFile(p);
     return ch === chapter || ch === null;
   });
-  const job = Promise.all(paths.map((p) => FILES[p]())).then((datas) => {
+  const job = Promise.all(paths.map((p) => fetchFile(FILES[p]))).then((datas) => {
     const seen = new Set<string>();
     const out: PracticeItem[] = [];
     for (const data of datas) {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   BookOpen,
@@ -44,9 +44,12 @@ type Screen =
   | { name: "home" }
   | { name: "chapter"; chapter: number }
   | { name: "lesson"; lesson: Lesson; at: number }
-  | { name: "daily"; at: number }
+  // The quiz and centre are fixed when the quiz starts: a fresh load of the
+  // card behind it (the student's centre known a moment later, say) must not
+  // pull the quiz away mid-play or credit it to another day.
+  | { name: "daily"; at: number; daily: DailyResult; centre: Centre }
   | { name: "done"; kind: "lesson"; lesson: Lesson; result: LessonResult }
-  | { name: "done"; kind: "daily"; result: LessonResult; first: boolean };
+  | { name: "done"; kind: "daily"; result: LessonResult; first: boolean; daily: DailyResult; centre: Centre };
 
 interface XpState {
   status: "saving" | "saved" | "queued" | "refused" | "guest" | "none";
@@ -96,6 +99,64 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [screen]);
+
+  // The phone's Back button steps back through practice (lesson -> chapter ->
+  // practice home) instead of leaving it, and a lesson half done asks first.
+  // While practice is below its home screen it is one step of its own in the
+  // phone's history, as the scanner is (Scanner.tsx): Back arrives here, and
+  // staying means going forward to that step again.
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
+  /** Set by the lesson on screen: asks before leaving. True if it stays. */
+  const lessonBack = useRef<(() => boolean) | null>(null);
+  const goBack = (): boolean => {
+    const s = screenRef.current;
+    switch (s.name) {
+      case "lesson":
+        // The player leaves by itself (onQuit) or asks; either way the
+        // lesson or its chapter is on screen.
+        if (lessonBack.current) lessonBack.current();
+        else setScreen({ name: "chapter", chapter: s.lesson.chapter });
+        return true;
+      case "daily":
+        if (lessonBack.current) return lessonBack.current();
+        setScreen({ name: "home" });
+        return false;
+      case "done":
+        if (s.kind === "lesson") {
+          setScreen({ name: "chapter", chapter: s.lesson.chapter });
+          return true;
+        }
+        setScreen({ name: "home" });
+        return false;
+      case "chapter":
+        setScreen({ name: "home" });
+        return false;
+      default:
+        return false;
+    }
+  };
+  const goBackNow = useRef(goBack);
+  goBackNow.current = goBack;
+  const deep = screen.name !== "home";
+  useEffect(() => {
+    if (!deep) return;
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    window.history.pushState({ ...(window.history.state ?? {}), practice: id }, "");
+    let gone = false;
+    const onBack = () => {
+      if (window.history.state?.practice === id) return; // our own forward()
+      if (goBackNow.current()) window.history.forward();
+      else gone = true;
+    };
+    window.addEventListener("popstate", onBack);
+    return () => {
+      window.removeEventListener("popstate", onBack);
+      // Back on the practice home some other way (a button): take the extra
+      // step out again, if it is still the current one.
+      if (!gone && window.history.state?.practice === id) window.history.back();
+    };
+  }, [deep]);
 
   // XP saved while offline goes up now.
   useEffect(() => {
@@ -154,13 +215,12 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
     setTick((t) => t + 1);
   };
 
-  const finishDaily = (r: LessonResult) => {
-    if (!daily) return;
-    const first = saveDaily(dailyKey(studentId, centre, daily.quiz.date), r.score, r.total);
-    if (first) record("daily_quiz", daily.quiz.items, [`daily/${centre}/${daily.quiz.date}`], r);
+  const finishDaily = (played: DailyResult, playedCentre: Centre, r: LessonResult) => {
+    const first = saveDaily(dailyKey(studentId, playedCentre, played.quiz.date), r.score, r.total);
+    if (first) record("daily_quiz", played.quiz.items, [`daily/${playedCentre}/${played.quiz.date}`], r);
     else setXp({ status: "none", xp: 0 });
     if (r.total > 0 && r.score / r.total >= 0.75) sfx.fanfare();
-    setScreen({ name: "done", kind: "daily", result: r, first });
+    setScreen({ name: "done", kind: "daily", result: r, first, daily: played, centre: playedCentre });
     setTick((t) => t + 1);
   };
 
@@ -178,21 +238,25 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
         onToggleMute={toggleMute}
         onFinish={(r) => finishLesson(l, r)}
         onQuit={() => setScreen({ name: "chapter", chapter: l.chapter })}
+        backRef={lessonBack}
       />
     );
   }
 
-  if (screen.name === "daily" && daily) {
+  if (screen.name === "daily") {
+    const d = screen.daily;
+    const c = screen.centre;
     return (
       <LessonPlayer
         key={`daily-${screen.at}`}
-        title={daily.revision ? "Revision Quiz" : "Aaj ka Quiz"}
-        subtitle={niceDate(daily.quiz.date)}
-        items={daily.quiz.items}
+        title={d.revision ? "Revision Quiz" : "Aaj ka Quiz"}
+        subtitle={niceDate(d.quiz.date)}
+        items={d.quiz.items}
         muted={muted}
         onToggleMute={toggleMute}
-        onFinish={finishDaily}
+        onFinish={(r) => finishDaily(d, c, r)}
         onQuit={() => setScreen({ name: "home" })}
+        backRef={lessonBack}
       />
     );
   }
@@ -209,7 +273,7 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
         onHome={() => setScreen({ name: "home" })}
         onChapter={(ch) => setScreen({ name: "chapter", chapter: ch })}
         onStart={(lesson) => setScreen({ name: "lesson", lesson, at: Date.now() })}
-        onDailyAgain={() => setScreen({ name: "daily", at: Date.now() })}
+        onDailyAgain={() => screen.kind === "daily" && setScreen({ name: "daily", at: Date.now(), daily: screen.daily, centre: screen.centre })}
       />
     );
   }
@@ -274,7 +338,7 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
           }
         }}
         tick={tick}
-        onStart={() => daily && setScreen({ name: "daily", at: Date.now() })}
+        onStart={() => daily && setScreen({ name: "daily", at: Date.now(), daily, centre })}
       />
 
       <WeekStrip tick={tick} studentId={studentId} onLeaderboard={onLeaderboard} />
@@ -434,7 +498,7 @@ function DailyCard({
               key={c.id}
               data-centre={c.id}
               onClick={() => onPick(c.id)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-black border transition-all cursor-pointer ${
+              className={`min-h-[2.25rem] px-3 py-1.5 rounded-lg text-[11px] font-black border transition-all cursor-pointer ${
                 centre === c.id ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-500 border-slate-200"
               }`}
             >

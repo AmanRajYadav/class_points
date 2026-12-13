@@ -26,7 +26,11 @@ export function normalise(raw: string): string {
   s = s.replace(/sqrt/g, "√");
   s = s.replace(/\\times|×|\\cdot|·/g, "*");
   s = s.replace(/−|–|—/g, "-");
-  s = s.replace(/\^\s*\{?\\circ\}?|°|\\degree|degrees?/g, "");
+  // A degree sign or the word after a number ("30 degrees"). Only after a
+  // number: an answer that is the word itself ("degree" of a polynomial)
+  // must stay, or it would tidy away to nothing and never be marked right.
+  s = s.replace(/\^\s*\{?\\circ\}?|°|\\degree/g, "");
+  s = s.replace(/([\d)])\s*degrees?\b/g, "$1");
   s = s.replace(/\\operatorname\{([a-z]+)\}/g, "$1");
   s = s.replace(/\\(sin|cos|tan|cot|sec|csc|cosec|theta|alpha|beta|pi)/g, "$1");
   s = s.replace(/[{}\\]/g, "");

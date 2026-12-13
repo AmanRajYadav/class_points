@@ -255,13 +255,20 @@ function MatchView({ play, locked, onMatchDone }: ViewProps) {
 }
 
 const PAD = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "/"];
+const NOT_DEFINED = "not defined";
 
 function FillView({ play, answer, setAnswer, locked, onSubmit }: ViewProps) {
   if (play.item.type !== "fill") return null;
   const item = play.item;
   const text = answer?.type === "fill" ? answer.text : "";
-  const numeric = wantsNumberPad(item);
+  // "Write a number, or not defined" (tan 90°): the same number pad either
+  // way, with a "not defined" key. A text box for the word alone would tell
+  // the student the answer before they think.
+  const wordToo = /not defined/i.test(item.prompt);
+  const numeric = wantsNumberPad(item) || (wordToo && checkFill(item, NOT_DEFINED));
   const put = (t: string) => setAnswer(t ? { type: "fill", text: t } : null);
+  /** A key pressed after "not defined" starts the answer again. */
+  const typed = text === NOT_DEFINED ? "" : text;
   const right = locked && checkFill(item, text);
 
   return (
@@ -279,7 +286,7 @@ function FillView({ play, answer, setAnswer, locked, onSubmit }: ViewProps) {
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          placeholder={numeric ? "Number pad se likho" : "Answer likho"}
+          placeholder={numeric ? (wordToo ? "Number ya not defined" : "Number pad se likho") : "Answer likho"}
           onChange={(e) => put(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") onSubmit();
@@ -302,7 +309,7 @@ function FillView({ play, answer, setAnswer, locked, onSubmit }: ViewProps) {
               data-key={k}
               onClick={() => {
                 sfx.tap();
-                put(text + k);
+                put(typed + k);
               }}
               className="h-12 rounded-xl bg-white border border-slate-200 text-lg font-black text-slate-700 active:scale-95 active:bg-slate-50 transition-all cursor-pointer"
             >
@@ -313,7 +320,7 @@ function FillView({ play, answer, setAnswer, locked, onSubmit }: ViewProps) {
             data-key="√"
             onClick={() => {
               sfx.tap();
-              put(text + "√");
+              put(typed + "√");
             }}
             className="h-12 rounded-xl bg-white border border-slate-200 text-lg font-black text-slate-700 active:scale-95 cursor-pointer"
           >
@@ -323,7 +330,7 @@ function FillView({ play, answer, setAnswer, locked, onSubmit }: ViewProps) {
             data-key="-"
             onClick={() => {
               sfx.tap();
-              put(text + "-");
+              put(typed + "-");
             }}
             className="h-12 rounded-xl bg-white border border-slate-200 text-lg font-black text-slate-700 active:scale-95 cursor-pointer"
           >
@@ -332,11 +339,23 @@ function FillView({ play, answer, setAnswer, locked, onSubmit }: ViewProps) {
           <button
             data-key="back"
             aria-label="Delete"
-            onClick={() => put(text.slice(0, -1))}
+            onClick={() => put(typed.slice(0, -1))}
             className="h-12 col-span-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 active:scale-95 cursor-pointer flex items-center justify-center"
           >
             <Delete className="w-5 h-5" />
           </button>
+          {wordToo && (
+            <button
+              data-key="nd"
+              onClick={() => {
+                sfx.tap();
+                put(NOT_DEFINED);
+              }}
+              className="h-12 col-span-4 rounded-xl bg-white border border-slate-200 text-base font-black text-slate-700 active:scale-95 cursor-pointer"
+            >
+              not defined
+            </button>
+          )}
         </div>
       )}
       {numeric && !locked && (
