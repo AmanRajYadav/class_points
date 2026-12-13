@@ -15,7 +15,7 @@ import { Centre, DailyQuiz, isPlayable, PracticeItem } from "./practice/types";
  */
 
 /** The live quiz Worker. The one place to change if it moves (a custom domain, say). */
-export const DAILY_API_BASE = "https://fluence-live.amanrajyadav279.workers.dev";
+export const DAILY_API_BASE = "https://live.fluence.school";
 
 const SAVED_KEY = "fluence_daily_quiz_v1";
 /** Shown until the Worker has a quiz (or with no internet and nothing saved). Its own small download. */

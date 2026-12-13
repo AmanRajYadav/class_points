@@ -121,11 +121,28 @@ const close = (a: number, b: number) => Math.abs(a - b) <= 1e-6 * Math.max(1, Ma
 /** Every spelling the bank accepts for this blank. */
 const accepted = (item: FillItem) => [item.answer, ...(item.accept ?? [])];
 
+/**
+ * Forms a student may type that count by value: a plain number (12, -4, 0.35),
+ * a fraction of plain numbers (3/4), or a simple surd (√3, 2√3, √3/2).
+ * Anything else ("√484", "-24/-6", "√2*√8") would let a student type the
+ * question back and be marked right, so it has to match the answer as text.
+ */
+const SIMPLE_FORM = /^(-?(\d+(\.\d+)?|\.\d+)(\/\d+(\.\d+)?)?|-?\d*√\d+(\/\d+)?)$/;
+
 export function checkFill(item: FillItem, typed: string): boolean {
   const given = normalise(typed);
   if (!given) return false;
   const wanted = accepted(item);
   if (wanted.some((w) => normalise(w) === given)) return true;
+  if (!SIMPLE_FORM.test(given)) return false;
+  // A root of a perfect square ("√484") is the question, not an answer.
+  if (/√\d+/.test(given)) {
+    const n = Number(/√(\d+)/.exec(given)![1]);
+    if (Number.isInteger(Math.sqrt(n))) return false;
+  }
+  // Typing back a number or fraction that is written in the question itself
+  // ("7/20" when the question asks for 7/20 as a decimal) is not an answer.
+  if (normalise(item.prompt ?? "").includes(given) && !/^-?\d+(\.\d+)?$/.test(given)) return false;
   const value = evaluate(typed);
   if (value === null) return false;
   return wanted.some((w) => {

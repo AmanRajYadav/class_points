@@ -1,4 +1,4 @@
-# Roz ka Practice: the question bank
+# Math Daily: the question bank
 
 One file per chapter: `ch0.json` (Basics), `ch1.json` ... `ch14.json`. The
 number in the file name decides which chapter the file is downloaded for; each

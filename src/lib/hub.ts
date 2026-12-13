@@ -420,7 +420,7 @@ export async function recordGameSession(input: GameSessionInput): Promise<void> 
 }
 
 // ---------------------------------------------------------------------------
-// Roz ka Practice and the daily quiz
+// Math Daily and the daily quiz
 //
 // Same function, same XP sum as Swipe Maths (record_game_session, computed in
 // the database), so the existing leaderboard counts practice with no change

@@ -83,7 +83,7 @@ import { AttendanceView } from "./components/AttendanceView";
 const SwipeMaths = lazy(() =>
   import("./components/SwipeMaths").then((m) => ({ default: m.SwipeMaths }))
 );
-/** Roz ka Practice: the lesson path, the daily quiz and KaTeX, all in their own download. */
+/** Math Daily: the lesson path, the daily quiz and KaTeX, all in their own download. */
 const PracticeGame = lazy(() =>
   import("./components/practice/PracticeGame").then((m) => ({ default: m.PracticeGame }))
 );
@@ -274,7 +274,7 @@ function TabButton({
 }
 
 /**
- * Roz ka Practice inside the Games list, above Swipe Maths: the daily quiz and
+ * Math Daily inside the Games list, above Swipe Maths: the daily quiz and
  * the chapter path of short lessons. The card is plain markup so it adds
  * nothing to the first download; the game itself is a lazy chunk.
  */
@@ -294,7 +294,7 @@ function PracticeCard({ onOpen }: { onOpen: () => void }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="font-black text-white text-base leading-tight">Roz ka Practice</h3>
+            <h3 className="font-black text-white text-base leading-tight">Math Daily</h3>
             <span className="text-[9px] font-black uppercase tracking-widest text-white/80 bg-white/15 px-2 py-0.5 rounded-full">
               New
             </span>
@@ -387,7 +387,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
   const { route, navigate, back } = useRoute();
   const hub = useHub();
   useVisitLog(studentId);
-  /** The signed-in student's own row: Roz ka Practice picks the centre's daily quiz from it. */
+  /** The signed-in student's own row: Math Daily picks the centre's daily quiz from it. */
   const myStudent = studentId ? state.students.find((s) => s.id === studentId) ?? null : null;
 
   // The four original screens still key off `activeTab`; it is now derived from
@@ -1079,7 +1079,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
               subtitle="Practice games & quizzes"
               kinds={["game"]}
               editorMode={editorMode}
-              emptyHint="No links added yet. Roz ka Practice and Swipe Maths above ship with the app and always work."
+              emptyHint="No links added yet. Math Daily and Swipe Maths above ship with the app and always work."
               featured={
                 <>
                   <PracticeCard onOpen={() => navigate({ view: "practice" })} />

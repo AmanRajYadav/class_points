@@ -1,5 +1,5 @@
 /**
- * Roz ka Practice: the shared item contract.
+ * Math Daily: the shared item contract.
  *
  * The same shape is used by the live quiz Worker (fluence-live), so a daily
  * quiz written once plays in both. Maths inside a string sits between $...$

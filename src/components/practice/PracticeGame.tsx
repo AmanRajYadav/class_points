@@ -62,7 +62,7 @@ const niceDate = (d: string) =>
   new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 
 /**
- * Roz ka Practice: a path of short lessons by chapter (Duolingo-style: match,
+ * Math Daily: a path of short lessons by chapter (Duolingo-style: match,
  * fill, mcq, true/false, find the mistake, put the steps in order) plus the
  * day's quiz from the lesson taught in class. Finished rounds go to the same
  * XP leaderboard as Swipe Maths.
@@ -296,7 +296,7 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
 
   return (
     <div className="space-y-4" data-practice-home>
-      <Header title="Roz ka Practice" subtitle="Roz thoda, XP kamao" onBack={onExit} muted={muted} onToggleMute={toggleMute} />
+      <Header title="Math Daily" subtitle="Roz thoda maths, XP kamao" onBack={onExit} muted={muted} onToggleMute={toggleMute} />
 
       {notice && (
         <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-emerald-800 flex items-center gap-2">

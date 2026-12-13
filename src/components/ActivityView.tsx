@@ -9,7 +9,7 @@ import { StudentAvatar } from "./StudentAvatar";
 /** game_sessions.game, as the teacher reads it. */
 const GAME_NAMES: Record<string, string> = {
   swipe_maths: "Swipe Maths",
-  practice_path: "Roz ka Practice",
+  practice_path: "Math Daily",
   daily_quiz: "Daily Quiz",
 };
 

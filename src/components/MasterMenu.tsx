@@ -81,7 +81,7 @@ const TILES: Tile[] = [
   {
     view: "games",
     label: "Games",
-    hint: "Roz ka Practice, daily quiz, Swipe Maths",
+    hint: "Math Daily, daily quiz, Swipe Maths",
     icon: Gamepad2,
     tint: "bg-violet-50 text-violet-600 border-violet-100",
   },
