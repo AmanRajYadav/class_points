@@ -82,6 +82,23 @@ export function saveDaily(key: string, score: number, total: number): boolean {
   return true;
 }
 
+/**
+ * 14 Dec 2026 (Aman): "no XP for a replay on the same day". Records that this
+ * student finished this lesson today. Returns false if they already had, so
+ * the replay is practice only and the leaderboard stays fair.
+ */
+export function firstLessonToday(who: string | null, lessonId: string, today = istDate()): boolean {
+  const s = readProgress() as Store & { lessonDays?: Record<string, string> };
+  const days = s.lessonDays ?? {};
+  const key = `${who ?? "guest"}:${lessonId}`;
+  if (days[key] === today) return false;
+  days[key] = today;
+  // Only today's marks matter; drop the rest so the store stays small.
+  for (const k of Object.keys(days)) if (days[k] !== today) delete days[k];
+  write({ ...s, lessonDays: days } as Store);
+  return true;
+}
+
 export function addXp(xp: number) {
   if (!(xp > 0)) return;
   const s = readProgress();

@@ -23,7 +23,7 @@ import { motion } from "motion/react";
 import { LessonPlayer, LessonResult } from "./LessonPlayer";
 import { MathText } from "./MathText";
 import { averageDifficulty, buildUnits, CHAPTERS, chaptersWithContent, Lesson, loadChapter, Unit } from "../../lib/practice/bank";
-import { addXp, dailyKey, estimateXp, readProgress, saveChapterCount, saveDaily, saveLesson, xpThisWeek } from "../../lib/practice/progress";
+import { addXp, dailyKey, estimateXp, firstLessonToday, readProgress, saveChapterCount, saveDaily, saveLesson, xpThisWeek } from "../../lib/practice/progress";
 import type { Centre, PracticeItem } from "../../lib/practice/types";
 import { CENTRES, centreFor, DailyResult, loadDaily } from "../../lib/daily";
 import { flushPracticeOutbox, practiceLevel, recordPracticeSession } from "../../lib/hub";
@@ -209,7 +209,8 @@ export function PracticeGame({ onExit, onLeaderboard, onSignIn, studentId, stude
 
   const finishLesson = (lesson: Lesson, r: LessonResult) => {
     saveLesson(lesson.id, r.score, r.total);
-    record("practice_path", lesson.items, [`Ch ${lesson.chapter}/${lesson.unit}`], r);
+    if (firstLessonToday(studentId, lesson.id)) record("practice_path", lesson.items, [`Ch ${lesson.chapter}/${lesson.unit}`], r);
+    else setXp({ status: "none", xp: 0 });
     if (r.total > 0 && r.score / r.total >= 0.75) sfx.fanfare();
     setScreen({ name: "done", kind: "lesson", lesson, result: r });
     setTick((t) => t + 1);
@@ -826,6 +827,7 @@ function EndScreen({
               ? "Staff account: XP kisi student ke naam nahi judta."
               : `Sign in karke khelte to ${xp.xp} XP milte. XP sirf apne account se khelne par judta hai.`)}
           {xp.status === "none" && screen.kind === "daily" && !screen.first && "Daily quiz ka XP sirf pehli baar milta hai. Yeh round practice tha."}
+          {xp.status === "none" && screen.kind === "lesson" && "Yeh lesson aaj pehle ho chuka hai, isliye XP nahi mila. Kal phir karo, ya agla lesson karo: XP wahan milega."}
         </p>
         {xp.status === "guest" && !signedIn && !studentId && (
           <button
