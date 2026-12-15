@@ -4,7 +4,7 @@
 -- Run after 25_one_at_a_time.sql (or after 24 if 25 is still waiting). Safe to
 -- re-run.
 --
--- NOT YET APPLIED to the live project (waiting for Aman's approval). Every
+-- APPLIED to the live project on 15 Dec 2026 with Aman's yes (together with 27). Every
 -- part below changes what students see or how points are counted, so it goes
 -- live only when he says so, together with the app build on this branch.
 --
