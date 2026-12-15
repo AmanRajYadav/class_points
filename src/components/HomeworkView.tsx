@@ -197,16 +197,18 @@ interface Task {
   title: string;
   questions: string[];
   science?: string[];
-  /** The daily task, for the students it is set for; null for everyone else. */
+  /** The daily task (every student, unless the day names who it is for). */
   daily?: string[] | null;
-  /** Maths question numbers (1-based) the daily task already covers. */
-  covered?: number[];
+  /** Daily task item numbers (1-based) that are also in this student's
+   *  homework today: Sir's rule (15 Dec) is to do only the homework part. */
+  in_homework?: number[];
 }
 
 // ---------------------------------------------------------------------------
 // Daily task: its own card below the homework, its own pages (Sarkanda, 13
 // and 14 Dec: "app mein ek section aayega homework ke neeche yeh daily task
-// wala"). Both are required. Sent pages go to daily_task_submissions through
+// wala"). Everyone does it (15 Dec). Where an item is also in the student's
+// homework, the student does it only in the homework. Sent pages go to daily_task_submissions through
 // submit_daily_task (supabase/26), in the student's own homework folder under
 // daily-<date>/. No points yet.
 // ---------------------------------------------------------------------------
@@ -218,12 +220,13 @@ interface DailySent {
   on_time: boolean;
 }
 
-const DailyTaskCard: React.FC<{ studentId: string; date: string; items: string[]; signedIn: boolean }> = ({
-  studentId,
-  date,
-  items,
-  signedIn,
-}) => {
+const DailyTaskCard: React.FC<{
+  studentId: string;
+  date: string;
+  items: string[];
+  inHomework?: number[];
+  signedIn: boolean;
+}> = ({ studentId, date, items, inHomework = [], signedIn }) => {
   const [scanning, setScanning] = useState(false);
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
@@ -293,13 +296,23 @@ const DailyTaskCard: React.FC<{ studentId: string; date: string; items: string[]
       <div>
         <h2 className="text-lg font-black text-slate-900 leading-tight">Daily task</h2>
         <p className="text-xs text-slate-400 font-semibold mt-0.5">
-          Separate from homework. Do both. Send the daily task pages here, not with the homework.
+          Everyone does the daily task, as well as the homework. If a question is also in today's homework, do it
+          only in the homework. Send the daily task pages here, not with the homework.
         </p>
       </div>
       <ol className="list-decimal pl-5 space-y-1.5 text-[13px] leading-snug text-slate-700 font-medium rounded-2xl bg-sky-50/70 border border-sky-100 py-3 pr-3">
-        {items.map((q, i) => (
-          <li key={i}>{plain(q)}</li>
-        ))}
+        {items.map((q, i) =>
+          inHomework.includes(i + 1) ? (
+            <li key={i} className="text-slate-400">
+              <span className="line-through">{plain(q)}</span>
+              <span className="ml-1.5 inline-block text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 no-underline">
+                In today's homework, do it there
+              </span>
+            </li>
+          ) : (
+            <li key={i}>{plain(q)}</li>
+          )
+        )}
       </ol>
       {sent && (
         <p className="text-xs font-semibold text-slate-600 rounded-2xl bg-slate-50 border border-slate-200 px-3 py-2">
@@ -558,11 +571,6 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
                 {task.questions.map((q, i) => (
                   <li key={i}>
                     {plain(q)}
-                    {task.covered?.includes(i + 1) && (
-                      <span className="ml-1.5 inline-block text-[10px] font-black uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 rounded-full px-2 py-0.5">
-                        Already covered in your daily task
-                      </span>
-                    )}
                   </li>
                 ))}
               </ol>
@@ -657,7 +665,13 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
       </div>
 
       {task?.daily && task.daily.length > 0 && (
-        <DailyTaskCard studentId={studentId} date={hwDate} items={task.daily} signedIn={signedIn} />
+        <DailyTaskCard
+          studentId={studentId}
+          date={hwDate}
+          items={task.daily}
+          inHomework={task.in_homework}
+          signedIn={signedIn}
+        />
       )}
 
       {mine && mine.length > 0 && (

@@ -37,17 +37,22 @@
 --
 -- 4. DAILY TASK, BELOW HOMEWORK
 --    Sarkanda, 13 and 14 Dec: "app mein ek section aayega homework ke neeche
---    yeh daily task wala"; homework questions already in the daily task say
---    "already covered in your daily task". Both are required.
+--    yeh daily task wala". On 15 Dec Sir added: everyone does the daily task,
+--    and where the homework and the daily task cross, the student does only
+--    the homework part ("they have to do just homework part of it").
 --    A homework day may now carry
---      "daily": {"for": ["Aman", "Vaidik", "Amogh"],
---                "items": ["...", "..."],
---                "covered": {"Aman": [2], "Vaidik": [2]}}
---    my_homework returns `daily` (the items) to the students named in "for",
---    and `covered` (maths question numbers, 1-based) to say which homework
---    questions the daily task already covers. Daily task pages go to their own
---    table, daily_task_submissions, through submit_daily_task(). No points are
---    attached yet: Sir did not say what it earns.
+--      "daily": {"items": ["...", "..."],
+--                "in_homework": {"2": 3},          -- daily item 2 = maths Q3
+--                "for": ["Aman", "Vaidik"]}         -- optional, default everyone
+--    my_homework returns `daily` (the items) to every student, or only to
+--    the students named in "for" when it is given, and `in_homework`: the
+--    daily item numbers (1-based) this student skips because the same
+--    question is in their own homework today. A crossing only counts when
+--    the student really gets that homework question (not swapped for them,
+--    and inside their question limit); otherwise they do the daily item.
+--    Daily task pages go to their own table, daily_task_submissions, through
+--    submit_daily_task(). No points are attached yet: Sir did not say what
+--    it earns.
 -- ============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -134,14 +139,14 @@ create trigger homework_point_by_attempted
   for each row execute function public.homework_point_by_attempted();
 
 -- ---------------------------------------------------------------------------
--- 3 and 4. my_homework: per-student limit, the daily task, "already covered"
+-- 3 and 4. my_homework: per-student limit, the daily task, homework first
 -- ---------------------------------------------------------------------------
 create or replace function public.my_homework(p_hw_date date)
 returns jsonb language plpgsql stable security definer set search_path to '' as $$
 declare
   v_student text := public.current_student_id();
   v_data jsonb; v_name text; v_rank text; v_out jsonb := '[]'::jsonb; v_sci jsonb := '[]'::jsonb; i int; v_pick jsonb;
-  v_limit int; v_daily jsonb := null; v_covered jsonb := '[]'::jsonb;
+  v_limit int; v_daily jsonb := null; v_skip jsonb := '[]'::jsonb; v_mine int[] := '{}'; k text;
 begin
   if v_student is null then return null; end if;
   select d.data into v_data from public.homework_days d
@@ -156,16 +161,25 @@ begin
     exit when v_limit is not null and i > v_limit;
     v_pick := coalesce(v_data->'swap'->v_name->(i::text), v_data->'swap'->v_rank->(i::text), v_data->'common'->(i - 1));
     v_out := v_out || jsonb_build_array(v_pick->>0);
+    -- Question i is the common one (not swapped) for this student.
+    if v_data->'swap'->v_name->(i::text) is null and v_data->'swap'->v_rank->(i::text) is null then
+      v_mine := v_mine || i;
+    end if;
   end loop;
   for i in 1 .. coalesce(jsonb_array_length(v_data->'science'), 0) loop
     v_sci := v_sci || jsonb_build_array(v_data->'science'->(i - 1)->>0);
   end loop;
-  if coalesce(v_data->'daily'->'for', '[]'::jsonb) ? v_name then
-    v_daily := coalesce(v_data->'daily'->'items', '[]'::jsonb);
-    v_covered := coalesce(v_data->'daily'->'covered'->v_name, '[]'::jsonb);
+  if jsonb_array_length(coalesce(v_data->'daily'->'items', '[]'::jsonb)) > 0
+     and (v_data->'daily'->'for' is null or v_data->'daily'->'for' ? v_name) then
+    v_daily := v_data->'daily'->'items';
+    for k in select jsonb_object_keys(coalesce(v_data->'daily'->'in_homework', '{}'::jsonb)) loop
+      if (v_data->'daily'->'in_homework'->>k)::int = any (v_mine) then
+        v_skip := v_skip || to_jsonb(k::int);
+      end if;
+    end loop;
   end if;
   return jsonb_build_object('title', v_data->>'title', 'questions', v_out, 'science', v_sci,
-                            'daily', v_daily, 'covered', v_covered);
+                            'daily', v_daily, 'in_homework', v_skip);
 end $$;
 
 -- ---------------------------------------------------------------------------
