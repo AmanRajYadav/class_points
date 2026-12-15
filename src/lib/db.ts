@@ -31,6 +31,7 @@ interface DailyPointRow {
   quiz: number;
   bonus: number;
   streak?: number;
+  math_daily?: number;
 }
 
 interface TrophyWinnerRow {
@@ -78,9 +79,10 @@ const toDailyPoint = (r: DailyPointRow): DailyPoint => ({
   quiz: r.quiz,
   bonus: r.bonus,
   streak: r.streak,
+  mathDaily: r.math_daily,
 });
 
-// `streak` is left out on purpose: the database owns it, and sending it back
+// `streak` and `math_daily` are left out on purpose: the database owns it, and sending it back
 // would let a stale offline write undo a bonus awarded since.
 const fromDailyPoint = (p: DailyPoint): DailyPointRow => ({
   id: p.id,

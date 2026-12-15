@@ -300,7 +300,7 @@ function PracticeCard({ onOpen }: { onOpen: () => void }) {
             </span>
           </div>
           <p className="text-xs font-semibold text-white/80 leading-snug mt-0.5">
-            Aaj ka quiz + chapter lessons: match, fill, MCQ, galti pakdo. XP kamao.
+            Aaj ka quiz + chapter lessons: match, fill, MCQ, galti pakdo. XP kamao, class points mein bhi judenge.
           </p>
         </div>
         <ChevronRight className="w-5 h-5 text-white/60 group-hover:translate-x-0.5 transition-transform shrink-0" />
@@ -721,7 +721,7 @@ function Scoreboard({ app, state }: { app: AppController; state: AppState }) {
           escapeCSV(student.branch),
           p.onTime,
           p.homework,
-          p.quiz,
+          p.quiz + (p.mathDaily ?? 0),
           p.bonus + (p.streak ?? 0),
           dailyTotal
         ].join(","));

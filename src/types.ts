@@ -20,6 +20,12 @@ export interface DailyPoint {
    * project that has not run that script, and in a cache saved before it.
    */
   streak?: number;
+  /**
+   * Math Daily XP earned that day, capped. Counted by the database (see
+   * supabase/26_class_promises_15_dec.sql) and never written from here.
+   * Shown inside the Quiz bar.
+   */
+  mathDaily?: number;
 }
 
 /** The parts of a day a teacher sets by hand. */

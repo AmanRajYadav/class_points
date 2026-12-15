@@ -96,7 +96,7 @@ export const Leaderboard = ({ studentId }: Props) => {
         {/* One number for every game: the leaderboard function sums game_sessions.xp
             whatever the game, so practice needs no change to the database. */}
         <p className="mt-3 text-[11px] font-semibold text-slate-500 leading-snug" data-xp-sources>
-          XP from Math Daily, the daily quiz and Swipe Maths, all added up.
+          XP from Math Daily, the daily quiz and Swipe Maths, all added up. Math Daily XP also counts in your class points, up to 100 a day.
         </p>
 
         {/* The weekly reset is the point of the weekly table: everyone starts

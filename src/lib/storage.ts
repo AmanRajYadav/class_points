@@ -146,7 +146,7 @@ export const HOMEWORK_STREAK = { days: 3, bonus: 200, since: "2026-11-19" } as c
 
 /** Everything a day is worth, streak bonus included. */
 export const dayTotal = (p: DailyPoint): number =>
-  p.onTime + p.homework + p.quiz + p.bonus + (p.streak ?? 0);
+  p.onTime + p.homework + p.quiz + (p.mathDaily ?? 0) + p.bonus + (p.streak ?? 0);
 
 /**
  * How many homeworks in a row each student is on, as of `upTo`.
@@ -232,7 +232,8 @@ export const calculateScores = (
       summary.cyclePoints += total;
       summary.categories.onTime += p.onTime;
       summary.categories.homework += p.homework;
-      summary.categories.quiz += p.quiz;
+      // Math Daily XP sits in the Quiz bar (Sarkanda, 14 Dec).
+      summary.categories.quiz += p.quiz + (p.mathDaily ?? 0);
       // The streak is a bonus the app gives rather than the teacher, and the
       // breakdown has no fifth bar for it.
       summary.categories.bonus += p.bonus + (p.streak ?? 0);

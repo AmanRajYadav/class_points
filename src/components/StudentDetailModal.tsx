@@ -140,7 +140,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
     if (pDate >= start && pDate <= end) {
       cycleOnTime += p.onTime;
       cycleHomework += p.homework;
-      cycleQuiz += p.quiz;
+      cycleQuiz += p.quiz + (p.mathDaily ?? 0);
       cycleBonus += p.bonus + (p.streak ?? 0);
     }
   });

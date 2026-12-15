@@ -197,7 +197,132 @@ interface Task {
   title: string;
   questions: string[];
   science?: string[];
+  /** The daily task, for the students it is set for; null for everyone else. */
+  daily?: string[] | null;
+  /** Maths question numbers (1-based) the daily task already covers. */
+  covered?: number[];
 }
+
+// ---------------------------------------------------------------------------
+// Daily task: its own card below the homework, its own pages (Sarkanda, 13
+// and 14 Dec: "app mein ek section aayega homework ke neeche yeh daily task
+// wala"). Both are required. Sent pages go to daily_task_submissions through
+// submit_daily_task (supabase/26), in the student's own homework folder under
+// daily-<date>/. No points yet.
+// ---------------------------------------------------------------------------
+interface DailySent {
+  id: string;
+  task_date: string;
+  files: string[];
+  submitted_at: string;
+  on_time: boolean;
+}
+
+const DailyTaskCard: React.FC<{ studentId: string; date: string; items: string[]; signedIn: boolean }> = ({
+  studentId,
+  date,
+  items,
+  signedIn,
+}) => {
+  const [scanning, setScanning] = useState(false);
+  const [busy, setBusy] = useState("");
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [sent, setSent] = useState<DailySent | null>(null);
+  const sending = useRef(false);
+
+  useEffect(() => {
+    if (!signedIn) return;
+    setSent(null);
+    return untilDone(async (wanted) => {
+      const { data, error } = await asMyself(() =>
+        supabase.from("daily_task_submissions").select("*").eq("student_id", studentId).eq("task_date", date).maybeSingle()
+      );
+      if (!error && wanted()) setSent((data as DailySent | null) ?? null);
+      return !error;
+    });
+  }, [studentId, date, signedIn]);
+
+  const send = async (files: File[]): Promise<boolean> => {
+    if (files.length === 0 || sending.current) return false;
+    if (sent && !window.confirm(`You have already sent the daily task of ${niceDate(date)}.\n\nSend it again and replace those pages?`)) return false;
+    sending.current = true;
+    const letGo = holdReload();
+    setMessage(null);
+    try {
+      const paths = await uploadFiles(files, {
+        bucket: BUCKET,
+        folder: `${studentId}/daily-${date}`,
+        maxPdfMb: 8,
+        maxSide: 1500,
+        quality: 0.7,
+        onStep: setBusy,
+      });
+      setBusy("Sending to Sir…");
+      const row = await callRpc<DailySent>("submit_daily_task", { p_task_date: date, p_files: paths });
+      setSent(row);
+      setMessage({
+        ok: true,
+        text: `Daily task of ${niceDate(date)} received (${files.length} ${files.length > 1 ? "pages" : "page"}).${
+          row.on_time ? "" : " It came after 4 pm of the next day, so it is late."
+        }`,
+      });
+      return true;
+    } catch (e) {
+      const text = friendlyError(e);
+      setMessage({ ok: false, text });
+      if (scanning) window.alert(`Not sent yet. ${text}`);
+      return false;
+    } finally {
+      sending.current = false;
+      letGo();
+      setBusy("");
+    }
+  };
+
+  return (
+    <div className="bg-white rounded-3xl border border-sky-200 p-4 space-y-3" data-daily-task>
+      <Scanner
+        open={scanning}
+        title={`Daily task · ${niceDate(date)}`}
+        max={MAX_PAGES}
+        draftKey={`${studentId}/daily-${date}`}
+        progress={busy}
+        onClose={() => setScanning(false)}
+        onDone={(files) => send(files)}
+      />
+      <div>
+        <h2 className="text-lg font-black text-slate-900 leading-tight">Daily task</h2>
+        <p className="text-xs text-slate-400 font-semibold mt-0.5">
+          Separate from homework. Do both. Send the daily task pages here, not with the homework.
+        </p>
+      </div>
+      <ol className="list-decimal pl-5 space-y-1.5 text-[13px] leading-snug text-slate-700 font-medium rounded-2xl bg-sky-50/70 border border-sky-100 py-3 pr-3">
+        {items.map((q, i) => (
+          <li key={i}>{plain(q)}</li>
+        ))}
+      </ol>
+      {sent && (
+        <p className="text-xs font-semibold text-slate-600 rounded-2xl bg-slate-50 border border-slate-200 px-3 py-2">
+          Sent ({sent.files.length} page{sent.files.length > 1 ? "s" : ""}, {niceTime(sent.submitted_at)})
+          {sent.on_time ? "." : ", late."} Sending again replaces it.
+        </p>
+      )}
+      <button
+        onClick={() => setScanning(true)}
+        disabled={Boolean(busy)}
+        className="w-full rounded-2xl bg-sky-700 text-white py-4 flex flex-col items-center gap-1 cursor-pointer active:scale-[0.99] transition-transform disabled:opacity-60"
+      >
+        {busy ? <Loader2 className="w-6 h-6 animate-spin" /> : <ScanLine className="w-6 h-6" />}
+        <span className="text-sm font-black">{busy || `Scan daily task of ${niceDate(date)}`}</span>
+      </button>
+      {message && (
+        <p className={`text-sm font-bold rounded-2xl px-3 py-2.5 ${message.ok ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>
+          {message.text}
+        </p>
+      )}
+    </div>
+  );
+};
 
 const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: () => void }> = ({
   studentId,
@@ -431,7 +556,14 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
               </p>
               <ol className="list-decimal pl-5 space-y-1.5 text-[13px] leading-snug text-slate-700 font-medium">
                 {task.questions.map((q, i) => (
-                  <li key={i}>{plain(q)}</li>
+                  <li key={i}>
+                    {plain(q)}
+                    {task.covered?.includes(i + 1) && (
+                      <span className="ml-1.5 inline-block text-[10px] font-black uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 rounded-full px-2 py-0.5">
+                        Already covered in your daily task
+                      </span>
+                    )}
+                  </li>
                 ))}
               </ol>
             </div>
@@ -523,6 +655,10 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
           </p>
         )}
       </div>
+
+      {task?.daily && task.daily.length > 0 && (
+        <DailyTaskCard studentId={studentId} date={hwDate} items={task.daily} signedIn={signedIn} />
+      )}
 
       {mine && mine.length > 0 && (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-4">
@@ -693,6 +829,28 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
   // One connection for as long as the screen is open, whatever date is chosen.
   useEffect(() => subscribeToTables("homework-live", ["homework_submissions"], refresh), [refresh]);
 
+  // Daily task pages for the same date (supabase/26). An error, or a project
+  // that has not run 26 yet, simply shows none.
+  const [dailyRows, setDailyRows] = useState<(DailySent & { student_id: string })[]>([]);
+  useEffect(() => {
+    if (!signedIn) return;
+    let alive = true;
+    void supabase
+      .from("daily_task_submissions")
+      .select("*")
+      .eq("task_date", hwDate)
+      .then(({ data, error }) => {
+        if (alive) setDailyRows(error ? [] : ((data ?? []) as (DailySent & { student_id: string })[]));
+      });
+    return () => {
+      alive = false;
+    };
+  }, [hwDate, signedIn, look]);
+  const dailyByStudent = useMemo(
+    () => new Map(dailyRows.map((r) => [r.student_id, r])),
+    [dailyRows]
+  );
+
   const byStudent = useMemo(() => new Map(rows.map((r) => [r.student_id, r])), [rows]);
   const sentCount = rows.filter((r) => r.status !== "rejected").length;
 
@@ -822,6 +980,14 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
                           : "Not sent"}
                     </p>
                     <div className="flex flex-wrap items-center gap-2 mt-2">
+                      {dailyByStudent.get(student.id) && (
+                        <button
+                          onClick={() => void openFiles(dailyByStudent.get(student.id)!.files)}
+                          className="flex items-center gap-1.5 text-xs font-black px-3 py-2 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 cursor-pointer"
+                        >
+                          <FileText className="w-4 h-4" /> Daily task{dailyByStudent.get(student.id)!.on_time ? "" : " (late)"}
+                        </button>
+                      )}
                       {row && (
                         <>
                           <button
