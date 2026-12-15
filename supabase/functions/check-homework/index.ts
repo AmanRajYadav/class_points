@@ -24,11 +24,16 @@
 //
 // Secrets: GEMINI_API_KEY (required), GEMINI_MODEL (optional; tried first).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import {
+  buildPrompt, cacheFrom, type Feedback, fillItems, noFeedbackReason, planItems, type Reading, SCHEMA as FEEDBACK_SCHEMA, whatToAsk,
+} from "./feedback.ts";
 
 const DEFAULT_MODEL = "gemini-2.5-flash";
 /** As many as submit_homework accepts. */
 const MAX_PAGES = 20;
 const STUDENT_RUNS = 3;
+/** How often a student may ask for the feedback to be written (Sir: no limit). */
+const STUDENT_FEEDBACK_TRIES = 3;
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -61,6 +66,8 @@ const SCHEMA = {
           note: { type: "STRING" },
           mistake: { type: "STRING" },
           cause: { type: "STRING", enum: ["none", "concept", "formula", "calculation", "diagram", "reading_the_question", "incomplete", "copied_answer_only", "cannot_tell"] },
+          partly_right: { type: "BOOLEAN" },
+          student_work: { type: "STRING" },
         },
         required: ["n", "attempted", "verdict"],
       },
@@ -72,6 +79,143 @@ const SCHEMA = {
   required: ["readable", "blank_or_unrelated", "handwritten", "looks_machine_made", "other_homework", "questions", "needs_review", "reason"],
 };
 
+type Admin = ReturnType<typeof createClient>;
+type QA = [string, string];
+
+/** This student's own questions and teacher's answers for the day (maths, then science). */
+async function loadQuestions(admin: Admin, sub: { student_id: string; hw_date: string }) {
+  const { data: student } = await admin.from("students").select("branch").eq("id", sub.student_id).single();
+  const { data: day } = await admin
+    .from("homework_days").select("data").eq("hw_date", sub.hw_date).eq("branch", student?.branch ?? "").maybeSingle();
+  const questions: QA[] = [];
+  const name = day?.data?.ids?.[sub.student_id] as string | undefined;
+  if (day?.data?.common && name) {
+    for (const qa of day.data.common as [string, string][]) questions.push([qa[0], qa[1]]);
+    for (const k of [day.data.ranks?.[name], name]) {
+      const swaps = (k && day.data.swap?.[k]) || {};
+      for (const pos of Object.keys(swaps)) questions[Number(pos) - 1] = swaps[pos];
+    }
+  }
+  // Science, the same for every child, written after the maths: numbered on from the maths.
+  const nMaths = questions.length;
+  if (name) for (const qa of (day?.data?.science ?? []) as [string, string][]) questions.push([qa[0], qa[1]]);
+  const nSci = questions.length - nMaths;
+  return { questions, nMaths, nSci };
+}
+
+/** Which models to try, in order: the three newest Flash, then the two newest
+ *  Flash-Lite as a last resort. GEMINI_MODEL, when set, goes first. */
+async function pickModels(key: string): Promise<string[]> {
+  let models: string[] = [];
+  const named = Deno.env.get("GEMINI_MODEL") ?? "";
+  try {
+    const lr = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=300", {
+      headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(10000),
+    });
+    const all = (((await lr.json()).models ?? []) as { name: string; supportedGenerationMethods?: string[] }[])
+      .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+      .map((m) => m.name.replace("models/", ""));
+    const byVersion = (a: string, b: string) => parseFloat(b.split("-")[1]) - parseFloat(a.split("-")[1]);
+    const flash = all.filter((x) => /^gemini-[\d.]+-flash$/.test(x)).sort(byVersion).slice(0, 3);
+    const lite = all.filter((x) => /^gemini-[\d.]+-flash-lite$/.test(x)).sort(byVersion).slice(0, 2);
+    models = [...flash, ...lite];
+  } catch { /* fall through to the default */ }
+  if (named) models = [named, ...models.filter((m) => m !== named)];
+  if (models.length === 0) models = [DEFAULT_MODEL];
+  return models;
+}
+
+/**
+ * action "explain": the student's feedback, written from the reading (no pictures).
+ * Stored in ai.feedback, only if neither new pages nor a new reading came in meanwhile.
+ */
+async function explain(admin: Admin, sub: Record<string, any>, staff: boolean, key: string): Promise<Response> {
+  const started = Date.now();
+  const ai = sub.ai as Record<string, any> | null;
+  if (!ai || ai.error) return json({ error: "no_reading", message: "The homework has not been read yet." }, 409);
+  const fresh = ai.feedback && ai.feedback.for === sub.submitted_at && ai.feedback.checked === sub.ai_checked_at;
+  if (fresh && !(staff && ai.feedback.kind === "full" && ai.feedback.items.some((i: { fallback?: boolean }) => i.fallback))) {
+    return json({ ok: true, feedback: ai.feedback, cached: true });
+  }
+  const tries = Number(ai.feedback_tries ?? 0);
+  if (!staff && tries >= STUDENT_FEEDBACK_TRIES) {
+    return json({ error: "limit", message: "The explanation could not be written. Sir can run it again." }, 429);
+  }
+  const save = (next: Record<string, unknown>) =>
+    admin.from("homework_submissions").update({ ai: next })
+      .eq("id", sub.id).eq("submitted_at", sub.submitted_at).eq("ai_checked_at", sub.ai_checked_at);
+
+  const base = { for: sub.submitted_at, checked: sub.ai_checked_at, made_at: new Date().toISOString() };
+  const none = noFeedbackReason(ai);
+  if (none) {
+    const feedback: Feedback = { ...base, kind: "none", message: none, items: [] };
+    await save({ ...ai, feedback });
+    return json({ ok: true, feedback });
+  }
+
+  const { questions, nMaths } = await loadQuestions(admin, sub as { student_id: string; hw_date: string });
+  if (questions.length === 0) {
+    const feedback: Feedback = { ...base, kind: "none", message: "This day's questions are not in the app, so there is no explanation this time. Sir will check it.", items: [] };
+    await save({ ...ai, feedback });
+    return json({ ok: true, feedback });
+  }
+  const readings = (ai.questions ?? []) as Reading[];
+  const { items, missing } = planItems(questions, nMaths, readings);
+
+  // The same question for another child, already explained: reuse it.
+  const { data: others } = await admin.from("homework_submissions").select("ai").eq("hw_date", sub.hw_date).neq("id", sub.id);
+  const cache = cacheFrom((others ?? []).map((o: { ai: Record<string, any> | null }) => o.ai?.feedback));
+  const ask = whatToAsk(items, cache);
+
+  let out = null;
+  let model: string | undefined;
+  const tried: string[] = [];
+  let usage: unknown = null;
+  if (ask.solve.length + ask.personal.length + ask.hint.length > 0) {
+    await admin.from("homework_submissions").update({ ai: { ...ai, feedback_tries: tries + 1 } })
+      .eq("id", sub.id).eq("submitted_at", sub.submitted_at).eq("ai_checked_at", sub.ai_checked_at);
+    ai.feedback_tries = tries + 1;
+    const prompt = buildPrompt(questions, nMaths, readings, ask.solve, ask.personal, ask.hint);
+    const body = JSON.stringify({
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: FEEDBACK_SCHEMA },
+    });
+    let res: Response | null = null;
+    for (const m of await pickModels(key)) {
+      if (Date.now() - started > 90000) break;
+      model = m;
+      try {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body,
+          signal: AbortSignal.timeout(55000),
+        });
+        tried.push(`${m}: ${res.status}`);
+        if (res.ok || ![429, 500, 503].includes(res.status)) break;
+      } catch {
+        res = null;
+        tried.push(`${m}: no answer in 55 s`);
+      }
+    }
+    if (!res || !res.ok) {
+      // Nothing is saved but the try: the student's screen offers "try again".
+      return json({ error: "gemini", tried }, 502);
+    }
+    const got = await res.json();
+    usage = got.usageMetadata ?? null;
+    try {
+      out = JSON.parse(got.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}");
+    } catch {
+      out = null;
+    }
+  }
+  const feedback: Feedback = {
+    ...base, kind: "full", missing, items: fillItems(items, questions, cache, out), model, tried, usage,
+  };
+  const { data: saved } = await save({ ...ai, feedback }).select("id");
+  if (!saved?.length) return json({ error: "stale", message: "New pages or a new reading came in. Open it again." }, 409);
+  return json({ ok: true, feedback });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const started = Date.now();
@@ -79,7 +223,7 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "no_key", message: "GEMINI_API_KEY is not set yet." }, 503);
 
-    const { submission_id } = await req.json();
+    const { submission_id, action } = await req.json();
     if (!submission_id) return json({ error: "submission_id is required" }, 400);
 
     const url = Deno.env.get("SUPABASE_URL")!;
@@ -93,6 +237,7 @@ Deno.serve(async (req) => {
 
     const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const { data: sub } = await admin.from("homework_submissions").select("*").eq("id", submission_id).single();
+    if (action === "explain") return await explain(admin, sub, staff === true, key);
     const runs = Number(sub.ai_runs ?? 0);
     if (staff !== true) {
       // A student gets the reading that exists; Google is not called again.
@@ -110,22 +255,7 @@ Deno.serve(async (req) => {
         .eq("id", submission_id)
         .eq("submitted_at", sub.submitted_at);
 
-    const { data: student } = await admin.from("students").select("branch").eq("id", sub.student_id).single();
-    const { data: day } = await admin
-      .from("homework_days").select("data").eq("hw_date", sub.hw_date).eq("branch", student?.branch ?? "").maybeSingle();
-    const questions: [string, string][] = [];
-    const name = day?.data?.ids?.[sub.student_id] as string | undefined;
-    if (day?.data?.common && name) {
-      for (const qa of day.data.common as [string, string][]) questions.push([qa[0], qa[1]]);
-      for (const k of [day.data.ranks?.[name], name]) {
-        const swaps = (k && day.data.swap?.[k]) || {};
-        for (const pos of Object.keys(swaps)) questions[Number(pos) - 1] = swaps[pos];
-      }
-    }
-    // Science, the same for every child, written after the maths: numbered on from the maths.
-    const nMaths = questions.length;
-    if (name) for (const qa of (day?.data?.science ?? []) as [string, string][]) questions.push([qa[0], qa[1]]);
-    const nSci = questions.length - nMaths;
+    const { questions, nMaths, nSci } = await loadQuestions(admin, sub);
 
     const parts: unknown[] = [];
     for (const path of (sub.files as string[]).slice(0, MAX_PAGES)) {
@@ -172,26 +302,10 @@ IMPORTANT: students often send an OLDER day's homework. If the work under a ques
 Also decide: are the pages readable; are they blank or unrelated to this homework altogether; is it handwritten; does it look machine-made (typed, printed, or copied text from an AI tool instead of the student's own handwriting and working).
 Set needs_review to true if anything is unreadable, blank, unrelated, machine-made, if other_homework is true, if fewer than ${minAttempted} of the ${n} questions are attempted, or if ${maxDoubt} or more verdicts are "wrong" or "unclear". Otherwise false.
 For every question that is wrong or left incomplete, fill "mistake" with the exact step where it went wrong, in at most 25 plain words (for example: "took tan 30 as root 3", "did not rationalise", "stopped after the diagram", "did not balance the equation"), and "cause" with the best single reason; for a right answer use cause "none". If only the final answer is written with no working, use "copied_answer_only". For a "different_question" you may still fill "mistake" if the working shown is clearly wrong in itself (for example "used sin where tan is needed").
+For every attempted question that is not "right", set "partly_right" to true when the method is right up to some step and only a later step went wrong (for example the right ratio and the right equation, then a calculation slip); otherwise false. And copy into "student_work" the student's key lines for that question as written, in order, separated by " ; " (at most 40 words, fractions as {a|b}), so the student can later be shown the exact line where it went wrong.
 In "for_teacher" write two or three plain sentences: what this student should be taught or made to practise next, naming the kind of question (and the subject, when there is science). In "reason" write one short plain sentence. Notes are at most 12 words each.`;
 
-    // Which models to try, in order: the three newest Flash, then the two
-    // newest Flash-Lite as a last resort. The model that answered is stored.
-    let models: string[] = [];
-    const named = Deno.env.get("GEMINI_MODEL") ?? "";
-    try {
-      const lr = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=300", {
-        headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(10000),
-      });
-      const all = (((await lr.json()).models ?? []) as { name: string; supportedGenerationMethods?: string[] }[])
-        .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
-        .map((m) => m.name.replace("models/", ""));
-      const byVersion = (a: string, b: string) => parseFloat(b.split("-")[1]) - parseFloat(a.split("-")[1]);
-      const flash = all.filter((x) => /^gemini-[\d.]+-flash$/.test(x)).sort(byVersion).slice(0, 3);
-      const lite = all.filter((x) => /^gemini-[\d.]+-flash-lite$/.test(x)).sort(byVersion).slice(0, 2);
-      models = [...flash, ...lite];
-    } catch { /* fall through to the default */ }
-    if (named) models = [named, ...models.filter((m) => m !== named)];
-    if (models.length === 0) models = [DEFAULT_MODEL];
+    const models = await pickModels(key);
 
     const body = JSON.stringify({
       contents: [{ role: "user", parts: [{ text: prompt }, ...parts] }],

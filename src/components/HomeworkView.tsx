@@ -11,7 +11,9 @@ import { HOMEWORK_STREAK, POINT_VALUES } from "../lib/storage";
 import { supabase } from "../lib/supabase";
 import { uploadFiles } from "../lib/upload";
 import { DailyPoint, Student } from "../types";
+import { FeedbackCard, FeedbackSheet, type Feedback, phaseOf, scoreLine, startCheck } from "./HomeworkFeedback";
 import { HomeworkWall } from "./HomeworkWall";
+import { MathText } from "./MathText";
 import { Scanner } from "./Scanner";
 
 /**
@@ -40,9 +42,13 @@ interface Submission {
   hw_date: string;
   files: string[];
   submitted_at: string;
+  ai_checked_at?: string | null;
   status: Status;
   note: string | null;
   ai: {
+    feedback?: Feedback;
+    maths?: { total: number; right: number };
+    science?: { total: number; right: number };
     summary?: string;
     needs_review?: boolean;
     other_homework?: boolean;
@@ -70,11 +76,9 @@ interface Props {
   onChanged: () => void;
 }
 
+const plain = (q: string): string => q.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "($1)/($2)");
 const BUCKET = "homework";
 const MAX_PAGES = 20;
-
-/** The homework files write a fraction as {a|b}. */
-const plain = (q: string): string => q.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "($1)/($2)");
 
 const niceDate = (iso: string): string =>
   new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", weekday: "short" });
@@ -357,6 +361,8 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   /** The day the file chooser was opened for. */
   const choosingFor = useRef("");
   const sending = useRef(false);
+  /** A past day's feedback, opened from "Your last days". */
+  const [feedbackOf, setFeedbackOf] = useState<Submission | null>(null);
 
   /** Goes up when the screen should be read again. */
   const [look, setLook] = useState(0);
@@ -438,6 +444,14 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
 
   const task = tasks[hwDate] ?? null;
   const sent = mine?.find((s) => s.hw_date === hwDate);
+  /** Whose feedback the card shows: the chosen day's homework, else the one
+   *  sent last (after sending yesterday's, the screen moves on to today, and
+   *  the feedback must stay in sight). Only for the last two days. */
+  const focus =
+    sent ??
+    [...(mine ?? [])]
+      .filter((s) => Date.now() - new Date(s.submitted_at).getTime() < 2 * 86400000)
+      .sort((a, b) => b.submitted_at.localeCompare(a.submitted_at))[0];
 
   /** Sending a second time replaces the first, which is easy to do by mistake
    *  on the wrong day. */
@@ -470,7 +484,9 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
       setBusy("Sending to Sir…");
       const row = await callRpc<Submission>("submit_homework", { p_hw_date: date, p_files: paths });
       // First review by the AI. Not awaited: the point never waits for it.
-      void supabase.functions.invoke("check-homework", { body: { submission_id: row.id } }).catch(() => undefined);
+      // When it is done the screen reads the row again, and the feedback card
+      // asks for the explanations.
+      void startCheck(row).then(lookAgain);
       const received = `Homework of ${niceDate(date)} received (${files.length} ${files.length > 1 ? "pages" : "page"}).`;
       setMessage(
         row.status === "accepted"
@@ -569,9 +585,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
               </p>
               <ol className="list-decimal pl-5 space-y-1.5 text-[13px] leading-snug text-slate-700 font-medium">
                 {task.questions.map((q, i) => (
-                  <li key={i}>
-                    {plain(q)}
-                  </li>
+                  <li key={i}><MathText text={q} /></li>
                 ))}
               </ol>
             </div>
@@ -582,7 +596,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
                 </p>
                 <ol className="list-decimal pl-5 space-y-1.5 text-[13px] leading-snug text-slate-700 font-medium">
                   {task.science.map((q, i) => (
-                    <li key={i}>{plain(q)}</li>
+                    <li key={i}><MathText text={q} /></li>
                   ))}
                 </ol>
               </div>
@@ -602,6 +616,15 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
             </p>
             <Pill status={sent.status} />
           </div>
+        )}
+
+        {focus && (
+          <FeedbackCard
+            row={focus}
+            label={`Your feedback · ${niceDate(focus.hw_date)}`}
+            title={`Homework · ${niceDate(focus.hw_date)}`}
+            onRefresh={lookAgain}
+          />
         )}
 
         {!signedIn && (
@@ -678,20 +701,35 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-4">
           <h3 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">Your last days</h3>
           <div className="divide-y divide-slate-100">
-            {mine.map((s) => (
-              <button key={s.id} onClick={() => void openFiles(s.files)} className="w-full py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-                <div>
-                  <p className="font-black text-slate-800 text-sm">{niceDate(s.hw_date)}</p>
-                  <p className="text-[11px] text-slate-400 font-semibold">
-                    {s.files.length} page{s.files.length > 1 ? "s" : ""} · {niceTime(s.submitted_at)}
-                    {s.note ? ` · Sir: ${s.note}` : ""}
-                  </p>
+            {mine.map((s) => {
+              const ready = phaseOf(s) === "ready" && s.ai?.feedback?.kind === "full";
+              return (
+                <div key={s.id} className="py-2.5 flex items-center justify-between gap-2">
+                  <button onClick={() => void openFiles(s.files)} className="min-w-0 flex-1 text-left cursor-pointer">
+                    <p className="font-black text-slate-800 text-sm">{niceDate(s.hw_date)}</p>
+                    <p className="text-[11px] text-slate-400 font-semibold">
+                      {s.files.length} page{s.files.length > 1 ? "s" : ""} · {niceTime(s.submitted_at)}
+                      {s.note ? ` · Sir: ${s.note}` : ""}
+                    </p>
+                    {ready && <p className="text-[11px] text-violet-700 font-bold">{scoreLine(s)}</p>}
+                  </button>
+                  {ready && (
+                    <button
+                      onClick={() => setFeedbackOf(s)}
+                      className="shrink-0 flex items-center gap-1 text-[11px] font-black px-2.5 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-700 cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" /> Feedback
+                    </button>
+                  )}
+                  <Pill status={s.status} />
                 </div>
-                <Pill status={s.status} />
-              </button>
-            ))}
+              );
+            })}
           </div>
         </div>
+      )}
+      {feedbackOf && (
+        <FeedbackSheet row={feedbackOf} title={`Homework · ${niceDate(feedbackOf.hw_date)}`} onClose={() => setFeedbackOf(null)} />
       )}
     </div>
   );
@@ -732,8 +770,8 @@ const HomeworkSets: React.FC<{ hwDate: string; signedIn: boolean }> = ({ hwDate,
         <ol className="list-decimal pl-5 space-y-2 text-[13px] leading-snug text-slate-700 font-medium">
           {list.map(([q, a], i) => (
             <li key={i}>
-              {plain(q)}
-              {answers && a && <span className="block text-[12px] text-emerald-700 font-semibold mt-0.5">Ans: {plain(a)}</span>}
+              <MathText text={q} />
+              {answers && a && <span className="block text-[12px] text-emerald-700 font-semibold mt-0.5">Ans: <MathText text={a} /></span>}
             </li>
           ))}
         </ol>
@@ -1088,6 +1126,7 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
                 <p className="text-[13px] text-slate-700 leading-snug">{reading.row.ai.for_teacher}</p>
               </div>
             )}
+            <FeedbackCard row={rows.find((r) => r.id === reading.row.id) ?? reading.row} title={`${reading.student.name} · ${niceDate(reading.row.hw_date)}`} onRefresh={refresh} staff />
             <p className="text-[11px] text-slate-400 font-semibold">This is the AI's reading of the photos. It can misread handwriting. It never changes a point.</p>
             <button
               onClick={() => {
