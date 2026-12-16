@@ -26,7 +26,7 @@ import { Scanner } from "./Scanner";
  * that reached them on WhatsApp.
  *
  * The rule (decided in the database, see supabase/16 to 19, never here):
- * homework is named by its date; it is on time on that date or before 4 pm the
+ * homework is named by its date; it is on time on that date or before 4:30 pm the
  * next day. On time earns the point at once, and every third on-time day in a
  * row earns 200 more. Later is kept as "late" for Sir to accept. A homework
  * sent back loses the point.
@@ -270,7 +270,7 @@ const DailyTaskCard: React.FC<{
       setMessage({
         ok: true,
         text: `Daily task of ${niceDate(date)} received (${files.length} ${files.length > 1 ? "pages" : "page"}).${
-          row.on_time ? "" : " It came after 4 pm of the next day, so it is late."
+          row.on_time ? "" : " It came after 4:30 pm of the next day, so it is late."
         }`,
       });
       return true;
@@ -423,7 +423,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   /** Sent, and not sent back by Sir. */
   const isDone = (date: string) => (mine ?? []).some((s) => s.hw_date === date && s.status !== "rejected");
 
-  // Until 4 pm yesterday's homework still counts, and is what most are sending.
+  // Until 4:30 pm yesterday's homework still counts, and is what most are sending.
   // Not if it has already gone, though: choosing it anyway made the next scan
   // replace yesterday's pages with today's, and today's earned nothing. Nor if
   // there was none yesterday and there is one today.
@@ -496,7 +496,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
             }
           : {
               ok: true,
-              text: `${received} It came after 4 pm of the next day, so it is late. A late homework gets points only if Sir accepts it.`,
+              text: `${received} It came after 4:30 pm of the next day, so it is late. A late homework gets points only if Sir accepts it.`,
             }
       );
       setPicked(null);
@@ -539,7 +539,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
         <div>
           <h2 className="text-xl font-black text-slate-900 leading-tight">Homework</h2>
           <p className="text-xs text-slate-400 font-semibold mt-0.5">
-            Scan your notebook pages and send. On time = by 4 pm the next day. {HOMEWORK_STREAK.days} homeworks in a row = +{HOMEWORK_STREAK.bonus}.
+            Scan your notebook pages and send. On time = by 4:30 pm the next day. {HOMEWORK_STREAK.days} homeworks in a row = +{HOMEWORK_STREAK.bonus}.
           </p>
         </div>
 
@@ -554,7 +554,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
               }`}
             >
               <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                {d === today ? "Today's homework" : stillOpen ? "Yesterday's (till 4 pm)" : "Yesterday's (late)"}
+                {d === today ? "Today's homework" : stillOpen ? "Yesterday's (till 4:30 pm)" : "Yesterday's (late)"}
               </p>
               <p className="font-black text-slate-800 text-sm">
                 {niceDate(d)}

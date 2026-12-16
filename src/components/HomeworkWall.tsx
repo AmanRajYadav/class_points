@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { HOMEWORK_CLOSES_AT, istDate, istHour } from "../lib/clock";
+import { HOMEWORK_CLOSES_AT, istDate, istMinutes } from "../lib/clock";
 import { HOMEWORK_STREAK } from "../lib/storage";
 import { supabase } from "../lib/supabase";
 import { DailyPoint, Student } from "../types";
@@ -13,7 +13,7 @@ import { DailyPoint, Student } from "../types";
  * to walk back into the same room tomorrow.
  *
  * A day is "on time" if the homework was uploaded on its own date or before
- * 4 pm the next day, or if Sir
+ * 4:30 pm the next day, or if Sir
  * ticked the homework point by hand for that date (a notebook shown in class).
  * "Late" is an upload after the date. Anything else, once the day is over, is
  * a miss. Today is never shown as a miss before it ends.
@@ -77,8 +77,8 @@ export function marksFor(
 ): { date: string; mark: DayMark }[] {
   const today = istDate();
   const yesterday = istDate(-1);
-  // Yesterday's homework can still come in on time until 4 pm today.
-  const beforeFour = istHour() < HOMEWORK_CLOSES_AT;
+  // Yesterday's homework can still come in on time until 4:30 pm today.
+  const beforeFour = istMinutes() < HOMEWORK_CLOSES_AT;
   const out: { date: string; mark: DayMark }[] = [];
   for (let i = days - 1; i >= 0; i--) {
     const date = istDate(-i);

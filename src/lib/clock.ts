@@ -9,8 +9,9 @@ import { useEffect, useState } from "react";
  * marks went onto yesterday. This one moves on by itself.
  */
 
-/** Homework counts as on time until this hour of the next day, in India. */
-export const HOMEWORK_CLOSES_AT = 16;
+/** Homework counts as on time until this minute of the next day, in India,
+ *  counted from midnight. Aman, 16 Dec 2026: moved from 4 pm to 4:30 pm. */
+export const HOMEWORK_CLOSES_AT = 16 * 60 + 30;
 
 // Made once. Each takes about as long to make as it does to format a hundred
 // dates, and the Homework Wall formats thousands.
@@ -29,6 +30,11 @@ export const istDate = (offsetDays = 0): string =>
 /** The hour in India, 0 to 23. */
 export const istHour = (): number => Number(IST_HOUR.format(new Date()));
 
+const IST_MINUTE = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", minute: "2-digit" });
+
+/** Minutes since midnight in India, 0 to 1439. */
+export const istMinutes = (): number => istHour() * 60 + Number(IST_MINUTE.format(new Date()));
+
 export interface IstClock {
   today: string;
   yesterday: string;
@@ -39,10 +45,10 @@ export interface IstClock {
 const read = (): IstClock => ({
   today: istDate(),
   yesterday: istDate(-1),
-  stillOpen: istHour() < HOMEWORK_CLOSES_AT,
+  stillOpen: istMinutes() < HOMEWORK_CLOSES_AT,
 });
 
-/** Re-renders when the day changes in India, and at 4 pm. */
+/** Re-renders when the day changes in India, and at 4:30 pm. */
 export function useIstClock(): IstClock {
   const [clock, setClock] = useState(read);
 
