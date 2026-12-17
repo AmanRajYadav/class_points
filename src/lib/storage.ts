@@ -144,6 +144,11 @@ export type PointCategory = keyof typeof POINT_VALUES;
  */
 export const HOMEWORK_STREAK = { days: 3, bonus: 200, since: "2026-11-19" } as const;
 
+/** From homework dated 16 Dec 2026 each question tried earns 20, right or wrong
+ *  (Aman, 17 Dec). The database works it out (supabase/29_homework_20_per_question.sql). */
+export const PER_QUESTION_FROM = "2026-12-16";
+export const POINTS_PER_QUESTION = 20;
+
 /** Everything a day is worth, streak bonus included. */
 export const dayTotal = (p: DailyPoint): number =>
   p.onTime + p.homework + p.quiz + (p.mathDaily ?? 0) + p.bonus + (p.streak ?? 0);

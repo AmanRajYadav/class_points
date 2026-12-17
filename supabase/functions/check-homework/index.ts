@@ -95,6 +95,11 @@ async function loadQuestions(admin: Admin, sub: { student_id: string; hw_date: s
       const swaps = (k && day.data.swap?.[k]) || {};
       for (const pos of Object.keys(swaps)) questions[Number(pos) - 1] = swaps[pos];
     }
+    // A student with a question limit (14 Dec: Shaurya, Ayush, Aarushi, Armaan get 4)
+    // sees only the first N maths questions in the app, so only those are checked
+    // and explained (Aman, 17 Dec: "jitna aapko jata hai utna hi wahan pe dikhaaya jaa sake").
+    const limit = Number(day.data.limit?.[name]);
+    if (Number.isInteger(limit) && limit > 0 && questions.length > limit) questions.length = limit;
   }
   // Science, the same for every child, written after the maths: numbered on from the maths.
   const nMaths = questions.length;

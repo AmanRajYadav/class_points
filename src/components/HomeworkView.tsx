@@ -7,7 +7,7 @@ import { istDate, useIstClock } from "../lib/clock";
 import { subscribeToTables } from "../lib/db";
 import { asMyself, callRpc, friendlyError, NO_SIGN_IN_YET, untilDone } from "../lib/retry";
 import { countPages } from "../lib/scanDraft";
-import { HOMEWORK_STREAK, POINT_VALUES } from "../lib/storage";
+import { HOMEWORK_STREAK, PER_QUESTION_FROM, POINTS_PER_QUESTION, POINT_VALUES } from "../lib/storage";
 import { supabase } from "../lib/supabase";
 import { uploadFiles } from "../lib/upload";
 import { DailyPoint, Student } from "../types";
@@ -492,7 +492,10 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
         row.status === "accepted"
           ? {
               ok: true,
-              text: `${received} +${POINT_VALUES.homework} points. ${HOMEWORK_STREAK.days} homeworks in a row = +${HOMEWORK_STREAK.bonus} more.`,
+              text:
+                date >= PER_QUESTION_FROM
+                  ? `${received} Your points come in about a minute: ${POINTS_PER_QUESTION} for every question you tried, right or wrong. ${HOMEWORK_STREAK.days} homeworks in a row = +${HOMEWORK_STREAK.bonus} more.`
+                  : `${received} +${POINT_VALUES.homework} points. ${HOMEWORK_STREAK.days} homeworks in a row = +${HOMEWORK_STREAK.bonus} more.`,
             }
           : {
               ok: true,
