@@ -1,6 +1,6 @@
 -- 28. Homework closes at 4:30 pm, not 4 pm.
 -- Aman told Sarkanda on 16 Dec 2026: "Ab se jo 4:00 baje ka rule hai, woh 4:30 pm rahega."
--- NOT APPLIED. Waits for Aman's yes, because it changes what counts as on time for students.
+-- Applied 17 Dec 2026 on Aman's yes ("Yes, the deadline will be 4:30 p.m. now.").
 -- Only the cutoff changes; both functions are otherwise exactly as live on 16 Dec 2026.
 
 CREATE OR REPLACE FUNCTION public.submit_homework(p_hw_date date, p_files text[])
