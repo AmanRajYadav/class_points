@@ -46,7 +46,7 @@ export interface FbRow {
   hw_date: string;
   submitted_at: string;
   ai_checked_at?: string | null;
-  ai: (Record<string, unknown> & { error?: string; feedback?: Feedback; maths?: { total: number }; science?: { total: number }; total?: number }) | null;
+  ai: (Record<string, unknown> & { error?: string; feedback?: Feedback; maths?: { total: number }; science?: { total: number; marks?: number; of?: number }; total?: number }) | null;
 }
 
 /** Calls that are running on this phone, so a screen never starts a second one. */
@@ -85,7 +85,16 @@ const STATUS: Record<FbStatus, { label: string; tone: string }> = {
   different: { label: "A different question", tone: "bg-slate-50 text-slate-600 border-slate-200" },
 };
 
-/** "Maths 4 of 6 correct · Science not in these pages" */
+/** 2.5 as "2½" */
+export const niceMarks = (x: number): string => (x % 1 ? `${Math.floor(x) || ""}½` : String(x));
+
+/** The marks a science answer got (since 23 Dec 2026), and the small thing a right answer still missed. */
+const marksOf = (row: FbRow, n: number): { got: number; of: number; missed?: string } | null => {
+  const q = ((row.ai?.questions ?? []) as { n?: number; marks_got?: number; marks_of?: number; mistake?: string }[]).find((x) => x.n === n);
+  return q && typeof q.marks_got === "number" && q.marks_of ? { got: q.marks_got, of: q.marks_of, missed: q.mistake } : null;
+};
+
+/** "Maths 4 of 6 correct · Science 11½ of 15 marks" */
 export function scoreLine(row: FbRow): string {
   const fb = row.ai?.feedback;
   if (!fb || fb.kind !== "full") return "";
@@ -95,7 +104,14 @@ export function scoreLine(row: FbRow): string {
     if (!total) continue;
     const name = part === "maths" ? "Maths" : "Science";
     if (fb.missing?.includes(part)) bits.push(`${name} not in these pages`);
-    else bits.push(`${name} ${fb.items.filter((i) => i.part === part && i.status === "right").length} of ${total} correct`);
+    else {
+      const mine = fb.items.filter((i) => i.part === part);
+      const sci = part === "science" ? row.ai?.science : undefined;
+      const left = mine.filter((i) => i.status === "not_attempted").length;
+      const partly = mine.filter((i) => i.status === "partly").length;
+      if (sci?.of) bits.push(`${name} ${niceMarks(sci.marks ?? 0)} of ${niceMarks(sci.of)} marks${left ? `, ${left} left out` : ""}`);
+      else bits.push(`${name} ${mine.filter((i) => i.status === "right").length} of ${total} correct${partly ? `, ${partly} partly` : ""}`);
+    }
   }
   return bits.join(" · ");
 }
@@ -103,7 +119,7 @@ export function scoreLine(row: FbRow): string {
 // ---------------------------------------------------------------------------
 // One question
 // ---------------------------------------------------------------------------
-const Question: React.FC<{ item: FbItem }> = ({ item }) => {
+const Question: React.FC<{ item: FbItem; marks?: { got: number; of: number; missed?: string } | null }> = ({ item, marks }) => {
   const [open, setOpen] = useState(item.status !== "right");
   const st = STATUS[item.status];
   return (
@@ -115,6 +131,11 @@ const Question: React.FC<{ item: FbItem }> = ({ item }) => {
             {item.status === "right" && <Check className="inline w-3 h-3 -mt-0.5 mr-0.5" />}
             {st.label}
           </span>
+          {marks && (
+            <span className="ml-1.5 text-[11px] font-black text-slate-500" data-marks>
+              {niceMarks(marks.got)} of {niceMarks(marks.of)} marks
+            </span>
+          )}
           <p className={`mt-1 text-[13px] leading-snug text-slate-700 font-medium ${open ? "" : "line-clamp-1"}`}>
             <MathText text={item.question} />
           </p>
@@ -124,7 +145,14 @@ const Question: React.FC<{ item: FbItem }> = ({ item }) => {
 
       {open && (
         <div className="px-3 pb-3 space-y-3">
-          {item.status === "right" && <p className="text-[13px] text-emerald-700 font-semibold">Bilkul sahi. Well done!</p>}
+          {item.status === "right" && (!marks || marks.got === marks.of) && (
+            <p className="text-[13px] text-emerald-700 font-semibold">Bilkul sahi. Well done!</p>
+          )}
+          {item.status === "right" && marks && marks.got < marks.of && (
+            <p className="text-[13px] text-emerald-700 font-semibold">
+              Sahi hai!{marks.missed ? <span className="text-slate-600"> For full marks: {marks.missed}</span> : ""}
+            </p>
+          )}
           {item.status === "different" && (
             <p className="text-[13px] text-slate-600 font-medium">
               The work under this number seems to answer another question. Check the question once more and do this one.
@@ -265,7 +293,7 @@ export const FeedbackSheet: React.FC<{ row: FbRow; title: string; onClose: () =>
                 </p>
               ))}
               {fb.items.map((it) => (
-                <Question key={it.n} item={it} />
+                <Question key={it.n} item={it} marks={marksOf(row, it.n)} />
               ))}
             </>
           )}

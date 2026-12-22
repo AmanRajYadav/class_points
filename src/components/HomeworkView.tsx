@@ -11,7 +11,7 @@ import { HOMEWORK_STREAK, POINT_VALUES } from "../lib/storage";
 import { supabase } from "../lib/supabase";
 import { uploadFiles } from "../lib/upload";
 import { DailyPoint, Student } from "../types";
-import { FeedbackCard, FeedbackSheet, type Feedback, phaseOf, scoreLine, startCheck } from "./HomeworkFeedback";
+import { FeedbackCard, FeedbackSheet, type Feedback, niceMarks, phaseOf, scoreLine, startCheck } from "./HomeworkFeedback";
 import { DailySolutionsLink, HomeworkSolutions } from "./HomeworkSolutions";
 import { HomeworkWall } from "./HomeworkWall";
 import { MathText } from "./MathText";
@@ -49,7 +49,7 @@ interface Submission {
   ai: {
     feedback?: Feedback;
     maths?: { total: number; right: number };
-    science?: { total: number; right: number };
+    science?: { total: number; right: number; marks?: number; of?: number };
     summary?: string;
     needs_review?: boolean;
     other_homework?: boolean;
@@ -59,7 +59,7 @@ interface Submission {
     attempted?: number;
     right?: number;
     total?: number;
-    questions?: { n: number; verdict: string; mistake?: string; note?: string; cause?: string }[];
+    questions?: { n: number; verdict: string; mistake?: string; note?: string; cause?: string; partly_right?: boolean; marks_got?: number; marks_of?: number }[];
   } | null;
 }
 
@@ -1198,9 +1198,10 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
                   <span className="w-9 shrink-0 text-xs font-black text-slate-400 pt-0.5">Q{q.n}</span>
                   <div className="min-w-0">
                     <p className={`text-xs font-black uppercase tracking-wider ${
-                      q.verdict === "right" ? "text-emerald-600" : q.verdict === "wrong" ? "text-rose-600" : "text-slate-500"
+                      q.verdict === "right" ? "text-emerald-600" : q.verdict !== "wrong" ? "text-slate-500" : q.partly_right ? "text-amber-600" : "text-rose-600"
                     }`}>
-                      {q.verdict === "right" ? "Right" : q.verdict === "wrong" ? "Wrong" : q.verdict === "not_attempted" ? "Left out" : q.verdict === "different_question" ? "A different question" : "Could not read"}
+                      {q.verdict === "right" ? "Right" : q.verdict === "wrong" ? (q.partly_right ? "Partly right" : "Wrong") : q.verdict === "not_attempted" ? "Left out" : q.verdict === "different_question" ? "A different question" : "Could not read"}
+                      {typeof q.marks_got === "number" && q.marks_of ? ` · ${niceMarks(q.marks_got)} of ${niceMarks(q.marks_of)}` : ""}
                       {q.cause && q.cause !== "none" ? ` · ${q.cause.replace(/_/g, " ")}` : ""}
                     </p>
                     {(q.mistake || q.note) && <p className="text-[13px] text-slate-700 leading-snug">{q.mistake || q.note}</p>}
