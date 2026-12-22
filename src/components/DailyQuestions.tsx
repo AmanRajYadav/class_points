@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Download, Loader2, Lock } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Link2, Loader2, Lock } from "lucide-react";
+import { dailyIsOpen, dailyLink } from "../lib/dailyLink";
 
 /**
  * The day's questions for Instagram (Aman, 27 Nov 2026): 5 Maths + 5 Science + 5 Social Science, in book order
@@ -19,8 +20,11 @@ const SUBJECTS: { key: "maths" | "science" | "sst"; label: string; tone: string 
   { key: "sst", label: "Social Science", tone: "text-sky-700" },
 ];
 
+/** The question already ends with its marks: "(3)", "(3 marks)". */
+const HAS_MARKS = /\((?:\d+|½)(?: marks?)?\)$/;
+
 const block = (label: string, qs: Q[]) =>
-  `${label}\n` + qs.map((q, i) => `${i + 1}. ${q.text}${q.marks ? ` (${q.marks.replace(/^(\d+)$/, "$1 marks")})` : ""}`).join("\n\n");
+  `${label}\n` + qs.map((q, i) => `${i + 1}. ${q.text}${q.marks && !HAS_MARKS.test(q.text.trim()) ? ` (${q.marks.replace(/^(\d+)$/, "$1 marks")})` : ""}`).join("\n\n");
 
 
 // ---- one image of the day's 15 (Aman, 27 Nov 2026): date on top, Fluence branding, all three subjects ----
@@ -57,7 +61,7 @@ async function dayImage(day: Day, date: string): Promise<Blob> {
   const layout = (fs: number) => {
     ctx.font = `500 ${fs}px ${FONT}`;
     const LH = Math.round(fs * 1.38), GAP = Math.round(fs * 0.6);
-    const blocks = SUBJECTS.map((s) => ({ s, qs: day[s.key].map((q) => wrap(ctx, tidy(q.text) + (q.marks && !/\(\d+\)\s*$/.test(q.text.trim()) ? `  (${q.marks.replace(/^(\d+)$/, "$1 marks")})` : ""), QW)) }));
+    const blocks = SUBJECTS.map((s) => ({ s, qs: day[s.key].map((q) => wrap(ctx, tidy(q.text) + (q.marks && !HAS_MARKS.test(q.text.trim()) ? `  (${q.marks.replace(/^(\d+)$/, "$1 marks")})` : ""), QW)) }));
     let h = 250 + 96 + 40;
     for (const b of blocks) h += 50 + b.qs.reduce((a, l) => a + l.length * LH + GAP, 0) + 20;
     return { fs, LH, GAP, blocks, h };
@@ -239,6 +243,39 @@ export const DailyQuestions: React.FC<{ canTeach: boolean; onUnlockRequest: () =
             >
               {answers ? "Hide answers" : "Answers"}
             </button>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-sky-200 p-4 space-y-2.5" data-solutions-link>
+            <div>
+              <h3 className="font-black text-slate-900 leading-tight">Solutions link</h3>
+              <p className="text-xs text-slate-400 font-semibold mt-0.5">
+                {dailyIsOpen(date) ? "Open now. Send it to the broadcast." : "Opens by itself at 8 pm of this day. Send it after that."}
+              </p>
+            </div>
+            <a
+              href={dailyLink(date)}
+              target="_blank"
+              rel="noopener"
+              className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 text-[13px] font-bold text-sky-700 break-all"
+            >
+              <Link2 className="w-4 h-4 shrink-0" />
+              <span className="flex-1">{dailyLink(date).replace("https://", "")}</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
+            </a>
+            <div className="flex gap-2">
+              <button
+                onClick={() => void copy("link", dailyLink(date))}
+                className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-slate-200 py-3 text-xs font-black text-slate-700 cursor-pointer"
+              >
+                {copied === "link" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />} {copied === "link" ? "Copied" : "Copy link"}
+              </button>
+              <button
+                onClick={() => void copy("msg", `${date === ist() ? "Aaj ke " : ""}Daily 15 ke solutions aa gaye ✅ (${nice(date)})\nPehle khud check karo, phir solution dekho:\n${dailyLink(date)}`)}
+                className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl bg-sky-700 text-white py-3 text-xs font-black cursor-pointer"
+              >
+                {copied === "msg" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />} {copied === "msg" ? "Copied" : "Copy broadcast message"}
+              </button>
+            </div>
           </div>
 
           {SUBJECTS.map((s) => (

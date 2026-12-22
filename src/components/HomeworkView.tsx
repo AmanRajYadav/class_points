@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { Camera, Check, Clock, FileText, Loader2, ScanLine, Sparkles, Upload, X } from "lucide-react";
+import { CalendarDays, Camera, Check, Clock, FileText, Loader2, ScanLine, Sparkles, Upload, X } from "lucide-react";
 import { holdReload, holdWhileChoosing } from "../lib/busy";
 import { istDate, useIstClock } from "../lib/clock";
 import { subscribeToTables } from "../lib/db";
@@ -12,6 +12,7 @@ import { supabase } from "../lib/supabase";
 import { uploadFiles } from "../lib/upload";
 import { DailyPoint, Student } from "../types";
 import { FeedbackCard, FeedbackSheet, type Feedback, phaseOf, scoreLine, startCheck } from "./HomeworkFeedback";
+import { DailySolutionsLink, HomeworkSolutions } from "./HomeworkSolutions";
 import { HomeworkWall } from "./HomeworkWall";
 import { MathText } from "./MathText";
 import { Scanner } from "./Scanner";
@@ -349,6 +350,11 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   const { today, yesterday, stillOpen } = useIstClock();
   /** The day the student tapped. Forgotten once it is neither today nor yesterday. */
   const [picked, setPicked] = useState<string | null>(null);
+  /** An earlier day, opened only to read it and its solutions. Nothing is sent from there. */
+  const [older, setOlder] = useState<string | null>(null);
+  const [showDays, setShowDays] = useState(false);
+  /** Every date that had homework for this student, newest first. */
+  const [days, setDays] = useState<string[]>([]);
   /** Questions by date. `null` means none were set; missing means not read yet. */
   const [tasks, setTasks] = useState<Record<string, Task | null>>({});
   /** The day being scanned. Fixed while the scanner is open, whatever the clock does. */
@@ -392,7 +398,6 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
           .from("homework_submissions")
           .select("*")
           .eq("student_id", studentId)
-          .gte("hw_date", istDate(-10))
           .order("hw_date", { ascending: false })
       );
       if (!error && wanted()) setMine((data as Submission[]) ?? []);
@@ -406,7 +411,18 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   const sentBack = (mine ?? [])
     .filter((s) => s.status === "rejected" && s.hw_date < yesterday && s.hw_date >= istDate(-7))
     .map((s) => s.hw_date);
-  const dates = [today, yesterday, ...sentBack].join();
+  const dates = [...new Set([today, yesterday, ...sentBack, ...(older ? [older] : [])])].join();
+
+  // Any day's homework, not only the last two (Aman, 22 Dec 2026).
+  useEffect(() => {
+    if (!signedIn) return;
+    return untilDone(async (wanted) => {
+      const { data, error } = await asMyself(() => supabase.rpc("my_homework_days"));
+      if (!error && wanted()) setDays(((data ?? []) as { hw_date: string }[]).map((d) => d.hw_date));
+      return !error;
+    });
+  }, [studentId, signedIn, today]);
+  const olderDays = days.filter((d) => d < yesterday);
 
   useEffect(() => {
     if (!signedIn) return;
@@ -429,7 +445,8 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   // there was none yesterday and there is one today.
   const noneYesterday = tasks[yesterday] === null && Boolean(tasks[today]);
   const suggested = stillOpen && !isDone(yesterday) && !noneYesterday ? yesterday : today;
-  const hwDate = picked !== null && dates.split(",").includes(picked) ? picked : suggested;
+  const sendDates = [today, yesterday, ...sentBack];
+  const hwDate = older ?? (picked !== null && sendDates.includes(picked) ? picked : suggested);
 
   /** Pages scanned for this day that never went. */
   const [unsent, setUnsent] = useState(0);
@@ -443,15 +460,16 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   }, [studentId, hwDate, scanDate]);
 
   const task = tasks[hwDate] ?? null;
+  const recent = (mine ?? []).filter((s) => s.hw_date >= istDate(-10));
   const sent = mine?.find((s) => s.hw_date === hwDate);
   /** Whose feedback the card shows: the chosen day's homework, else the one
    *  sent last (after sending yesterday's, the screen moves on to today, and
    *  the feedback must stay in sight). Only for the last two days. */
   const focus =
     sent ??
-    [...(mine ?? [])]
+    (older ? undefined : [...(mine ?? [])]
       .filter((s) => Date.now() - new Date(s.submitted_at).getTime() < 2 * 86400000)
-      .sort((a, b) => b.submitted_at.localeCompare(a.submitted_at))[0];
+      .sort((a, b) => b.submitted_at.localeCompare(a.submitted_at))[0]);
 
   /** Sending a second time replaces the first, which is easy to do by mistake
    *  on the wrong day. */
@@ -470,6 +488,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   };
 
   const choose = (date: string) => {
+    setOlder(null);
     setPicked(date);
     lookAgain();
   };
@@ -577,6 +596,51 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
           ))}
         </div>
 
+        {olderDays.length > 0 && (
+          <div>
+            <button
+              onClick={() => setShowDays((v) => !v)}
+              aria-expanded={showDays}
+              className={`w-full rounded-2xl border px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer ${
+                older ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-white"
+              }`}
+            >
+              <CalendarDays className="w-5 h-5 text-slate-400 shrink-0" />
+              <span className="flex-1 font-black text-slate-800 text-sm">
+                {older ? niceDate(older) : "Earlier homework"}
+                <span className="block text-[11px] font-semibold text-slate-400">
+                  {older ? "Tap to choose another day" : `${olderDays.length} days, with solutions`}
+                </span>
+              </span>
+            </button>
+            {showDays && (
+              <div className="grid grid-cols-3 gap-1.5 mt-2 max-h-64 overflow-y-auto" data-older-days>
+                {olderDays.map((d) => (
+                  <button
+                    key={d}
+                    onClick={() => {
+                      setOlder(d);
+                      setShowDays(false);
+                      setMessage(null);
+                    }}
+                    disabled={Boolean(busy)}
+                    className={`rounded-xl border px-2 py-2 text-xs font-black cursor-pointer ${
+                      older === d ? "border-indigo-400 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-700"
+                    }`}
+                  >
+                    {niceDate(d)}
+                    {isDone(d) && <span className="text-emerald-600"> ✓</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {older && tasks[older] === undefined && signedIn && (
+          <Loader2 className="w-5 h-5 mx-auto text-indigo-400 animate-spin" />
+        )}
+
         {task && (
           <div className="rounded-2xl bg-amber-50/60 border border-amber-100 px-3 py-3 space-y-3">
             <div>
@@ -601,7 +665,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
                 </ol>
               </div>
             )}
-            {task.science && task.science.length > 0 && (
+            {!older && task.science && task.science.length > 0 && (
               <p className="text-[11px] font-semibold text-slate-500">
                 One PDF: write the heading Maths and do the maths questions, then the heading Science and do the science questions. Scan all pages and send once.
               </p>
@@ -609,10 +673,20 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
           </div>
         )}
 
+        {task && (
+          <HomeworkSolutions
+            date={hwDate}
+            maths={task.questions}
+            science={task.science ?? []}
+            signedIn={signedIn}
+          />
+        )}
+
         {sent && (
           <div className="flex items-center justify-between gap-2 rounded-2xl bg-slate-50 border border-slate-200 px-3 py-2">
             <p className="text-xs font-semibold text-slate-600">
-              You already sent this day's homework ({sent.files.length} page{sent.files.length > 1 ? "s" : ""}). Sending again replaces it.
+              You already sent this day's homework ({sent.files.length} page{sent.files.length > 1 ? "s" : ""}).{" "}
+              {older ? "" : "Sending again replaces it."}
             </p>
             <Pill status={sent.status} />
           </div>
@@ -633,12 +707,21 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
           </p>
         )}
 
-        {unsent > 0 && (
+        {!older && unsent > 0 && (
           <p className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2.5">
             {unsent} scanned page{unsent > 1 ? "s" : ""} of this day {unsent > 1 ? "are" : "is"} waiting and not sent yet. Tap the button below to finish.
           </p>
         )}
 
+        {older && (
+          <button
+            onClick={() => choose(suggested)}
+            className="w-full rounded-2xl border border-slate-300 py-3 text-sm font-black text-slate-700 cursor-pointer"
+          >
+            Back to today
+          </button>
+        )}
+        {!older && (
         <button
           onClick={() => mayReplace(hwDate) && setScanDate(hwDate)}
           disabled={Boolean(busy)}
@@ -648,6 +731,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
           <span className="text-base font-black">{busy || `Scan homework of ${niceDate(hwDate)}`}</span>
           {!busy && <span className="text-[11px] font-semibold text-slate-300">Camera opens · one tap for each page · then Done</span>}
         </button>
+        )}
 
         <input
           ref={input}
@@ -669,6 +753,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
             }
           }}
         />
+        {!older && (
         <button
           onClick={() => {
             choosingFor.current = hwDate;
@@ -679,6 +764,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
         >
           Already have a PDF or photos? Choose them here
         </button>
+        )}
 
         {message && (
           <p className={`text-sm font-bold rounded-2xl px-3 py-2.5 ${message.ok ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>
@@ -687,7 +773,9 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
         )}
       </div>
 
-      {task?.daily && task.daily.length > 0 && (
+      <DailySolutionsLink />
+
+      {!older && task?.daily && task.daily.length > 0 && (
         <DailyTaskCard
           studentId={studentId}
           date={hwDate}
@@ -697,11 +785,11 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
         />
       )}
 
-      {mine && mine.length > 0 && (
+      {recent.length > 0 && (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-4">
           <h3 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">Your last days</h3>
           <div className="divide-y divide-slate-100">
-            {mine.map((s) => {
+            {recent.map((s) => {
               const ready = phaseOf(s) === "ready" && s.ai?.feedback?.kind === "full";
               return (
                 <div key={s.id} className="py-2.5 flex items-center justify-between gap-2">
