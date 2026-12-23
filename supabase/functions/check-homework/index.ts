@@ -16,6 +16,11 @@
 // being judged as missing, and a reading of pages that have since been replaced
 // is thrown away.
 //
+// 23 Dec 2026 (v13): science is marked point by point, like a board examiner.
+// It was all or nothing, so an answer that missed one label or one half mark
+// came out "wrong": 51 of 55 wrong science answers were partly right (Pariza and
+// Amal told Sir). See markScience in marks.ts.
+//
 // WHO MAY SPEND THE API CREDIT HERE
 //   Staff: any homework, as often as they like.
 //   A student: only their own homework, only when it has no reading yet, and at
@@ -27,6 +32,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import {
   buildPrompt, cacheFrom, type Feedback, fillItems, noFeedbackReason, planItems, type Reading, SCHEMA as FEEDBACK_SCHEMA, whatToAsk,
 } from "./feedback.ts";
+import { markScience, SCIENCE_RULES } from "./marks.ts";
 
 const DEFAULT_MODEL = "gemini-2.5-flash";
 /** As many as submit_homework accepts. */
@@ -67,6 +73,8 @@ const SCHEMA = {
           mistake: { type: "STRING" },
           cause: { type: "STRING", enum: ["none", "concept", "formula", "calculation", "diagram", "reading_the_question", "incomplete", "copied_answer_only", "cannot_tell"] },
           partly_right: { type: "BOOLEAN" },
+          marks_got: { type: "NUMBER" },
+          marks_of: { type: "NUMBER" },
           student_work: { type: "STRING" },
         },
         required: ["n", "attempted", "verdict"],
@@ -289,7 +297,7 @@ Deno.serve(async (req) => {
     const sciRules = nSci
       ? `
 The homework has two parts in one PDF: first the ${nMaths} maths questions under the heading Maths, then the ${nSci} science questions under the heading Science. The student usually numbers the science answers from 1 again; match them by the heading and the content, and report them with the numbers above (science starts at Q${nMaths + 1}).
-For science, an answer is "right" when it has the key points of the teacher's answer (the balanced equation, the named term, the reason, the value with its unit); the wording may differ. Missing a key point that carries a mark makes it "wrong".`
+${SCIENCE_RULES}`
       : "";
 
     const prompt = `You are the first reviewer of a Class 10 (CBSE) student's homework for a teacher in India.
@@ -339,6 +347,7 @@ In "for_teacher" write two or three plain sentences: what this student should be
     const out = await res.json();
     const verdict = JSON.parse(out.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}");
     const qs = (verdict.questions ?? []) as { n?: number; attempted: boolean; verdict: string }[];
+    const science = nSci ? markScience(qs, nMaths) : null;
     const right = qs.filter((q) => q.verdict === "right").length;
     const attempted = qs.filter((q) => q.attempted).length;
     const total = n || qs.length;
@@ -348,7 +357,7 @@ In "for_teacher" write two or three plain sentences: what this student should be
     if (nSci) {
       const isSci = (q: { n?: number }) => typeof q.n === "number" && q.n > nMaths;
       verdict.maths = { total: nMaths, right: qs.filter((q) => !isSci(q) && q.verdict === "right").length };
-      verdict.science = { total: nSci, right: qs.filter((q) => isSci(q) && q.verdict === "right").length };
+      verdict.science = { total: nSci, right: qs.filter((q) => isSci(q) && q.verdict === "right").length, ...science };
     }
     verdict.model = model;
     verdict.tried = tried;
