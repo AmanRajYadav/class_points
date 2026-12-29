@@ -1,4 +1,4 @@
-// 29 Dec 2026: the question-limit cut below is in the repo, not deployed (no limits since 20 Dec).
+// 29 Dec 2026 (v14): a student with a question limit is checked only on the questions they were given.
 // Fluence — first review of an uploaded homework by Gemini.
 //
 // Called by the app right after homework is sent, and by staff with "check
