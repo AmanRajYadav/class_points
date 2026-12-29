@@ -24,8 +24,8 @@ const IST_HOUR = new Intl.DateTimeFormat("en-GB", {
 });
 
 /** A date in India ("2026-11-30"), whatever zone the phone's own clock is in. */
-export const istDate = (offsetDays = 0): string =>
-  IST_DAY.format(new Date(Date.now() + offsetDays * 86_400_000));
+export const istDate = (offsetDays = 0, at = Date.now()): string =>
+  IST_DAY.format(new Date(at + offsetDays * 86_400_000));
 
 /** The hour in India, 0 to 23. */
 export const istHour = (): number => Number(IST_HOUR.format(new Date()));

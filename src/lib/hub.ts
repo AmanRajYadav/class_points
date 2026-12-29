@@ -1,4 +1,5 @@
 import { holdReload } from "./busy";
+import { istDate } from "./clock";
 import { classifyError, ServerRejectedError } from "./db";
 import { selectAll } from "./paging";
 import { asMyself, FinalError, requireSignIn, withRetries } from "./retry";
@@ -532,6 +533,10 @@ export async function recordPracticeSession(
     return { xp: null, queued: true, refused: false };
   }
 }
+
+/** This student finished a round today that has not reached the server yet. */
+export const practiceWaitingToday = (studentId: string): boolean =>
+  readOutbox().some((p) => p.studentId === studentId && istDate(0, p.at) === istDate());
 
 let flushing = false;
 

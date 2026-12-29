@@ -14,6 +14,7 @@ import { DailyPoint, Student } from "../types";
 import { FeedbackCard, FeedbackSheet, type Feedback, niceMarks, phaseOf, scoreLine, startCheck } from "./HomeworkFeedback";
 import { DailySolutionsLink, HomeworkSolutions } from "./HomeworkSolutions";
 import { HomeworkWall } from "./HomeworkWall";
+import { type MathDaily, MathDailyNudge, NOT_KNOWN, openMathDaily, useMathDaily } from "./MathDailyNudge";
 import { MathText } from "./MathText";
 import { Scanner } from "./Scanner";
 
@@ -77,7 +78,6 @@ interface Props {
   onChanged: () => void;
 }
 
-const plain = (q: string): string => q.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "($1)/($2)");
 const BUCKET = "homework";
 const MAX_PAGES = 20;
 
@@ -223,7 +223,35 @@ interface DailySent {
   files: string[];
   submitted_at: string;
   on_time: boolean;
+  /** Written by check-daily-task (supabase/31). It gives no points. */
+  ai?: DailyReading | null;
 }
+
+type DailyStatus = "right" | "partly" | "wrong" | "not_done" | "unclear";
+interface DailyReading {
+  error?: string;
+  items?: { n: number; status: DailyStatus; note?: string }[];
+  total?: number;
+  done?: number;
+  right?: number;
+  unrelated?: boolean;
+}
+const DAILY_STATUS: Record<DailyStatus, { label: string; tone: string }> = {
+  right: { label: "Correct", tone: "text-emerald-700 bg-emerald-50 border-emerald-200" },
+  partly: { label: "Partly correct", tone: "text-amber-700 bg-amber-50 border-amber-200" },
+  wrong: { label: "Not correct yet", tone: "text-rose-700 bg-rose-50 border-rose-200" },
+  not_done: { label: "Left out", tone: "text-slate-600 bg-slate-50 border-slate-200" },
+  unclear: { label: "Could not read it clearly", tone: "text-slate-600 bg-slate-50 border-slate-200" },
+};
+const isMathDaily = (q: string) => /math daily/i.test(q);
+/** The check exists only once supabase/31 is in the database (it adds `ai`).
+ *  Until then nothing about checking is shown, and nothing is asked of it. */
+const canCheck = (row: DailySent | null | undefined): boolean => Boolean(row && "ai" in row);
+const checkDaily = (id: string): Promise<boolean> =>
+  supabase.functions
+    .invoke("check-daily-task", { body: { submission_id: id } })
+    .then(({ error }) => !error)
+    .catch(() => false);
 
 const DailyTaskCard: React.FC<{
   studentId: string;
@@ -231,16 +259,42 @@ const DailyTaskCard: React.FC<{
   items: string[];
   inHomework?: number[];
   signedIn: boolean;
-}> = ({ studentId, date, items, inHomework = [], signedIn }) => {
-  const [scanning, setScanning] = useState(false);
+  /** Today's Math Daily, when this is today's task. */
+  mathDaily: MathDaily;
+}> = ({ studentId, date, items, inHomework = [], signedIn, mathDaily }) => {
+  /** The day being scanned. Fixed while the scanner is open, whatever the clock does. */
+  const [scanDay, setScanDay] = useState<string | null>(null);
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [sent, setSent] = useState<DailySent | null>(null);
   const sending = useRef(false);
+  const [look, setLook] = useState(0);
+  /** The days whose pages are being checked now. */
+  const [checkingDays, setCheckingDays] = useState<string[]>([]);
+  const checking = checkingDays.includes(date);
+  const [noCheck, setNoCheck] = useState(false);
+  /** The day on the screen now: a check may end after the student has moved on. */
+  const shown = useRef(date);
+  shown.current = date;
+
+  useEffect(() => {
+    setSent(null);
+    setNoCheck(false);
+    setMessage(null);
+  }, [studentId, date]);
+
+  const runCheck = async (id: string, day: string) => {
+    setCheckingDays((d) => [...d, day]);
+    setNoCheck(false);
+    const ok = await checkDaily(id);
+    setCheckingDays((d) => d.filter((x) => x !== day));
+    if (shown.current !== day) return;
+    if (ok) setLook((n) => n + 1);
+    else setNoCheck(true);
+  };
 
   useEffect(() => {
     if (!signedIn) return;
-    setSent(null);
     return untilDone(async (wanted) => {
       const { data, error } = await asMyself(() =>
         supabase.from("daily_task_submissions").select("*").eq("student_id", studentId).eq("task_date", date).maybeSingle()
@@ -248,29 +302,33 @@ const DailyTaskCard: React.FC<{
       if (!error && wanted()) setSent((data as DailySent | null) ?? null);
       return !error;
     });
-  }, [studentId, date, signedIn]);
+  }, [studentId, date, signedIn, look]);
+  const reading = sent?.ai && !sent.ai.error ? sent.ai : null;
+  const mayCheck = canCheck(sent) && items.some((q) => !isMathDaily(q));
 
-  const send = async (files: File[]): Promise<boolean> => {
+  const send = async (files: File[], day: string): Promise<boolean> => {
     if (files.length === 0 || sending.current) return false;
-    if (sent && !window.confirm(`You have already sent the daily task of ${niceDate(date)}.\n\nSend it again and replace those pages?`)) return false;
+    if (sent && sent.task_date === day && !window.confirm(`You have already sent the daily task of ${niceDate(day)}.\n\nSend it again and replace those pages?`)) return false;
     sending.current = true;
     const letGo = holdReload();
     setMessage(null);
     try {
       const paths = await uploadFiles(files, {
         bucket: BUCKET,
-        folder: `${studentId}/daily-${date}`,
+        folder: `${studentId}/daily-${day}`,
         maxPdfMb: 8,
         maxSide: 1500,
         quality: 0.7,
         onStep: setBusy,
       });
       setBusy("Sending to Sir…");
-      const row = await callRpc<DailySent>("submit_daily_task", { p_task_date: date, p_files: paths });
-      setSent(row);
+      const row = await callRpc<DailySent>("submit_daily_task", { p_task_date: day, p_files: paths });
+      if (shown.current === day) setSent(row);
+      // Not awaited: the pages are safe already, and the reading takes up to a minute.
+      if (canCheck(row) && items.some((q) => !isMathDaily(q))) void runCheck(row.id, day);
       setMessage({
         ok: true,
-        text: `Daily task of ${niceDate(date)} received (${files.length} ${files.length > 1 ? "pages" : "page"}).${
+        text: `Daily task of ${niceDate(day)} received (${files.length} ${files.length > 1 ? "pages" : "page"}).${
           row.on_time ? "" : " It came after 4:30 pm of the next day, so it is late."
         }`,
       });
@@ -278,7 +336,7 @@ const DailyTaskCard: React.FC<{
     } catch (e) {
       const text = friendlyError(e);
       setMessage({ ok: false, text });
-      if (scanning) window.alert(`Not sent yet. ${text}`);
+      if (scanDay) window.alert(`Not sent yet. ${text}`);
       return false;
     } finally {
       sending.current = false;
@@ -290,13 +348,13 @@ const DailyTaskCard: React.FC<{
   return (
     <div className="bg-white rounded-3xl border border-sky-200 p-4 space-y-3" data-daily-task>
       <Scanner
-        open={scanning}
-        title={`Daily task · ${niceDate(date)}`}
+        open={scanDay !== null}
+        title={scanDay ? `Daily task · ${niceDate(scanDay)}` : ""}
         max={MAX_PAGES}
-        draftKey={`${studentId}/daily-${date}`}
+        draftKey={scanDay ? `${studentId}/daily-${scanDay}` : undefined}
         progress={busy}
-        onClose={() => setScanning(false)}
-        onDone={(files) => send(files)}
+        onClose={() => setScanDay(null)}
+        onDone={(files) => (scanDay ? send(files, scanDay) : false)}
       />
       <div>
         <h2 className="text-lg font-black text-slate-900 leading-tight">Daily task</h2>
@@ -309,13 +367,35 @@ const DailyTaskCard: React.FC<{
         {items.map((q, i) =>
           inHomework.includes(i + 1) ? (
             <li key={i} className="text-slate-400">
-              <span className="line-through">{plain(q)}</span>
+              <span className="line-through"><MathText text={q} /></span>
               <span className="ml-1.5 inline-block text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 no-underline">
                 In today's homework, do it there
               </span>
             </li>
+          ) : isMathDaily(q) ? (
+            <li key={i}>
+              {q}{" "}
+              {mathDaily.played ? (
+                <span data-daily-item={i + 1} className="inline-block text-[10px] font-black uppercase tracking-wider rounded-full border px-2 py-0.5 text-emerald-700 bg-emerald-50 border-emerald-200">Done</span>
+              ) : mathDaily.points === null ? null : (
+                <button data-daily-item={i + 1} onClick={openMathDaily} className="text-[11px] font-black rounded-full px-3 py-1 text-white bg-emerald-600 cursor-pointer">Play now</button>
+              )}
+            </li>
           ) : (
-            <li key={i}>{plain(q)}</li>
+            <li key={i}>
+              <MathText text={q} />
+              {(() => {
+                const r = reading?.items?.find((x) => x.n === i + 1);
+                if (!r) return null;
+                const st = DAILY_STATUS[r.status] ?? DAILY_STATUS.unclear;
+                return (
+                  <span className="block mt-1" data-daily-item={i + 1}>
+                    <span className={`inline-block text-[10px] font-black uppercase tracking-wider rounded-full border px-2 py-0.5 ${st.tone}`}>{st.label}</span>
+                    {r.note && <span className="block text-[12px] text-slate-600 mt-0.5"><MathText text={r.note} /></span>}
+                  </span>
+                );
+              })()}
+            </li>
           )
         )}
       </ol>
@@ -323,10 +403,25 @@ const DailyTaskCard: React.FC<{
         <p className="text-xs font-semibold text-slate-600 rounded-2xl bg-slate-50 border border-slate-200 px-3 py-2">
           Sent ({sent.files.length} page{sent.files.length > 1 ? "s" : ""}, {niceTime(sent.submitted_at)})
           {sent.on_time ? "." : ", late."} Sending again replaces it.
+          {reading && !checking && (
+            <span className="block mt-1 font-black text-slate-800" data-daily-score>
+              {reading.unrelated ? "These pages look like something else. Check them and send again." : `Checked: ${reading.right ?? 0} of ${reading.total ?? 0} correct`}
+            </span>
+          )}
         </p>
       )}
+      {checking && (
+        <p className="flex items-center gap-2 text-xs font-bold text-sky-700" data-daily-checking>
+          <Loader2 className="w-4 h-4 animate-spin" /> Checking your pages. It takes up to a minute.
+        </p>
+      )}
+      {sent && mayCheck && !reading && !checking && (
+        <button onClick={() => void runCheck(sent.id, date)} className="w-full rounded-2xl border border-sky-200 bg-sky-50 py-2.5 text-xs font-black text-sky-700 cursor-pointer" data-daily-check>
+          {noCheck || sent.ai?.error ? "The check could not run. Try again" : "Check my daily task"}
+        </button>
+      )}
       <button
-        onClick={() => setScanning(true)}
+        onClick={() => setScanDay(date)}
         disabled={Boolean(busy)}
         className="w-full rounded-2xl bg-sky-700 text-white py-4 flex flex-col items-center gap-1 cursor-pointer active:scale-[0.99] transition-transform disabled:opacity-60"
       >
@@ -369,10 +464,15 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
   const sending = useRef(false);
   /** A past day's feedback, opened from "Your last days". */
   const [feedbackOf, setFeedbackOf] = useState<Submission | null>(null);
+  /** Homework went a moment ago: the reminder to play Math Daily grows. */
+  const [justSent, setJustSent] = useState(false);
 
   /** Goes up when the screen should be read again. */
   const [look, setLook] = useState(0);
   const lookAgain = useCallback(() => setLook((n) => n + 1), []);
+  const mathDaily = useMathDaily(studentId, today, signedIn, look);
+  /** Then it stands under "received", which must stay in sight: it may say late. */
+  const afterSending = justSent && Boolean(message?.ok) && !mathDaily.played && mathDaily.points !== null;
 
   // Whenever the app comes back: Sir may have accepted or sent back a homework
   // since, put one in for this student, or added today's questions.
@@ -522,6 +622,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
             }
       );
       setPicked(null);
+      setJustSent(true);
       // At once. Until the list had been read again, the button still offered
       // the day just sent, and the next pages replaced it.
       setMine(
@@ -556,6 +657,8 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
         onClose={() => setScanDate(null)}
         onDone={(files) => (scanDate ? send(files, scanDate) : false)}
       />
+
+      {!afterSending && <MathDailyNudge today={mathDaily} big={false} />}
 
       <div className="bg-white rounded-3xl border border-slate-200/80 p-4 space-y-4">
         <div>
@@ -774,6 +877,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
             {message.text}
           </p>
         )}
+        {afterSending && <MathDailyNudge today={mathDaily} big />}
       </div>
 
       <DailySolutionsLink />
@@ -785,6 +889,7 @@ const StudentSide: React.FC<{ studentId: string; signedIn: boolean; onChanged: (
           items={task.daily}
           inHomework={task.in_homework}
           signedIn={signedIn}
+          mathDaily={hwDate === today ? mathDaily : NOT_KNOWN}
         />
       )}
 
@@ -994,6 +1099,16 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
     [dailyRows]
   );
 
+  /** Runs the reading of a daily task (again). */
+  const [dailyBusy, setDailyBusy] = useState("");
+  const recheckDaily = async (id: string) => {
+    setDailyBusy(id);
+    const ok = await checkDaily(id);
+    setDailyBusy("");
+    if (!ok) window.alert("The daily task check could not run just now. Try again in a minute.");
+    refresh();
+  };
+
   const byStudent = useMemo(() => new Map(rows.map((r) => [r.student_id, r])), [rows]);
   const sentCount = rows.filter((r) => r.status !== "rejected").length;
 
@@ -1122,6 +1237,7 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
                           ? "No login yet, cannot send"
                           : "Not sent"}
                     </p>
+                    <DailyLine row={dailyByStudent.get(student.id)} busy={dailyBusy} onCheck={(id) => void recheckDaily(id)} />
                     <div className="flex flex-wrap items-center gap-2 mt-2">
                       {dailyByStudent.get(student.id) && (
                         <button
@@ -1233,6 +1349,33 @@ const StaffSide: React.FC<{ students: Student[]; signedIn: boolean; onChanged: (
           </div>
         </div>,
         document.body
+      )}
+    </div>
+  );
+};
+
+/** Staff: how one student's daily task went, with what to correct. */
+const DailyLine: React.FC<{ row?: DailySent; busy: string; onCheck: (id: string) => void }> = ({ row, busy, onCheck }) => {
+  // No check in the database yet: the "Daily task" button below is all there is.
+  if (!row || !canCheck(row)) return null;
+  const ai = row.ai && !row.ai.error ? row.ai : null;
+  return (
+    <div className="mt-1.5 text-[11px] font-semibold text-sky-700" data-daily-line>
+      {ai ? (
+        <details>
+          <summary className="cursor-pointer">
+            Daily task · {ai.unrelated ? "other pages" : `${ai.done ?? 0}/${ai.total ?? 0} done, ${ai.right ?? 0} right`}
+          </summary>
+          <ul className="mt-1 space-y-0.5 text-slate-600">
+            {(ai.items ?? []).map((i) => (
+              <li key={i.n}>{i.n}. {(DAILY_STATUS[i.status] ?? DAILY_STATUS.unclear).label}{i.note ? <>: <MathText text={i.note} /></> : null}</li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <button onClick={() => onCheck(row.id)} disabled={busy === row.id} className="font-black underline underline-offset-2 cursor-pointer">
+          {busy === row.id ? "Checking the daily task…" : "Daily task sent, not checked. Check it"}
+        </button>
       )}
     </div>
   );
